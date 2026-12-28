@@ -26,6 +26,7 @@ VERI, CIKTI = KOK / "veri/gelistirme", KOK / "veri/sonuc/onarim"
 SERIT_M, ADIM_M, PENCERE_M = 70.0, 35.0, 900.0
 KAPI_PL_M, KAPI_TUTARLI, KAPI_STD_M, KAPI_CEVRE_M, KAPI_ORAN = AL_M, 2, 5.0, 6.0, 1.10
 IKINCI_KARE = 60
+ZEHIR_KARE = 30  # zehirlemede ikinci ucus kare sayisi (ADR 0006 eki)
 EN_AZ_ILK, EN_AZ_IKINCI = 10, 20  # ADR 0004 eki
 
 
@@ -357,6 +358,7 @@ def zehirle(u, tur, d_m, oran, rng):
 
 def deney_zehir(cift, e, d):
     u, goruntu, taban, iki = hazirla(cift, e, d)
+    iki.kareler = iki.kareler[:ZEHIR_KARE]
     rng = np.random.default_rng(tohum("zehir", cift))
     kosullar = [("temiz", 0, 0.0)]
     kosullar += [
@@ -369,11 +371,14 @@ def deney_zehir(cift, e, d):
     for tur, m, o in kosullar:
         konum, sec = zehirle(u, tur, m, o, rng)
         p, cevre = politikalar(u, taban, goruntu, konum, np.ones(len(konum), bool))
-        satir = {"tur": tur, "kayma_m": m, "oran": o, "cevre": cevre}
+        satir, olculen = {"tur": tur, "kayma_m": m, "oran": o, "cevre": cevre}, {}
         for ad in ("yalniz_sinir", "sinir_odometri", "uc_kapi"):
-            k = onar(taban, p[ad], u, goruntu, pl_m)
+            yazilan = repr(p[ad])  # ayni pozlari yazan politikalar ayni haritayi verir
+            if yazilan not in olculen:
+                k = onar(taban, p[ad], u, goruntu, pl_m)
+                olculen[yazilan] = iki.olc(k.birlesik(), k.onarilan_maske())
             satir[ad] = {**yazma_ozeti(p[ad], u), "zehirli_yazilan": int(sum(p[ad][i] is not None for i in sec)),
-                         "zehirli": len(sec), "ikinci": iki.olc(k.birlesik(), k.onarilan_maske())}  # fmt: skip
+                         "zehirli": len(sec), "ikinci": olculen[yazilan]}  # fmt: skip
         c["kosullar"].append(satir)
     return c
 

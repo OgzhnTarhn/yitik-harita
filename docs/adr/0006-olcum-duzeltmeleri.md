@@ -39,3 +39,9 @@ denenmişti; çıkan ara sayılar görüldü ve silindi, aşağıdaki kararlar o
 
 Bölgeler gerçekte değiştirilebilir değildir; iç içe dışarıda bırakma, konformal sınırı kuramsal olarak gevşetir. En çok değişen
 yerlerde referans ölçülemediği için ana sonuçlar iyimserdir. "Görüntü bozuk" sınıfı yapay bozulmadan gelir.
+
+## Ek: zehirleme deneyinin boyu (28 Aralık 2026, zehirleme koşulmadan)
+
+Çift başına 14 koşul, 3 politika ve 60 kare yaklaşık 2.500 kare eder; bütün çiftler üç saati bulur. İkinci uçuş bu aşamada ilk 30
+kareyle ölçülür. Koşullar ve politikalar aynı kalır. Bir koşulda aynı kareleri aynı konumla yazan iki politika aynı haritayı verdiği için bir kez
+ölçülür. Bedeli: çift başına oranlar 3,3 puanlık adımlarla değişir, küçük farklar okunmaz.
