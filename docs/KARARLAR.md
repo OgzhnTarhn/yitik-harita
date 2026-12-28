@@ -19,3 +19,11 @@ Her satır: tarih, karar, bakılan seçenekler, neden.
 8. **Yazarlar arasında `orkestra` yerine konsey yazarları (Gemini) kullanıldı.** EVREN anahtarı aynı anda kullanıcının başka
    oturumunda çalışıyordu; aynı kotayı bölüşmemek için. İş bölümü ve doğrulama değişmedi.
 9. **Torch ana bağımlılık değil.** Demo ve CI ONNX ile çalışır; torch yalnız `model` grubunda (ölçüm ve model aktarımı).
+10. **Bağımsız incelemenin bulguları Faz 4 ve 5 ölçülmeden düzeltildi (ADR 0006).** Eşit puanlı karelerin cezalandırılması, zehirleme
+    karelerinin eski sınırı taşıması gibi sekiz ölçüm hatası vardı. Üç bulgu gerekçesiyle kabul edilmedi.
+11. **Onarım deneyi 8 çiftten 6'ya indi (ADR 0004 eki).** valenzuela ve canoas'ta örtüşme çok küçük. Kalanın ikisi afet, dördü
+    kontrol çifti; afet bölgelerinin geneli için iddia kurulamaz.
+12. **Faz 3 kapısı ALIKED ile ilk ölçümde tutmadı; tek düzeltme turu yapılıyor (ADR 0007).** Medyan hata 2,4 m, başarı %56 (sınır
+    %70). Seçenekler: ölçütü gevşetmek (yasak), kötü bölgeleri atmak (sonuca bakarak seçmek olur), veri hazırlığındaki kusuru
+    düzeltmek. Üçüncüsü seçildi: karanlık haritalar için yerel kontrast eşitleme ve aday sayısı denemesi.
+13. **Deney kuyruğu ALIKED öne alınarak yeniden sıralandı.** Faz 4-6 yalnız onun sonuçlarına bağlı; LoFTR, RoMa ve SIFT sonra koşar.
