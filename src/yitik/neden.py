@@ -9,6 +9,7 @@ from pathlib import Path
 import numpy as np
 
 SINIFLAR = ("harita_degismis", "dokusuz", "goruntu_bozuk", "yanlis_eslesme")
+AYRILMAYAN, BIRLESIK = ("harita_degismis", "yanlis_eslesme"), "harita_uyusmuyor"
 GORUNUM = ("parlaklik", "kontrast", "netlik", "duz_oran")
 ESLESME = ("log_ic", "ic_orani", "log_eslesme", "yayilim", "aday_skoru", "aday_farki", "log_ikinci_ic", "yaw_fark",
            "h_fark", "log_uzaklik")  # fmt: skip
@@ -55,6 +56,7 @@ class NedenModeli:
             raise ValueError("Neden modelinin girdi listesi kodla uyusmuyor; faz4_neden.py yeniden calistirilmali")
         self.siniflar = list(sozluk["siniflar"])
         self.kullanilir = bool(sozluk["kullanilir"])
+        self.birlestir = bool(sozluk.get("birlestir", False))
         self._ort, self._olcek = np.array(sozluk["ort"]), np.array(sozluk["olcek"])
         self._katsayi, self._sabit = np.array(sozluk["katsayi"]), np.array(sozluk["sabit"])
 
@@ -63,9 +65,12 @@ class NedenModeli:
         return cls(json.loads(Path(yol).read_text(encoding="utf8")))
 
     def olasilik(self, x: np.ndarray) -> dict[str, float]:
-        """Siniflarin olasiliklari; toplami 1."""
+        """Siniflarin olasiliklari; toplami 1. Ayrilamayan iki neden tek sinifta toplanir (ADR 0005 eki)."""
         z = self._katsayi @ ((x - self._ort) / self._olcek) + self._sabit
         if len(self.siniflar) == 2:  # iki sinifta tek katsayi satiri saklanir
             z = np.array([0.0, z[0]])
         p = np.exp(z - z.max())
-        return dict(zip(self.siniflar, (p / p.sum()).tolist(), strict=True))
+        s = dict(zip(self.siniflar, (p / p.sum()).tolist(), strict=True))
+        if self.birlestir:
+            s = {BIRLESIK: sum(s.pop(a, 0.0) for a in AYRILMAYAN)} | s
+        return s

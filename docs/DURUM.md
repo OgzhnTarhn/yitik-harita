@@ -8,7 +8,7 @@ Son güncelleme: 28 Aralık 2026.
 | 1 Kapsam | Bitti | A seçildi: onarım yarar mı zarar mı (80 puan). Ölçütler ADR 0001'de, ölçümden önce |
 | 2 Veri hattı | Bitti, **kapı tutmadı** | Bilinen kayma ölçülebilen haritaların %84,6'sında geri bulundu (sınır %90). 58 haritanın 49'u kullanılabilir (19 grup) |
 | 3 Temel yöntemler | Sürüyor | ALIKED kapıyı geçemedi (başarı %56, sınır %70). Düzeltme turu bir şey kazandırmadı, ayar değişmedi (ADR 0007). Son hüküm LoFTR ve RoMa ile |
-| 4 Güven | Sürüyor | Sınır yöntemi seçildi, ölçüt kıl payı geçti (ADR 0008). Hata nedeni modeli bozuk görüntü koşusunu bekliyor |
+| 4 Güven | Ölçüldü, inceleme bekliyor | Sınır yöntemi ölçütü kıl payı geçti (ADR 0008). Neden modeli F1 ölçütünü geçti ama "harita değişmiş" ile "yanlış eşleşme"yi ayıramıyor (AUC 0,54); arayüz ikisini birleştiriyor (ADR 0005 eki) |
 | 5 Onarım | Koşuyor | Crawford, ruai-ward-yeni, canoas, valenzuela örtüşmeden düştü; Canoas 28 Mayıs uçuşu eklendi (ADR 0004 ek 2) |
 | 6 Motor | Kod hazır | `scripts/faz6_motor.py hazirla` yapıldı; `kos` ve `kos --ekran-karti` ekran kartı boşalınca, sonra `ozet` |
 | 7 Arayüz | Kod hazır | Gerçek veri paketi ve son denetim eksik |

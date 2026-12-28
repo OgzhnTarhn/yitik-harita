@@ -1,7 +1,7 @@
 // Arayuzun okudugu verinin sozlesmesi. Ureten: scripts/arayuz_verisi.py ve scripts/demo_sunucu.py
 export type Nokta = [number, number]; // harita metresi: [dogu, kuzey]
 
-export type Neden = "harita_degismis" | "dokusuz" | "goruntu_bozuk" | "yanlis_eslesme";
+export type Neden = "harita_uyusmuyor" | "harita_degismis" | "dokusuz" | "goruntu_bozuk" | "yanlis_eslesme";
 
 export interface Adim {
   no: number;

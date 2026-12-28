@@ -8,11 +8,11 @@ from collections import Counter
 
 import numpy as np
 from sklearn.linear_model import LogisticRegression
-from sklearn.metrics import confusion_matrix, f1_score
+from sklearn.metrics import confusion_matrix, f1_score, roc_auc_score
 from sklearn.preprocessing import StandardScaler
 
 from guven_ortak import AL_M, KOK, oku
-from yitik.neden import GIRDI, SINIFLAR, girdi
+from yitik.neden import AYRILMAYAN, GIRDI, SINIFLAR, girdi
 
 AZ, TEKRAR = 20, 2000
 
@@ -92,6 +92,20 @@ def f1_araligi(y, a, b, grup, siniflar):
     return np.quantile(ham, [0.025, 0.975]), np.quantile(fark, [0.025, 0.975])
 
 
+def ayrim_auc(y, puan, grup):
+    """Yalniz iki dogal nedenin karelerinde AUC ve grup bootstrap araligi; puan P(degismis) payidir."""
+    m = np.isin(y, AYRILMAYAN)
+    e, p, g = y[m] == AYRILMAYAN[0], puan[m], grup[m]
+    rng, ad = np.random.default_rng(0), np.unique(g)
+    yer, ornek = {k: np.flatnonzero(g == k) for k in ad}, []
+    for _ in range(TEKRAR):
+        i = np.concatenate([yer[k] for k in rng.choice(ad, len(ad))])
+        if 0 < e[i].sum() < len(i):
+            ornek.append(roc_auc_score(e[i], p[i]))
+    alt, ust = np.quantile(ornek, [0.025, 0.975])
+    return {"deger": round(float(roc_auc_score(e, p)), 4), "alt": round(float(alt), 4), "ust": round(float(ust), 4)}
+
+
 def main():
     bozuk = {b["bolge"]: b for b in oku("tek_kare", "bozuk", "aliked-lightglue")}
     x, y, grup, ters, toplam, bolge = [], [], [], 0, 0, 0
@@ -110,10 +124,14 @@ def main():
     m = np.isin(y, siniflar)
     x, y, grup = x[m], y[m], grup[m]
     tahmin, elle, sik = (np.empty(len(y), dtype=object) for _ in range(3))
+    pay = np.full(len(y), 0.5)
     for g in np.unique(grup):
         i, d = grup == g, grup != g
         o, model = uydur(x[d], y[d], grup[d])
         tahmin[i] = model.predict(o.transform(x[i]))
+        olas = dict(zip(model.classes_, model.predict_proba(o.transform(x[i])).T, strict=True))
+        hd, ye = (olas.get(a, np.full(i.sum(), 1e-9)) for a in AYRILMAYAN)
+        pay[i] = hd / (hd + ye)
         elle[i] = kural(x[d], y[d], x[i], siniflar)
         sik[i] = Counter(y[d].tolist()).most_common(1)[0][0]
     puan = {ad: float(f1_score(y, t.astype(str), labels=siniflar, average="macro", zero_division=0))
@@ -124,12 +142,13 @@ def main():
         ar, f = f1_araligi(y, tahmin.astype(str), t.astype(str), grup, siniflar)
         fark[ad] = np.round(f, 4).tolist()
     kullanilir = all(puan["model"] > puan[ad] and f[0] > 0 for ad, f in fark.items())
-    degisen = sayi["harita_degismis"]
+    degisen, auc = sayi["harita_degismis"], ayrim_auc(y, pay, grup)
     sonuc = {
         "bolge": bolge, "kare": toplam, "ornek": dict(sayi), "siniflar": siniflar,
         "etiket_denetimi": {"degismis_orani": round(degisen / toplam, 4), "ters_oran": round(ters / toplam, 4)},
         "f1": {k: round(v, 4) for k, v in puan.items()}, "f1_aralik": np.round(ar, 4).tolist(),
         "fark_aralik": fark, "model_kullanilir": kullanilir,
+        "degisim_ayrimi_auc": auc, "nedenler_birlesik": not auc["alt"] > 0.5,
         "karisiklik": {"satir": "etiket", "sutun": "tahmin",
                        "tablo": confusion_matrix(y, tahmin.astype(str), labels=siniflar).tolist()},
     }  # fmt: skip
@@ -138,7 +157,7 @@ def main():
     o, model = uydur(x, y, grup)
     paket = {"siniflar": model.classes_.tolist(), "girdi": GIRDI, "ort": o.mean_.tolist(),
              "olcek": o.scale_.tolist(), "katsayi": model.coef_.tolist(), "sabit": model.intercept_.tolist(),
-             "kullanilir": sonuc["model_kullanilir"]}  # fmt: skip
+             "kullanilir": sonuc["model_kullanilir"], "birlestir": sonuc["nedenler_birlesik"]}  # fmt: skip
     yol = KOK / "veri/sonuc/guven/neden.json"
     yol.parent.mkdir(parents=True, exist_ok=True)
     yol.write_text(json.dumps(paket), encoding="utf8")

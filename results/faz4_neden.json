@@ -36,6 +36,12 @@
   ]
  },
  "model_kullanilir": true,
+ "degisim_ayrimi_auc": {
+  "deger": 0.5442,
+  "alt": 0.4245,
+  "ust": 0.8331
+ },
+ "nedenler_birlesik": true,
  "karisiklik": {
   "satir": "etiket",
   "sutun": "tahmin",

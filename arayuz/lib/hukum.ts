@@ -47,6 +47,11 @@ export function hukumCumlesi(d: Durum): { cumle: string; eylem: string } {
 }
 
 export const NEDENLER: Record<Neden, { ad: string; aciklama: string; oneri: string }> = {
+  harita_uyusmuyor: {
+    ad: "Görüntü haritayla uyuşmuyor",
+    aciklama: "Harita değişmiş ya da kare benzer bir yerle karışmış olabilir. Sistem ikisini ayıramıyor.",
+    oneri: "Değişim ekranında bu alanın onarımına bakın. Onarım yoksa birkaç saniye düz uçun.",
+  },
   harita_degismis: {
     ad: "Harita değişmiş",
     aciklama: "Kamera net görüyor ama gördüğü yer haritadakine benzemiyor.",

@@ -20,7 +20,12 @@ export function Nedenler({ adim, guvenli }: { adim: Adim; guvenli: boolean }) {
         <>
           <p className="neden-ad">{NEDENLER[neden].ad}</p>
           <p>{NEDENLER[neden].aciklama}</p>
-          <p>{neden === "harita_degismis" ? <Link href="/degisim/">Bu alanın onarımına bakın</Link> : NEDENLER[neden].oneri}</p>
+          <p>{NEDENLER[neden].oneri}</p>
+          {(neden === "harita_degismis" || neden === "harita_uyusmuyor") && (
+            <p>
+              <Link href="/degisim/">Değişim ekranını açın</Link>
+            </p>
+          )}
         </>
       ) : (
         <p>Tek bir neden öne çıkmıyor. Bu karede {adim.eslesme} ortak nokta bulundu, güvenmek için az.</p>

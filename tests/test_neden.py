@@ -9,7 +9,7 @@ import pytest
 from yitik.neden import GIRDI, NedenModeli, girdi
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "scripts"))
-from faz4_neden import etiketle  # noqa: E402
+from faz4_neden import ayrim_auc, etiketle  # noqa: E402
 
 GOR = {"parlaklik": 100.0, "kontrast": 40.0, "netlik": 1.5, "duz_oran": 0.1}
 OLCUM = {"yaw": 0.1, "h": 100.0, "on_e": 0.0, "on_n": 0.0}
@@ -72,3 +72,19 @@ def test_etiket_kurallari():
     assert s == {"kare": 5, "ters": 1}
     del temiz["sonuclar"]["guncel"]
     assert etiketle(temiz, bozuk) == ([], None)
+
+
+def test_ayrilamayan_nedenler_tek_sinifta_toplanir():
+    d = len(GIRDI)
+    s = {"girdi": GIRDI, "siniflar": ["goruntu_bozuk", "harita_degismis", "yanlis_eslesme"], "kullanilir": True,
+         "ort": [0] * d, "olcek": [1] * d, "katsayi": [[0.0] * d] * 3, "sabit": [0.0, 0.0, 0.0]}  # fmt: skip
+    o = NedenModeli(s | {"birlestir": True}).olasilik(np.zeros(d))
+    assert set(o) == {"harita_uyusmuyor", "goruntu_bozuk"}
+    assert o["harita_uyusmuyor"] == pytest.approx(2 / 3)
+
+
+def test_ayrim_auc_yalniz_iki_dogal_nedeni_kullanir():
+    y = np.array(["harita_degismis", "yanlis_eslesme", "goruntu_bozuk"] * 4)
+    puan = np.array([0.9, 0.1, 0.0] * 4)
+    a = ayrim_auc(y, puan, np.repeat(["a", "b"], 6))
+    assert (a["deger"], a["alt"]) == (1.0, 1.0)
