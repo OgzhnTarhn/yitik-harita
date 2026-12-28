@@ -27,7 +27,7 @@ def ozetle(hata, kabul, grup, sinir=AL_M):
         "basari": aralik((dolu <= sinir).astype(float), grup),
         "kabul": aralik(kabul.astype(float), grup),
         "yanlis_guven": aralik((kabul & (dolu > sinir)).astype(float), grup),
-        "kosullu_yanlis_guven": round(float((kabul & (dolu > sinir)).sum() / max(1, kabul.sum())), 4),
+        "kosullu_yanlis_guven": aralik(np.where(kabul, dolu > sinir, np.nan), grup) if kabul.any() else None,
     }
 
 
@@ -63,7 +63,8 @@ def main():
     ek = oku("tek_kare", "temiz", ESLESTIRICI + "_olculemeyen")
     if ek:
         q = tablo(ek, ("eski", "guncel", "cok_eski"))
-        k = np.isfinite(q.hata) & (q.ic >= dogru_esik(t.ic, t.hata, t.grup, AL_M, HEDEF))
+        genel = dogru_esik(t.ic, t.hata, t.grup, AL_M, HEDEF)
+        k = np.isfinite(q.hata) & (q.ic >= np.array([esik.get(g, genel) for g in q.grup]))
         c["olculemeyen"] = {"not": "kayma sifir sayildi, sinir 50 m", "tum": ozetle(q.hata, k, q.grup, 50.0)}
         for b in sorted(set(q.bolge)):
             for h in sorted(set(q.harita[q.bolge == b])):

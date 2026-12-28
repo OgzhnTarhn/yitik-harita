@@ -44,10 +44,10 @@ def ucus_kos(kareler, sonuclar, paket, no: int) -> dict:
 def ozetle(h: np.ndarray, g: np.ndarray, std: np.ndarray | None = None) -> dict:
     var = np.isfinite(h)
     dolu = np.nan_to_num(h, nan=1e9)
-    o = {
-        "medyan_m": round(float(np.median(dolu)), 2) if np.median(dolu) < 1e8 else None,
-        "p95_m": round(float(np.percentile(h[var], 95)), 2),
-        "cevap_orani": round(float(var.mean()), 4),
+    o = {  # medyan ve p95 yalniz cevap verilen karelerde; cevap orani yaninda okunur
+        "medyan_m": round(float(np.median(h[var])), 2) if var.any() else None,
+        "p95_m": round(float(np.percentile(h[var], 95)), 2) if var.any() else None,
+        "cevap_orani": aralik(var.astype(float), g),
         "basari_25": aralik((dolu <= 25).astype(float), g),
         "hata_50_ustu": aralik((var & (dolu > 50)).astype(float), g),
     }
@@ -60,7 +60,7 @@ def ozetle(h: np.ndarray, g: np.ndarray, std: np.ndarray | None = None) -> dict:
 
 def main():
     kayitlar = oku("ucus", "temiz", ESLESTIRICI)
-    t = tablo(oku("tek_kare", "temiz", ESLESTIRICI), ("eski", "guncel"))
+    t = tablo(oku("tek_kare", "temiz", ESLESTIRICI))
     paketler = {g: paket_egit(t, g, "ic") for g in sorted({k["grup"] for k in kayitlar})}
     satir = {ad: [] for ad in (*YONTEMLER, "filtre_std", "grup", "rol", "harita", "adim")}
     ucus_sayisi = 0

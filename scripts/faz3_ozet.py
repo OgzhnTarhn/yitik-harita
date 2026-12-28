@@ -44,6 +44,7 @@ def ozet(d: dict) -> dict:
         "grup": len(set(g)),
         "cevap_orani": aralik(cevap.astype(float), g),
         "medyan_hata_m": round(float(np.median(h[cevap])), 2) if cevap.any() else None,
+        "grup_medyan_hata_m": {k: round(float(np.median(h[cevap & (g == k)])), 2) for k in sorted(set(g[cevap]))},
         "sure_p50_s": round(float(np.percentile(d["sure"], 50)), 3),
         "sure_p95_s": round(float(np.percentile(d["sure"], 95)), 3),
     }
@@ -59,7 +60,7 @@ def main():
     for ortam in ortamlar:
         for p in sorted((KOK / "veri/sonuc/tek_kare" / ortam).iterdir()):
             kayit = yukle("tek_kare", ortam, p.name)
-            if not kayit:
+            if not kayit or p.name.endswith("_olculemeyen"):  # onlar faz3_degisim'in ikincil cozumlemesi
                 continue
             satir = {}
             for bolge_rolu in sorted({k["rol"] for k in kayit}):
