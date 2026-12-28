@@ -63,14 +63,17 @@ def uydur(x, y, grup):
     return o, LogisticRegression(C=0.3, max_iter=3000).fit(o.transform(x), y, sample_weight=agirlik(y, grup))
 
 
-def kural(x_egitim, y_egitim, x):
+def kural(x_egitim, y_egitim, x, siniflar):
     """Iki esikli el kurali; esikler egitim gruplarindan (bozuk/dokusuz olmayanlarin %10 ve %90 kantili)."""
     net, duz = GIRDI.index("kare_netlik"), GIRDI.index("kare_duz_oran")
     en, ed = (
         np.quantile(x_egitim[y_egitim != "goruntu_bozuk", net], 0.1),
         np.quantile(x_egitim[y_egitim != "dokusuz", duz], 0.9),
     )
-    return np.where(x[:, net] < en, "goruntu_bozuk", np.where(x[:, duz] > ed, "dokusuz", "harita_degismis"))
+    # ornegi az oldugu icin elenen sinif tahmin edilmez; yoksa taban haksiz yere duser
+    bozuk = (x[:, net] < en) & ("goruntu_bozuk" in siniflar)
+    dokusuz = (x[:, duz] > ed) & ("dokusuz" in siniflar)
+    return np.where(bozuk, "goruntu_bozuk", np.where(dokusuz, "dokusuz", "harita_degismis"))
 
 
 def f1_araligi(y, a, b, grup, siniflar):
@@ -111,18 +114,22 @@ def main():
         i, d = grup == g, grup != g
         o, model = uydur(x[d], y[d], grup[d])
         tahmin[i] = model.predict(o.transform(x[i]))
-        elle[i] = kural(x[d], y[d], x[i])
+        elle[i] = kural(x[d], y[d], x[i], siniflar)
         sik[i] = Counter(y[d].tolist()).most_common(1)[0][0]
     puan = {ad: float(f1_score(y, t.astype(str), labels=siniflar, average="macro", zero_division=0))
             for ad, t in (("model", tahmin), ("elle_kural", elle), ("en_sik", sik))}  # fmt: skip
-    taban = "elle_kural" if puan["elle_kural"] >= puan["en_sik"] else "en_sik"
-    ar, fark = f1_araligi(y, tahmin.astype(str), {"elle_kural": elle, "en_sik": sik}[taban].astype(str), grup, siniflar)
+    # Iki tabanin ikisi de ayri ayri gecilmeli (ADR 0005)
+    fark = {}
+    for ad, t in (("elle_kural", elle), ("en_sik", sik)):
+        ar, f = f1_araligi(y, tahmin.astype(str), t.astype(str), grup, siniflar)
+        fark[ad] = np.round(f, 4).tolist()
+    kullanilir = all(puan["model"] > puan[ad] and f[0] > 0 for ad, f in fark.items())
     degisen = sayi["harita_degismis"]
     sonuc = {
         "bolge": bolge, "kare": toplam, "ornek": dict(sayi), "siniflar": siniflar,
         "etiket_denetimi": {"degismis_orani": round(degisen / toplam, 4), "ters_oran": round(ters / toplam, 4)},
-        "f1": {k: round(v, 4) for k, v in puan.items()}, "f1_aralik": np.round(ar, 4).tolist(), "taban": taban,
-        "fark_aralik": np.round(fark, 4).tolist(), "model_kullanilir": bool(fark[0] > 0),
+        "f1": {k: round(v, 4) for k, v in puan.items()}, "f1_aralik": np.round(ar, 4).tolist(),
+        "fark_aralik": fark, "model_kullanilir": kullanilir,
         "karisiklik": {"satir": "etiket", "sutun": "tahmin",
                        "tablo": confusion_matrix(y, tahmin.astype(str), labels=siniflar).tolist()},
     }  # fmt: skip
