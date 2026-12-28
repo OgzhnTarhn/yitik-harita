@@ -1,0 +1,113 @@
+"""Faz 5 ozeti: onarimsiz ve onarilmis haritada ikinci ucus, zehirleme -> results/faz5_onarim.json"""
+
+import json
+
+import numpy as np
+
+from faz4_sinir import yuvarla
+from guven_ortak import AL_M, KOK
+from yitik.istatistik import grup_bootstrap
+
+GIRDI = KOK / "veri/sonuc/onarim"
+POLITIKALAR = ("kapisiz", "yalniz_sinir", "sinir_odometri", "uc_kapi", "dogru_konum")
+
+
+def durum(satirlar: list[dict]) -> dict[str, np.ndarray]:
+    hata = np.array([np.inf if s["hata"] is None else s["hata"] for s in satirlar])
+    kabul = np.array([s["pl"] is not None and s["pl"] <= AL_M for s in satirlar])
+    return {"basari": hata <= AL_M, "kabul": kabul, "yanlis": kabul & (hata > AL_M), "dogru": kabul & (hata <= AL_M)}
+
+
+def oranlar(satirlar: list[dict]) -> dict[str, float]:
+    return {ad: float(v.mean()) for ad, v in durum(satirlar).items()}
+
+
+def fark(eski: list[dict], yeni: list[dict]) -> dict[str, float]:
+    """Ayni karelerin iki haritadaki farki; zarar ve yarar ADR 0001 tanimiyla."""
+    a, b = durum(eski), durum(yeni)
+    return {
+        "basari_artisi": float(b["basari"].mean() - a["basari"].mean()),
+        "kabul_artisi": float(b["kabul"].mean() - a["kabul"].mean()),
+        "yanlis_guven_artisi": float(b["yanlis"].mean() - a["yanlis"].mean()),
+        "zarar": float((b["yanlis"] & ~a["yanlis"]).mean()),
+        "yarar": float((b["dogru"] & ~a["dogru"]).mean()),
+    }
+
+
+def topla(satirlar: list[dict], gruplar: list[str]) -> dict:
+    """Grup ortalamasi ve grup bootstrap araligi."""
+    c = {}
+    for ad in satirlar[0]:
+        o, alt, ust = grup_bootstrap(np.array([s[ad] for s in satirlar]), np.array(gruplar))
+        c[ad] = {"deger": o, "alt": alt, "ust": ust}
+    return c
+
+
+def onarim(kayitlar: list[dict]) -> dict:
+    grup = [k["grup"] for k in kayitlar]
+    s = {"grup_sayisi": len(set(grup)), "ciftler": {}, "eski": topla([oranlar(k["eski"]) for k in kayitlar], grup)}
+    for k in kayitlar:
+        s["ciftler"][k["cift"]] = {
+            "grup": k["grup"], "rol": k["rol"], "referans": k["referans"], "ikinci_kare": k["ikinci_kare"],
+            "cevre": k["cevre"], "eski": oranlar(k["eski"]),
+            "guncel_uydu": oranlar(k["guncel"]) if "guncel" in k else None,
+            "politikalar": {
+                p: {**{a: b for a, b in v.items() if a != "ikinci"},
+                    **oranlar(v["ikinci"]), **fark(k["eski"], v["ikinci"])}
+                for p, v in k["politikalar"].items()
+            },
+        }  # fmt: skip
+    s["politikalar"] = {
+        p: {**topla([oranlar(k["politikalar"][p]["ikinci"]) for k in kayitlar], grup),
+            **topla([fark(k["eski"], k["politikalar"][p]["ikinci"]) for k in kayitlar], grup)}
+        for p in POLITIKALAR
+    }  # fmt: skip
+    ana = s["politikalar"]["uc_kapi"]
+    s["kapi"] = {
+        "basari_artisi": ana["basari_artisi"]["deger"], "yanlis_guven_artisi": ana["yanlis_guven_artisi"]["deger"],
+        "zarar": ana["zarar"]["deger"],
+        "gecti": bool(ana["basari_artisi"]["deger"] > 0 and ana["yanlis_guven_artisi"]["deger"] <= 0.02
+                      and ana["zarar"]["deger"] <= 0.05),
+        "tutmayan_ciftler": [
+            c for c, v in s["ciftler"].items()
+            if not (v["politikalar"]["uc_kapi"]["basari_artisi"] > 0
+                    and v["politikalar"]["uc_kapi"]["yanlis_guven_artisi"] <= 0.02
+                    and v["politikalar"]["uc_kapi"]["zarar"] <= 0.05)
+        ],
+    }  # fmt: skip
+    return s
+
+
+def zehir(kayitlar: list[dict]) -> list[dict]:
+    """Her zehirleme kosulu ve politika icin grup ortalamalari."""
+    grup, satirlar = [k["grup"] for k in kayitlar], []
+    for i, ilk in enumerate(kayitlar[0]["kosullar"]):
+        s = {a: ilk[a] for a in ("tur", "kayma_m", "oran")}
+        for p in ("yalniz_sinir", "sinir_odometri", "uc_kapi"):
+            v = [k["kosullar"][i][p] for k in kayitlar]
+            s[p] = {
+                **topla([fark(k["eski"], x["ikinci"]) for k, x in zip(kayitlar, v, strict=True)], grup),
+                "zehirli_yazilan_orani": float(np.mean([x["zehirli_yazilan"] / max(1, x["zehirli"]) for x in v])),
+                "yazilan_orani": float(np.mean([x["yazilan"] / x["kare"] for x in v])),
+            }
+        satirlar.append(s)
+    return satirlar
+
+
+def main():
+    def oku(ad):
+        return [json.loads(p.read_text(encoding="utf8")) for p in sorted(GIRDI.glob(f"*/{ad}.json"))]
+
+    o, z = oku("onar"), oku("zehir")
+    s = {"onarim": onarim(o), "zehir": zehir(z) if z else []}
+    (KOK / "results/faz5_onarim.json").write_text(
+        json.dumps(yuvarla(s) | {"zehir": [yuvarla(x) for x in s["zehir"]]}, ensure_ascii=False, indent=1) + "\n",
+        encoding="utf8",
+    )
+    print(json.dumps(yuvarla(s["onarim"]["kapi"]), ensure_ascii=False))
+    for p, v in s["onarim"]["politikalar"].items():
+        print(p, {a: round(b["deger"], 3) for a, b in v.items()})
+
+
+if __name__ == "__main__":
+    main()
