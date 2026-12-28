@@ -1,0 +1,91 @@
+/* Tek deger kaynagi. Pafta paleti: kagit, murekkep, konum mavisi, duzeltme eflatunu, esyukselti kahvesi. */
+:root {
+  --color-bg: #f1f4f0;
+  --color-surface: #ffffff;
+  --color-sunken: #e3e9e3;
+  --color-text: #1b2a2d;
+  --color-text-muted: #4b5c5e;
+  --color-primary: #0a5580;
+  --color-primary-hover: #083f60;
+  --color-on-primary: #ffffff;
+  --color-border: #cdd6cf;
+  --color-border-strong: #6f7f7d;
+  --color-focus: #0a5580;
+  --color-konum: #0a5580;
+  --color-duzeltme: #7b2d8b;
+  --color-duzeltme-zemin: #f3e6f5;
+  --color-danger: #a3271b;
+  --color-danger-zemin: #fbe9e6;
+  --color-warning: #7d4700;
+  --color-warning-zemin: #fbeed8;
+  --color-success: #1c6640;
+  --color-success-zemin: #e2f2e8;
+  --harita-hale: #ffffff;
+
+  --space-1: 0.25rem;
+  --space-2: 0.5rem;
+  --space-3: 0.75rem;
+  --space-4: 1rem;
+  --space-5: 1.5rem;
+  --space-6: 2rem;
+  --space-7: 3rem;
+  --space-8: 4rem;
+
+  --yazi: "Atkinson Hyperlegible Next Variable", system-ui, "Segoe UI", sans-serif;
+  --boy-kucuk: 0.9375rem;
+  --boy-govde: 1.0625rem;
+  --boy-ara: 1.25rem;
+  --boy-baslik: 1.625rem;
+  --boy-hukum: clamp(1.75rem, 1.2rem + 1.5vw, 2.5rem);
+
+  --kose-kucuk: 4px;
+  --kose-dugme: 8px;
+  --sure: 160ms;
+  --cizgi-ayrac: 1px solid var(--color-border);
+  color-scheme: light;
+}
+
+:root[data-theme="dark"] {
+  --color-bg: #142021;
+  --color-surface: #1d2b2c;
+  --color-sunken: #0e1718;
+  --color-text: #e7eeea;
+  --color-text-muted: #adbcb8;
+  --color-primary: #86c5ea;
+  --color-primary-hover: #a9d6f1;
+  --color-on-primary: #0b1a22;
+  --color-border: #33464a;
+  --color-border-strong: #839693;
+  --color-focus: #a9d6f1;
+  --color-konum: #86c5ea;
+  --color-duzeltme: #dda3ea;
+  --color-duzeltme-zemin: #3a2540;
+  --color-danger: #f4a59a;
+  --color-danger-zemin: #41211d;
+  --color-warning: #f0bd76;
+  --color-warning-zemin: #3b2c14;
+  --color-success: #8ed3a9;
+  --color-success-zemin: #1a3626;
+  color-scheme: dark;
+}
+
+@media (prefers-contrast: more) {
+  :root {
+    --color-text-muted: #2c3b3d;
+    --color-border: #6f7f7d;
+    --color-border-strong: #3c4a4b;
+    --color-warning: #5a3300;
+    --color-danger: #7c1a10;
+    --color-success: #0f4a2c;
+    --color-primary: #083f60;
+  }
+  :root[data-theme="dark"] {
+    --color-text-muted: #dbe5e1;
+    --color-border: #839693;
+    --color-border-strong: #c9d6d2;
+    --color-warning: #ffd9a3;
+    --color-danger: #ffc9c1;
+    --color-success: #b9ecca;
+    --color-primary: #b9def5;
+  }
+}

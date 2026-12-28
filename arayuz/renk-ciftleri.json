@@ -1,0 +1,170 @@
+[
+{
+"name": "text/bg",
+"fg": "var(--color-text)",
+"bg": "var(--color-bg)",
+"min": 4.5
+},
+{
+"name": "text/surface",
+"fg": "var(--color-text)",
+"bg": "var(--color-surface)",
+"min": 4.5
+},
+{
+"name": "text/sunken",
+"fg": "var(--color-text)",
+"bg": "var(--color-sunken)",
+"min": 4.5
+},
+{
+"name": "text-muted/bg",
+"fg": "var(--color-text-muted)",
+"bg": "var(--color-bg)",
+"min": 4.5
+},
+{
+"name": "text-muted/surface",
+"fg": "var(--color-text-muted)",
+"bg": "var(--color-surface)",
+"min": 4.5
+},
+{
+"name": "text-muted/sunken",
+"fg": "var(--color-text-muted)",
+"bg": "var(--color-sunken)",
+"min": 4.5
+},
+{
+"name": "primary/bg",
+"fg": "var(--color-primary)",
+"bg": "var(--color-bg)",
+"min": 4.5
+},
+{
+"name": "primary/surface",
+"fg": "var(--color-primary)",
+"bg": "var(--color-surface)",
+"min": 4.5
+},
+{
+"name": "on-primary/primary",
+"fg": "var(--color-on-primary)",
+"bg": "var(--color-primary)",
+"min": 4.5
+},
+{
+"name": "on-primary/primary-hover",
+"fg": "var(--color-on-primary)",
+"bg": "var(--color-primary-hover)",
+"min": 4.5
+},
+{
+"name": "border-strong/surface",
+"fg": "var(--color-border-strong)",
+"bg": "var(--color-surface)",
+"min": 3
+},
+{
+"name": "border-strong/bg",
+"fg": "var(--color-border-strong)",
+"bg": "var(--color-bg)",
+"min": 3
+},
+{
+"name": "focus/bg",
+"fg": "var(--color-focus)",
+"bg": "var(--color-bg)",
+"min": 3
+},
+{
+"name": "focus/surface",
+"fg": "var(--color-focus)",
+"bg": "var(--color-surface)",
+"min": 3
+},
+{
+"name": "focus/sunken",
+"fg": "var(--color-focus)",
+"bg": "var(--color-sunken)",
+"min": 3
+},
+{
+"name": "duzeltme/surface",
+"fg": "var(--color-duzeltme)",
+"bg": "var(--color-surface)",
+"min": 4.5
+},
+{
+"name": "duzeltme/duzeltme-zemin",
+"fg": "var(--color-duzeltme)",
+"bg": "var(--color-duzeltme-zemin)",
+"min": 4.5
+},
+{
+"name": "danger/danger-zemin",
+"fg": "var(--color-danger)",
+"bg": "var(--color-danger-zemin)",
+"min": 4.5
+},
+{
+"name": "danger/surface",
+"fg": "var(--color-danger)",
+"bg": "var(--color-surface)",
+"min": 4.5
+},
+{
+"name": "warning/warning-zemin",
+"fg": "var(--color-warning)",
+"bg": "var(--color-warning-zemin)",
+"min": 4.5
+},
+{
+"name": "warning/surface",
+"fg": "var(--color-warning)",
+"bg": "var(--color-surface)",
+"min": 4.5
+},
+{
+"name": "success/success-zemin",
+"fg": "var(--color-success)",
+"bg": "var(--color-success-zemin)",
+"min": 4.5
+},
+{
+"name": "success/surface",
+"fg": "var(--color-success)",
+"bg": "var(--color-surface)",
+"min": 4.5
+},
+{
+"name": "text/warning-zemin",
+"fg": "var(--color-text)",
+"bg": "var(--color-warning-zemin)",
+"min": 4.5
+},
+{
+"name": "text/danger-zemin",
+"fg": "var(--color-text)",
+"bg": "var(--color-danger-zemin)",
+"min": 4.5
+},
+{
+"name": "text/success-zemin",
+"fg": "var(--color-text)",
+"bg": "var(--color-success-zemin)",
+"min": 4.5
+},
+{
+"name": "text/duzeltme-zemin",
+"fg": "var(--color-text)",
+"bg": "var(--color-duzeltme-zemin)",
+"min": 4.5
+},
+{
+"name": "konum/surface",
+"fg": "var(--color-konum)",
+"bg": "var(--color-surface)",
+"min": 4.5
+}
+]

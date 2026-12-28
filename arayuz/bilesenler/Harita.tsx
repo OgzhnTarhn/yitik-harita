@@ -1,0 +1,194 @@
+"use client";
+// Harita: uydu goruntusu ustunde rota, iz, konum ve gercek olcekli hata cemberi.
+import { useCallback, useEffect, useId, useRef, useState } from "react";
+import { gorunenAlan, type Gorunum, olcekUzunlugu, sinirla, svgNokta } from "@/lib/harita";
+import type { Durum } from "@/lib/hukum";
+import { metre } from "@/lib/hukum";
+import type { HaritaBilgisi, Nokta, Onarim } from "@/lib/turler";
+
+interface Props {
+  harita: HaritaBilgisi;
+  baslik: string;
+  rota?: Nokta[];
+  iz?: Nokta[];
+  gercekIz?: Nokta[];
+  konum?: Nokta;
+  yon?: number;
+  durum?: Durum;
+  eski?: boolean; // son bilinen konum; veri akmiyor
+  onarimlar?: Onarim[];
+  seciliOnarim?: string | null;
+  ustGoruntu?: { goruntu: string; kesim: number } | null; // karsilastirma: solun yuzdesi
+  baslangicOdak?: { merkez: Nokta; olcek: number } | null;
+}
+
+const yol = (s: HaritaBilgisi["sinir"], n: Nokta[]) => n.map((p) => svgNokta(s, p).map((v) => v.toFixed(1)).join(",")).join(" ");
+
+export function Harita(p: Props) {
+  const kutu = useRef<HTMLDivElement>(null);
+  const kimlik = useId();
+  const s = p.harita.sinir;
+  const [piksel, setPiksel] = useState<Nokta>([800, 600]);
+  const oran = piksel[0] / piksel[1];
+  const [g, setG] = useState<Gorunum>({ x: (s[2] - s[0]) / 2, y: (s[3] - s[1]) / 2, olcek: 1 });
+  const [izle, setIzle] = useState(true);
+  const surukle = useRef<{ x: number; y: number; g: Gorunum } | null>(null);
+
+  useEffect(() => {
+    const el = kutu.current;
+    if (!el) return;
+    const o = new ResizeObserver(([k]) => {
+      if (k && k.contentRect.width > 0) setPiksel([k.contentRect.width, k.contentRect.height]);
+    });
+    o.observe(el);
+    return () => o.disconnect();
+  }, []);
+
+  const odakX = p.baslangicOdak?.merkez[0];
+  const odakY = p.baslangicOdak?.merkez[1];
+  const odakOlcek = p.baslangicOdak?.olcek;
+  useEffect(() => {
+    if (odakX === undefined || odakY === undefined || odakOlcek === undefined) return;
+    const [x, y] = svgNokta(s, [odakX, odakY]);
+    setG({ x, y, olcek: odakOlcek });
+  }, [odakX, odakY, odakOlcek, s]);
+
+  const merkez = izle && p.konum && g.olcek > 1 ? svgNokta(s, p.konum) : null;
+  const a = sinirla(merkez ? { ...g, x: merkez[0], y: merkez[1] } : g, s, oran);
+  const [en, boy] = gorunenAlan(s, a.olcek, oran);
+  const mpp = en / piksel[0]; // bir ekran pikseli kac metre
+
+  const oynat = useCallback(
+    (dx: number, dy: number, k = 1) => {
+      if (dx || dy) setIzle(false);
+      setG(sinirla({ x: a.x + dx * en, y: a.y + dy * boy, olcek: a.olcek * k }, s, oran));
+    },
+    [a.x, a.y, a.olcek, en, boy, s, oran],
+  );
+
+  const tus = (o: React.KeyboardEvent) => {
+    const h: Record<string, [number, number, number?]> = {
+      ArrowLeft: [-0.15, 0], ArrowRight: [0.15, 0], ArrowUp: [0, -0.15], ArrowDown: [0, 0.15],
+      "+": [0, 0, 1.5], "=": [0, 0, 1.5], "-": [0, 0, 1 / 1.5],
+    };
+    const k = h[o.key];
+    if (!k) return;
+    o.preventDefault();
+    oynat(...k);
+  };
+
+  const cubuk = olcekUzunlugu(mpp * 120);
+  const [W, H] = [s[2] - s[0], s[3] - s[1]];
+  const k = p.konum && svgNokta(s, p.konum);
+
+  return (
+    <div className="harita">
+      <div
+        ref={kutu}
+        className="harita-yuzey"
+        tabIndex={0}
+        role="group"
+        aria-label={`${p.baslik}. Ok tuşlarıyla kaydırın, artı ve eksi ile yakınlaştırın.`}
+        onKeyDown={tus}
+        onPointerDown={(o) => {
+          if (o.button !== 0) return;
+          surukle.current = { x: o.clientX, y: o.clientY, g: a };
+          o.currentTarget.setPointerCapture(o.pointerId);
+        }}
+        onPointerMove={(o) => {
+          const b = surukle.current;
+          if (!b) return;
+          const dx = o.clientX - b.x;
+          const dy = o.clientY - b.y;
+          if (Math.abs(dx) + Math.abs(dy) < 4) return;
+          setIzle(false);
+          setG(sinirla({ ...b.g, x: b.g.x - dx * mpp, y: b.g.y - dy * mpp }, s, oran));
+        }}
+        onPointerUp={() => (surukle.current = null)}
+        onPointerCancel={() => (surukle.current = null)}
+      >
+        <svg viewBox={`${a.x - en / 2} ${a.y - boy / 2} ${en} ${boy}`} role="img" aria-label={ozet(p)}>
+          <defs>
+            <pattern id={`${kimlik}-tara`} width={9 * mpp} height={9 * mpp} patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+              <line x1="0" y1="0" x2="0" y2={9 * mpp} stroke="var(--color-duzeltme)" strokeWidth={2.5 * mpp} />
+            </pattern>
+            <clipPath id={`${kimlik}-kes`}>
+              <rect x={a.x - en / 2} y={0} width={en * ((p.ustGoruntu?.kesim ?? 0) / 100)} height={H} />
+            </clipPath>
+          </defs>
+          <image href={p.harita.goruntu} width={W} height={H} preserveAspectRatio="none" />
+          {p.ustGoruntu && (
+            <image href={p.ustGoruntu.goruntu} width={W} height={H} preserveAspectRatio="none" clipPath={`url(#${kimlik}-kes)`} />
+          )}
+          {p.onarimlar?.map((o) => {
+            const [x, y] = svgNokta(s, [o.kose[0], o.kose[3]]);
+            const secili = o.id === p.seciliOnarim;
+            return (
+              <g key={o.id}>
+                <rect x={x} y={y} width={o.kose[2] - o.kose[0]} height={o.kose[3] - o.kose[1]}
+                  fill={o.durum === "onaylandi" && !secili ? `url(#${kimlik}-tara)` : "none"} fillOpacity={0.35}
+                  stroke="var(--harita-hale)" strokeWidth={(secili ? 7 : 4.5) * mpp} />
+                <rect x={x} y={y} width={o.kose[2] - o.kose[0]} height={o.kose[3] - o.kose[1]} fill="none"
+                  stroke="var(--color-duzeltme-harita)" strokeWidth={(secili ? 4 : 2) * mpp}
+                  strokeDasharray={o.durum === "onaylandi" ? undefined : `${8 * mpp} ${5 * mpp}`} />
+                <text x={x + 8 * mpp} y={y + 22 * mpp} fontSize={18 * mpp} className="harita-yazi">{o.id}</text>
+              </g>
+            );
+          })}
+          {p.rota && p.rota.length > 1 && (
+            <>
+              <polyline points={yol(s, p.rota)} className="hale" strokeWidth={5 * mpp} />
+              <polyline points={yol(s, p.rota)} className="rota" strokeWidth={2 * mpp} strokeDasharray={`${2 * mpp} ${6 * mpp}`} />
+            </>
+          )}
+          {p.gercekIz && p.gercekIz.length > 1 && (
+            <polyline points={yol(s, p.gercekIz)} className="gercek" strokeWidth={2 * mpp} strokeDasharray={`${9 * mpp} ${4 * mpp}`} />
+          )}
+          {p.iz && p.iz.length > 1 && (
+            <>
+              <polyline points={yol(s, p.iz)} className="hale" strokeWidth={6 * mpp} />
+              <polyline points={yol(s, p.iz)} className="iz" strokeWidth={3 * mpp} />
+            </>
+          )}
+          {k && p.durum && (
+            <g opacity={p.eski ? 0.65 : 1}>
+              <circle cx={k[0]} cy={k[1]} r={p.durum.yaricap} className="hale" strokeWidth={6 * mpp} />
+              <circle cx={k[0]} cy={k[1]} r={p.durum.yaricap} className={`cember cember-${p.durum.hukum}`} strokeWidth={3 * mpp}
+                strokeDasharray={{ guvenilir: undefined, dikkat: `${12 * mpp} ${7 * mpp}`, yok: `${3 * mpp} ${7 * mpp}` }[p.durum.hukum]} />
+              {p.durum.hukum === "yok" ? (
+                <text x={k[0]} y={k[1] + 10 * mpp} fontSize={30 * mpp} textAnchor="middle" className="harita-yazi">?</text>
+              ) : (
+                <path d="M0,-13 L9,11 L0,5 L-9,11 Z" className="arac"
+                  transform={`translate(${k[0]} ${k[1]}) rotate(${p.yon ?? 0}) scale(${mpp})`} />
+              )}
+            </g>
+          )}
+        </svg>
+      </div>
+      <div className="harita-dugmeler" role="group" aria-label="Harita görünümü">
+        <button type="button" onClick={() => oynat(0, 0, 1.5)} aria-label="Yakınlaştır">+</button>
+        <button type="button" onClick={() => oynat(0, 0, 1 / 1.5)} aria-label="Uzaklaştır">−</button>
+        {p.konum && (
+          <button type="button" className="genis" aria-pressed={izle && a.olcek > 1}
+            onClick={() => { setIzle(true); setG({ ...a, olcek: Math.max(a.olcek, 3) }); }}>
+            Aracı izle
+          </button>
+        )}
+        <button type="button" className="genis" onClick={() => { setIzle(false); setG({ ...a, olcek: 1 }); }}>Tümünü göster</button>
+      </div>
+      <div className="harita-kunye">
+        <span className="olcek" style={{ width: cubuk / mpp }} aria-hidden="true" />
+        <span>{metre(cubuk)}</span>
+        <span className="kunye-ad">{p.harita.ad}</span>
+      </div>
+    </div>
+  );
+}
+
+function ozet(p: Props): string {
+  if (p.durum && p.konum) {
+    const d = { guvenilir: "güvenilir", dikkat: "dikkat", yok: "konum yok" }[p.durum.hukum];
+    return `Harita. Araç konumu: ${d}, hata çemberi ${metre(p.durum.yaricap)}.`;
+  }
+  return p.onarimlar?.length ? `Harita. ${p.onarimlar.length} değişim alanı işaretli.` : "Harita.";
+}
