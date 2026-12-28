@@ -1,0 +1,168 @@
+{
+ "kare": 336,
+ "grup": 16,
+ "haller": {
+  "duz/5": {
+   "basari": 0.5321,
+   "kontrol_basari": 0.5756,
+   "fark_duz5": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "grup": {
+    "br-canoas": 0.833,
+    "br-cruzeiro": 0.083,
+    "fl-fortmyers": 0.917,
+    "gm-banjul": 0.875,
+    "jm-bn40": 0.083,
+    "jm-crawford": 0.5,
+    "jm-mobay": 0.583,
+    "ke-dandora": 0.833,
+    "ke-ruai": 0.889,
+    "np-bukacho": 0.333,
+    "np-dukuchhap": 0.583,
+    "np-kharipati": 0.417,
+    "np-lamatar": 0.333,
+    "ph-valenzuela": 0.25,
+    "us-asheville": 0.667,
+    "us-denver": 0.333
+   }
+  },
+  "duz/10": {
+   "basari": 0.5738,
+   "kontrol_basari": 0.6188,
+   "fark_duz5": [
+    0.0417,
+    0.0156,
+    0.0729
+   ],
+   "grup": {
+    "br-canoas": 0.944,
+    "br-cruzeiro": 0.083,
+    "fl-fortmyers": 1.0,
+    "gm-banjul": 0.875,
+    "jm-bn40": 0.083,
+    "jm-crawford": 0.5,
+    "jm-mobay": 0.583,
+    "ke-dandora": 0.917,
+    "ke-ruai": 0.944,
+    "np-bukacho": 0.333,
+    "np-dukuchhap": 0.75,
+    "np-kharipati": 0.417,
+    "np-lamatar": 0.333,
+    "ph-valenzuela": 0.417,
+    "us-asheville": 0.667,
+    "us-denver": 0.333
+   }
+  },
+  "harita/5": {
+   "basari": 0.447,
+   "kontrol_basari": 0.4753,
+   "fark_duz5": [
+    -0.0851,
+    -0.1345,
+    -0.0391
+   ],
+   "grup": {
+    "br-canoas": 0.75,
+    "br-cruzeiro": 0.0,
+    "fl-fortmyers": 0.875,
+    "gm-banjul": 0.875,
+    "jm-bn40": 0.083,
+    "jm-crawford": 0.5,
+    "jm-mobay": 0.667,
+    "ke-dandora": 0.833,
+    "ke-ruai": 0.819,
+    "np-bukacho": 0.167,
+    "np-dukuchhap": 0.333,
+    "np-kharipati": 0.333,
+    "np-lamatar": 0.25,
+    "ph-valenzuela": 0.167,
+    "us-asheville": 0.417,
+    "us-denver": 0.083
+   }
+  },
+  "harita/10": {
+   "basari": 0.4978,
+   "kontrol_basari": 0.5216,
+   "fark_duz5": [
+    -0.0343,
+    -0.0877,
+    0.0156
+   ],
+   "grup": {
+    "br-canoas": 0.917,
+    "br-cruzeiro": 0.0,
+    "fl-fortmyers": 0.938,
+    "gm-banjul": 0.875,
+    "jm-bn40": 0.167,
+    "jm-crawford": 0.583,
+    "jm-mobay": 0.75,
+    "ke-dandora": 0.833,
+    "ke-ruai": 0.819,
+    "np-bukacho": 0.25,
+    "np-dukuchhap": 0.333,
+    "np-kharipati": 0.333,
+    "np-lamatar": 0.333,
+    "ph-valenzuela": 0.167,
+    "us-asheville": 0.5,
+    "us-denver": 0.167
+   }
+  },
+  "ikisi/5": {
+   "basari": 0.4188,
+   "kontrol_basari": 0.4367,
+   "fark_duz5": [
+    -0.1133,
+    -0.1602,
+    -0.0729
+   ],
+   "grup": {
+    "br-canoas": 0.75,
+    "br-cruzeiro": 0.0,
+    "fl-fortmyers": 0.771,
+    "gm-banjul": 0.833,
+    "jm-bn40": 0.083,
+    "jm-crawford": 0.5,
+    "jm-mobay": 0.5,
+    "ke-dandora": 0.583,
+    "ke-ruai": 0.806,
+    "np-bukacho": 0.25,
+    "np-dukuchhap": 0.333,
+    "np-kharipati": 0.333,
+    "np-lamatar": 0.25,
+    "ph-valenzuela": 0.208,
+    "us-asheville": 0.5,
+    "us-denver": 0.0
+   }
+  },
+  "ikisi/10": {
+   "basari": 0.4865,
+   "kontrol_basari": 0.534,
+   "fark_duz5": [
+    -0.0456,
+    -0.086,
+    0.0
+   ],
+   "grup": {
+    "br-canoas": 0.917,
+    "br-cruzeiro": 0.0,
+    "fl-fortmyers": 0.812,
+    "gm-banjul": 0.917,
+    "jm-bn40": 0.083,
+    "jm-crawford": 0.5,
+    "jm-mobay": 0.5,
+    "ke-dandora": 0.75,
+    "ke-ruai": 0.847,
+    "np-bukacho": 0.25,
+    "np-dukuchhap": 0.417,
+    "np-kharipati": 0.417,
+    "np-lamatar": 0.5,
+    "ph-valenzuela": 0.208,
+    "us-asheville": 0.5,
+    "us-denver": 0.167
+   }
+  }
+ }
+}

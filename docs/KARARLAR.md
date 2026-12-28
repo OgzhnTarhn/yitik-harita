@@ -25,5 +25,5 @@ Her satır: tarih, karar, bakılan seçenekler, neden.
     kontrol çifti; afet bölgelerinin geneli için iddia kurulamaz.
 12. **Faz 3 kapısı ALIKED ile ilk ölçümde tutmadı; tek düzeltme turu yapılıyor (ADR 0007).** Medyan hata 2,4 m, başarı %56 (sınır
     %70). Seçenekler: ölçütü gevşetmek (yasak), kötü bölgeleri atmak (sonuca bakarak seçmek olur), veri hazırlığındaki kusuru
-    düzeltmek. Üçüncüsü seçildi: karanlık haritalar için yerel kontrast eşitleme ve aday sayısı denemesi.
+    düzeltmek. Üçüncüsü denendi: kontrast eşitleme başarıyı 8,5 puan düşürdü, 10 aday eşiğin altında kaldı; ayar değişmedi.
 13. **Deney kuyruğu ALIKED öne alınarak yeniden sıralandı.** Faz 4-6 yalnız onun sonuçlarına bağlı; LoFTR, RoMa ve SIFT sonra koşar.

@@ -38,3 +38,19 @@ Eski haritası ölçülebilen bütün geliştirme bölgelerinde, ilk 12 karede �
 LoFTR ve RoMa seçilen hâlle koşulur. Kapı ADR 0001'deki gibi en iyi eşleştiriciyle okunur.
 
 Ayar geliştirme bölgelerinde seçildiği için geliştirme sonucu biraz iyimserdir. Türkiye verisine bakılmadı.
+
+## Sonuç (28 Aralık 2026)
+
+Kaynak: `results/faz3_duzeltme.json`, bütün gruplarda 25 m başarısının grup ortalaması.
+
+| Hâl | 5 aday | 10 aday |
+|---|---|---|
+| düz | %53,2 | %57,4 (fark +4,2 puan) |
+| harita | %44,7 (fark -8,5 puan) | %49,8 |
+| ikisi | %41,9 (fark -11,3 puan) | %48,6 |
+
+**Kurala göre hiçbiri alınmadı.** Kontrast eşitleme zarar verdi; np-lamatar'da da işe yaramadı. Yani "harita karanlık olduğu için
+bulunamıyor" açıklamam yanlıştı, eşleştirici zaten koyu görüntüyle baş ediyor. 10 aday gerçekten yardım ediyor, ama yazılı eşiğin
+(5 puan) altında ve süreyi iki katına çıkarıyor.
+
+Ayar değişmediği için ilk ALIKED sonuçları geçerlidir. Kapının son hükmü LoFTR ve RoMa koşulunca verilir.
