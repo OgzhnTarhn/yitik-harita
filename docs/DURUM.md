@@ -7,18 +7,20 @@ Son güncelleme: 28 Aralık 2026.
 | 0 Araştırma | Bitti | 8/8 Türkiye bölgesi kullanılabilir; 39 geliştirme mozaiği (19 grup, 7 ülke) bulundu |
 | 1 Kapsam | Bitti | A seçildi: onarım yarar mı zarar mı (80 puan). Ölçütler ADR 0001'de, ölçümden önce |
 | 2 Veri hattı | Bitti, **kapı tutmadı** | Bilinen kayma ölçülebilen haritaların %84,6'sında geri bulundu (sınır %90). 58 haritanın 49'u kullanılabilir (19 grup) |
-| 3 Temel yöntemler | Sürüyor | ALIKED ilk ölçümde kapıyı geçemedi (başarı %56, sınır %70); düzeltme turu ADR 0007 |
-| 4 Güven | Kod hazır | İlk sonuç alındı, düzeltme turundan sonra yeniden ölçülecek |
-| 5 Onarım | Kod hazır | 6 çift; `onarim_deneyi.py ucus`, `onar`, `zehir` sırasıyla |
-| 6 Motor | Kod hazır | C++ testleri geçiyor; süre ve Python eşliği ölçülecek |
+| 3 Temel yöntemler | Sürüyor | ALIKED kapıyı geçemedi (başarı %56, sınır %70). Düzeltme turu bir şey kazandırmadı, ayar değişmedi (ADR 0007). Son hüküm LoFTR ve RoMa ile |
+| 4 Güven | Sürüyor | Sınır yöntemi seçildi, ölçüt kıl payı geçti (ADR 0008). Hata nedeni modeli bozuk görüntü koşusunu bekliyor |
+| 5 Onarım | Koşuyor | Crawford, ruai-ward-yeni, canoas, valenzuela örtüşmeden düştü; Canoas 28 Mayıs uçuşu eklendi (ADR 0004 ek 2) |
+| 6 Motor | Kod hazır | `scripts/faz6_motor.py hazirla` yapıldı; `kos` ve `kos --ekran-karti` ekran kartı boşalınca, sonra `ozet` |
 | 7 Arayüz | Kod hazır | Gerçek veri paketi ve son denetim eksik |
 
 ## Sıradaki adımlar
 
-1. `scripts/faz3_duzeltme.py` (günlük `veri/sonuc/gunluk/duzeltme.log`), sonuca göre ADR 0007 kuralını uygula.
-2. Seçilen hâlle ALIKED'i yeniden koştur (`veri/faz3.sh` sırası: temiz, uçuş, ölçülemeyen, bozuk), sonra Faz 4, 5; LoFTR, RoMa,
-   SIFT en son.
-3. Demo: `demo/`, `docker-compose.yml` yazıldı ama derlenip denenmedi; `demo/paket` Faz 5'ten sonra üretilecek.
+1. Arkada: `veri/kuyruk1.sh` (ALIKED uçuş, ölçülemeyen, bozuk), `veri/kuyruk2.sh` (Canoas hazırlığı), `veri/kuyruk3.sh` (onarım ve
+   zehirleme). Hepsi biten bölgeyi ya da çifti atlar; kesilirse aynı komutla sürer.
+2. Bitince: `faz3_ucus.py`, `faz3_degisim.py`, `faz4_neden.py`, `faz5_ozet.py`. Sonra `tek_kare.py` ile LoFTR, RoMa, SIFT
+   (`--roller eski guncel`) ve `faz3_ozet.py`.
+3. Ekran kartı boşken Faz 6 ölçümü ve kapalı döngü.
+4. Demo: `demo/`, `docker-compose.yml` yazıldı ama derlenip denenmedi; `demo/paket` ve `demo/sonuclar_sablon.json` Faz 5'ten sonra.
 
 ## Bilinmesi gerekenler
 
