@@ -2,9 +2,10 @@
 
 import math
 
+import numpy as np
 import pytest
 
-from yitik.referans import kullanilabilir
+from yitik.referans import alan_uydur, haritaya_tasi, kullanilabilir
 
 IYI = {"dx_m": 3.0, "u_ref_m": 1.2, "kullanilan": 6, "guclu_blok": 8}
 
@@ -24,3 +25,30 @@ IYI = {"dx_m": 3.0, "u_ref_m": 1.2, "kullanilan": 6, "guclu_blok": 8}
 def test_kural(degisiklik: dict, beklenen: bool) -> None:
     """Uzlasma, blok sayisi ve belirsizlik kosullari ayri ayri denetlenir."""
     assert kullanilabilir(IYI | degisiklik) is beklenen
+
+
+def _izgara() -> np.ndarray:
+    return np.array([[e, n] for e in range(0, 600, 100) for n in range(0, 500, 100)], float) + [500000, 4000000]
+
+
+def test_dogrusal_alan_aykirilara_ragmen_bulunur() -> None:
+    """Yer boyunca degisen kayma %30 aykiri blokla geri bulunur."""
+    rng = np.random.default_rng(1)
+    en = _izgara()
+    gercek = np.array([4.0, -17.0]) + (en - en.mean(axis=0)) @ np.array([[-0.03, 0.01], [0.002, -0.02]])
+    k = gercek + rng.normal(0, 0.4, gercek.shape)
+    k[::4] = rng.uniform(-40, 40, k[::4].shape)
+    o = alan_uydur(en, k)
+    assert o["tur"] == "dogrusal"
+    assert np.hypot(*(haritaya_tasi(o, en) - en - gercek).T).max() < 1.0
+    assert kullanilabilir(o)
+
+
+def test_sabit_kayma_dogrusal_secmez_ve_gurultu_reddedilir() -> None:
+    """Sabit kaymada sade model secilir; rastgele bloklar kabul kuralini gecemez."""
+    rng = np.random.default_rng(2)
+    en = _izgara()
+    o = alan_uydur(en, [3.0, 5.0] + rng.normal(0, 0.5, en.shape))
+    assert o["tur"] == "sabit" and abs(o["dx_m"] - 3) < 0.3 and o["egim"] == [[0.0, 0.0], [0.0, 0.0]]
+    assert not any(kullanilabilir(alan_uydur(en, rng.uniform(-40, 40, en.shape), tohum=i)) for i in range(5))
+    assert not kullanilabilir(alan_uydur(en[:2], np.zeros((2, 2))))

@@ -180,7 +180,7 @@ def bolge_kos(bolge, eslestirici, tanimlayici, ortam, roller, adet, tur):
         motor = KareKonumlayici(KAMERA, eslestirici, dizin)
         satirlar = []
         for t, (kare, _) in zip(kareler, goruntuler, strict=True):
-            gercek = np.array([t["e"] + bilgi["dx_m"], t["n"] + bilgi["dy_m"]])  # referans kaymasi duzeltilmis
+            gercek = referans.haritaya_tasi(bilgi, [t["e"], t["n"]])  # referans kaymasi duzeltilmis
             olcum = Olcum(
                 t["olc_yaw"], t["olc_pitch"], t["olc_roll"], t["olc_h"], gercek + np.array([t["on_de"], t["on_dn"]])
             )

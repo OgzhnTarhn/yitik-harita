@@ -7,13 +7,12 @@ Cikti: veri/gelistirme/<bolge>/{drone.tif, harita_<rol>.tif, hazirlik.json}
 import argparse
 import json
 from collections import defaultdict
-from functools import partial
 from pathlib import Path
 
 import cv2
 import numpy as np
 
-from yitik import izgara, kayma
+from yitik import izgara, kayma, referans
 
 KOK = Path(__file__).resolve().parents[1]
 VERI = KOK / "veri/gelistirme"
@@ -56,14 +55,94 @@ def rolleri_sec(adaylar, olay_tarihi):
     return rol
 
 
-def kayma_olc(drone_rgb, drone_maske, harita_maske, x0, y0, harita_rgb, adim_m):
-    return kayma.bolge_kaymasi(drone_rgb, harita_rgb, drone_maske, harita_maske, KAYMA_GSD, x0, y0, adim_m=adim_m)
+def alan_olc(drone_rgb, drone_maske, harita_maske, x0, y0, adim_m, harita_rgb):
+    """Blok kaymalarini olcer, guclu bloklara kayma alani uydurur."""
+    r = kayma.bolge_kaymasi(drone_rgb, harita_rgb, drone_maske, harita_maske, KAYMA_GSD, x0, y0, adim_m=adim_m)
+    g = [q for q in r.bloklar if np.isfinite(q["dx"]) and q["tepe_orani"] >= 1.15]
+    en, k = np.array([[q["e"], q["n"]] for q in g]), np.array([[q["dx"], q["dy"]] for q in g])
+    return r.blok_sayisi, g, en.reshape(-1, 2), referans.alan_uydur(en, k)
+
+
+def haritayi_olc(kaba_drone: izgara.Raster, h: izgara.Raster) -> dict:
+    """Haritanin drone mozaigine gore kayma alanini, belirsizligini ve bilinen kaymalarla sinama hatasini olcer."""
+    kaba = kucult(h, KAYMA_GSD).kes(*kaba_drone.sinir)
+    en = min(kaba.rgb.shape[1], kaba_drone.rgb.shape[1])
+    boy = min(kaba.rgb.shape[0], kaba_drone.rgb.shape[0])
+    # iki izgara ayni sinira kesildi; kalan alt piksel farki koselerden hesaba katilir
+    fark = (kaba.x0 - kaba_drone.x0, kaba.y0 - kaba_drone.y0)
+    m, h_rgb = kaba_drone.maske[:boy, :en], kaba.rgb[:boy, :en]
+    sabit = (kaba_drone.rgb[:boy, :en], m, kaba.maske[:boy, :en], kaba_drone.x0, kaba_drone.y0)
+
+    adim_m = 100.0
+    blok, guclu, merkezler, alan = alan_olc(*sabit, adim_m, h_rgb)
+    if blok < 12:  # kucuk bolgede uzlasma sayilabilsin diye bloklar sik dizilir
+        adim_m = 40.0
+        blok, guclu, merkezler, alan = alan_olc(*sabit, adim_m, h_rgb)
+    sinama = []
+    for s in SINAMA_KAYMALARI:  # aracin kendisini sina: haritayi bilinen kadar kaydir, farki geri bul
+        M = np.float32([[1, 0, s / KAYMA_GSD], [0, 1, -s / KAYMA_GSD]])  # doguya ve kuzeye s metre
+        kay = cv2.warpAffine(h_rgb, M, (en, boy), borderMode=cv2.BORDER_REFLECT)
+        yeni = alan_olc(*sabit, adim_m, kay)[3]
+        yer = merkezler[alan["uye"]] if alan["uye"].any() else np.zeros((1, 2))
+        hata = referans.kayma_al(yeni, yer) - referans.kayma_al(alan, yer) - s
+        sinama.append(round(float(np.hypot(*hata.T).mean()), 3))
+    alan.pop("uye")
+    return {
+        **alan,
+        "dx_m": round(alan["dx_m"] + fark[0], 3),
+        "dy_m": round(alan["dy_m"] + fark[1], 3),
+        "u_ref_m": round(alan["u_ref_m"], 3),
+        "blok": blok,
+        "blok_adimi_m": adim_m,
+        "bloklar": [
+            [round(q["e"]), round(q["n"]), round(q["dx"], 2), round(q["dy"], 2), round(q["tepe_orani"], 2)]
+            for q in guclu
+        ],
+        "sinama_kaymasi_m": list(SINAMA_KAYMALARI),
+        "sinama_hatasi_m": sinama,
+    }
+
+
+def yaz(klasor: Path, sonuc: dict) -> None:
+    (klasor / "hazirlik.json").write_text(json.dumps(sonuc, indent=1), encoding="utf8")
+    print(
+        sonuc["bolge"],
+        sonuc["drone_alani_ha"],
+        "ha",
+        {
+            r: (
+                v["tarih"],
+                v["dx_m"],
+                v["dy_m"],
+                v["tur"],
+                v["kullanilan"],
+                v["guclu_blok"],
+                v["u_ref_m"],
+                v["sinama_hatasi_m"],
+            )
+            for r, v in sonuc["haritalar"].items()
+        },
+    )
+
+
+def yeniden_olc(klasor: Path) -> dict:
+    """Goruntuleri yeniden uretmeden yalniz kaymayi olcer."""
+    sonuc = json.loads((klasor / "hazirlik.json").read_text(encoding="utf8"))
+    kaba_drone = kucult(izgara.oku(klasor / "drone.tif"), KAYMA_GSD)
+    for rol, v in sonuc["haritalar"].items():
+        olcum = haritayi_olc(kaba_drone, izgara.oku(klasor / f"harita_{rol}.tif"))
+        sonuc["haritalar"][rol] = {"tarih": v["tarih"], "gri": v["gri"]} | olcum
+    return sonuc
 
 
 def main():
     p = argparse.ArgumentParser()
     p.add_argument("bolge")
+    p.add_argument("--yalniz-kayma", action="store_true")
     a = p.parse_args()
+    if a.yalniz_kayma:
+        yaz(VERI / a.bolge, yeniden_olc(VERI / a.bolge))
+        return
     tanim = {b["ad"]: b for b in json.loads((KOK / "configs/gelistirme_bolgeleri.json").read_text(encoding="utf8"))}
     b = tanim[a.bolge]
     klasor = VERI / a.bolge
@@ -110,58 +189,8 @@ def main():
     for rol, gun in roller.items():
         h = izgara.oku_ortak(gunler[gun], epsg, dis, HARITA_GSD)
         izgara.yaz(klasor / f"harita_{rol}.tif", h)
-        kaba = kucult(h, KAYMA_GSD).kes(*kaba_drone.sinir)
-        en = min(kaba.rgb.shape[1], kaba_drone.rgb.shape[1])
-        boy = min(kaba.rgb.shape[0], kaba_drone.rgb.shape[0])
-        # iki izgara ayni sinira kesildi; kalan alt piksel farki koselerden hesaba katilir
-        fark = (kaba.x0 - kaba_drone.x0, kaba.y0 - kaba_drone.y0)
-        d, m = kaba_drone.rgb[:boy, :en], kaba_drone.maske[:boy, :en]
-        h_rgb, h_m = kaba.rgb[:boy, :en], kaba.maske[:boy, :en]
-
-        olc = partial(kayma_olc, d, m, h_m, kaba_drone.x0, kaba_drone.y0)
-        adim_m = 100.0
-        r = olc(h_rgb, adim_m)
-        if r.blok_sayisi < 12:  # kucuk bolgede uzlasma sayilabilsin diye bloklar sik dizilir
-            adim_m = 40.0
-            r = olc(h_rgb, adim_m)
-        sinama = []
-        for s in SINAMA_KAYMALARI:  # aracin kendisini sina: haritayi bilinen kadar kaydir, farki geri bul
-            M = np.float32([[1, 0, s / KAYMA_GSD], [0, 1, -s / KAYMA_GSD]])  # doguya ve kuzeye s metre
-            kay = cv2.warpAffine(h_rgb, M, (en, boy), borderMode=cv2.BORDER_REFLECT)
-            q = olc(kay, adim_m)
-            sinama.append(round(float(np.hypot(q.dx_m - r.dx_m - s, q.dy_m - r.dy_m - s)), 3))
-        # u_ref yalniz uzlasan bloklardan gelir ve iyimserdir; butun guclu bloklarin dagilimi da yazilir
-        guclu = [q for q in r.bloklar if q["tepe_orani"] >= 1.15 and np.isfinite(q["dx"])]
-        uzak = [float(np.hypot(q["dx"] - r.dx_m, q["dy"] - r.dy_m)) for q in guclu]
-        sonuc["haritalar"][rol] = {
-            "guclu_blok": len(guclu),
-            "guclu_medyan_uzaklik_m": round(float(np.median(uzak)), 3) if uzak else None,
-            "guclu_5m_ici_oran": round(float(np.mean(np.array(uzak) <= 5)), 3) if uzak else None,
-            "bloklar": [
-                [round(q["e"]), round(q["n"]), round(q["dx"], 2), round(q["dy"], 2), round(q["tepe_orani"], 2)]
-                for q in guclu
-            ],
-            "tarih": gun,
-            "gri": adaylar[gun][2],
-            "dx_m": round(float(r.dx_m + fark[0]), 3),
-            "dy_m": round(float(r.dy_m + fark[1]), 3),
-            "blok": r.blok_sayisi,
-            "blok_adimi_m": adim_m,
-            "kullanilan": r.kullanilan,
-            "u_ref_m": round(float(r.artik_p90_m), 3),
-            "sinama_kaymasi_m": list(SINAMA_KAYMALARI),
-            "sinama_hatasi_m": sinama,
-        }
-    (klasor / "hazirlik.json").write_text(json.dumps(sonuc, indent=1), encoding="utf8")
-    print(
-        a.bolge,
-        sonuc["drone_alani_ha"],
-        "ha",
-        {
-            r: (v["tarih"], v["dx_m"], v["dy_m"], v["kullanilan"], v["blok"], v["u_ref_m"], v["sinama_hatasi_m"])
-            for r, v in sonuc["haritalar"].items()
-        },
-    )
+        sonuc["haritalar"][rol] = {"tarih": gun, "gri": adaylar[gun][2]} | haritayi_olc(kaba_drone, h)
+    yaz(klasor, sonuc)
 
 
 if __name__ == "__main__":

@@ -111,7 +111,7 @@ def bolge_kaymasi(
     y0: float,
     blok_m: float = 200,
     adim_m: float = 100,
-    en_cok_m: float = 25,
+    en_cok_m: float = 45,
     en_az_tepe: float = 1.15,
     en_az_dolu: float = 0.7,
 ) -> KaymaSonucu:
