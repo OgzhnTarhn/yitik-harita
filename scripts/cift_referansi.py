@@ -65,7 +65,7 @@ def kur(cift: str) -> dict:
         "tarih_a": ha["drone_tarihi"],
         "tarih_b": hb["drone_tarihi"],
         "yol": yol,
-        "u_ref_m": {"dogrudan": eb["u_ref_m"], "zincir": round(u, 3), "yok": None}[yol] if eb else round(u, 3),
+        "u_ref_m": {"dogrudan": eb and eb["u_ref_m"], "zincir": round(u, 3), "yok": None}[yol],
         "iki_yolun_farki_m": fark,
         "halkalar": {"dogrudan": [eb], "zincir": [ba, ea], "yok": []}[yol],
         "b_a_olcumu": {k: ba[k] for k in ("dx_m", "dy_m", "tur", "kullanilan", "guclu_blok", "blok", "u_ref_m")},

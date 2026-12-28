@@ -34,7 +34,7 @@ def hazirlik(bolge):
 
 
 def guven_paketi(grup, eslestirici):
-    return paket_egit(tablo(oku("tek_kare", "temiz", eslestirici), ("eski", "guncel")), grup, OLCEK_TURU)
+    return paket_egit(tablo(oku("tek_kare", "temiz", eslestirici)), grup, OLCEK_TURU)  # yalniz eski harita (ADR 0006)
 
 
 def tarama_yolu(gecerli, r, sinir):
@@ -204,11 +204,11 @@ def politikalar(u, taban, goruntu, konum=None, pl_gec=None):
     return p, {ad: cevre.count(ad) for ad in ("uyumlu", "uyumsuz", "belirsiz", "yok")}
 
 
-def onar(taban, pozlar, u, goruntu):
+def onar(taban, pozlar, u, goruntu, pl_m=None):
     katman = onarim.OnarimKatmani(taban)
     for i, p in enumerate(pozlar):
         if p is not None:
-            pl = u["kareler"][i]["pl"]
+            pl = u["kareler"][i]["pl"] if pl_m is None else float(pl_m[i])
             katman.ekle(goruntu[i], KAMERA, Poz(*p), "ucus1", "1", 999.0 if pl is None else pl, i)
     return katman
 
@@ -329,7 +329,9 @@ def zehirle(u, tur, d_m, oran, rng):
     """Dogru konumlari bozar; bozulan kareler de 'guvenli' ilan edilir (sinir kapisi asilmis sayilir)."""
     K, n = u["kareler"], len(u["kareler"])
     konum = [[*k["gercek"], k["h"], k["yaw"]] for k in K]
-    if tur == "ortak":
+    if tur == "temiz":
+        sec = np.arange(0)
+    elif tur == "ortak":
         sec = np.arange(n)
     elif tur == "blok":
         m = max(1, round(oran * n))
@@ -337,10 +339,11 @@ def zehirle(u, tur, d_m, oran, rng):
         sec = np.arange(b, b + m)
     else:
         sec = rng.choice(n, max(1, round(oran * n)), replace=False)
+    zehirli = set(sec.tolist())
     aci = rng.uniform(0, 2 * math.pi, n) if tur == "rastgele" else np.full(n, rng.uniform(0, 2 * math.pi))
     for i in range(n):
-        konum[i][0] += rng.normal(0, 1.5) + (d_m * math.sin(aci[i]) if i in set(sec.tolist()) else 0)
-        konum[i][1] += rng.normal(0, 1.5) + (d_m * math.cos(aci[i]) if i in set(sec.tolist()) else 0)
+        konum[i][0] += rng.normal(0, 1.5) + (d_m * math.sin(aci[i]) if i in zehirli else 0)
+        konum[i][1] += rng.normal(0, 1.5) + (d_m * math.cos(aci[i]) if i in zehirli else 0)
     return konum, sec
 
 
@@ -353,12 +356,14 @@ def deney_zehir(cift, e, d):
     ]
     kosullar += [("ortak", m, 1.0) for m in (10, 25, 50)]
     c = {"cift": cift, "grup": u["grup"], "rol": u["rol"], "eski": iki.olc(taban), "kosullar": []}
+    # Ust uste binen yamalarda sinir oncelik belirler; zehirli kare de temiz kadar emin gorunur
+    pl_m = rng.uniform(5.0, KAPI_PL_M, len(u["kareler"]))
     for tur, m, o in kosullar:
         konum, sec = zehirle(u, tur, m, o, rng)
         p, cevre = politikalar(u, taban, goruntu, konum, np.ones(len(konum), bool))
         satir = {"tur": tur, "kayma_m": m, "oran": o, "cevre": cevre}
         for ad in ("yalniz_sinir", "sinir_odometri", "uc_kapi"):
-            k = onar(taban, p[ad], u, goruntu)
+            k = onar(taban, p[ad], u, goruntu, pl_m)
             satir[ad] = {**yazma_ozeti(p[ad], u), "zehirli_yazilan": int(sum(p[ad][i] is not None for i in sec)),
                          "zehirli": len(sec), "ikinci": iki.olc(k.birlesik(), k.onarilan_maske())}  # fmt: skip
         c["kosullar"].append(satir)
