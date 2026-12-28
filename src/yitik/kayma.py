@@ -6,6 +6,7 @@ from dataclasses import dataclass
 
 import cv2
 import numpy as np
+from scipy import fft as sfft
 
 _YARICAP_M = 3.0
 
@@ -35,7 +36,7 @@ def _cift_aci(alan: tuple[np.ndarray, np.ndarray], maske: np.ndarray, pencere: n
     m = np.abs(z)
     w = z * z / np.maximum(m, 1e-9)
     w = np.where(np.asarray(maske, dtype=bool), w, 0.0)
-    return w * pencere
+    return (w * pencere).astype(np.complex64)
 
 
 def blok_kaymasi(
@@ -55,11 +56,12 @@ def blok_kaymasi(
     pencere = np.outer(np.hanning(h), np.hanning(w))
     fa = _cift_aci(ga, maske_a, pencere)
     fb = _cift_aci(gb, maske_b, pencere)
-    ph, pw = 2 * h, 2 * w
-    c = np.fft.ifft2(np.conj(np.fft.fft2(fa, s=(ph, pw))) * np.fft.fft2(fb, s=(ph, pw))).real
     r = int(min(np.floor(en_cok_m / gsd), h - 1, w - 1))
     if r < 1:
         return float("nan"), float("nan"), 0.0
+    # Yalniz +-r piksellik gecikme okunur; r kadar dolgu sarma hatasini onlemeye yeter
+    ph, pw = sfft.next_fast_len(h + r + 1), sfft.next_fast_len(w + r + 1)
+    c = sfft.ifft2(np.conj(sfft.fft2(fa, s=(ph, pw))) * sfft.fft2(fb, s=(ph, pw))).real
     satir = np.arange(-r, r + 1)
     kesit = c[np.ix_(satir % ph, satir % pw)]  # [satir kaymasi, sutun kaymasi]
     dr, dc = np.meshgrid(satir, satir, indexing="ij")

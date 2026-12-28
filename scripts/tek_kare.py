@@ -13,7 +13,9 @@ from pathlib import Path
 
 import numpy as np
 
+import bolge_hazirla
 from yitik import aday, eslestir, izgara, referans, yorunge
+from yitik.gorunum import gorunum
 from yitik.kamera import Kamera, Poz, boz, kare_uret
 from yitik.konumla import KareKonumlayici, Olcum
 
@@ -156,8 +158,12 @@ def bolge_kos(bolge, eslestirici, tanimlayici, ortam, roller, adet, tur):
         "sonuclar": {},
     }
     goruntuler = [kare_yap(t, drone, ortam) for t in kareler]
-    for t, (_, oran) in zip(kareler, goruntuler, strict=True):
+    for t, (kare, oran) in zip(kareler, goruntuler, strict=True):
         t["gecerli_oran"] = round(float(oran), 4)
+        t["gorunum"] = {k: round(v, 4) for k, v in gorunum(kare).items()}
+    if roller and "oz" in roller:  # ucusun kendi mozaigi: ideal guncel harita, neden ayriminda karsit durum
+        haz["haritalar"]["oz"] = {"dx_m": 0.0, "dy_m": 0.0, "u_ref_m": 0.0, "kullanilan": 99, "guclu_blok": 99}
+        izgara.yaz(klasor / "harita_oz.tif", bolge_hazirla.kucult(drone, bolge_hazirla.HARITA_GSD))
     del drone
     for rol, bilgi in haz["haritalar"].items():
         if roller and rol not in roller:
@@ -183,9 +189,11 @@ def bolge_kos(bolge, eslestirici, tanimlayici, ortam, roller, adet, tur):
             sure = time.perf_counter() - bas
             en = s.en_iyi
             hata = None if en is None else float(np.hypot(en.konum.e - gercek[0], en.konum.n - gercek[1]))
+            parca = None if en is None else aday.parca_kes(harita, [en.konum.e, en.konum.n], dizin.parca_m, dizin.gsd)
             satirlar.append(
                 {
                     "no": t["no"],
+                    "harita_gorunum": None if en is None else {k: round(v, 4) for k, v in gorunum(parca[0]).items()},
                     "gercek": gercek.tolist(),
                     "hata": hata,
                     "sure_s": round(sure, 4),
