@@ -3,7 +3,6 @@
 from __future__ import annotations
 
 import json
-import os
 import subprocess
 from collections.abc import Iterator
 from contextlib import contextmanager
@@ -47,8 +46,9 @@ def denetle(yol: str | Path) -> Path | str:
             return yol
 
     cozulmus = Path(yol).resolve()
-    hedef_norm = Path(os.path.normcase(str(cozulmus)))
-    sakli_norm = Path(os.path.normcase(str(SAKLI.resolve())))
+    # Harf duzeni dosya sisteminden bagimsiz yok sayilir; kilit her yerde ayni katilikta
+    hedef_norm = Path(str(cozulmus).casefold())
+    sakli_norm = Path(str(SAKLI.resolve()).casefold())
     if hedef_norm.is_relative_to(sakli_norm) and not _SAKLI_IZIN.get():
         raise SakliVeriHatasi(f"Sakli yerel veri erisimi engellendi: {cozulmus}")
     return cozulmus
