@@ -1,0 +1,56 @@
+name: ci
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  python:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v5
+      - uses: astral-sh/setup-uv@v7
+        with:
+          python-version: "3.13"
+          enable-cache: true
+      - run: uv sync --locked
+      - run: uv run --no-sync ruff check .
+      - run: uv run --no-sync ruff format --check src scripts tests
+      - run: uv run --no-sync pytest -q
+
+  # C++ motoru Python'un urettigi altin veriyle ayni sonucu vermeli
+  motor:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v5
+      - run: docker build --target gelistirme -t yitik-motor-dev motor
+      - run: >
+          docker run --rm -v "$PWD/motor:/motor" -v "$PWD/tests:/tests:ro" -e YITIK_ALTIN=/tests/veri/motor_altin.json
+          yitik-motor-dev bash -c "cmake -S /motor -B /tmp/derleme -G Ninja && cmake --build /tmp/derleme && /tmp/derleme/yitik_test"
+
+  arayuz:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    defaults:
+      run:
+        working-directory: arayuz
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: arayuz/package-lock.json
+      - run: npm ci
+      - run: npm run tip
+      - run: npm test
+      - run: npm run build
