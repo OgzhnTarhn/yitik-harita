@@ -1,9 +1,11 @@
 """ALIKED, LightGlue ve DINOv2 modellerini ONNX'e cevirir, PyTorch ciktisiyla karsilastirir.
 
 Bukulebilir evrisim, birebir esdegeri olan ornekleme + 3 adimli evrisime acilir; boylece ek islec gerekmez.
-Cikti: veri/onnx/{aliked,lightglue,dino}.onnx
+Cikti: {aliked_kare,aliked_harita,lightglue,dino}.onnx (varsayilan klasor veri/onnx).
+Fark sinirlarin disindaysa 1 ile biter.
 """
 
+import argparse
 import math
 from pathlib import Path
 
@@ -16,7 +18,6 @@ from lightglue import lightglue as lg_modul
 from yitik import aday, eslestir
 
 KOK = Path(__file__).resolve().parents[1]
-CIKTI = KOK / "veri/onnx"
 NOKTA = 2048
 KARE_PX, HARITA_PX = 640, 880
 
@@ -115,8 +116,8 @@ class DinoOnnx(torch.nn.Module):
         return F.normalize(torch.cat([oz["x_norm_clstoken"], gem], dim=1), p=2, dim=1)
 
 
-def aktar(model, girdi, ad, girdiler, ciktilar, eksenler):
-    yol = CIKTI / f"{ad}.onnx"
+def aktar(klasor, model, girdi, ad, girdiler, ciktilar, eksenler):
+    yol = klasor / f"{ad}.onnx"
     with torch.inference_mode():
         torch.onnx.export(
             model, girdi, yol, input_names=girdiler, output_names=ciktilar, dynamic_axes=eksenler,
@@ -128,7 +129,10 @@ def aktar(model, girdi, ad, girdiler, ciktilar, eksenler):
 def main():
     import onnxruntime as ort
 
-    CIKTI.mkdir(parents=True, exist_ok=True)
+    a = argparse.ArgumentParser(description=__doc__)
+    a.add_argument("cikti", nargs="?", type=Path, default=KOK / "veri/onnx")
+    cikti = a.parse_args().cikti
+    cikti.mkdir(parents=True, exist_ok=True)
     e = eslestir.AlikedLightGlue()
     al, lg = e._cikarici.cpu(), e._esleyici.cpu()
     rng = np.random.default_rng(0)
@@ -148,13 +152,14 @@ def main():
     aliked_modul.DeformableConv2d.forward = bukulebilir_evrisim
 
     for ad, goruntu in (("aliked_kare", k), ("aliked_harita", g)):
-        aktar(AlikedOnnx(al), (goruntu,), ad, ["goruntu"], ["nokta", "tanim", "skor"], None)
-    s = {ad: ort.InferenceSession(str(CIKTI / f"{ad}.onnx")) for ad in ("aliked_kare", "aliked_harita")}
+        aktar(cikti, AlikedOnnx(al), (goruntu,), ad, ["goruntu"], ["nokta", "tanim", "skor"], None)
+    s = {ad: ort.InferenceSession(str(cikti / f"{ad}.onnx")) for ad in ("aliked_kare", "aliked_harita")}
     c0 = s["aliked_kare"].run(None, {"goruntu": k.numpy()})
     c1 = s["aliked_harita"].run(None, {"goruntu": g.numpy()})
-    a, b = asil_oz["keypoints"][0].numpy(), c0[0][0][c0[2][0] > 0.01]
-    uzak = np.sqrt(((a[:, None] - b[None]) ** 2).sum(-1)).min(1)
-    print("nokta sayisi", len(a), len(b), "0.05 px icinde bulunan", float(np.mean(uzak < 0.05)))
+    asil_n, b = asil_oz["keypoints"][0].numpy(), c0[0][0][c0[2][0] > 0.01]
+    uzak = np.sqrt(((asil_n[:, None] - b[None]) ** 2).sum(-1)).min(1)
+    bulunan = float(np.mean(uzak < 0.05))
+    print("nokta sayisi", len(asil_n), len(b), "0.05 px icinde bulunan", bulunan)
 
     def norm(kp, px):
         return torch.from_numpy((kp - px / 2) / (px / 2)).float()
@@ -181,8 +186,8 @@ def main():
         "es": {1: "n0"},
         "guven": {1: "n0"},
     }
-    aktar(lgo, girdi, "lightglue", adlar, ["es", "guven"], eksen)
-    sl = ort.InferenceSession(str(CIKTI / "lightglue.onnx"))
+    aktar(cikti, lgo, girdi, "lightglue", adlar, ["es", "guven"], eksen)
+    sl = ort.InferenceSession(str(cikti / "lightglue.onnx"))
     oi, og = sl.run(None, dict(zip(adlar, [t.numpy() for t in girdi], strict=True)))
     var = og[0] > lg.conf.filter_threshold
     p0, p1 = c0[0][0][m0][var], c1[0][0][m1][oi[0][var]]
@@ -196,11 +201,14 @@ def main():
     d = aday.DinoTanimlayici()
     dm = DinoOnnx(d._model.cpu().float())
     x = F.interpolate(k, size=(224, 224), mode="area")
-    aktar(dm, (x,), "dino", ["goruntu"], ["tanim"], {"goruntu": {0: "n"}, "tanim": {0: "n"}})
+    aktar(cikti, dm, (x,), "dino", ["goruntu"], ["tanim"], {"goruntu": {0: "n"}, "tanim": {0: "n"}})
     with torch.inference_mode():
         t = dm(torch.cat([x, x.flip(3)])).numpy()
-    o = ort.InferenceSession(str(CIKTI / "dino.onnx")).run(None, {"goruntu": torch.cat([x, x.flip(3)]).numpy()})[0]
-    print("dino en buyuk fark", float(np.abs(t - o).max()), "norm", math.hypot(*o[0]))
+    o = ort.InferenceSession(str(cikti / "dino.onnx")).run(None, {"goruntu": torch.cat([x, x.flip(3)]).numpy()})[0]
+    dino_fark = float(np.abs(t - o).max())
+    print("dino en buyuk fark", dino_fark, "norm", math.hypot(*o[0]))
+    if bulunan < 0.99 or float(np.abs(og - ts.numpy()).max()) > 0.01 or dino_fark > 1e-3:
+        raise SystemExit("ONNX ciktisi PyTorch ciktisiyla uyusmuyor")
 
 
 if __name__ == "__main__":
