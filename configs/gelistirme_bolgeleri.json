@@ -16,7 +16,8 @@
    -77.907571,
    18.04352
   ],
-  "olay": "Hurricane-Melissa-Oct-2025"
+  "olay": "Hurricane-Melissa-Oct-2025",
+  "olay_tarihi": "2025-10-28"
  },
  {
   "ad": "jm-crawford-b",
@@ -35,7 +36,8 @@
    -77.914502,
    18.043732
   ],
-  "olay": "Hurricane-Melissa-Oct-2025"
+  "olay": "Hurricane-Melissa-Oct-2025",
+  "olay_tarihi": "2025-10-28"
  },
  {
   "ad": "jm-aw52",
@@ -54,7 +56,8 @@
    -77.741675,
    17.883446
   ],
-  "olay": "Hurricane-Melissa-Oct-2025"
+  "olay": "Hurricane-Melissa-Oct-2025",
+  "olay_tarihi": "2025-10-28"
  },
  {
   "ad": "jm-stelizabeth",
@@ -73,7 +76,8 @@
    -77.850911,
    18.052361
   ],
-  "olay": "Hurricane-Melissa-Oct-2025"
+  "olay": "Hurricane-Melissa-Oct-2025",
+  "olay_tarihi": "2025-10-28"
  },
  {
   "ad": "jm-blackriver",
@@ -92,7 +96,8 @@
    -77.845068,
    18.031885
   ],
-  "olay": "Hurricane-Melissa-Oct-2025"
+  "olay": "Hurricane-Melissa-Oct-2025",
+  "olay_tarihi": "2025-10-28"
  },
  {
   "ad": "jm-mobay",
@@ -111,7 +116,8 @@
    -77.91372,
    18.505266
   ],
-  "olay": "Hurricane-Melissa-Oct-2025"
+  "olay": "Hurricane-Melissa-Oct-2025",
+  "olay_tarihi": "2025-10-28"
  },
  {
   "ad": "jm-bn40",
@@ -130,7 +136,8 @@
    -77.911256,
    18.170829
   ],
-  "olay": "Hurricane-Melissa-Oct-2025"
+  "olay": "Hurricane-Melissa-Oct-2025",
+  "olay_tarihi": "2025-10-28"
  },
  {
   "ad": "jm-ar46",
@@ -149,7 +156,8 @@
    -77.833256,
    17.988913
   ],
-  "olay": "Hurricane-Melissa-Oct-2025"
+  "olay": "Hurricane-Melissa-Oct-2025",
+  "olay_tarihi": "2025-10-28"
  },
  {
   "ad": "fl-stonebridge",
@@ -168,7 +176,8 @@
    -81.893995,
    26.506397
   ],
-  "olay": "Hurricane-Ian-9-26-2022"
+  "olay": "Hurricane-Ian-9-26-2022",
+  "olay_tarihi": "2022-09-28"
  },
  {
   "ad": "fl-lcmc",
@@ -187,7 +196,8 @@
    -81.893944,
    26.482133
   ],
-  "olay": "Hurricane-Ian-9-26-2022"
+  "olay": "Hurricane-Ian-9-26-2022",
+  "olay_tarihi": "2022-09-28"
  },
  {
   "ad": "fl-ne1",
@@ -206,7 +216,8 @@
    -81.884043,
    26.481208
   ],
-  "olay": "Hurricane-Ian-9-26-2022"
+  "olay": "Hurricane-Ian-9-26-2022",
+  "olay_tarihi": "2022-09-28"
  },
  {
   "ad": "br-cruzeiro-a",
@@ -225,7 +236,8 @@
    -51.991054,
    -29.569561
   ],
-  "olay": "Brazil-Flooding-May24"
+  "olay": "Brazil-Flooding-May24",
+  "olay_tarihi": "2024-04-30"
  },
  {
   "ad": "br-cruzeiro-b",
@@ -244,7 +256,8 @@
    -51.995886,
    -29.574363
   ],
-  "olay": "Brazil-Flooding-May24"
+  "olay": "Brazil-Flooding-May24",
+  "olay_tarihi": "2024-04-30"
  },
  {
   "ad": "br-cruzeiro-1",
@@ -263,7 +276,8 @@
    -51.986278,
    -29.556585
   ],
-  "olay": "Brazil-Flooding-May24"
+  "olay": "Brazil-Flooding-May24",
+  "olay_tarihi": "2024-04-30"
  },
  {
   "ad": "br-canoas-bati",
@@ -282,7 +296,8 @@
    -51.229949,
    -29.89449
   ],
-  "olay": "Brazil-Flooding-May24"
+  "olay": "Brazil-Flooding-May24",
+  "olay_tarihi": "2024-04-30"
  },
  {
   "ad": "br-canoas-dogu",
@@ -301,7 +316,8 @@
    -51.180835,
    -29.89689
   ],
-  "olay": "Brazil-Flooding-May24"
+  "olay": "Brazil-Flooding-May24",
+  "olay_tarihi": "2024-04-30"
  },
  {
   "ad": "np-dukuchhap",
@@ -320,7 +336,8 @@
    85.313876,
    27.632556
   ],
-  "olay": "Nepal-Floods-Sept-2024"
+  "olay": "Nepal-Floods-Sept-2024",
+  "olay_tarihi": "2024-09-27"
  },
  {
   "ad": "gm-abuko",
@@ -339,7 +356,8 @@
    -16.65209,
    13.40993
   ],
-  "olay": "Gambia-flooding-8-11-2022"
+  "olay": "Gambia-flooding-8-11-2022",
+  "olay_tarihi": null
  },
  {
   "ad": "gm-ebo",
@@ -358,7 +376,8 @@
    -16.657635,
    13.435291
   ],
-  "olay": "Gambia-flooding-8-11-2022"
+  "olay": "Gambia-flooding-8-11-2022",
+  "olay_tarihi": null
  },
  {
   "ad": "ke-nijiru-ward",
@@ -377,7 +396,8 @@
    36.957574,
    -1.243651
   ],
-  "olay": "Kenya-Flooding-May24"
+  "olay": "Kenya-Flooding-May24",
+  "olay_tarihi": null
  },
  {
   "ad": "ke-nijiru-dogu",
@@ -396,7 +416,8 @@
    36.942836,
    -1.238493
   ],
-  "olay": "Kenya-Flooding-May24"
+  "olay": "Kenya-Flooding-May24",
+  "olay_tarihi": null
  },
  {
   "ad": "ke-chokka",
@@ -415,7 +436,8 @@
    36.954719,
    -1.241675
   ],
-  "olay": "Kenya-Flooding-May24"
+  "olay": "Kenya-Flooding-May24",
+  "olay_tarihi": null
  },
  {
   "ad": "ke-chereni",
@@ -434,7 +456,8 @@
    36.975012,
    -1.2497
   ],
-  "olay": "Kenya-Flooding-May24"
+  "olay": "Kenya-Flooding-May24",
+  "olay_tarihi": null
  },
  {
   "ad": "ke-dandora-2",
@@ -453,7 +476,8 @@
    36.923871,
    -1.240256
   ],
-  "olay": "Kenya-Flooding-May24"
+  "olay": "Kenya-Flooding-May24",
+  "olay_tarihi": null
  },
  {
   "ad": "ke-dandora-2026",
@@ -472,7 +496,8 @@
    36.89499,
    -1.245229
   ],
-  "olay": "Kenya-Flooding-May24"
+  "olay": "Kenya-Flooding-May24",
+  "olay_tarihi": null
  },
  {
   "ad": "np-bukacho",
@@ -491,7 +516,8 @@
    85.4483,
    27.631994
   ],
-  "olay": "Nepal-Floods-Sept-2024"
+  "olay": "Nepal-Floods-Sept-2024",
+  "olay_tarihi": null
  },
  {
   "ad": "np-kharipati",
@@ -510,7 +536,8 @@
    85.469255,
    27.691095
   ],
-  "olay": "Nepal-Floods-Sept-2024"
+  "olay": "Nepal-Floods-Sept-2024",
+  "olay_tarihi": null
  },
  {
   "ad": "np-lamatar",
@@ -529,7 +556,8 @@
    85.398106,
    27.620182
   ],
-  "olay": "Nepal-Floods-Sept-2024"
+  "olay": "Nepal-Floods-Sept-2024",
+  "olay_tarihi": null
  },
  {
   "ad": "ph-mapulang",
@@ -548,7 +576,8 @@
    121.005616,
    14.708329
   ],
-  "olay": "Typhoon-Kalmaegi-Nov-2025"
+  "olay": "Typhoon-Kalmaegi-Nov-2025",
+  "olay_tarihi": null
  },
  {
   "ad": "ph-bagong",
@@ -567,7 +596,8 @@
    121.001595,
    14.716492
   ],
-  "olay": "Typhoon-Kalmaegi-Nov-2025"
+  "olay": "Typhoon-Kalmaegi-Nov-2025",
+  "olay_tarihi": null
  },
  {
   "ad": "us-hoyt",
@@ -586,7 +616,8 @@
    -105.097219,
    39.9289
   ],
-  "olay": "Marshall-Fire-21-Update"
+  "olay": "Marshall-Fire-21-Update",
+  "olay_tarihi": null
  },
  {
   "ad": "us-asheville",
@@ -605,7 +636,8 @@
    -82.569948,
    35.593787
   ],
-  "olay": "HurricaneHelene-Oct24"
+  "olay": "HurricaneHelene-Oct24",
+  "olay_tarihi": "2024-09-27"
  },
  {
   "ad": "fl-winkler",
@@ -624,7 +656,8 @@
    -81.894292,
    26.502714
   ],
-  "olay": "Hurricane-Ian-9-26-2022"
+  "olay": "Hurricane-Ian-9-26-2022",
+  "olay_tarihi": null
  },
  {
   "ad": "br-canoas-25",
@@ -643,7 +676,8 @@
    -51.200918,
    -29.896628
   ],
-  "olay": "Brazil-Flooding-May24"
+  "olay": "Brazil-Flooding-May24",
+  "olay_tarihi": "2024-04-30"
  },
  {
   "ad": "us-asheville-cap",
@@ -663,7 +697,8 @@
    35.599787
   ],
   "olay": "HurricaneHelene-Oct24",
-  "drone_kirp": true
+  "drone_kirp": true,
+  "olay_tarihi": "2024-09-27"
  },
  {
   "ad": "ke-dandora-nisan",
@@ -682,7 +717,8 @@
    36.902089,
    -1.238083
   ],
-  "olay": "Kenya-Flooding-May24"
+  "olay": "Kenya-Flooding-May24",
+  "olay_tarihi": null
  },
  {
   "ad": "ke-dandora-3",
@@ -701,7 +737,8 @@
    36.971404,
    -1.243445
   ],
-  "olay": "Kenya-Flooding-May24"
+  "olay": "Kenya-Flooding-May24",
+  "olay_tarihi": null
  },
  {
   "ad": "ke-nijiru-yeni",
@@ -720,7 +757,8 @@
    36.964724,
    -1.24307
   ],
-  "olay": "Kenya-Flooding-May24"
+  "olay": "Kenya-Flooding-May24",
+  "olay_tarihi": null
  },
  {
   "ad": "ph-mapulang-ekim",
@@ -739,6 +777,7 @@
    121.005448,
    14.707808
   ],
-  "olay": "Typhoon-Kalmaegi-Nov-2025"
+  "olay": "Typhoon-Kalmaegi-Nov-2025",
+  "olay_tarihi": null
  }
 ]

@@ -63,8 +63,15 @@ def oku(url, epsg, sinir, bant=3):
     boy = int(round((sinir[3] - sinir[1]) / IZGARA_M))
     donusum = from_origin(sinir[0], sinir[3], IZGARA_M, IZGARA_M)
     with rasterio.open(url) as k:
-        with WarpedVRT(k, crs=f"EPSG:{epsg}", transform=donusum, width=en, height=boy,
-                       resampling=Resampling.average, add_alpha=k.count == 3) as v:
+        with WarpedVRT(
+            k,
+            crs=f"EPSG:{epsg}",
+            transform=donusum,
+            width=en,
+            height=boy,
+            resampling=Resampling.average,
+            add_alpha=k.count == 3,
+        ) as v:
             d = v.read(list(range(1, bant + 1)))
             maske = v.dataset_mask() > 0
     d = np.moveaxis(d, 0, -1)
@@ -76,12 +83,18 @@ def olc(ad, kayit, indir):
     epsg = 32636 if (b[0] + b[2]) / 2 < 36 else 32637
     tr = Transformer.from_crs(4326, epsg, always_xy=True)
     xs, ys = tr.transform([b[0], b[2], b[0], b[2]], [b[1], b[1], b[3], b[3]])
-    sinir = (np.floor(min(xs)) - PAY_M, np.floor(min(ys)) - PAY_M,
-             np.ceil(max(xs)) + PAY_M, np.ceil(max(ys)) + PAY_M)
+    sinir = (np.floor(min(xs)) - PAY_M, np.floor(min(ys)) - PAY_M, np.ceil(max(xs)) + PAY_M, np.ceil(max(ys)) + PAY_M)
     drone, dm = oku(yerel(kayit["uuid"], ad), epsg, sinir)
-    sonuc = {"bolge": ad, "oam_id": kayit["_id"], "lisans": kayit["properties"].get("license"),
-             "drone_tarihi": kayit["acquisition_end"][:10], "drone_gsd_m": round(kayit["gsd"], 3),
-             "epsg": epsg, "drone_alani_ha": round(dm.sum() * IZGARA_M**2 / 1e4, 1), "oncesi": []}
+    sonuc = {
+        "bolge": ad,
+        "oam_id": kayit["_id"],
+        "lisans": kayit["properties"].get("license"),
+        "drone_tarihi": kayit["acquisition_end"][:10],
+        "drone_gsd_m": round(kayit["gsd"], 3),
+        "epsg": epsg,
+        "drone_alani_ha": round(dm.sum() * IZGARA_M**2 / 1e4, 1),
+        "oncesi": [],
+    }
     klasor = KOK / "veri/sakli/turkiye" / ad
     for gun, kareler in sorted(maxar_kareleri(sinir, epsg).items()):
         harita = np.zeros_like(drone)
@@ -91,13 +104,18 @@ def olc(ad, kayit, indir):
             yeni = m & ~hm
             harita[yeni], hm = d[yeni], hm | m
         parlak = harita.min(-1) > 235
-        sonuc["oncesi"].append({
-            "tarih": gun, "gsd_m": float(kareler[0]["gsd"]), "katalog": sorted({s["catalog_id"] for s in kareler}),
-            "bakis_acisi": float(kareler[0]["view:off_nadir"]),
-            "kare_bulut_yuzde": max(float(s["tile:clouds_percent"]) for s in kareler),
-            "ortusme_orani": round(float((dm & hm).sum() / max(dm.sum(), 1)), 4),
-            "ortusme_ha": round(float((dm & hm).sum()) * IZGARA_M**2 / 1e4, 1),
-            "parlak_piksel_orani": round(float((parlak & dm & hm).sum() / max((dm & hm).sum(), 1)), 4)})
+        sonuc["oncesi"].append(
+            {
+                "tarih": gun,
+                "gsd_m": float(kareler[0]["gsd"]),
+                "katalog": sorted({s["catalog_id"] for s in kareler}),
+                "bakis_acisi": float(kareler[0]["view:off_nadir"]),
+                "kare_bulut_yuzde": max(float(s["tile:clouds_percent"]) for s in kareler),
+                "ortusme_orani": round(float((dm & hm).sum() / max(dm.sum(), 1)), 4),
+                "ortusme_ha": round(float((dm & hm).sum()) * IZGARA_M**2 / 1e4, 1),
+                "parlak_piksel_orani": round(float((parlak & dm & hm).sum() / max((dm & hm).sum(), 1)), 4),
+            }
+        )
         if indir:
             yaz(klasor / f"harita_{gun}.tif", harita, hm, epsg, sinir)
     if indir:
@@ -107,9 +125,19 @@ def olc(ad, kayit, indir):
 
 def yaz(yol, rgb, maske, epsg, sinir):
     yol.parent.mkdir(parents=True, exist_ok=True)
-    with rasterio.open(yol, "w", driver="GTiff", width=rgb.shape[1], height=rgb.shape[0], count=4,
-                       dtype="uint8", crs=f"EPSG:{epsg}", compress="deflate", tiled=True,
-                       transform=from_origin(sinir[0], sinir[3], IZGARA_M, IZGARA_M)) as c:
+    with rasterio.open(
+        yol,
+        "w",
+        driver="GTiff",
+        width=rgb.shape[1],
+        height=rgb.shape[0],
+        count=4,
+        dtype="uint8",
+        crs=f"EPSG:{epsg}",
+        compress="deflate",
+        tiled=True,
+        transform=from_origin(sinir[0], sinir[3], IZGARA_M, IZGARA_M),
+    ) as c:
         c.write(np.moveaxis(rgb, -1, 0), [1, 2, 3])
         c.write(maske.astype("uint8") * 255, 4)
 
@@ -130,7 +158,12 @@ def main():
         hedef.parent.mkdir(parents=True, exist_ok=True)
         hedef.write_text(json.dumps(r, ensure_ascii=False, indent=1), encoding="utf8")
     for r in cikti:
-        print(r["bolge"], r["drone_alani_ha"], "ha", [(o["tarih"], o["ortusme_orani"], o["kare_bulut_yuzde"], o["parlak_piksel_orani"]) for o in r["oncesi"]])
+        print(
+            r["bolge"],
+            r["drone_alani_ha"],
+            "ha",
+            [(o["tarih"], o["ortusme_orani"], o["kare_bulut_yuzde"], o["parlak_piksel_orani"]) for o in r["oncesi"]],
+        )
 
 
 if __name__ == "__main__":
