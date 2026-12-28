@@ -1,4 +1,4 @@
-"""Goruntu dosyasi okuma ve yazma; cv2.imread/imwrite Windows'ta ASCII disi yollarda calismaz."""
+"""Goruntu dosyasi okuma ve yazma (cv2 Windows'ta ASCII disi yollarda calismaz) ve yerel kontrast esitleme."""
 
 from __future__ import annotations
 
@@ -25,3 +25,13 @@ def oku(yol: str | Path) -> np.ndarray:
     if g is None:
         raise RuntimeError(f"Goruntu cozulemedi: {yol}")
     return g
+
+
+def kontrast_esitle(rgb: np.ndarray, hucre_px: int, kirpma: float = 4.0) -> np.ndarray:
+    """Parlakligi hucre_px'lik hucrelerde yerel olarak esitler (CLAHE); renk tonu korunur."""
+    lab = cv2.cvtColor(rgb, cv2.COLOR_RGB2LAB)
+    izgara = tuple(max(1, round(n / hucre_px)) for n in (rgb.shape[1], rgb.shape[0]))
+    lab[..., 0] = cv2.createCLAHE(kirpma, izgara).apply(lab[..., 0])
+    esit = cv2.cvtColor(lab, cv2.COLOR_LAB2RGB)
+    esit[~rgb.any(axis=2)] = 0  # verisi olmayan yer siyah kalir
+    return esit
