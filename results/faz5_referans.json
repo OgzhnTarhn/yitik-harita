@@ -1,0 +1,149 @@
+[
+ {
+  "cift": "asheville",
+  "a": "us-asheville-cap",
+  "b": "us-asheville",
+  "grup": "us-asheville",
+  "rol": "degismis",
+  "tarih_a": "2024-10-04",
+  "tarih_b": "2025-04-21",
+  "yol": "zincir",
+  "u_ref_m": 2.187,
+  "iki_yolun_farki_m": null,
+  "b_a_olcumu": {
+   "dx_m": -3.029,
+   "dy_m": 2.232,
+   "tur": "sabit",
+   "kullanilan": 9,
+   "guclu_blok": 9,
+   "blok": 12,
+   "u_ref_m": 0.364
+  }
+ },
+ {
+  "cift": "canoas",
+  "a": "br-canoas-25",
+  "b": "br-canoas-dogu",
+  "grup": "br-canoas",
+  "rol": "degismis",
+  "tarih_a": "2024-05-25",
+  "tarih_b": "2024-05-26",
+  "yol": "dogrudan",
+  "u_ref_m": 0.572,
+  "iki_yolun_farki_m": null,
+  "b_a_olcumu": {
+   "dx_m": null,
+   "dy_m": null,
+   "tur": "yok",
+   "kullanilan": 0,
+   "guclu_blok": 0,
+   "blok": 0,
+   "u_ref_m": null
+  }
+ },
+ {
+  "cift": "crawford",
+  "a": "jm-crawford-a",
+  "b": "jm-crawford-b",
+  "grup": "jm-crawford",
+  "rol": "degismis",
+  "tarih_a": "2025-11-15",
+  "tarih_b": "2025-11-22",
+  "yol": "zincir",
+  "u_ref_m": 2.912,
+  "iki_yolun_farki_m": null,
+  "b_a_olcumu": {
+   "dx_m": -6.141,
+   "dy_m": 12.263,
+   "tur": "dogrusal",
+   "kullanilan": 8,
+   "guclu_blok": 9,
+   "blok": 56,
+   "u_ref_m": 1.803
+  }
+ },
+ {
+  "cift": "ruai-ward-chokka",
+  "a": "ke-nijiru-ward",
+  "b": "ke-chokka",
+  "grup": "ke-ruai",
+  "rol": "kontrol",
+  "tarih_a": "2024-05-12",
+  "tarih_b": "2024-05-31",
+  "yol": "dogrudan",
+  "u_ref_m": 2.545,
+  "iki_yolun_farki_m": 1.11,
+  "b_a_olcumu": {
+   "dx_m": 1.897,
+   "dy_m": 1.203,
+   "tur": "sabit",
+   "kullanilan": 12,
+   "guclu_blok": 12,
+   "blok": 15,
+   "u_ref_m": 0.427
+  }
+ },
+ {
+  "cift": "ruai-ward-yeni",
+  "a": "ke-nijiru-ward",
+  "b": "ke-nijiru-yeni",
+  "grup": "ke-ruai",
+  "rol": "kontrol",
+  "tarih_a": "2024-05-12",
+  "tarih_b": "2024-05-30",
+  "yol": "dogrudan",
+  "u_ref_m": 1.996,
+  "iki_yolun_farki_m": 1.81,
+  "b_a_olcumu": {
+   "dx_m": 0.977,
+   "dy_m": 1.45,
+   "tur": "sabit",
+   "kullanilan": 5,
+   "guclu_blok": 5,
+   "blok": 12,
+   "u_ref_m": 0.361
+  }
+ },
+ {
+  "cift": "ruai-yeni-dandora3",
+  "a": "ke-nijiru-yeni",
+  "b": "ke-dandora-3",
+  "grup": "ke-ruai",
+  "rol": "kontrol",
+  "tarih_a": "2024-05-30",
+  "tarih_b": "2024-05-29",
+  "yol": "dogrudan",
+  "u_ref_m": 2.416,
+  "iki_yolun_farki_m": 0.89,
+  "b_a_olcumu": {
+   "dx_m": -1.551,
+   "dy_m": 1.416,
+   "tur": "sabit",
+   "kullanilan": 17,
+   "guclu_blok": 17,
+   "blok": 30,
+   "u_ref_m": 0.998
+  }
+ },
+ {
+  "cift": "valenzuela",
+  "a": "ph-mapulang-ekim",
+  "b": "ph-mapulang",
+  "grup": "ph-valenzuela",
+  "rol": "kontrol",
+  "tarih_a": "2026-10-02",
+  "tarih_b": "2026-10-30",
+  "yol": "dogrudan",
+  "u_ref_m": 1.719,
+  "iki_yolun_farki_m": 2.36,
+  "b_a_olcumu": {
+   "dx_m": -0.996,
+   "dy_m": -1.154,
+   "tur": "sabit",
+   "kullanilan": 11,
+   "guclu_blok": 11,
+   "blok": 15,
+   "u_ref_m": 1.373
+  }
+ }
+]
