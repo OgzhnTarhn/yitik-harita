@@ -69,6 +69,8 @@ function Bitis({ kayit }: { kayit: Kayit }) {
     sure_bitti: "Uçuş süresi doldu, rota tamamlanmadı.",
     belirsizlikte_durdu: "Belirsizlik 50 metreyi aştığı için araç durdu.",
     goruntu_alanindan_cikti: "Araç görüntüsü olan alanın dışına çıktı.",
+    durduruldu: "Uçuşu siz durdurdunuz.",
+    motor_koptu: "Konum motoru yanıt vermediği için uçuş kesildi. Motoru yeniden başlatıp yeni bir uçuş açın.",
   }[kayit.durum];
   return (
     <section className="blok" role="status">

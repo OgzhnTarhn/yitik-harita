@@ -34,7 +34,7 @@ export interface Kayit {
   ad: string;
   aciklama: string;
   haritaId: string;
-  durum: "vardi" | "sure_bitti" | "belirsizlikte_durdu" | "goruntu_alanindan_cikti";
+  durum: "vardi" | "sure_bitti" | "belirsizlikte_durdu" | "goruntu_alanindan_cikti" | "durduruldu" | "motor_koptu";
   rota: Nokta[];
   adimlar: Adim[];
 }
