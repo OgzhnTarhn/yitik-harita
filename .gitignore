@@ -1,0 +1,33 @@
+# Kişisel notlar
+ozel/
+
+# Gizli ayarlar
+.env
+.env.*
+!.env.example
+
+# Veri ve modeller
+data/
+veri/
+*.tif
+*.tiff
+*.onnx
+*.pt
+*.pth
+*.ckpt
+*.zip
+*.tar
+
+# Ajan çalışma klasörleri
+.orkestra/
+.konsey/
+.claude/
+
+# Python, Node, C++
+__pycache__/
+.venv/
+.pytest_cache/
+.ruff_cache/
+node_modules/
+.next/
+build/
