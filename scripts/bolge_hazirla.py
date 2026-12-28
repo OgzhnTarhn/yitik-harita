@@ -112,12 +112,29 @@ def main():
         fark = (kaba.x0 - kaba_drone.x0, kaba.y0 - kaba_drone.y0)
         d, m = kaba_drone.rgb[:boy, :en], kaba_drone.maske[:boy, :en]
         h_rgb, h_m = kaba.rgb[:boy, :en], kaba.maske[:boy, :en]
-        r = kayma.bolge_kaymasi(d, h_rgb, m, h_m, KAYMA_GSD, kaba_drone.x0, kaba_drone.y0)
+
+        def olc(harita_rgb, adim_m):
+            return kayma.bolge_kaymasi(
+                d,
+                harita_rgb,
+                m,
+                h_m,
+                KAYMA_GSD,
+                kaba_drone.x0,
+                kaba_drone.y0,
+                adim_m=adim_m,  # noqa: B023
+            )
+
+        adim_m = 100.0
+        r = olc(h_rgb, adim_m)
+        if r.blok_sayisi < 12:  # kucuk bolgede uzlasma sayilabilsin diye bloklar sik dizilir
+            adim_m = 40.0
+            r = olc(h_rgb, adim_m)
         sinama = []
         for s in SINAMA_KAYMALARI:  # aracin kendisini sina: haritayi bilinen kadar kaydir, farki geri bul
             M = np.float32([[1, 0, s / KAYMA_GSD], [0, 1, -s / KAYMA_GSD]])  # doguya ve kuzeye s metre
             kay = cv2.warpAffine(h_rgb, M, (en, boy), borderMode=cv2.BORDER_REFLECT)
-            q = kayma.bolge_kaymasi(d, kay, m, h_m, KAYMA_GSD, kaba_drone.x0, kaba_drone.y0)
+            q = olc(kay, adim_m)
             sinama.append(round(float(np.hypot(q.dx_m - r.dx_m - s, q.dy_m - r.dy_m - s)), 3))
         # u_ref yalniz uzlasan bloklardan gelir ve iyimserdir; butun guclu bloklarin dagilimi da yazilir
         guclu = [q for q in r.bloklar if q["tepe_orani"] >= 1.15 and np.isfinite(q["dx"])]
@@ -135,6 +152,7 @@ def main():
             "dx_m": round(float(r.dx_m + fark[0]), 3),
             "dy_m": round(float(r.dy_m + fark[1]), 3),
             "blok": r.blok_sayisi,
+            "blok_adimi_m": adim_m,
             "kullanilan": r.kullanilan,
             "u_ref_m": round(float(r.artik_p90_m), 3),
             "sinama_kaymasi_m": list(SINAMA_KAYMALARI),

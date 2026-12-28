@@ -14,7 +14,7 @@ from pathlib import Path
 import numpy as np
 from yitik.konumla import KareKonumlayici, Olcum
 
-from yitik import aday, eslestir, izgara, yorunge
+from yitik import aday, eslestir, izgara, referans, yorunge
 from yitik.kamera import Kamera, Poz, boz, kare_uret
 
 KOK = Path(__file__).resolve().parents[1]
@@ -23,7 +23,6 @@ CIKTI = KOK / "veri/sonuc"
 KAMERA = Kamera(640, 480, 2 * math.atan(0.65))
 KARE_SAYISI, ARALIK_M, YARICAP_M = 60, 20.0, 78.0
 UCUS_SAYISI, UCUS_UZUNLUK_M, UCUS_ADIM_M = 3, 800.0, 20.0
-U_REF_SINIRI_M = 25 / 3  # ADR 0001: referansi bundan belirsiz bolge degerlendirmeye girmez
 ODOMETRI = yorunge.OdometriModeli()
 
 
@@ -163,7 +162,7 @@ def bolge_kos(bolge, eslestirici, tanimlayici, ortam, roller, adet, tur):
     for rol, bilgi in haz["haritalar"].items():
         if roller and rol not in roller:
             continue
-        if not (math.isfinite(bilgi["dx_m"]) and bilgi["kullanilan"] >= 3 and bilgi["u_ref_m"] <= U_REF_SINIRI_M):
+        if not referans.kullanilabilir(bilgi):
             continue
         harita = izgara.oku(klasor / f"harita_{rol}.tif")
         yol = klasor / f"dizin_{rol}.npz"

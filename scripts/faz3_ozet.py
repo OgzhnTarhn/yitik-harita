@@ -80,9 +80,8 @@ def main():
                     "guncel": ozet(g),
                     "basari_25_farki_guncel_eksi_eski": aralik(bas[1], e["grup"], bas[0]),
                 }
-    aday = {
-        k: v["kontrol/eski"] for k, v in cikti["eslestiriciler"].items() if k.startswith("temiz/") and "kontrol/eski" in v
-    }
+    temiz = {k: v for k, v in cikti["eslestiriciler"].items() if k.startswith("temiz/")}
+    aday = {k: v["kontrol/eski"] for k, v in temiz.items() if "kontrol/eski" in v}
     if aday:
         en_iyi = max(aday, key=lambda k: aday[k]["basari_25"]["deger"])
         v = aday[en_iyi]

@@ -5,8 +5,9 @@ from pathlib import Path
 
 import numpy as np
 
+from yitik import referans
+
 KOK = Path(__file__).resolve().parents[1]
-U_REF_SINIRI_M = 25 / 3  # ana alarm sinirinin ucte biri
 SINAMA_SINIRI_M, SINAMA_ORANI = 1.0, 0.90
 
 
@@ -19,7 +20,7 @@ def main():
             gecti = [e is not None and np.isfinite(e) and e <= SINAMA_SINIRI_M for e in h["sinama_hatasi_m"]]
             olculdu = bool(np.isfinite(h["dx_m"]) and np.isfinite(h["u_ref_m"]))
             h["olculebilir"] = olculdu
-            h["kullanilabilir"] = bool(olculdu and h["kullanilan"] >= 3 and h["u_ref_m"] <= U_REF_SINIRI_M)
+            h["kullanilabilir"] = referans.kullanilabilir(h)
             sinama.append(gecti)
             for ad, v in h.items():  # JSON'da nan yok
                 if isinstance(v, float) and not np.isfinite(v):
@@ -38,7 +39,7 @@ def main():
         "dort_kaymada_da_gecen_oran_tum": round(float(tam.mean()), 3),
         "dort_kaymada_da_gecen_oran_olculebilen": round(float(tam[olculen].mean()), 3),
         "sinir_oran": SINAMA_ORANI,
-        "u_ref_siniri_m": round(U_REF_SINIRI_M, 2),
+        "u_ref_siniri_m": round(referans.U_REF_SINIRI_M, 2),
         "medyan_kayma_m": round(
             float(np.median([np.hypot(h["dx_m"], h["dy_m"]) for h in haritalar if h["olculebilir"]])), 2
         ),
