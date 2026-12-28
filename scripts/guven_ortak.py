@@ -11,6 +11,7 @@ from yitik.istatistik import crc_esigi
 
 KOK = Path(__file__).resolve().parents[1]
 ALFA, AL_M = 0.20, 25.0
+OLCEK_TURU = "dogrusal"  # ADR 0008: on yazili olcutu gecen tek yontem
 
 
 @dataclass

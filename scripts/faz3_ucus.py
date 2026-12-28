@@ -8,7 +8,7 @@ import json
 import numpy as np
 
 from faz3_ozet import aralik
-from guven_ortak import KOK, oku, paket_egit, tablo
+from guven_ortak import KOK, OLCEK_TURU, oku, paket_egit, tablo
 from yitik.filtre import Olcumler, ParcacikFiltresi
 
 ESLESTIRICI = "aliked-lightglue"
@@ -61,7 +61,7 @@ def ozetle(h: np.ndarray, g: np.ndarray, std: np.ndarray | None = None) -> dict:
 def main():
     kayitlar = oku("ucus", "temiz", ESLESTIRICI)
     t = tablo(oku("tek_kare", "temiz", ESLESTIRICI))
-    paketler = {g: paket_egit(t, g, "ic") for g in sorted({k["grup"] for k in kayitlar})}
+    paketler = {g: paket_egit(t, g, OLCEK_TURU) for g in sorted({k["grup"] for k in kayitlar})}
     satir = {ad: [] for ad in (*YONTEMLER, "filtre_std", "grup", "rol", "harita", "adim")}
     ucus_sayisi = 0
     for b in kayitlar:

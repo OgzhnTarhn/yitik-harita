@@ -1,0 +1,3963 @@
+{
+ "eslestirici": "aliked-lightglue",
+ "harita": "eski",
+ "alfa": 0.2,
+ "kare": 1616,
+ "grup": 16,
+ "aurc": {
+  "ogrenilmis": 0.2095,
+  "ic_sayisi": 0.2112,
+  "fark": -0.0017,
+  "alt": -0.0036,
+  "ust": -0.0003,
+  "ogrenilmis_secilir": true
+ },
+ "yontemler": {
+  "sabit_yaricap": {
+   "tum/10": {
+    "asim": 0.1489,
+    "kullanilabilirlik": 0.569,
+    "yanlis_guven": 0.0583,
+    "kosullu_yanlis_guven": 0.151,
+    "kabul_dogru": 0.5107,
+    "cevapli_asim": 0.3081,
+    "en_kotu_asim": 0.4833,
+    "medyan_pl": 3.6273,
+    "gruplar": {
+     "br-canoas": {
+      "asim": 0.0389,
+      "kullanilabilirlik": 0.9056,
+      "yanlis_guven": 0.0111,
+      "kosullu_yanlis_guven": 0.0123,
+      "kabul_dogru": 0.8944,
+      "medyan_pl": 3.8147
+     },
+     "br-cruzeiro": {
+      "asim": 0.1167,
+      "kullanilabilirlik": 0.25,
+      "yanlis_guven": 0.0833,
+      "kosullu_yanlis_guven": 0.3333,
+      "kabul_dogru": 0.1667,
+      "medyan_pl": 3.653
+     },
+     "fl-fortmyers": {
+      "asim": 0.1532,
+      "kullanilabilirlik": 0.8468,
+      "yanlis_guven": 0.0315,
+      "kosullu_yanlis_guven": 0.0372,
+      "kabul_dogru": 0.8153,
+      "medyan_pl": 3.5887
+     },
+     "gm-banjul": {
+      "asim": 0.0333,
+      "kullanilabilirlik": 0.8083,
+      "yanlis_guven": 0.0167,
+      "kosullu_yanlis_guven": 0.0206,
+      "kabul_dogru": 0.7917,
+      "medyan_pl": 3.8147
+     },
+     "jm-bn40": {
+      "asim": 0.0833,
+      "kullanilabilirlik": 0.1667,
+      "yanlis_guven": 0.0833,
+      "kosullu_yanlis_guven": 0.5,
+      "kabul_dogru": 0.0833,
+      "medyan_pl": 3.7007
+     },
+     "jm-crawford": {
+      "asim": 0.1333,
+      "kullanilabilirlik": 0.6333,
+      "yanlis_guven": 0.0333,
+      "kosullu_yanlis_guven": 0.0526,
+      "kabul_dogru": 0.6,
+      "medyan_pl": 3.6307
+     },
+     "jm-mobay": {
+      "asim": 0.15,
+      "kullanilabilirlik": 0.65,
+      "yanlis_guven": 0.1167,
+      "kosullu_yanlis_guven": 0.1795,
+      "kabul_dogru": 0.5333,
+      "medyan_pl": 3.5887
+     },
+     "ke-ruai": {
+      "asim": 0.2528,
+      "kullanilabilirlik": 0.9194,
+      "yanlis_guven": 0.0194,
+      "kosullu_yanlis_guven": 0.0211,
+      "kabul_dogru": 0.9,
+      "medyan_pl": 3.4887
+     },
+     "ke-dandora": {
+      "asim": 0.1833,
+      "kullanilabilirlik": 0.8167,
+      "yanlis_guven": 0.05,
+      "kosullu_yanlis_guven": 0.0612,
+      "kabul_dogru": 0.7667,
+      "medyan_pl": 3.5749
+     },
+     "np-bukacho": {
+      "asim": 0.4833,
+      "kullanilabilirlik": 0.5333,
+      "yanlis_guven": 0.1167,
+      "kosullu_yanlis_guven": 0.2188,
+      "kabul_dogru": 0.4167,
+      "medyan_pl": 3.3129
+     },
+     "np-dukuchhap": {
+      "asim": 0.0833,
+      "kullanilabilirlik": 0.5,
+      "yanlis_guven": 0.0,
+      "kosullu_yanlis_guven": 0.0,
+      "kabul_dogru": 0.5,
+      "medyan_pl": 3.7007
+     },
+     "np-kharipati": {
+      "asim": 0.1,
+      "kullanilabilirlik": 0.3833,
+      "yanlis_guven": 0.0333,
+      "kosullu_yanlis_guven": 0.087,
+      "kabul_dogru": 0.35,
+      "medyan_pl": 3.6972
+     },
+     "np-lamatar": {
+      "asim": 0.0833,
+      "kullanilabilirlik": 0.2,
+      "yanlis_guven": 0.0667,
+      "kosullu_yanlis_guven": 0.3333,
+      "kabul_dogru": 0.1333,
+      "medyan_pl": 3.7007
+     },
+     "ph-valenzuela": {
+      "asim": 0.1216,
+      "kullanilabilirlik": 0.3243,
+      "yanlis_guven": 0.0541,
+      "kosullu_yanlis_guven": 0.1667,
+      "kabul_dogru": 0.2703,
+      "medyan_pl": 3.6396
+     },
+     "us-asheville": {
+      "asim": 0.2167,
+      "kullanilabilirlik": 0.7,
+      "yanlis_guven": 0.1,
+      "kosullu_yanlis_guven": 0.1429,
+      "kabul_dogru": 0.6,
+      "medyan_pl": 3.5412
+     },
+     "us-denver": {
+      "asim": 0.15,
+      "kullanilabilirlik": 0.4667,
+      "yanlis_guven": 0.1167,
+      "kosullu_yanlis_guven": 0.25,
+      "kabul_dogru": 0.35,
+      "medyan_pl": 3.5887
+     }
+    }
+   },
+   "tum/25": {
+    "asim": 0.1489,
+    "kullanilabilirlik": 0.569,
+    "yanlis_guven": 0.0387,
+    "kosullu_yanlis_guven": 0.1058,
+    "kabul_dogru": 0.5304,
+    "cevapli_asim": 0.3081,
+    "en_kotu_asim": 0.4833,
+    "medyan_pl": 3.6273,
+    "gruplar": {
+     "br-canoas": {
+      "asim": 0.0389,
+      "kullanilabilirlik": 0.9056,
+      "yanlis_guven": 0.0111,
+      "kosullu_yanlis_guven": 0.0123,
+      "kabul_dogru": 0.8944,
+      "medyan_pl": 3.8147
+     },
+     "br-cruzeiro": {
+      "asim": 0.1167,
+      "kullanilabilirlik": 0.25,
+      "yanlis_guven": 0.05,
+      "kosullu_yanlis_guven": 0.2,
+      "kabul_dogru": 0.2,
+      "medyan_pl": 3.653
+     },
+     "fl-fortmyers": {
+      "asim": 0.1532,
+      "kullanilabilirlik": 0.8468,
+      "yanlis_guven": 0.0225,
+      "kosullu_yanlis_guven": 0.0266,
+      "kabul_dogru": 0.8243,
+      "medyan_pl": 3.5887
+     },
+     "gm-banjul": {
+      "asim": 0.0333,
+      "kullanilabilirlik": 0.8083,
+      "yanlis_guven": 0.0167,
+      "kosullu_yanlis_guven": 0.0206,
+      "kabul_dogru": 0.7917,
+      "medyan_pl": 3.8147
+     },
+     "jm-bn40": {
+      "asim": 0.0833,
+      "kullanilabilirlik": 0.1667,
+      "yanlis_guven": 0.0833,
+      "kosullu_yanlis_guven": 0.5,
+      "kabul_dogru": 0.0833,
+      "medyan_pl": 3.7007
+     },
+     "jm-crawford": {
+      "asim": 0.1333,
+      "kullanilabilirlik": 0.6333,
+      "yanlis_guven": 0.0167,
+      "kosullu_yanlis_guven": 0.0263,
+      "kabul_dogru": 0.6167,
+      "medyan_pl": 3.6307
+     },
+     "jm-mobay": {
+      "asim": 0.15,
+      "kullanilabilirlik": 0.65,
+      "yanlis_guven": 0.1167,
+      "kosullu_yanlis_guven": 0.1795,
+      "kabul_dogru": 0.5333,
+      "medyan_pl": 3.5887
+     },
+     "ke-ruai": {
+      "asim": 0.2528,
+      "kullanilabilirlik": 0.9194,
+      "yanlis_guven": 0.0111,
+      "kosullu_yanlis_guven": 0.0121,
+      "kabul_dogru": 0.9083,
+      "medyan_pl": 3.4887
+     },
+     "ke-dandora": {
+      "asim": 0.1833,
+      "kullanilabilirlik": 0.8167,
+      "yanlis_guven": 0.0167,
+      "kosullu_yanlis_guven": 0.0204,
+      "kabul_dogru": 0.8,
+      "medyan_pl": 3.5749
+     },
+     "np-bukacho": {
+      "asim": 0.4833,
+      "kullanilabilirlik": 0.5333,
+      "yanlis_guven": 0.0167,
+      "kosullu_yanlis_guven": 0.0312,
+      "kabul_dogru": 0.5167,
+      "medyan_pl": 3.3129
+     },
+     "np-dukuchhap": {
+      "asim": 0.0833,
+      "kullanilabilirlik": 0.5,
+      "yanlis_guven": 0.0,
+      "kosullu_yanlis_guven": 0.0,
+      "kabul_dogru": 0.5,
+      "medyan_pl": 3.7007
+     },
+     "np-kharipati": {
+      "asim": 0.1,
+      "kullanilabilirlik": 0.3833,
+      "yanlis_guven": 0.0333,
+      "kosullu_yanlis_guven": 0.087,
+      "kabul_dogru": 0.35,
+      "medyan_pl": 3.6972
+     },
+     "np-lamatar": {
+      "asim": 0.0833,
+      "kullanilabilirlik": 0.2,
+      "yanlis_guven": 0.0333,
+      "kosullu_yanlis_guven": 0.1667,
+      "kabul_dogru": 0.1667,
+      "medyan_pl": 3.7007
+     },
+     "ph-valenzuela": {
+      "asim": 0.1216,
+      "kullanilabilirlik": 0.3243,
+      "yanlis_guven": 0.0405,
+      "kosullu_yanlis_guven": 0.125,
+      "kabul_dogru": 0.2838,
+      "medyan_pl": 3.6396
+     },
+     "us-asheville": {
+      "asim": 0.2167,
+      "kullanilabilirlik": 0.7,
+      "yanlis_guven": 0.05,
+      "kosullu_yanlis_guven": 0.0714,
+      "kabul_dogru": 0.65,
+      "medyan_pl": 3.5412
+     },
+     "us-denver": {
+      "asim": 0.15,
+      "kullanilabilirlik": 0.4667,
+      "yanlis_guven": 0.1,
+      "kosullu_yanlis_guven": 0.2143,
+      "kabul_dogru": 0.3667,
+      "medyan_pl": 3.5887
+     }
+    }
+   },
+   "tum/50": {
+    "asim": 0.1489,
+    "kullanilabilirlik": 0.569,
+    "yanlis_guven": 0.0366,
+    "kosullu_yanlis_guven": 0.1021,
+    "kabul_dogru": 0.5325,
+    "cevapli_asim": 0.3081,
+    "en_kotu_asim": 0.4833,
+    "medyan_pl": 3.6273,
+    "gruplar": {
+     "br-canoas": {
+      "asim": 0.0389,
+      "kullanilabilirlik": 0.9056,
+      "yanlis_guven": 0.0111,
+      "kosullu_yanlis_guven": 0.0123,
+      "kabul_dogru": 0.8944,
+      "medyan_pl": 3.8147
+     },
+     "br-cruzeiro": {
+      "asim": 0.1167,
+      "kullanilabilirlik": 0.25,
+      "yanlis_guven": 0.05,
+      "kosullu_yanlis_guven": 0.2,
+      "kabul_dogru": 0.2,
+      "medyan_pl": 3.653
+     },
+     "fl-fortmyers": {
+      "asim": 0.1532,
+      "kullanilabilirlik": 0.8468,
+      "yanlis_guven": 0.0225,
+      "kosullu_yanlis_guven": 0.0266,
+      "kabul_dogru": 0.8243,
+      "medyan_pl": 3.5887
+     },
+     "gm-banjul": {
+      "asim": 0.0333,
+      "kullanilabilirlik": 0.8083,
+      "yanlis_guven": 0.0167,
+      "kosullu_yanlis_guven": 0.0206,
+      "kabul_dogru": 0.7917,
+      "medyan_pl": 3.8147
+     },
+     "jm-bn40": {
+      "asim": 0.0833,
+      "kullanilabilirlik": 0.1667,
+      "yanlis_guven": 0.0833,
+      "kosullu_yanlis_guven": 0.5,
+      "kabul_dogru": 0.0833,
+      "medyan_pl": 3.7007
+     },
+     "jm-crawford": {
+      "asim": 0.1333,
+      "kullanilabilirlik": 0.6333,
+      "yanlis_guven": 0.0167,
+      "kosullu_yanlis_guven": 0.0263,
+      "kabul_dogru": 0.6167,
+      "medyan_pl": 3.6307
+     },
+     "jm-mobay": {
+      "asim": 0.15,
+      "kullanilabilirlik": 0.65,
+      "yanlis_guven": 0.1167,
+      "kosullu_yanlis_guven": 0.1795,
+      "kabul_dogru": 0.5333,
+      "medyan_pl": 3.5887
+     },
+     "ke-ruai": {
+      "asim": 0.2528,
+      "kullanilabilirlik": 0.9194,
+      "yanlis_guven": 0.0111,
+      "kosullu_yanlis_guven": 0.0121,
+      "kabul_dogru": 0.9083,
+      "medyan_pl": 3.4887
+     },
+     "ke-dandora": {
+      "asim": 0.1833,
+      "kullanilabilirlik": 0.8167,
+      "yanlis_guven": 0.0167,
+      "kosullu_yanlis_guven": 0.0204,
+      "kabul_dogru": 0.8,
+      "medyan_pl": 3.5749
+     },
+     "np-bukacho": {
+      "asim": 0.4833,
+      "kullanilabilirlik": 0.5333,
+      "yanlis_guven": 0.0167,
+      "kosullu_yanlis_guven": 0.0312,
+      "kabul_dogru": 0.5167,
+      "medyan_pl": 3.3129
+     },
+     "np-dukuchhap": {
+      "asim": 0.0833,
+      "kullanilabilirlik": 0.5,
+      "yanlis_guven": 0.0,
+      "kosullu_yanlis_guven": 0.0,
+      "kabul_dogru": 0.5,
+      "medyan_pl": 3.7007
+     },
+     "np-kharipati": {
+      "asim": 0.1,
+      "kullanilabilirlik": 0.3833,
+      "yanlis_guven": 0.0333,
+      "kosullu_yanlis_guven": 0.087,
+      "kabul_dogru": 0.35,
+      "medyan_pl": 3.6972
+     },
+     "np-lamatar": {
+      "asim": 0.0833,
+      "kullanilabilirlik": 0.2,
+      "yanlis_guven": 0.0333,
+      "kosullu_yanlis_guven": 0.1667,
+      "kabul_dogru": 0.1667,
+      "medyan_pl": 3.7007
+     },
+     "ph-valenzuela": {
+      "asim": 0.1216,
+      "kullanilabilirlik": 0.3243,
+      "yanlis_guven": 0.0405,
+      "kosullu_yanlis_guven": 0.125,
+      "kabul_dogru": 0.2838,
+      "medyan_pl": 3.6396
+     },
+     "us-asheville": {
+      "asim": 0.2167,
+      "kullanilabilirlik": 0.7,
+      "yanlis_guven": 0.0333,
+      "kosullu_yanlis_guven": 0.0476,
+      "kabul_dogru": 0.6667,
+      "medyan_pl": 3.5412
+     },
+     "us-denver": {
+      "asim": 0.15,
+      "kullanilabilirlik": 0.4667,
+      "yanlis_guven": 0.0833,
+      "kosullu_yanlis_guven": 0.1786,
+      "kabul_dogru": 0.3833,
+      "medyan_pl": 3.5887
+     }
+    }
+   },
+   "kontrol/10": {
+    "asim": 0.1823,
+    "kullanilabilirlik": 0.591,
+    "yanlis_guven": 0.0545,
+    "kosullu_yanlis_guven": 0.1309,
+    "kabul_dogru": 0.5365,
+    "cevapli_asim": 0.3433,
+    "en_kotu_asim": 0.4833,
+    "medyan_pl": 3.6007,
+    "gruplar": {
+     "fl-fortmyers": {
+      "asim": 0.2333,
+      "kullanilabilirlik": 0.8667,
+      "yanlis_guven": 0.0167,
+      "kosullu_yanlis_guven": 0.0192,
+      "kabul_dogru": 0.85,
+      "medyan_pl": 3.5887
+     },
+     "gm-banjul": {
+      "asim": 0.0333,
+      "kullanilabilirlik": 0.8083,
+      "yanlis_guven": 0.0167,
+      "kosullu_yanlis_guven": 0.0206,
+      "kabul_dogru": 0.7917,
+      "medyan_pl": 3.8147
+     },
+     "ke-ruai": {
+      "asim": 0.2528,
+      "kullanilabilirlik": 0.9194,
+      "yanlis_guven": 0.0194,
+      "kosullu_yanlis_guven": 0.0211,
+      "kabul_dogru": 0.9,
+      "medyan_pl": 3.4887
+     },
+     "ke-dandora": {
+      "asim": 0.1833,
+      "kullanilabilirlik": 0.8167,
+      "yanlis_guven": 0.05,
+      "kosullu_yanlis_guven": 0.0612,
+      "kabul_dogru": 0.7667,
+      "medyan_pl": 3.5749
+     },
+     "np-bukacho": {
+      "asim": 0.4833,
+      "kullanilabilirlik": 0.5333,
+      "yanlis_guven": 0.1167,
+      "kosullu_yanlis_guven": 0.2188,
+      "kabul_dogru": 0.4167,
+      "medyan_pl": 3.3129
+     },
+     "np-kharipati": {
+      "asim": 0.1,
+      "kullanilabilirlik": 0.3833,
+      "yanlis_guven": 0.0333,
+      "kosullu_yanlis_guven": 0.087,
+      "kabul_dogru": 0.35,
+      "medyan_pl": 3.6972
+     },
+     "np-lamatar": {
+      "asim": 0.0833,
+      "kullanilabilirlik": 0.2,
+      "yanlis_guven": 0.0667,
+      "kosullu_yanlis_guven": 0.3333,
+      "kabul_dogru": 0.1333,
+      "medyan_pl": 3.7007
+     },
+     "ph-valenzuela": {
+      "asim": 0.1216,
+      "kullanilabilirlik": 0.3243,
+      "yanlis_guven": 0.0541,
+      "kosullu_yanlis_guven": 0.1667,
+      "kabul_dogru": 0.2703,
+      "medyan_pl": 3.6396
+     },
+     "us-denver": {
+      "asim": 0.15,
+      "kullanilabilirlik": 0.4667,
+      "yanlis_guven": 0.1167,
+      "kosullu_yanlis_guven": 0.25,
+      "kabul_dogru": 0.35,
+      "medyan_pl": 3.5887
+     }
+    }
+   },
+   "kontrol/25": {
+    "asim": 0.1823,
+    "kullanilabilirlik": 0.591,
+    "yanlis_guven": 0.0317,
+    "kosullu_yanlis_guven": 0.0774,
+    "kabul_dogru": 0.5593,
+    "cevapli_asim": 0.3433,
+    "en_kotu_asim": 0.4833,
+    "medyan_pl": 3.6007,
+    "gruplar": {
+     "fl-fortmyers": {
+      "asim": 0.2333,
+      "kullanilabilirlik": 0.8667,
+      "yanlis_guven": 0.0167,
+      "kosullu_yanlis_guven": 0.0192,
+      "kabul_dogru": 0.85,
+      "medyan_pl": 3.5887
+     },
+     "gm-banjul": {
+      "asim": 0.0333,
+      "kullanilabilirlik": 0.8083,
+      "yanlis_guven": 0.0167,
+      "kosullu_yanlis_guven": 0.0206,
+      "kabul_dogru": 0.7917,
+      "medyan_pl": 3.8147
+     },
+     "ke-ruai": {
+      "asim": 0.2528,
+      "kullanilabilirlik": 0.9194,
+      "yanlis_guven": 0.0111,
+      "kosullu_yanlis_guven": 0.0121,
+      "kabul_dogru": 0.9083,
+      "medyan_pl": 3.4887
+     },
+     "ke-dandora": {
+      "asim": 0.1833,
+      "kullanilabilirlik": 0.8167,
+      "yanlis_guven": 0.0167,
+      "kosullu_yanlis_guven": 0.0204,
+      "kabul_dogru": 0.8,
+      "medyan_pl": 3.5749
+     },
+     "np-bukacho": {
+      "asim": 0.4833,
+      "kullanilabilirlik": 0.5333,
+      "yanlis_guven": 0.0167,
+      "kosullu_yanlis_guven": 0.0312,
+      "kabul_dogru": 0.5167,
+      "medyan_pl": 3.3129
+     },
+     "np-kharipati": {
+      "asim": 0.1,
+      "kullanilabilirlik": 0.3833,
+      "yanlis_guven": 0.0333,
+      "kosullu_yanlis_guven": 0.087,
+      "kabul_dogru": 0.35,
+      "medyan_pl": 3.6972
+     },
+     "np-lamatar": {
+      "asim": 0.0833,
+      "kullanilabilirlik": 0.2,
+      "yanlis_guven": 0.0333,
+      "kosullu_yanlis_guven": 0.1667,
+      "kabul_dogru": 0.1667,
+      "medyan_pl": 3.7007
+     },
+     "ph-valenzuela": {
+      "asim": 0.1216,
+      "kullanilabilirlik": 0.3243,
+      "yanlis_guven": 0.0405,
+      "kosullu_yanlis_guven": 0.125,
+      "kabul_dogru": 0.2838,
+      "medyan_pl": 3.6396
+     },
+     "us-denver": {
+      "asim": 0.15,
+      "kullanilabilirlik": 0.4667,
+      "yanlis_guven": 0.1,
+      "kosullu_yanlis_guven": 0.2143,
+      "kabul_dogru": 0.3667,
+      "medyan_pl": 3.5887
+     }
+    }
+   },
+   "kontrol/50": {
+    "asim": 0.1823,
+    "kullanilabilirlik": 0.591,
+    "yanlis_guven": 0.0298,
+    "kosullu_yanlis_guven": 0.0734,
+    "kabul_dogru": 0.5612,
+    "cevapli_asim": 0.3433,
+    "en_kotu_asim": 0.4833,
+    "medyan_pl": 3.6007,
+    "gruplar": {
+     "fl-fortmyers": {
+      "asim": 0.2333,
+      "kullanilabilirlik": 0.8667,
+      "yanlis_guven": 0.0167,
+      "kosullu_yanlis_guven": 0.0192,
+      "kabul_dogru": 0.85,
+      "medyan_pl": 3.5887
+     },
+     "gm-banjul": {
+      "asim": 0.0333,
+      "kullanilabilirlik": 0.8083,
+      "yanlis_guven": 0.0167,
+      "kosullu_yanlis_guven": 0.0206,
+      "kabul_dogru": 0.7917,
+      "medyan_pl": 3.8147
+     },
+     "ke-ruai": {
+      "asim": 0.2528,
+      "kullanilabilirlik": 0.9194,
+      "yanlis_guven": 0.0111,
+      "kosullu_yanlis_guven": 0.0121,
+      "kabul_dogru": 0.9083,
+      "medyan_pl": 3.4887
+     },
+     "ke-dandora": {
+      "asim": 0.1833,
+      "kullanilabilirlik": 0.8167,
+      "yanlis_guven": 0.0167,
+      "kosullu_yanlis_guven": 0.0204,
+      "kabul_dogru": 0.8,
+      "medyan_pl": 3.5749
+     },
+     "np-bukacho": {
+      "asim": 0.4833,
+      "kullanilabilirlik": 0.5333,
+      "yanlis_guven": 0.0167,
+      "kosullu_yanlis_guven": 0.0312,
+      "kabul_dogru": 0.5167,
+      "medyan_pl": 3.3129
+     },
+     "np-kharipati": {
+      "asim": 0.1,
+      "kullanilabilirlik": 0.3833,
+      "yanlis_guven": 0.0333,
+      "kosullu_yanlis_guven": 0.087,
+      "kabul_dogru": 0.35,
+      "medyan_pl": 3.6972
+     },
+     "np-lamatar": {
+      "asim": 0.0833,
+      "kullanilabilirlik": 0.2,
+      "yanlis_guven": 0.0333,
+      "kosullu_yanlis_guven": 0.1667,
+      "kabul_dogru": 0.1667,
+      "medyan_pl": 3.7007
+     },
+     "ph-valenzuela": {
+      "asim": 0.1216,
+      "kullanilabilirlik": 0.3243,
+      "yanlis_guven": 0.0405,
+      "kosullu_yanlis_guven": 0.125,
+      "kabul_dogru": 0.2838,
+      "medyan_pl": 3.6396
+     },
+     "us-denver": {
+      "asim": 0.15,
+      "kullanilabilirlik": 0.4667,
+      "yanlis_guven": 0.0833,
+      "kosullu_yanlis_guven": 0.1786,
+      "kabul_dogru": 0.3833,
+      "medyan_pl": 3.5887
+     }
+    }
+   },
+   "degismis/10": {
+    "asim": 0.1182,
+    "kullanilabilirlik": 0.5806,
+    "yanlis_guven": 0.0581,
+    "kosullu_yanlis_guven": 0.1581,
+    "kabul_dogru": 0.5225,
+    "cevapli_asim": 0.2593,
+    "en_kotu_asim": 0.2167,
+    "medyan_pl": 3.6523,
+    "gruplar": {
+     "br-canoas": {
+      "asim": 0.0389,
+      "kullanilabilirlik": 0.9056,
+      "yanlis_guven": 0.0111,
+      "kosullu_yanlis_guven": 0.0123,
+      "kabul_dogru": 0.8944,
+      "medyan_pl": 3.8147
+     },
+     "br-cruzeiro": {
+      "asim": 0.1167,
+      "kullanilabilirlik": 0.25,
+      "yanlis_guven": 0.0833,
+      "kosullu_yanlis_guven": 0.3333,
+      "kabul_dogru": 0.1667,
+      "medyan_pl": 3.653
+     },
+     "fl-fortmyers": {
+      "asim": 0.1235,
+      "kullanilabilirlik": 0.8395,
+      "yanlis_guven": 0.037,
+      "kosullu_yanlis_guven": 0.0441,
+      "kabul_dogru": 0.8025,
+      "medyan_pl": 3.5887
+     },
+     "jm-bn40": {
+      "asim": 0.0833,
+      "kullanilabilirlik": 0.1667,
+      "yanlis_guven": 0.0833,
+      "kosullu_yanlis_guven": 0.5,
+      "kabul_dogru": 0.0833,
+      "medyan_pl": 3.7007
+     },
+     "jm-crawford": {
+      "asim": 0.1333,
+      "kullanilabilirlik": 0.6333,
+      "yanlis_guven": 0.0333,
+      "kosullu_yanlis_guven": 0.0526,
+      "kabul_dogru": 0.6,
+      "medyan_pl": 3.6307
+     },
+     "jm-mobay": {
+      "asim": 0.15,
+      "kullanilabilirlik": 0.65,
+      "yanlis_guven": 0.1167,
+      "kosullu_yanlis_guven": 0.1795,
+      "kabul_dogru": 0.5333,
+      "medyan_pl": 3.5887
+     },
+     "np-dukuchhap": {
+      "asim": 0.0833,
+      "kullanilabilirlik": 0.5,
+      "yanlis_guven": 0.0,
+      "kosullu_yanlis_guven": 0.0,
+      "kabul_dogru": 0.5,
+      "medyan_pl": 3.7007
+     },
+     "us-asheville": {
+      "asim": 0.2167,
+      "kullanilabilirlik": 0.7,
+      "yanlis_guven": 0.1,
+      "kosullu_yanlis_guven": 0.1429,
+      "kabul_dogru": 0.6,
+      "medyan_pl": 3.5412
+     }
+    }
+   },
+   "degismis/25": {
+    "asim": 0.1182,
+    "kullanilabilirlik": 0.5806,
+    "yanlis_guven": 0.0441,
+    "kosullu_yanlis_guven": 0.1274,
+    "kabul_dogru": 0.5366,
+    "cevapli_asim": 0.2593,
+    "en_kotu_asim": 0.2167,
+    "medyan_pl": 3.6523,
+    "gruplar": {
+     "br-canoas": {
+      "asim": 0.0389,
+      "kullanilabilirlik": 0.9056,
+      "yanlis_guven": 0.0111,
+      "kosullu_yanlis_guven": 0.0123,
+      "kabul_dogru": 0.8944,
+      "medyan_pl": 3.8147
+     },
+     "br-cruzeiro": {
+      "asim": 0.1167,
+      "kullanilabilirlik": 0.25,
+      "yanlis_guven": 0.05,
+      "kosullu_yanlis_guven": 0.2,
+      "kabul_dogru": 0.2,
+      "medyan_pl": 3.653
+     },
+     "fl-fortmyers": {
+      "asim": 0.1235,
+      "kullanilabilirlik": 0.8395,
+      "yanlis_guven": 0.0247,
+      "kosullu_yanlis_guven": 0.0294,
+      "kabul_dogru": 0.8148,
+      "medyan_pl": 3.5887
+     },
+     "jm-bn40": {
+      "asim": 0.0833,
+      "kullanilabilirlik": 0.1667,
+      "yanlis_guven": 0.0833,
+      "kosullu_yanlis_guven": 0.5,
+      "kabul_dogru": 0.0833,
+      "medyan_pl": 3.7007
+     },
+     "jm-crawford": {
+      "asim": 0.1333,
+      "kullanilabilirlik": 0.6333,
+      "yanlis_guven": 0.0167,
+      "kosullu_yanlis_guven": 0.0263,
+      "kabul_dogru": 0.6167,
+      "medyan_pl": 3.6307
+     },
+     "jm-mobay": {
+      "asim": 0.15,
+      "kullanilabilirlik": 0.65,
+      "yanlis_guven": 0.1167,
+      "kosullu_yanlis_guven": 0.1795,
+      "kabul_dogru": 0.5333,
+      "medyan_pl": 3.5887
+     },
+     "np-dukuchhap": {
+      "asim": 0.0833,
+      "kullanilabilirlik": 0.5,
+      "yanlis_guven": 0.0,
+      "kosullu_yanlis_guven": 0.0,
+      "kabul_dogru": 0.5,
+      "medyan_pl": 3.7007
+     },
+     "us-asheville": {
+      "asim": 0.2167,
+      "kullanilabilirlik": 0.7,
+      "yanlis_guven": 0.05,
+      "kosullu_yanlis_guven": 0.0714,
+      "kabul_dogru": 0.65,
+      "medyan_pl": 3.5412
+     }
+    }
+   },
+   "degismis/50": {
+    "asim": 0.1182,
+    "kullanilabilirlik": 0.5806,
+    "yanlis_guven": 0.042,
+    "kosullu_yanlis_guven": 0.1244,
+    "kabul_dogru": 0.5387,
+    "cevapli_asim": 0.2593,
+    "en_kotu_asim": 0.2167,
+    "medyan_pl": 3.6523,
+    "gruplar": {
+     "br-canoas": {
+      "asim": 0.0389,
+      "kullanilabilirlik": 0.9056,
+      "yanlis_guven": 0.0111,
+      "kosullu_yanlis_guven": 0.0123,
+      "kabul_dogru": 0.8944,
+      "medyan_pl": 3.8147
+     },
+     "br-cruzeiro": {
+      "asim": 0.1167,
+      "kullanilabilirlik": 0.25,
+      "yanlis_guven": 0.05,
+      "kosullu_yanlis_guven": 0.2,
+      "kabul_dogru": 0.2,
+      "medyan_pl": 3.653
+     },
+     "fl-fortmyers": {
+      "asim": 0.1235,
+      "kullanilabilirlik": 0.8395,
+      "yanlis_guven": 0.0247,
+      "kosullu_yanlis_guven": 0.0294,
+      "kabul_dogru": 0.8148,
+      "medyan_pl": 3.5887
+     },
+     "jm-bn40": {
+      "asim": 0.0833,
+      "kullanilabilirlik": 0.1667,
+      "yanlis_guven": 0.0833,
+      "kosullu_yanlis_guven": 0.5,
+      "kabul_dogru": 0.0833,
+      "medyan_pl": 3.7007
+     },
+     "jm-crawford": {
+      "asim": 0.1333,
+      "kullanilabilirlik": 0.6333,
+      "yanlis_guven": 0.0167,
+      "kosullu_yanlis_guven": 0.0263,
+      "kabul_dogru": 0.6167,
+      "medyan_pl": 3.6307
+     },
+     "jm-mobay": {
+      "asim": 0.15,
+      "kullanilabilirlik": 0.65,
+      "yanlis_guven": 0.1167,
+      "kosullu_yanlis_guven": 0.1795,
+      "kabul_dogru": 0.5333,
+      "medyan_pl": 3.5887
+     },
+     "np-dukuchhap": {
+      "asim": 0.0833,
+      "kullanilabilirlik": 0.5,
+      "yanlis_guven": 0.0,
+      "kosullu_yanlis_guven": 0.0,
+      "kabul_dogru": 0.5,
+      "medyan_pl": 3.7007
+     },
+     "us-asheville": {
+      "asim": 0.2167,
+      "kullanilabilirlik": 0.7,
+      "yanlis_guven": 0.0333,
+      "kosullu_yanlis_guven": 0.0476,
+      "kabul_dogru": 0.6667,
+      "medyan_pl": 3.5412
+     }
+    }
+   },
+   "kapi": false
+  },
+  "kare_conformal": {
+   "tum/10": {
+    "asim": 0.1548,
+    "kullanilabilirlik": 0.4879,
+    "yanlis_guven": 0.0161,
+    "kosullu_yanlis_guven": 0.056,
+    "kabul_dogru": 0.4719,
+    "cevapli_asim": 0.264,
+    "en_kotu_asim": 0.4806,
+    "medyan_pl": 11.6368,
+    "gruplar": {
+     "br-canoas": {
+      "asim": 0.2056,
+      "kullanilabilirlik": 0.8944,
+      "yanlis_guven": 0.0,
+      "kosullu_yanlis_guven": 0.0,
+      "kabul_dogru": 0.8944,
+      "medyan_pl": 2.5414
+     },
+     "br-cruzeiro": {
+      "asim": 0.05,
+      "kullanilabilirlik": 0.1333,
+      "yanlis_guven": 0.0167,
+      "kosullu_yanlis_guven": 0.125,
+      "kabul_dogru": 0.1167,
+      "medyan_pl": 7.0503
+     },
+     "fl-fortmyers": {
+      "asim": 0.1982,
+      "kullanilabilirlik": 0.7838,
+      "yanlis_guven": 0.0045,
+      "kosullu_yanlis_guven": 0.0057,
+      "kabul_dogru": 0.7793,
+      "medyan_pl": 2.9809
+     },
+     "gm-banjul": {
+      "asim": 0.0917,
+      "kullanilabilirlik": 0.775,
+      "yanlis_guven": 0.0,
+      "kosullu_yanlis_guven": 0.0,
+      "kabul_dogru": 0.775,
+      "medyan_pl": 2.5275
+     },
+     "jm-bn40": {
+      "asim": 0.0333,
+      "kullanilabilirlik": 0.0667,
+      "yanlis_guven": 0.0,
+      "kosullu_yanlis_guven": 0.0,
+      "kabul_dogru": 0.0667,
+      "medyan_pl": 128.0114
+     },
+     "jm-crawford": {
+      "asim": 0.1167,
+      "kullanilabilirlik": 0.5,
+      "yanlis_guven": 0.0,
+      "kosullu_yanlis_guven": 0.0,
+      "kabul_dogru": 0.5,
+      "medyan_pl": 3.7968
+     },
+     "jm-mobay": {
+      "asim": 0.15,
+      "kullanilabilirlik": 0.4667,
+      "yanlis_guven": 0.0,
+      "kosullu_yanlis_guven": 0.0,
+      "kabul_dogru": 0.4667,
+      "medyan_pl": 4.0877
+     },
+     "ke-ruai": {
+      "asim": 0.4806,
+      "kullanilabilirlik": 0.8833,
+      "yanlis_guven": 0.0056,
+      "kosullu_yanlis_guven": 0.0063,
+      "kabul_dogru": 0.8778,
+      "medyan_pl": 1.9773
+     },
+     "ke-dandora": {
+      "asim": 0.25,
+      "kullanilabilirlik": 0.7833,
+      "yanlis_guven": 0.0333,
+      "kosullu_yanlis_guven": 0.0426,
+      "kabul_dogru": 0.75,
+      "medyan_pl": 3.1059
+     },
+     "np-bukacho": {
+      "asim": 0.3667,
+      "kullanilabilirlik": 0.4833,
+      "yanlis_guven": 0.0833,
+      "kosullu_yanlis_guven": 0.1724,
+      "kabul_dogru": 0.4,
+      "medyan_pl": 3.5561
+     },
+     "np-dukuchhap": {
+      "asim": 0.1167,
+      "kullanilabilirlik": 0.4167,
+      "yanlis_guven": 0.0,
+      "kosullu_yanlis_guven": 0.0,
+      "kabul_dogru": 0.4167,
+      "medyan_pl": 3.2372
+     },
+     "np-kharipati": {
+      "asim": 0.0667,
+      "kullanilabilirlik": 0.3333,
+      "yanlis_guven": 0.0,
+      "kosullu_yanlis_guven": 0.0,
+      "kabul_dogru": 0.3333,
+      "medyan_pl": 3.859
+     },
+     "np-lamatar": {
+      "asim": 0.0667,
+      "kullanilabilirlik": 0.1,
+      "yanlis_guven": 0.0333,
+      "kosullu_yanlis_guven": 0.3333,
+      "kabul_dogru": 0.0667,
+      "medyan_pl": 7.6506
+     },
+     "ph-valenzuela": {
+      "asim": 0.0676,
+      "kullanilabilirlik": 0.2703,
+      "yanlis_guven": 0.0135,
+      "kosullu_yanlis_guven": 0.05,
+      "kabul_dogru": 0.2568,
+      "medyan_pl": 3.9265
+     },
+     "us-asheville": {
+      "asim": 0.1333,
+      "kullanilabilirlik": 0.6,
+      "yanlis_guven": 0.0333,
+      "kosullu_yanlis_guven": 0.0556,
+      "kabul_dogru": 0.5667,
+      "medyan_pl": 3.7888
+     },
+     "us-denver": {
+      "asim": 0.0833,
+      "kullanilabilirlik": 0.3167,
+      "yanlis_guven": 0.0333,
+      "kosullu_yanlis_guven": 0.1053,
+      "kabul_dogru": 0.2833,
+      "medyan_pl": 4.0918
+     }
+    }
+   },
+   "tum/25": {
+    "asim": 0.1548,
+    "kullanilabilirlik": 0.4973,
+    "yanlis_guven": 0.0044,
+    "kosullu_yanlis_guven": 0.0108,
+    "kabul_dogru": 0.4929,
+    "cevapli_asim": 0.264,
+    "en_kotu_asim": 0.4806,
+    "medyan_pl": 11.6368,
+    "gruplar": {
+     "br-canoas": {
+      "asim": 0.2056,
+      "kullanilabilirlik": 0.8944,
+      "yanlis_guven": 0.0,
+      "kosullu_yanlis_guven": 0.0,
+      "kabul_dogru": 0.8944,
+      "medyan_pl": 2.5414
+     },
+     "br-cruzeiro": {
+      "asim": 0.05,
+      "kullanilabilirlik": 0.1333,
+      "yanlis_guven": 0.0,
+      "kosullu_yanlis_guven": 0.0,
+      "kabul_dogru": 0.1333,
+      "medyan_pl": 7.0503
+     },
+     "fl-fortmyers": {
+      "asim": 0.1982,
+      "kullanilabilirlik": 0.7838,
+      "yanlis_guven": 0.0045,
+      "kosullu_yanlis_guven": 0.0057,
+      "kabul_dogru": 0.7793,
+      "medyan_pl": 2.9809
+     },
+     "gm-banjul": {
+      "asim": 0.0917,
+      "kullanilabilirlik": 0.775,
+      "yanlis_guven": 0.0,
+      "kosullu_yanlis_guven": 0.0,
+      "kabul_dogru": 0.775,
+      "medyan_pl": 2.5275
+     },
+     "jm-bn40": {
+      "asim": 0.0333,
+      "kullanilabilirlik": 0.0833,
+      "yanlis_guven": 0.0,
+      "kosullu_yanlis_guven": 0.0,
+      "kabul_dogru": 0.0833,
+      "medyan_pl": 128.0114
+     },
+     "jm-crawford": {
+      "asim": 0.1167,
+      "kullanilabilirlik": 0.55,
+      "yanlis_guven": 0.0,
+      "kosullu_yanlis_guven": 0.0,
+      "kabul_dogru": 0.55,
+      "medyan_pl": 3.7968
+     },
+     "jm-mobay": {
+      "asim": 0.15,
+      "kullanilabilirlik": 0.4667,
+      "yanlis_guven": 0.0,
+      "kosullu_yanlis_guven": 0.0,
+      "kabul_dogru": 0.4667,
+      "medyan_pl": 4.0877
+     },
+     "ke-ruai": {
+      "asim": 0.4806,
+      "kullanilabilirlik": 0.8833,
+      "yanlis_guven": 0.0,
+      "kosullu_yanlis_guven": 0.0,
+      "kabul_dogru": 0.8833,
+      "medyan_pl": 1.9773
+     },
+     "ke-dandora": {
+      "asim": 0.25,
+      "kullanilabilirlik": 0.7833,
+      "yanlis_guven": 0.0,
+      "kosullu_yanlis_guven": 0.0,
+      "kabul_dogru": 0.7833,
+      "medyan_pl": 3.1059
+     },
+     "np-bukacho": {
+      "asim": 0.3667,
+      "kullanilabilirlik": 0.4833,
+      "yanlis_guven": 0.0167,
+      "kosullu_yanlis_guven": 0.0345,
+      "kabul_dogru": 0.4667,
+      "medyan_pl": 3.5561
+     },
+     "np-dukuchhap": {
+      "asim": 0.1167,
+      "kullanilabilirlik": 0.4667,
+      "yanlis_guven": 0.0,
+      "kosullu_yanlis_guven": 0.0,
+      "kabul_dogru": 0.4667,
+      "medyan_pl": 3.2372
+     },
+     "np-kharipati": {
+      "asim": 0.0667,
+      "kullanilabilirlik": 0.3333,
+      "yanlis_guven": 0.0,
+      "kosullu_yanlis_guven": 0.0,
+      "kabul_dogru": 0.3333,
+      "medyan_pl": 3.859
+     },
+     "np-lamatar": {
+      "asim": 0.0667,
+      "kullanilabilirlik": 0.1333,
+      "yanlis_guven": 0.0,
+      "kosullu_yanlis_guven": 0.0,
+      "kabul_dogru": 0.1333,
+      "medyan_pl": 7.6506
+     },
+     "ph-valenzuela": {
+      "asim": 0.0676,
+      "kullanilabilirlik": 0.2703,
+      "yanlis_guven": 0.0,
+      "kosullu_yanlis_guven": 0.0,
+      "kabul_dogru": 0.2703,
+      "medyan_pl": 3.9265
+     },
+     "us-asheville": {
+      "asim": 0.1333,
+      "kullanilabilirlik": 0.6,
+      "yanlis_guven": 0.0167,
+      "kosullu_yanlis_guven": 0.0278,
+      "kabul_dogru": 0.5833,
+      "medyan_pl": 3.7888
+     },
+     "us-denver": {
+      "asim": 0.0833,
+      "kullanilabilirlik": 0.3167,
+      "yanlis_guven": 0.0333,
+      "kosullu_yanlis_guven": 0.1053,
+      "kabul_dogru": 0.2833,
+      "medyan_pl": 4.0918
+     }
+    }
+   },
+   "tum/50": {
+    "asim": 0.1548,
+    "kullanilabilirlik": 0.4973,
+    "yanlis_guven": 0.0034,
+    "kosullu_yanlis_guven": 0.0091,
+    "kabul_dogru": 0.4939,
+    "cevapli_asim": 0.264,
+    "en_kotu_asim": 0.4806,
+    "medyan_pl": 11.6368,
+    "gruplar": {
+     "br-canoas": {
+      "asim": 0.2056,
+      "kullanilabilirlik": 0.8944,
+      "yanlis_guven": 0.0,
+      "kosullu_yanlis_guven": 0.0,
+      "kabul_dogru": 0.8944,
+      "medyan_pl": 2.5414
+     },
+     "br-cruzeiro": {
+      "asim": 0.05,
+      "kullanilabilirlik": 0.1333,
+      "yanlis_guven": 0.0,
+      "kosullu_yanlis_guven": 0.0,
+      "kabul_dogru": 0.1333,
+      "medyan_pl": 7.0503
+     },
+     "fl-fortmyers": {
+      "asim": 0.1982,
+      "kullanilabilirlik": 0.7838,
+      "yanlis_guven": 0.0045,
+      "kosullu_yanlis_guven": 0.0057,
+      "kabul_dogru": 0.7793,
+      "medyan_pl": 2.9809
+     },
+     "gm-banjul": {
+      "asim": 0.0917,
+      "kullanilabilirlik": 0.775,
+      "yanlis_guven": 0.0,
+      "kosullu_yanlis_guven": 0.0,
+      "kabul_dogru": 0.775,
+      "medyan_pl": 2.5275
+     },
+     "jm-bn40": {
+      "asim": 0.0333,
+      "kullanilabilirlik": 0.0833,
+      "yanlis_guven": 0.0,
+      "kosullu_yanlis_guven": 0.0,
+      "kabul_dogru": 0.0833,
+      "medyan_pl": 128.0114
+     },
+     "jm-crawford": {
+      "asim": 0.1167,
+      "kullanilabilirlik": 0.55,
+      "yanlis_guven": 0.0,
+      "kosullu_yanlis_guven": 0.0,
+      "kabul_dogru": 0.55,
+      "medyan_pl": 3.7968
+     },
+     "jm-mobay": {
+      "asim": 0.15,
+      "kullanilabilirlik": 0.4667,
+      "yanlis_guven": 0.0,
+      "kosullu_yanlis_guven": 0.0,
+      "kabul_dogru": 0.4667,
+      "medyan_pl": 4.0877
+     },
+     "ke-ruai": {
+      "asim": 0.4806,
+      "kullanilabilirlik": 0.8833,
+      "yanlis_guven": 0.0,
+      "kosullu_yanlis_guven": 0.0,
+      "kabul_dogru": 0.8833,
+      "medyan_pl": 1.9773
+     },
+     "ke-dandora": {
+      "asim": 0.25,
+      "kullanilabilirlik": 0.7833,
+      "yanlis_guven": 0.0,
+      "kosullu_yanlis_guven": 0.0,
+      "kabul_dogru": 0.7833,
+      "medyan_pl": 3.1059
+     },
+     "np-bukacho": {
+      "asim": 0.3667,
+      "kullanilabilirlik": 0.4833,
+      "yanlis_guven": 0.0167,
+      "kosullu_yanlis_guven": 0.0345,
+      "kabul_dogru": 0.4667,
+      "medyan_pl": 3.5561
+     },
+     "np-dukuchhap": {
+      "asim": 0.1167,
+      "kullanilabilirlik": 0.4667,
+      "yanlis_guven": 0.0,
+      "kosullu_yanlis_guven": 0.0,
+      "kabul_dogru": 0.4667,
+      "medyan_pl": 3.2372
+     },
+     "np-kharipati": {
+      "asim": 0.0667,
+      "kullanilabilirlik": 0.3333,
+      "yanlis_guven": 0.0,
+      "kosullu_yanlis_guven": 0.0,
+      "kabul_dogru": 0.3333,
+      "medyan_pl": 3.859
+     },
+     "np-lamatar": {
+      "asim": 0.0667,
+      "kullanilabilirlik": 0.1333,
+      "yanlis_guven": 0.0,
+      "kosullu_yanlis_guven": 0.0,
+      "kabul_dogru": 0.1333,
+      "medyan_pl": 7.6506
+     },
+     "ph-valenzuela": {
+      "asim": 0.0676,
+      "kullanilabilirlik": 0.2703,
+      "yanlis_guven": 0.0,
+      "kosullu_yanlis_guven": 0.0,
+      "kabul_dogru": 0.2703,
+      "medyan_pl": 3.9265
+     },
+     "us-asheville": {
+      "asim": 0.1333,
+      "kullanilabilirlik": 0.6,
+      "yanlis_guven": 0.0,
+      "kosullu_yanlis_guven": 0.0,
+      "kabul_dogru": 0.6,
+      "medyan_pl": 3.7888
+     },
+     "us-denver": {
+      "asim": 0.0833,
+      "kullanilabilirlik": 0.3167,
+      "yanlis_guven": 0.0333,
+      "kosullu_yanlis_guven": 0.1053,
+      "kabul_dogru": 0.2833,
+      "medyan_pl": 4.0918
+     }
+    }
+   },
+   "kontrol/10": {
+    "asim": 0.1989,
+    "kullanilabilirlik": 0.5254,
+    "yanlis_guven": 0.0225,
+    "kosullu_yanlis_guven": 0.0789,
+    "kabul_dogru": 0.5029,
+    "cevapli_asim": 0.321,
+    "en_kotu_asim": 0.4806,
+    "medyan_pl": 3.8823,
+    "gruplar": {
+     "fl-fortmyers": {
+      "asim": 0.3167,
+      "kullanilabilirlik": 0.7833,
+      "yanlis_guven": 0.0,
+      "kosullu_yanlis_guven": 0.0,
+      "kabul_dogru": 0.7833,
+      "medyan_pl": 4.2461
+     },
+     "gm-banjul": {
+      "asim": 0.0917,
+      "kullanilabilirlik": 0.775,
+      "yanlis_guven": 0.0,
+      "kosullu_yanlis_guven": 0.0,
+      "kabul_dogru": 0.775,
+      "medyan_pl": 2.5275
+     },
+     "ke-ruai": {
+      "asim": 0.4806,
+      "kullanilabilirlik": 0.8833,
+      "yanlis_guven": 0.0056,
+      "kosullu_yanlis_guven": 0.0063,
+      "kabul_dogru": 0.8778,
+      "medyan_pl": 1.9773
+     },
+     "ke-dandora": {
+      "asim": 0.25,
+      "kullanilabilirlik": 0.7833,
+      "yanlis_guven": 0.0333,
+      "kosullu_yanlis_guven": 0.0426,
+      "kabul_dogru": 0.75,
+      "medyan_pl": 3.1059
+     },
+     "np-bukacho": {
+      "asim": 0.3667,
+      "kullanilabilirlik": 0.4833,
+      "yanlis_guven": 0.0833,
+      "kosullu_yanlis_guven": 0.1724,
+      "kabul_dogru": 0.4,
+      "medyan_pl": 3.5561
+     },
+     "np-kharipati": {
+      "asim": 0.0667,
+      "kullanilabilirlik": 0.3333,
+      "yanlis_guven": 0.0,
+      "kosullu_yanlis_guven": 0.0,
+      "kabul_dogru": 0.3333,
+      "medyan_pl": 3.859
+     },
+     "np-lamatar": {
+      "asim": 0.0667,
+      "kullanilabilirlik": 0.1,
+      "yanlis_guven": 0.0333,
+      "kosullu_yanlis_guven": 0.3333,
+      "kabul_dogru": 0.0667,
+      "medyan_pl": 7.6506
+     },
+     "ph-valenzuela": {
+      "asim": 0.0676,
+      "kullanilabilirlik": 0.2703,
+      "yanlis_guven": 0.0135,
+      "kosullu_yanlis_guven": 0.05,
+      "kabul_dogru": 0.2568,
+      "medyan_pl": 3.9265
+     },
+     "us-denver": {
+      "asim": 0.0833,
+      "kullanilabilirlik": 0.3167,
+      "yanlis_guven": 0.0333,
+      "kosullu_yanlis_guven": 0.1053,
+      "kabul_dogru": 0.2833,
+      "medyan_pl": 4.0918
+     }
+    }
+   },
+   "kontrol/25": {
+    "asim": 0.1989,
+    "kullanilabilirlik": 0.5291,
+    "yanlis_guven": 0.0056,
+    "kosullu_yanlis_guven": 0.0155,
+    "kabul_dogru": 0.5235,
+    "cevapli_asim": 0.321,
+    "en_kotu_asim": 0.4806,
+    "medyan_pl": 3.8823,
+    "gruplar": {
+     "fl-fortmyers": {
+      "asim": 0.3167,
+      "kullanilabilirlik": 0.7833,
+      "yanlis_guven": 0.0,
+      "kosullu_yanlis_guven": 0.0,
+      "kabul_dogru": 0.7833,
+      "medyan_pl": 4.2461
+     },
+     "gm-banjul": {
+      "asim": 0.0917,
+      "kullanilabilirlik": 0.775,
+      "yanlis_guven": 0.0,
+      "kosullu_yanlis_guven": 0.0,
+      "kabul_dogru": 0.775,
+      "medyan_pl": 2.5275
+     },
+     "ke-ruai": {
+      "asim": 0.4806,
+      "kullanilabilirlik": 0.8833,
+      "yanlis_guven": 0.0,
+      "kosullu_yanlis_guven": 0.0,
+      "kabul_dogru": 0.8833,
+      "medyan_pl": 1.9773
+     },
+     "ke-dandora": {
+      "asim": 0.25,
+      "kullanilabilirlik": 0.7833,
+      "yanlis_guven": 0.0,
+      "kosullu_yanlis_guven": 0.0,
+      "kabul_dogru": 0.7833,
+      "medyan_pl": 3.1059
+     },
+     "np-bukacho": {
+      "asim": 0.3667,
+      "kullanilabilirlik": 0.4833,
+      "yanlis_guven": 0.0167,
+      "kosullu_yanlis_guven": 0.0345,
+      "kabul_dogru": 0.4667,
+      "medyan_pl": 3.5561
+     },
+     "np-kharipati": {
+      "asim": 0.0667,
+      "kullanilabilirlik": 0.3333,
+      "yanlis_guven": 0.0,
+      "kosullu_yanlis_guven": 0.0,
+      "kabul_dogru": 0.3333,
+      "medyan_pl": 3.859
+     },
+     "np-lamatar": {
+      "asim": 0.0667,
+      "kullanilabilirlik": 0.1333,
+      "yanlis_guven": 0.0,
+      "kosullu_yanlis_guven": 0.0,
+      "kabul_dogru": 0.1333,
+      "medyan_pl": 7.6506
+     },
+     "ph-valenzuela": {
+      "asim": 0.0676,
+      "kullanilabilirlik": 0.2703,
+      "yanlis_guven": 0.0,
+      "kosullu_yanlis_guven": 0.0,
+      "kabul_dogru": 0.2703,
+      "medyan_pl": 3.9265
+     },
+     "us-denver": {
+      "asim": 0.0833,
+      "kullanilabilirlik": 0.3167,
+      "yanlis_guven": 0.0333,
+      "kosullu_yanlis_guven": 0.1053,
+      "kabul_dogru": 0.2833,
+      "medyan_pl": 4.0918
+     }
+    }
+   },
+   "kontrol/50": {
+    "asim": 0.1989,
+    "kullanilabilirlik": 0.5291,
+    "yanlis_guven": 0.0056,
+    "kosullu_yanlis_guven": 0.0155,
+    "kabul_dogru": 0.5235,
+    "cevapli_asim": 0.321,
+    "en_kotu_asim": 0.4806,
+    "medyan_pl": 3.8823,
+    "gruplar": {
+     "fl-fortmyers": {
+      "asim": 0.3167,
+      "kullanilabilirlik": 0.7833,
+      "yanlis_guven": 0.0,
+      "kosullu_yanlis_guven": 0.0,
+      "kabul_dogru": 0.7833,
+      "medyan_pl": 4.2461
+     },
+     "gm-banjul": {
+      "asim": 0.0917,
+      "kullanilabilirlik": 0.775,
+      "yanlis_guven": 0.0,
+      "kosullu_yanlis_guven": 0.0,
+      "kabul_dogru": 0.775,
+      "medyan_pl": 2.5275
+     },
+     "ke-ruai": {
+      "asim": 0.4806,
+      "kullanilabilirlik": 0.8833,
+      "yanlis_guven": 0.0,
+      "kosullu_yanlis_guven": 0.0,
+      "kabul_dogru": 0.8833,
+      "medyan_pl": 1.9773
+     },
+     "ke-dandora": {
+      "asim": 0.25,
+      "kullanilabilirlik": 0.7833,
+      "yanlis_guven": 0.0,
+      "kosullu_yanlis_guven": 0.0,
+      "kabul_dogru": 0.7833,
+      "medyan_pl": 3.1059
+     },
+     "np-bukacho": {
+      "asim": 0.3667,
+      "kullanilabilirlik": 0.4833,
+      "yanlis_guven": 0.0167,
+      "kosullu_yanlis_guven": 0.0345,
+      "kabul_dogru": 0.4667,
+      "medyan_pl": 3.5561
+     },
+     "np-kharipati": {
+      "asim": 0.0667,
+      "kullanilabilirlik": 0.3333,
+      "yanlis_guven": 0.0,
+      "kosullu_yanlis_guven": 0.0,
+      "kabul_dogru": 0.3333,
+      "medyan_pl": 3.859
+     },
+     "np-lamatar": {
+      "asim": 0.0667,
+      "kullanilabilirlik": 0.1333,
+      "yanlis_guven": 0.0,
+      "kosullu_yanlis_guven": 0.0,
+      "kabul_dogru": 0.1333,
+      "medyan_pl": 7.6506
+     },
+     "ph-valenzuela": {
+      "asim": 0.0676,
+      "kullanilabilirlik": 0.2703,
+      "yanlis_guven": 0.0,
+      "kosullu_yanlis_guven": 0.0,
+      "kabul_dogru": 0.2703,
+      "medyan_pl": 3.9265
+     },
+     "us-denver": {
+      "asim": 0.0833,
+      "kullanilabilirlik": 0.3167,
+      "yanlis_guven": 0.0333,
+      "kosullu_yanlis_guven": 0.1053,
+      "kabul_dogru": 0.2833,
+      "medyan_pl": 4.0918
+     }
+    }
+   },
+   "degismis/10": {
+    "asim": 0.12,
+    "kullanilabilirlik": 0.4827,
+    "yanlis_guven": 0.007,
+    "kosullu_yanlis_guven": 0.0236,
+    "kabul_dogru": 0.4757,
+    "cevapli_asim": 0.2062,
+    "en_kotu_asim": 0.2056,
+    "medyan_pl": 19.4368,
+    "gruplar": {
+     "br-canoas": {
+      "asim": 0.2056,
+      "kullanilabilirlik": 0.8944,
+      "yanlis_guven": 0.0,
+      "kosullu_yanlis_guven": 0.0,
+      "kabul_dogru": 0.8944,
+      "medyan_pl": 2.5414
+     },
+     "br-cruzeiro": {
+      "asim": 0.05,
+      "kullanilabilirlik": 0.1333,
+      "yanlis_guven": 0.0167,
+      "kosullu_yanlis_guven": 0.125,
+      "kabul_dogru": 0.1167,
+      "medyan_pl": 7.0503
+     },
+     "fl-fortmyers": {
+      "asim": 0.1543,
+      "kullanilabilirlik": 0.784,
+      "yanlis_guven": 0.0062,
+      "kosullu_yanlis_guven": 0.0079,
+      "kabul_dogru": 0.7778,
+      "medyan_pl": 2.9809
+     },
+     "jm-bn40": {
+      "asim": 0.0333,
+      "kullanilabilirlik": 0.0667,
+      "yanlis_guven": 0.0,
+      "kosullu_yanlis_guven": 0.0,
+      "kabul_dogru": 0.0667,
+      "medyan_pl": 128.0114
+     },
+     "jm-crawford": {
+      "asim": 0.1167,
+      "kullanilabilirlik": 0.5,
+      "yanlis_guven": 0.0,
+      "kosullu_yanlis_guven": 0.0,
+      "kabul_dogru": 0.5,
+      "medyan_pl": 3.7968
+     },
+     "jm-mobay": {
+      "asim": 0.15,
+      "kullanilabilirlik": 0.4667,
+      "yanlis_guven": 0.0,
+      "kosullu_yanlis_guven": 0.0,
+      "kabul_dogru": 0.4667,
+      "medyan_pl": 4.0877
+     },
+     "np-dukuchhap": {
+      "asim": 0.1167,
+      "kullanilabilirlik": 0.4167,
+      "yanlis_guven": 0.0,
+      "kosullu_yanlis_guven": 0.0,
+      "kabul_dogru": 0.4167,
+      "medyan_pl": 3.2372
+     },
+     "us-asheville": {
+      "asim": 0.1333,
+      "kullanilabilirlik": 0.6,
+      "yanlis_guven": 0.0333,
+      "kosullu_yanlis_guven": 0.0556,
+      "kabul_dogru": 0.5667,
+      "medyan_pl": 3.7888
+     }
+    }
+   },
+   "degismis/25": {
+    "asim": 0.12,
+    "kullanilabilirlik": 0.4973,
+    "yanlis_guven": 0.0029,
+    "kosullu_yanlis_guven": 0.0045,
+    "kabul_dogru": 0.4944,
+    "cevapli_asim": 0.2062,
+    "en_kotu_asim": 0.2056,
+    "medyan_pl": 19.4368,
+    "gruplar": {
+     "br-canoas": {
+      "asim": 0.2056,
+      "kullanilabilirlik": 0.8944,
+      "yanlis_guven": 0.0,
+      "kosullu_yanlis_guven": 0.0,
+      "kabul_dogru": 0.8944,
+      "medyan_pl": 2.5414
+     },
+     "br-cruzeiro": {
+      "asim": 0.05,
+      "kullanilabilirlik": 0.1333,
+      "yanlis_guven": 0.0,
+      "kosullu_yanlis_guven": 0.0,
+      "kabul_dogru": 0.1333,
+      "medyan_pl": 7.0503
+     },
+     "fl-fortmyers": {
+      "asim": 0.1543,
+      "kullanilabilirlik": 0.784,
+      "yanlis_guven": 0.0062,
+      "kosullu_yanlis_guven": 0.0079,
+      "kabul_dogru": 0.7778,
+      "medyan_pl": 2.9809
+     },
+     "jm-bn40": {
+      "asim": 0.0333,
+      "kullanilabilirlik": 0.0833,
+      "yanlis_guven": 0.0,
+      "kosullu_yanlis_guven": 0.0,
+      "kabul_dogru": 0.0833,
+      "medyan_pl": 128.0114
+     },
+     "jm-crawford": {
+      "asim": 0.1167,
+      "kullanilabilirlik": 0.55,
+      "yanlis_guven": 0.0,
+      "kosullu_yanlis_guven": 0.0,
+      "kabul_dogru": 0.55,
+      "medyan_pl": 3.7968
+     },
+     "jm-mobay": {
+      "asim": 0.15,
+      "kullanilabilirlik": 0.4667,
+      "yanlis_guven": 0.0,
+      "kosullu_yanlis_guven": 0.0,
+      "kabul_dogru": 0.4667,
+      "medyan_pl": 4.0877
+     },
+     "np-dukuchhap": {
+      "asim": 0.1167,
+      "kullanilabilirlik": 0.4667,
+      "yanlis_guven": 0.0,
+      "kosullu_yanlis_guven": 0.0,
+      "kabul_dogru": 0.4667,
+      "medyan_pl": 3.2372
+     },
+     "us-asheville": {
+      "asim": 0.1333,
+      "kullanilabilirlik": 0.6,
+      "yanlis_guven": 0.0167,
+      "kosullu_yanlis_guven": 0.0278,
+      "kabul_dogru": 0.5833,
+      "medyan_pl": 3.7888
+     }
+    }
+   },
+   "degismis/50": {
+    "asim": 0.12,
+    "kullanilabilirlik": 0.4973,
+    "yanlis_guven": 0.0008,
+    "kosullu_yanlis_guven": 0.001,
+    "kabul_dogru": 0.4965,
+    "cevapli_asim": 0.2062,
+    "en_kotu_asim": 0.2056,
+    "medyan_pl": 19.4368,
+    "gruplar": {
+     "br-canoas": {
+      "asim": 0.2056,
+      "kullanilabilirlik": 0.8944,
+      "yanlis_guven": 0.0,
+      "kosullu_yanlis_guven": 0.0,
+      "kabul_dogru": 0.8944,
+      "medyan_pl": 2.5414
+     },
+     "br-cruzeiro": {
+      "asim": 0.05,
+      "kullanilabilirlik": 0.1333,
+      "yanlis_guven": 0.0,
+      "kosullu_yanlis_guven": 0.0,
+      "kabul_dogru": 0.1333,
+      "medyan_pl": 7.0503
+     },
+     "fl-fortmyers": {
+      "asim": 0.1543,
+      "kullanilabilirlik": 0.784,
+      "yanlis_guven": 0.0062,
+      "kosullu_yanlis_guven": 0.0079,
+      "kabul_dogru": 0.7778,
+      "medyan_pl": 2.9809
+     },
+     "jm-bn40": {
+      "asim": 0.0333,
+      "kullanilabilirlik": 0.0833,
+      "yanlis_guven": 0.0,
+      "kosullu_yanlis_guven": 0.0,
+      "kabul_dogru": 0.0833,
+      "medyan_pl": 128.0114
+     },
+     "jm-crawford": {
+      "asim": 0.1167,
+      "kullanilabilirlik": 0.55,
+      "yanlis_guven": 0.0,
+      "kosullu_yanlis_guven": 0.0,
+      "kabul_dogru": 0.55,
+      "medyan_pl": 3.7968
+     },
+     "jm-mobay": {
+      "asim": 0.15,
+      "kullanilabilirlik": 0.4667,
+      "yanlis_guven": 0.0,
+      "kosullu_yanlis_guven": 0.0,
+      "kabul_dogru": 0.4667,
+      "medyan_pl": 4.0877
+     },
+     "np-dukuchhap": {
+      "asim": 0.1167,
+      "kullanilabilirlik": 0.4667,
+      "yanlis_guven": 0.0,
+      "kosullu_yanlis_guven": 0.0,
+      "kabul_dogru": 0.4667,
+      "medyan_pl": 3.2372
+     },
+     "us-asheville": {
+      "asim": 0.1333,
+      "kullanilabilirlik": 0.6,
+      "yanlis_guven": 0.0,
+      "kosullu_yanlis_guven": 0.0,
+      "kabul_dogru": 0.6,
+      "medyan_pl": 3.7888
+     }
+    }
+   },
+   "kapi": false
+  },
+  "bolge_risk_ic": {
+   "tum/10": {
+    "asim": 0.1496,
+    "kullanilabilirlik": 0.4869,
+    "yanlis_guven": 0.0161,
+    "kosullu_yanlis_guven": 0.056,
+    "kabul_dogru": 0.4708,
+    "cevapli_asim": 0.2578,
+    "en_kotu_asim": 0.4222,
+    "medyan_pl": 11.9377,
+    "gruplar": {
+     "br-canoas": {
+      "asim": 0.2056,
+      "kullanilabilirlik": 0.8944,
+      "yanlis_guven": 0.0,
+      "kosullu_yanlis_guven": 0.0,
+      "kabul_dogru": 0.8944,
+      "medyan_pl": 2.5371
+     },
+     "br-cruzeiro": {
+      "asim": 0.05,
+      "kullanilabilirlik": 0.1333,
+      "yanlis_guven": 0.0167,
+      "kosullu_yanlis_guven": 0.125,
+      "kabul_dogru": 0.1167,
+      "medyan_pl": 7.4104
+     },
+     "fl-fortmyers": {
+      "asim": 0.1982,
+      "kullanilabilirlik": 0.7838,
+      "yanlis_guven": 0.0045,
+      "kosullu_yanlis_guven": 0.0057,
+      "kabul_dogru": 0.7793,
+      "medyan_pl": 3.015
+     },
+     "gm-banjul": {
+      "asim": 0.0833,
+      "kullanilabilirlik": 0.775,
+      "yanlis_guven": 0.0,
+      "kosullu_yanlis_guven": 0.0,
+      "kabul_dogru": 0.775,
+      "medyan_pl": 2.5855
+     },
+     "jm-bn40": {
+      "asim": 0.0333,
+      "kullanilabilirlik": 0.0667,
+      "yanlis_guven": 0.0,
+      "kosullu_yanlis_guven": 0.0,
+      "kabul_dogru": 0.0667,
+      "medyan_pl": 131.4923
+     },
+     "jm-crawford": {
+      "asim": 0.1167,
+      "kullanilabilirlik": 0.5,
+      "yanlis_guven": 0.0,
+      "kosullu_yanlis_guven": 0.0,
+      "kabul_dogru": 0.5,
+      "medyan_pl": 3.8479
+     },
+     "jm-mobay": {
+      "asim": 0.1333,
+      "kullanilabilirlik": 0.4667,
+      "yanlis_guven": 0.0,
+      "kosullu_yanlis_guven": 0.0,
+      "kabul_dogru": 0.4667,
+      "medyan_pl": 4.1457
+     },
+     "ke-ruai": {
+      "asim": 0.4222,
+      "kullanilabilirlik": 0.8833,
+      "yanlis_guven": 0.0056,
+      "kosullu_yanlis_guven": 0.0063,
+      "kabul_dogru": 0.8778,
+      "medyan_pl": 2.2613
+     },
+     "ke-dandora": {
+      "asim": 0.25,
+      "kullanilabilirlik": 0.7833,
+      "yanlis_guven": 0.0333,
+      "kosullu_yanlis_guven": 0.0426,
+      "kabul_dogru": 0.75,
+      "medyan_pl": 3.1209
+     },
+     "np-bukacho": {
+      "asim": 0.3667,
+      "kullanilabilirlik": 0.4833,
+      "yanlis_guven": 0.0833,
+      "kosullu_yanlis_guven": 0.1724,
+      "kabul_dogru": 0.4,
+      "medyan_pl": 3.3918
+     },
+     "np-dukuchhap": {
+      "asim": 0.1167,
+      "kullanilabilirlik": 0.4167,
+      "yanlis_guven": 0.0,
+      "kosullu_yanlis_guven": 0.0,
+      "kabul_dogru": 0.4167,
+      "medyan_pl": 3.2784
+     },
+     "np-kharipati": {
+      "asim": 0.0667,
+      "kullanilabilirlik": 0.3167,
+      "yanlis_guven": 0.0,
+      "kosullu_yanlis_guven": 0.0,
+      "kabul_dogru": 0.3167,
+      "medyan_pl": 3.9793
+     },
+     "np-lamatar": {
+      "asim": 0.0667,
+      "kullanilabilirlik": 0.1,
+      "yanlis_guven": 0.0333,
+      "kosullu_yanlis_guven": 0.3333,
+      "kabul_dogru": 0.0667,
+      "medyan_pl": 7.9084
+     },
+     "ph-valenzuela": {
+      "asim": 0.0676,
+      "kullanilabilirlik": 0.2703,
+      "yanlis_guven": 0.0135,
+      "kosullu_yanlis_guven": 0.05,
+      "kabul_dogru": 0.2568,
+      "medyan_pl": 4.0164
+     },
+     "us-asheville": {
+      "asim": 0.1333,
+      "kullanilabilirlik": 0.6,
+      "yanlis_guven": 0.0333,
+      "kosullu_yanlis_guven": 0.0556,
+      "kabul_dogru": 0.5667,
+      "medyan_pl": 3.8591
+     },
+     "us-denver": {
+      "asim": 0.0833,
+      "kullanilabilirlik": 0.3167,
+      "yanlis_guven": 0.0333,
+      "kosullu_yanlis_guven": 0.1053,
+      "kabul_dogru": 0.2833,
+      "medyan_pl": 4.1539
+     }
+    }
+   },
+   "tum/25": {
+    "asim": 0.1496,
+    "kullanilabilirlik": 0.4973,
+    "yanlis_guven": 0.0044,
+    "kosullu_yanlis_guven": 0.0108,
+    "kabul_dogru": 0.4929,
+    "cevapli_asim": 0.2578,
+    "en_kotu_asim": 0.4222,
+    "medyan_pl": 11.9377,
+    "gruplar": {
+     "br-canoas": {
+      "asim": 0.2056,
+      "kullanilabilirlik": 0.8944,
+      "yanlis_guven": 0.0,
+      "kosullu_yanlis_guven": 0.0,
+      "kabul_dogru": 0.8944,
+      "medyan_pl": 2.5371
+     },
+     "br-cruzeiro": {
+      "asim": 0.05,
+      "kullanilabilirlik": 0.1333,
+      "yanlis_guven": 0.0,
+      "kosullu_yanlis_guven": 0.0,
+      "kabul_dogru": 0.1333,
+      "medyan_pl": 7.4104
+     },
+     "fl-fortmyers": {
+      "asim": 0.1982,
+      "kullanilabilirlik": 0.7838,
+      "yanlis_guven": 0.0045,
+      "kosullu_yanlis_guven": 0.0057,
+      "kabul_dogru": 0.7793,
+      "medyan_pl": 3.015
+     },
+     "gm-banjul": {
+      "asim": 0.0833,
+      "kullanilabilirlik": 0.775,
+      "yanlis_guven": 0.0,
+      "kosullu_yanlis_guven": 0.0,
+      "kabul_dogru": 0.775,
+      "medyan_pl": 2.5855
+     },
+     "jm-bn40": {
+      "asim": 0.0333,
+      "kullanilabilirlik": 0.0833,
+      "yanlis_guven": 0.0,
+      "kosullu_yanlis_guven": 0.0,
+      "kabul_dogru": 0.0833,
+      "medyan_pl": 131.4923
+     },
+     "jm-crawford": {
+      "asim": 0.1167,
+      "kullanilabilirlik": 0.55,
+      "yanlis_guven": 0.0,
+      "kosullu_yanlis_guven": 0.0,
+      "kabul_dogru": 0.55,
+      "medyan_pl": 3.8479
+     },
+     "jm-mobay": {
+      "asim": 0.1333,
+      "kullanilabilirlik": 0.4667,
+      "yanlis_guven": 0.0,
+      "kosullu_yanlis_guven": 0.0,
+      "kabul_dogru": 0.4667,
+      "medyan_pl": 4.1457
+     },
+     "ke-ruai": {
+      "asim": 0.4222,
+      "kullanilabilirlik": 0.8833,
+      "yanlis_guven": 0.0,
+      "kosullu_yanlis_guven": 0.0,
+      "kabul_dogru": 0.8833,
+      "medyan_pl": 2.2613
+     },
+     "ke-dandora": {
+      "asim": 0.25,
+      "kullanilabilirlik": 0.7833,
+      "yanlis_guven": 0.0,
+      "kosullu_yanlis_guven": 0.0,
+      "kabul_dogru": 0.7833,
+      "medyan_pl": 3.1209
+     },
+     "np-bukacho": {
+      "asim": 0.3667,
+      "kullanilabilirlik": 0.4833,
+      "yanlis_guven": 0.0167,
+      "kosullu_yanlis_guven": 0.0345,
+      "kabul_dogru": 0.4667,
+      "medyan_pl": 3.3918
+     },
+     "np-dukuchhap": {
+      "asim": 0.1167,
+      "kullanilabilirlik": 0.4667,
+      "yanlis_guven": 0.0,
+      "kosullu_yanlis_guven": 0.0,
+      "kabul_dogru": 0.4667,
+      "medyan_pl": 3.2784
+     },
+     "np-kharipati": {
+      "asim": 0.0667,
+      "kullanilabilirlik": 0.3333,
+      "yanlis_guven": 0.0,
+      "kosullu_yanlis_guven": 0.0,
+      "kabul_dogru": 0.3333,
+      "medyan_pl": 3.9793
+     },
+     "np-lamatar": {
+      "asim": 0.0667,
+      "kullanilabilirlik": 0.1333,
+      "yanlis_guven": 0.0,
+      "kosullu_yanlis_guven": 0.0,
+      "kabul_dogru": 0.1333,
+      "medyan_pl": 7.9084
+     },
+     "ph-valenzuela": {
+      "asim": 0.0676,
+      "kullanilabilirlik": 0.2703,
+      "yanlis_guven": 0.0,
+      "kosullu_yanlis_guven": 0.0,
+      "kabul_dogru": 0.2703,
+      "medyan_pl": 4.0164
+     },
+     "us-asheville": {
+      "asim": 0.1333,
+      "kullanilabilirlik": 0.6,
+      "yanlis_guven": 0.0167,
+      "kosullu_yanlis_guven": 0.0278,
+      "kabul_dogru": 0.5833,
+      "medyan_pl": 3.8591
+     },
+     "us-denver": {
+      "asim": 0.0833,
+      "kullanilabilirlik": 0.3167,
+      "yanlis_guven": 0.0333,
+      "kosullu_yanlis_guven": 0.1053,
+      "kabul_dogru": 0.2833,
+      "medyan_pl": 4.1539
+     }
+    }
+   },
+   "tum/50": {
+    "asim": 0.1496,
+    "kullanilabilirlik": 0.4973,
+    "yanlis_guven": 0.0034,
+    "kosullu_yanlis_guven": 0.0091,
+    "kabul_dogru": 0.4939,
+    "cevapli_asim": 0.2578,
+    "en_kotu_asim": 0.4222,
+    "medyan_pl": 11.9377,
+    "gruplar": {
+     "br-canoas": {
+      "asim": 0.2056,
+      "kullanilabilirlik": 0.8944,
+      "yanlis_guven": 0.0,
+      "kosullu_yanlis_guven": 0.0,
+      "kabul_dogru": 0.8944,
+      "medyan_pl": 2.5371
+     },
+     "br-cruzeiro": {
+      "asim": 0.05,
+      "kullanilabilirlik": 0.1333,
+      "yanlis_guven": 0.0,
+      "kosullu_yanlis_guven": 0.0,
+      "kabul_dogru": 0.1333,
+      "medyan_pl": 7.4104
+     },
+     "fl-fortmyers": {
+      "asim": 0.1982,
+      "kullanilabilirlik": 0.7838,
+      "yanlis_guven": 0.0045,
+      "kosullu_yanlis_guven": 0.0057,
+      "kabul_dogru": 0.7793,
+      "medyan_pl": 3.015
+     },
+     "gm-banjul": {
+      "asim": 0.0833,
+      "kullanilabilirlik": 0.775,
+      "yanlis_guven": 0.0,
+      "kosullu_yanlis_guven": 0.0,
+      "kabul_dogru": 0.775,
+      "medyan_pl": 2.5855
+     },
+     "jm-bn40": {
+      "asim": 0.0333,
+      "kullanilabilirlik": 0.0833,
+      "yanlis_guven": 0.0,
+      "kosullu_yanlis_guven": 0.0,
+      "kabul_dogru": 0.0833,
+      "medyan_pl": 131.4923
+     },
+     "jm-crawford": {
+      "asim": 0.1167,
+      "kullanilabilirlik": 0.55,
+      "yanlis_guven": 0.0,
+      "kosullu_yanlis_guven": 0.0,
+      "kabul_dogru": 0.55,
+      "medyan_pl": 3.8479
+     },
+     "jm-mobay": {
+      "asim": 0.1333,
+      "kullanilabilirlik": 0.4667,
+      "yanlis_guven": 0.0,
+      "kosullu_yanlis_guven": 0.0,
+      "kabul_dogru": 0.4667,
+      "medyan_pl": 4.1457
+     },
+     "ke-ruai": {
+      "asim": 0.4222,
+      "kullanilabilirlik": 0.8833,
+      "yanlis_guven": 0.0,
+      "kosullu_yanlis_guven": 0.0,
+      "kabul_dogru": 0.8833,
+      "medyan_pl": 2.2613
+     },
+     "ke-dandora": {
+      "asim": 0.25,
+      "kullanilabilirlik": 0.7833,
+      "yanlis_guven": 0.0,
+      "kosullu_yanlis_guven": 0.0,
+      "kabul_dogru": 0.7833,
+      "medyan_pl": 3.1209
+     },
+     "np-bukacho": {
+      "asim": 0.3667,
+      "kullanilabilirlik": 0.4833,
+      "yanlis_guven": 0.0167,
+      "kosullu_yanlis_guven": 0.0345,
+      "kabul_dogru": 0.4667,
+      "medyan_pl": 3.3918
+     },
+     "np-dukuchhap": {
+      "asim": 0.1167,
+      "kullanilabilirlik": 0.4667,
+      "yanlis_guven": 0.0,
+      "kosullu_yanlis_guven": 0.0,
+      "kabul_dogru": 0.4667,
+      "medyan_pl": 3.2784
+     },
+     "np-kharipati": {
+      "asim": 0.0667,
+      "kullanilabilirlik": 0.3333,
+      "yanlis_guven": 0.0,
+      "kosullu_yanlis_guven": 0.0,
+      "kabul_dogru": 0.3333,
+      "medyan_pl": 3.9793
+     },
+     "np-lamatar": {
+      "asim": 0.0667,
+      "kullanilabilirlik": 0.1333,
+      "yanlis_guven": 0.0,
+      "kosullu_yanlis_guven": 0.0,
+      "kabul_dogru": 0.1333,
+      "medyan_pl": 7.9084
+     },
+     "ph-valenzuela": {
+      "asim": 0.0676,
+      "kullanilabilirlik": 0.2703,
+      "yanlis_guven": 0.0,
+      "kosullu_yanlis_guven": 0.0,
+      "kabul_dogru": 0.2703,
+      "medyan_pl": 4.0164
+     },
+     "us-asheville": {
+      "asim": 0.1333,
+      "kullanilabilirlik": 0.6,
+      "yanlis_guven": 0.0,
+      "kosullu_yanlis_guven": 0.0,
+      "kabul_dogru": 0.6,
+      "medyan_pl": 3.8591
+     },
+     "us-denver": {
+      "asim": 0.0833,
+      "kullanilabilirlik": 0.3167,
+      "yanlis_guven": 0.0333,
+      "kosullu_yanlis_guven": 0.1053,
+      "kabul_dogru": 0.2833,
+      "medyan_pl": 4.1539
+     }
+    }
+   },
+   "kontrol/10": {
+    "asim": 0.1915,
+    "kullanilabilirlik": 0.5235,
+    "yanlis_guven": 0.0225,
+    "kosullu_yanlis_guven": 0.0789,
+    "kabul_dogru": 0.5011,
+    "cevapli_asim": 0.3128,
+    "en_kotu_asim": 0.4222,
+    "medyan_pl": 3.968,
+    "gruplar": {
+     "fl-fortmyers": {
+      "asim": 0.3167,
+      "kullanilabilirlik": 0.7833,
+      "yanlis_guven": 0.0,
+      "kosullu_yanlis_guven": 0.0,
+      "kabul_dogru": 0.7833,
+      "medyan_pl": 4.2946
+     },
+     "gm-banjul": {
+      "asim": 0.0833,
+      "kullanilabilirlik": 0.775,
+      "yanlis_guven": 0.0,
+      "kosullu_yanlis_guven": 0.0,
+      "kabul_dogru": 0.775,
+      "medyan_pl": 2.5855
+     },
+     "ke-ruai": {
+      "asim": 0.4222,
+      "kullanilabilirlik": 0.8833,
+      "yanlis_guven": 0.0056,
+      "kosullu_yanlis_guven": 0.0063,
+      "kabul_dogru": 0.8778,
+      "medyan_pl": 2.2613
+     },
+     "ke-dandora": {
+      "asim": 0.25,
+      "kullanilabilirlik": 0.7833,
+      "yanlis_guven": 0.0333,
+      "kosullu_yanlis_guven": 0.0426,
+      "kabul_dogru": 0.75,
+      "medyan_pl": 3.1209
+     },
+     "np-bukacho": {
+      "asim": 0.3667,
+      "kullanilabilirlik": 0.4833,
+      "yanlis_guven": 0.0833,
+      "kosullu_yanlis_guven": 0.1724,
+      "kabul_dogru": 0.4,
+      "medyan_pl": 3.3918
+     },
+     "np-kharipati": {
+      "asim": 0.0667,
+      "kullanilabilirlik": 0.3167,
+      "yanlis_guven": 0.0,
+      "kosullu_yanlis_guven": 0.0,
+      "kabul_dogru": 0.3167,
+      "medyan_pl": 3.9793
+     },
+     "np-lamatar": {
+      "asim": 0.0667,
+      "kullanilabilirlik": 0.1,
+      "yanlis_guven": 0.0333,
+      "kosullu_yanlis_guven": 0.3333,
+      "kabul_dogru": 0.0667,
+      "medyan_pl": 7.9084
+     },
+     "ph-valenzuela": {
+      "asim": 0.0676,
+      "kullanilabilirlik": 0.2703,
+      "yanlis_guven": 0.0135,
+      "kosullu_yanlis_guven": 0.05,
+      "kabul_dogru": 0.2568,
+      "medyan_pl": 4.0164
+     },
+     "us-denver": {
+      "asim": 0.0833,
+      "kullanilabilirlik": 0.3167,
+      "yanlis_guven": 0.0333,
+      "kosullu_yanlis_guven": 0.1053,
+      "kabul_dogru": 0.2833,
+      "medyan_pl": 4.1539
+     }
+    }
+   },
+   "kontrol/25": {
+    "asim": 0.1915,
+    "kullanilabilirlik": 0.5291,
+    "yanlis_guven": 0.0056,
+    "kosullu_yanlis_guven": 0.0155,
+    "kabul_dogru": 0.5235,
+    "cevapli_asim": 0.3128,
+    "en_kotu_asim": 0.4222,
+    "medyan_pl": 3.968,
+    "gruplar": {
+     "fl-fortmyers": {
+      "asim": 0.3167,
+      "kullanilabilirlik": 0.7833,
+      "yanlis_guven": 0.0,
+      "kosullu_yanlis_guven": 0.0,
+      "kabul_dogru": 0.7833,
+      "medyan_pl": 4.2946
+     },
+     "gm-banjul": {
+      "asim": 0.0833,
+      "kullanilabilirlik": 0.775,
+      "yanlis_guven": 0.0,
+      "kosullu_yanlis_guven": 0.0,
+      "kabul_dogru": 0.775,
+      "medyan_pl": 2.5855
+     },
+     "ke-ruai": {
+      "asim": 0.4222,
+      "kullanilabilirlik": 0.8833,
+      "yanlis_guven": 0.0,
+      "kosullu_yanlis_guven": 0.0,
+      "kabul_dogru": 0.8833,
+      "medyan_pl": 2.2613
+     },
+     "ke-dandora": {
+      "asim": 0.25,
+      "kullanilabilirlik": 0.7833,
+      "yanlis_guven": 0.0,
+      "kosullu_yanlis_guven": 0.0,
+      "kabul_dogru": 0.7833,
+      "medyan_pl": 3.1209
+     },
+     "np-bukacho": {
+      "asim": 0.3667,
+      "kullanilabilirlik": 0.4833,
+      "yanlis_guven": 0.0167,
+      "kosullu_yanlis_guven": 0.0345,
+      "kabul_dogru": 0.4667,
+      "medyan_pl": 3.3918
+     },
+     "np-kharipati": {
+      "asim": 0.0667,
+      "kullanilabilirlik": 0.3333,
+      "yanlis_guven": 0.0,
+      "kosullu_yanlis_guven": 0.0,
+      "kabul_dogru": 0.3333,
+      "medyan_pl": 3.9793
+     },
+     "np-lamatar": {
+      "asim": 0.0667,
+      "kullanilabilirlik": 0.1333,
+      "yanlis_guven": 0.0,
+      "kosullu_yanlis_guven": 0.0,
+      "kabul_dogru": 0.1333,
+      "medyan_pl": 7.9084
+     },
+     "ph-valenzuela": {
+      "asim": 0.0676,
+      "kullanilabilirlik": 0.2703,
+      "yanlis_guven": 0.0,
+      "kosullu_yanlis_guven": 0.0,
+      "kabul_dogru": 0.2703,
+      "medyan_pl": 4.0164
+     },
+     "us-denver": {
+      "asim": 0.0833,
+      "kullanilabilirlik": 0.3167,
+      "yanlis_guven": 0.0333,
+      "kosullu_yanlis_guven": 0.1053,
+      "kabul_dogru": 0.2833,
+      "medyan_pl": 4.1539
+     }
+    }
+   },
+   "kontrol/50": {
+    "asim": 0.1915,
+    "kullanilabilirlik": 0.5291,
+    "yanlis_guven": 0.0056,
+    "kosullu_yanlis_guven": 0.0155,
+    "kabul_dogru": 0.5235,
+    "cevapli_asim": 0.3128,
+    "en_kotu_asim": 0.4222,
+    "medyan_pl": 3.968,
+    "gruplar": {
+     "fl-fortmyers": {
+      "asim": 0.3167,
+      "kullanilabilirlik": 0.7833,
+      "yanlis_guven": 0.0,
+      "kosullu_yanlis_guven": 0.0,
+      "kabul_dogru": 0.7833,
+      "medyan_pl": 4.2946
+     },
+     "gm-banjul": {
+      "asim": 0.0833,
+      "kullanilabilirlik": 0.775,
+      "yanlis_guven": 0.0,
+      "kosullu_yanlis_guven": 0.0,
+      "kabul_dogru": 0.775,
+      "medyan_pl": 2.5855
+     },
+     "ke-ruai": {
+      "asim": 0.4222,
+      "kullanilabilirlik": 0.8833,
+      "yanlis_guven": 0.0,
+      "kosullu_yanlis_guven": 0.0,
+      "kabul_dogru": 0.8833,
+      "medyan_pl": 2.2613
+     },
+     "ke-dandora": {
+      "asim": 0.25,
+      "kullanilabilirlik": 0.7833,
+      "yanlis_guven": 0.0,
+      "kosullu_yanlis_guven": 0.0,
+      "kabul_dogru": 0.7833,
+      "medyan_pl": 3.1209
+     },
+     "np-bukacho": {
+      "asim": 0.3667,
+      "kullanilabilirlik": 0.4833,
+      "yanlis_guven": 0.0167,
+      "kosullu_yanlis_guven": 0.0345,
+      "kabul_dogru": 0.4667,
+      "medyan_pl": 3.3918
+     },
+     "np-kharipati": {
+      "asim": 0.0667,
+      "kullanilabilirlik": 0.3333,
+      "yanlis_guven": 0.0,
+      "kosullu_yanlis_guven": 0.0,
+      "kabul_dogru": 0.3333,
+      "medyan_pl": 3.9793
+     },
+     "np-lamatar": {
+      "asim": 0.0667,
+      "kullanilabilirlik": 0.1333,
+      "yanlis_guven": 0.0,
+      "kosullu_yanlis_guven": 0.0,
+      "kabul_dogru": 0.1333,
+      "medyan_pl": 7.9084
+     },
+     "ph-valenzuela": {
+      "asim": 0.0676,
+      "kullanilabilirlik": 0.2703,
+      "yanlis_guven": 0.0,
+      "kosullu_yanlis_guven": 0.0,
+      "kabul_dogru": 0.2703,
+      "medyan_pl": 4.0164
+     },
+     "us-denver": {
+      "asim": 0.0833,
+      "kullanilabilirlik": 0.3167,
+      "yanlis_guven": 0.0333,
+      "kosullu_yanlis_guven": 0.1053,
+      "kabul_dogru": 0.2833,
+      "medyan_pl": 4.1539
+     }
+    }
+   },
+   "degismis/10": {
+    "asim": 0.1179,
+    "kullanilabilirlik": 0.4827,
+    "yanlis_guven": 0.007,
+    "kosullu_yanlis_guven": 0.0236,
+    "kabul_dogru": 0.4757,
+    "cevapli_asim": 0.203,
+    "en_kotu_asim": 0.2056,
+    "medyan_pl": 19.9482,
+    "gruplar": {
+     "br-canoas": {
+      "asim": 0.2056,
+      "kullanilabilirlik": 0.8944,
+      "yanlis_guven": 0.0,
+      "kosullu_yanlis_guven": 0.0,
+      "kabul_dogru": 0.8944,
+      "medyan_pl": 2.5371
+     },
+     "br-cruzeiro": {
+      "asim": 0.05,
+      "kullanilabilirlik": 0.1333,
+      "yanlis_guven": 0.0167,
+      "kosullu_yanlis_guven": 0.125,
+      "kabul_dogru": 0.1167,
+      "medyan_pl": 7.4104
+     },
+     "fl-fortmyers": {
+      "asim": 0.1543,
+      "kullanilabilirlik": 0.784,
+      "yanlis_guven": 0.0062,
+      "kosullu_yanlis_guven": 0.0079,
+      "kabul_dogru": 0.7778,
+      "medyan_pl": 3.015
+     },
+     "jm-bn40": {
+      "asim": 0.0333,
+      "kullanilabilirlik": 0.0667,
+      "yanlis_guven": 0.0,
+      "kosullu_yanlis_guven": 0.0,
+      "kabul_dogru": 0.0667,
+      "medyan_pl": 131.4923
+     },
+     "jm-crawford": {
+      "asim": 0.1167,
+      "kullanilabilirlik": 0.5,
+      "yanlis_guven": 0.0,
+      "kosullu_yanlis_guven": 0.0,
+      "kabul_dogru": 0.5,
+      "medyan_pl": 3.8479
+     },
+     "jm-mobay": {
+      "asim": 0.1333,
+      "kullanilabilirlik": 0.4667,
+      "yanlis_guven": 0.0,
+      "kosullu_yanlis_guven": 0.0,
+      "kabul_dogru": 0.4667,
+      "medyan_pl": 4.1457
+     },
+     "np-dukuchhap": {
+      "asim": 0.1167,
+      "kullanilabilirlik": 0.4167,
+      "yanlis_guven": 0.0,
+      "kosullu_yanlis_guven": 0.0,
+      "kabul_dogru": 0.4167,
+      "medyan_pl": 3.2784
+     },
+     "us-asheville": {
+      "asim": 0.1333,
+      "kullanilabilirlik": 0.6,
+      "yanlis_guven": 0.0333,
+      "kosullu_yanlis_guven": 0.0556,
+      "kabul_dogru": 0.5667,
+      "medyan_pl": 3.8591
+     }
+    }
+   },
+   "degismis/25": {
+    "asim": 0.1179,
+    "kullanilabilirlik": 0.4973,
+    "yanlis_guven": 0.0029,
+    "kosullu_yanlis_guven": 0.0045,
+    "kabul_dogru": 0.4944,
+    "cevapli_asim": 0.203,
+    "en_kotu_asim": 0.2056,
+    "medyan_pl": 19.9482,
+    "gruplar": {
+     "br-canoas": {
+      "asim": 0.2056,
+      "kullanilabilirlik": 0.8944,
+      "yanlis_guven": 0.0,
+      "kosullu_yanlis_guven": 0.0,
+      "kabul_dogru": 0.8944,
+      "medyan_pl": 2.5371
+     },
+     "br-cruzeiro": {
+      "asim": 0.05,
+      "kullanilabilirlik": 0.1333,
+      "yanlis_guven": 0.0,
+      "kosullu_yanlis_guven": 0.0,
+      "kabul_dogru": 0.1333,
+      "medyan_pl": 7.4104
+     },
+     "fl-fortmyers": {
+      "asim": 0.1543,
+      "kullanilabilirlik": 0.784,
+      "yanlis_guven": 0.0062,
+      "kosullu_yanlis_guven": 0.0079,
+      "kabul_dogru": 0.7778,
+      "medyan_pl": 3.015
+     },
+     "jm-bn40": {
+      "asim": 0.0333,
+      "kullanilabilirlik": 0.0833,
+      "yanlis_guven": 0.0,
+      "kosullu_yanlis_guven": 0.0,
+      "kabul_dogru": 0.0833,
+      "medyan_pl": 131.4923
+     },
+     "jm-crawford": {
+      "asim": 0.1167,
+      "kullanilabilirlik": 0.55,
+      "yanlis_guven": 0.0,
+      "kosullu_yanlis_guven": 0.0,
+      "kabul_dogru": 0.55,
+      "medyan_pl": 3.8479
+     },
+     "jm-mobay": {
+      "asim": 0.1333,
+      "kullanilabilirlik": 0.4667,
+      "yanlis_guven": 0.0,
+      "kosullu_yanlis_guven": 0.0,
+      "kabul_dogru": 0.4667,
+      "medyan_pl": 4.1457
+     },
+     "np-dukuchhap": {
+      "asim": 0.1167,
+      "kullanilabilirlik": 0.4667,
+      "yanlis_guven": 0.0,
+      "kosullu_yanlis_guven": 0.0,
+      "kabul_dogru": 0.4667,
+      "medyan_pl": 3.2784
+     },
+     "us-asheville": {
+      "asim": 0.1333,
+      "kullanilabilirlik": 0.6,
+      "yanlis_guven": 0.0167,
+      "kosullu_yanlis_guven": 0.0278,
+      "kabul_dogru": 0.5833,
+      "medyan_pl": 3.8591
+     }
+    }
+   },
+   "degismis/50": {
+    "asim": 0.1179,
+    "kullanilabilirlik": 0.4973,
+    "yanlis_guven": 0.0008,
+    "kosullu_yanlis_guven": 0.001,
+    "kabul_dogru": 0.4965,
+    "cevapli_asim": 0.203,
+    "en_kotu_asim": 0.2056,
+    "medyan_pl": 19.9482,
+    "gruplar": {
+     "br-canoas": {
+      "asim": 0.2056,
+      "kullanilabilirlik": 0.8944,
+      "yanlis_guven": 0.0,
+      "kosullu_yanlis_guven": 0.0,
+      "kabul_dogru": 0.8944,
+      "medyan_pl": 2.5371
+     },
+     "br-cruzeiro": {
+      "asim": 0.05,
+      "kullanilabilirlik": 0.1333,
+      "yanlis_guven": 0.0,
+      "kosullu_yanlis_guven": 0.0,
+      "kabul_dogru": 0.1333,
+      "medyan_pl": 7.4104
+     },
+     "fl-fortmyers": {
+      "asim": 0.1543,
+      "kullanilabilirlik": 0.784,
+      "yanlis_guven": 0.0062,
+      "kosullu_yanlis_guven": 0.0079,
+      "kabul_dogru": 0.7778,
+      "medyan_pl": 3.015
+     },
+     "jm-bn40": {
+      "asim": 0.0333,
+      "kullanilabilirlik": 0.0833,
+      "yanlis_guven": 0.0,
+      "kosullu_yanlis_guven": 0.0,
+      "kabul_dogru": 0.0833,
+      "medyan_pl": 131.4923
+     },
+     "jm-crawford": {
+      "asim": 0.1167,
+      "kullanilabilirlik": 0.55,
+      "yanlis_guven": 0.0,
+      "kosullu_yanlis_guven": 0.0,
+      "kabul_dogru": 0.55,
+      "medyan_pl": 3.8479
+     },
+     "jm-mobay": {
+      "asim": 0.1333,
+      "kullanilabilirlik": 0.4667,
+      "yanlis_guven": 0.0,
+      "kosullu_yanlis_guven": 0.0,
+      "kabul_dogru": 0.4667,
+      "medyan_pl": 4.1457
+     },
+     "np-dukuchhap": {
+      "asim": 0.1167,
+      "kullanilabilirlik": 0.4667,
+      "yanlis_guven": 0.0,
+      "kosullu_yanlis_guven": 0.0,
+      "kabul_dogru": 0.4667,
+      "medyan_pl": 3.2784
+     },
+     "us-asheville": {
+      "asim": 0.1333,
+      "kullanilabilirlik": 0.6,
+      "yanlis_guven": 0.0,
+      "kosullu_yanlis_guven": 0.0,
+      "kabul_dogru": 0.6,
+      "medyan_pl": 3.8591
+     }
+    }
+   },
+   "kapi": false
+  },
+  "bolge_risk_dogrusal": {
+   "tum/10": {
+    "asim": 0.1465,
+    "kullanilabilirlik": 0.4453,
+    "yanlis_guven": 0.0066,
+    "kosullu_yanlis_guven": 0.0312,
+    "kabul_dogru": 0.4387,
+    "cevapli_asim": 0.2491,
+    "en_kotu_asim": 0.3861,
+    "medyan_pl": 7.418,
+    "gruplar": {
+     "br-canoas": {
+      "asim": 0.1778,
+      "kullanilabilirlik": 0.8778,
+      "yanlis_guven": 0.0,
+      "kosullu_yanlis_guven": 0.0,
+      "kabul_dogru": 0.8778,
+      "medyan_pl": 2.9442
+     },
+     "br-cruzeiro": {
+      "asim": 0.0333,
+      "kullanilabilirlik": 0.05,
+      "yanlis_guven": 0.0,
+      "kosullu_yanlis_guven": 0.0,
+      "kabul_dogru": 0.05,
+      "medyan_pl": 20.1121
+     },
+     "fl-fortmyers": {
+      "asim": 0.1892,
+      "kullanilabilirlik": 0.7297,
+      "yanlis_guven": 0.0,
+      "kosullu_yanlis_guven": 0.0,
+      "kabul_dogru": 0.7297,
+      "medyan_pl": 4.0053
+     },
+     "gm-banjul": {
+      "asim": 0.1667,
+      "kullanilabilirlik": 0.7667,
+      "yanlis_guven": 0.0,
+      "kosullu_yanlis_guven": 0.0,
+      "kabul_dogru": 0.7667,
+      "medyan_pl": 2.4594
+     },
+     "jm-bn40": {
+      "asim": 0.05,
+      "kullanilabilirlik": 0.0667,
+      "yanlis_guven": 0.0,
+      "kosullu_yanlis_guven": 0.0,
+      "kabul_dogru": 0.0667,
+      "medyan_pl": 23.2221
+     },
+     "jm-crawford": {
+      "asim": 0.1667,
+      "kullanilabilirlik": 0.5167,
+      "yanlis_guven": 0.0,
+      "kosullu_yanlis_guven": 0.0,
+      "kabul_dogru": 0.5167,
+      "medyan_pl": 3.4171
+     },
+     "jm-mobay": {
+      "asim": 0.1667,
+      "kullanilabilirlik": 0.5167,
+      "yanlis_guven": 0.0167,
+      "kosullu_yanlis_guven": 0.0323,
+      "kabul_dogru": 0.5,
+      "medyan_pl": 3.3831
+     },
+     "ke-ruai": {
+      "asim": 0.3861,
+      "kullanilabilirlik": 0.875,
+      "yanlis_guven": 0.0083,
+      "kosullu_yanlis_guven": 0.0095,
+      "kabul_dogru": 0.8667,
+      "medyan_pl": 2.7103
+     },
+     "ke-dandora": {
+      "asim": 0.25,
+      "kullanilabilirlik": 0.7333,
+      "yanlis_guven": 0.0,
+      "kosullu_yanlis_guven": 0.0,
+      "kabul_dogru": 0.7333,
+      "medyan_pl": 3.4264
+     },
+     "np-bukacho": {
+      "asim": 0.2167,
+      "kullanilabilirlik": 0.3333,
+      "yanlis_guven": 0.0333,
+      "kosullu_yanlis_guven": 0.1,
+      "kabul_dogru": 0.3,
+      "medyan_pl": 7.5094
+     },
+     "np-dukuchhap": {
+      "asim": 0.1167,
+      "kullanilabilirlik": 0.4167,
+      "yanlis_guven": 0.0,
+      "kosullu_yanlis_guven": 0.0,
+      "kabul_dogru": 0.4167,
+      "medyan_pl": 3.0787
+     },
+     "np-kharipati": {
+      "asim": 0.1,
+      "kullanilabilirlik": 0.3167,
+      "yanlis_guven": 0.0,
+      "kosullu_yanlis_guven": 0.0,
+      "kabul_dogru": 0.3167,
+      "medyan_pl": 3.5185
+     },
+     "np-lamatar": {
+      "asim": 0.05,
+      "kullanilabilirlik": 0.0667,
+      "yanlis_guven": 0.0167,
+      "kosullu_yanlis_guven": 0.25,
+      "kabul_dogru": 0.05,
+      "medyan_pl": 12.0921
+     },
+     "ph-valenzuela": {
+      "asim": 0.0405,
+      "kullanilabilirlik": 0.1757,
+      "yanlis_guven": 0.0135,
+      "kosullu_yanlis_guven": 0.0769,
+      "kabul_dogru": 0.1622,
+      "medyan_pl": 7.6584
+     },
+     "us-asheville": {
+      "asim": 0.1333,
+      "kullanilabilirlik": 0.5333,
+      "yanlis_guven": 0.0167,
+      "kosullu_yanlis_guven": 0.0312,
+      "kabul_dogru": 0.5167,
+      "medyan_pl": 4.9594
+     },
+     "us-denver": {
+      "asim": 0.1,
+      "kullanilabilirlik": 0.15,
+      "yanlis_guven": 0.0,
+      "kosullu_yanlis_guven": 0.0,
+      "kabul_dogru": 0.15,
+      "medyan_pl": 14.192
+     }
+    }
+   },
+   "tum/25": {
+    "asim": 0.1465,
+    "kullanilabilirlik": 0.4961,
+    "yanlis_guven": 0.0059,
+    "kosullu_yanlis_guven": 0.0161,
+    "kabul_dogru": 0.4902,
+    "cevapli_asim": 0.2491,
+    "en_kotu_asim": 0.3861,
+    "medyan_pl": 7.418,
+    "gruplar": {
+     "br-canoas": {
+      "asim": 0.1778,
+      "kullanilabilirlik": 0.8944,
+      "yanlis_guven": 0.0,
+      "kosullu_yanlis_guven": 0.0,
+      "kabul_dogru": 0.8944,
+      "medyan_pl": 2.9442
+     },
+     "br-cruzeiro": {
+      "asim": 0.0333,
+      "kullanilabilirlik": 0.15,
+      "yanlis_guven": 0.0167,
+      "kosullu_yanlis_guven": 0.1111,
+      "kabul_dogru": 0.1333,
+      "medyan_pl": 20.1121
+     },
+     "fl-fortmyers": {
+      "asim": 0.1892,
+      "kullanilabilirlik": 0.7973,
+      "yanlis_guven": 0.0,
+      "kosullu_yanlis_guven": 0.0,
+      "kabul_dogru": 0.7973,
+      "medyan_pl": 4.0053
+     },
+     "gm-banjul": {
+      "asim": 0.1667,
+      "kullanilabilirlik": 0.7833,
+      "yanlis_guven": 0.0083,
+      "kosullu_yanlis_guven": 0.0106,
+      "kabul_dogru": 0.775,
+      "medyan_pl": 2.4594
+     },
+     "jm-bn40": {
+      "asim": 0.05,
+      "kullanilabilirlik": 0.0833,
+      "yanlis_guven": 0.0,
+      "kosullu_yanlis_guven": 0.0,
+      "kabul_dogru": 0.0833,
+      "medyan_pl": 23.2221
+     },
+     "jm-crawford": {
+      "asim": 0.1667,
+      "kullanilabilirlik": 0.5167,
+      "yanlis_guven": 0.0,
+      "kosullu_yanlis_guven": 0.0,
+      "kabul_dogru": 0.5167,
+      "medyan_pl": 3.4171
+     },
+     "jm-mobay": {
+      "asim": 0.1667,
+      "kullanilabilirlik": 0.5667,
+      "yanlis_guven": 0.0333,
+      "kosullu_yanlis_guven": 0.0588,
+      "kabul_dogru": 0.5333,
+      "medyan_pl": 3.3831
+     },
+     "ke-ruai": {
+      "asim": 0.3861,
+      "kullanilabilirlik": 0.9,
+      "yanlis_guven": 0.0028,
+      "kosullu_yanlis_guven": 0.0031,
+      "kabul_dogru": 0.8972,
+      "medyan_pl": 2.7103
+     },
+     "ke-dandora": {
+      "asim": 0.25,
+      "kullanilabilirlik": 0.75,
+      "yanlis_guven": 0.0,
+      "kosullu_yanlis_guven": 0.0,
+      "kabul_dogru": 0.75,
+      "medyan_pl": 3.4264
+     },
+     "np-bukacho": {
+      "asim": 0.2167,
+      "kullanilabilirlik": 0.4,
+      "yanlis_guven": 0.0,
+      "kosullu_yanlis_guven": 0.0,
+      "kabul_dogru": 0.4,
+      "medyan_pl": 7.5094
+     },
+     "np-dukuchhap": {
+      "asim": 0.1167,
+      "kullanilabilirlik": 0.45,
+      "yanlis_guven": 0.0,
+      "kosullu_yanlis_guven": 0.0,
+      "kabul_dogru": 0.45,
+      "medyan_pl": 3.0787
+     },
+     "np-kharipati": {
+      "asim": 0.1,
+      "kullanilabilirlik": 0.35,
+      "yanlis_guven": 0.0167,
+      "kosullu_yanlis_guven": 0.0476,
+      "kabul_dogru": 0.3333,
+      "medyan_pl": 3.5185
+     },
+     "np-lamatar": {
+      "asim": 0.05,
+      "kullanilabilirlik": 0.15,
+      "yanlis_guven": 0.0,
+      "kosullu_yanlis_guven": 0.0,
+      "kabul_dogru": 0.15,
+      "medyan_pl": 12.0921
+     },
+     "ph-valenzuela": {
+      "asim": 0.0405,
+      "kullanilabilirlik": 0.2297,
+      "yanlis_guven": 0.0,
+      "kosullu_yanlis_guven": 0.0,
+      "kabul_dogru": 0.2297,
+      "medyan_pl": 7.6584
+     },
+     "us-asheville": {
+      "asim": 0.1333,
+      "kullanilabilirlik": 0.6167,
+      "yanlis_guven": 0.0167,
+      "kosullu_yanlis_guven": 0.027,
+      "kabul_dogru": 0.6,
+      "medyan_pl": 4.9594
+     },
+     "us-denver": {
+      "asim": 0.1,
+      "kullanilabilirlik": 0.3,
+      "yanlis_guven": 0.0,
+      "kosullu_yanlis_guven": 0.0,
+      "kabul_dogru": 0.3,
+      "medyan_pl": 14.192
+     }
+    }
+   },
+   "tum/50": {
+    "asim": 0.1465,
+    "kullanilabilirlik": 0.5215,
+    "yanlis_guven": 0.011,
+    "kosullu_yanlis_guven": 0.0397,
+    "kabul_dogru": 0.5104,
+    "cevapli_asim": 0.2491,
+    "en_kotu_asim": 0.3861,
+    "medyan_pl": 7.418,
+    "gruplar": {
+     "br-canoas": {
+      "asim": 0.1778,
+      "kullanilabilirlik": 0.8944,
+      "yanlis_guven": 0.0,
+      "kosullu_yanlis_guven": 0.0,
+      "kabul_dogru": 0.8944,
+      "medyan_pl": 2.9442
+     },
+     "br-cruzeiro": {
+      "asim": 0.0333,
+      "kullanilabilirlik": 0.1667,
+      "yanlis_guven": 0.0167,
+      "kosullu_yanlis_guven": 0.1,
+      "kabul_dogru": 0.15,
+      "medyan_pl": 20.1121
+     },
+     "fl-fortmyers": {
+      "asim": 0.1892,
+      "kullanilabilirlik": 0.8153,
+      "yanlis_guven": 0.0045,
+      "kosullu_yanlis_guven": 0.0055,
+      "kabul_dogru": 0.8108,
+      "medyan_pl": 4.0053
+     },
+     "gm-banjul": {
+      "asim": 0.1667,
+      "kullanilabilirlik": 0.7917,
+      "yanlis_guven": 0.0167,
+      "kosullu_yanlis_guven": 0.0211,
+      "kabul_dogru": 0.775,
+      "medyan_pl": 2.4594
+     },
+     "jm-bn40": {
+      "asim": 0.05,
+      "kullanilabilirlik": 0.1167,
+      "yanlis_guven": 0.0333,
+      "kosullu_yanlis_guven": 0.2857,
+      "kabul_dogru": 0.0833,
+      "medyan_pl": 23.2221
+     },
+     "jm-crawford": {
+      "asim": 0.1667,
+      "kullanilabilirlik": 0.5167,
+      "yanlis_guven": 0.0,
+      "kosullu_yanlis_guven": 0.0,
+      "kabul_dogru": 0.5167,
+      "medyan_pl": 3.4171
+     },
+     "jm-mobay": {
+      "asim": 0.1667,
+      "kullanilabilirlik": 0.5667,
+      "yanlis_guven": 0.0333,
+      "kosullu_yanlis_guven": 0.0588,
+      "kabul_dogru": 0.5333,
+      "medyan_pl": 3.3831
+     },
+     "ke-ruai": {
+      "asim": 0.3861,
+      "kullanilabilirlik": 0.9083,
+      "yanlis_guven": 0.0056,
+      "kosullu_yanlis_guven": 0.0061,
+      "kabul_dogru": 0.9028,
+      "medyan_pl": 2.7103
+     },
+     "ke-dandora": {
+      "asim": 0.25,
+      "kullanilabilirlik": 0.7833,
+      "yanlis_guven": 0.0,
+      "kosullu_yanlis_guven": 0.0,
+      "kabul_dogru": 0.7833,
+      "medyan_pl": 3.4264
+     },
+     "np-bukacho": {
+      "asim": 0.2167,
+      "kullanilabilirlik": 0.4667,
+      "yanlis_guven": 0.0,
+      "kosullu_yanlis_guven": 0.0,
+      "kabul_dogru": 0.4667,
+      "medyan_pl": 7.5094
+     },
+     "np-dukuchhap": {
+      "asim": 0.1167,
+      "kullanilabilirlik": 0.4667,
+      "yanlis_guven": 0.0,
+      "kosullu_yanlis_guven": 0.0,
+      "kabul_dogru": 0.4667,
+      "medyan_pl": 3.0787
+     },
+     "np-kharipati": {
+      "asim": 0.1,
+      "kullanilabilirlik": 0.3667,
+      "yanlis_guven": 0.0167,
+      "kosullu_yanlis_guven": 0.0455,
+      "kabul_dogru": 0.35,
+      "medyan_pl": 3.5185
+     },
+     "np-lamatar": {
+      "asim": 0.05,
+      "kullanilabilirlik": 0.15,
+      "yanlis_guven": 0.0,
+      "kosullu_yanlis_guven": 0.0,
+      "kabul_dogru": 0.15,
+      "medyan_pl": 12.0921
+     },
+     "ph-valenzuela": {
+      "asim": 0.0405,
+      "kullanilabilirlik": 0.2838,
+      "yanlis_guven": 0.0,
+      "kosullu_yanlis_guven": 0.0,
+      "kabul_dogru": 0.2838,
+      "medyan_pl": 7.6584
+     },
+     "us-asheville": {
+      "asim": 0.1333,
+      "kullanilabilirlik": 0.6667,
+      "yanlis_guven": 0.0167,
+      "kosullu_yanlis_guven": 0.025,
+      "kabul_dogru": 0.65,
+      "medyan_pl": 4.9594
+     },
+     "us-denver": {
+      "asim": 0.1,
+      "kullanilabilirlik": 0.3833,
+      "yanlis_guven": 0.0333,
+      "kosullu_yanlis_guven": 0.087,
+      "kabul_dogru": 0.35,
+      "medyan_pl": 14.192
+     }
+    }
+   },
+   "kontrol/10": {
+    "asim": 0.177,
+    "kullanilabilirlik": 0.463,
+    "yanlis_guven": 0.008,
+    "kosullu_yanlis_guven": 0.0485,
+    "kabul_dogru": 0.4551,
+    "cevapli_asim": 0.2795,
+    "en_kotu_asim": 0.3861,
+    "medyan_pl": 6.3208,
+    "gruplar": {
+     "fl-fortmyers": {
+      "asim": 0.2833,
+      "kullanilabilirlik": 0.75,
+      "yanlis_guven": 0.0,
+      "kosullu_yanlis_guven": 0.0,
+      "kabul_dogru": 0.75,
+      "medyan_pl": 3.3208
+     },
+     "gm-banjul": {
+      "asim": 0.1667,
+      "kullanilabilirlik": 0.7667,
+      "yanlis_guven": 0.0,
+      "kosullu_yanlis_guven": 0.0,
+      "kabul_dogru": 0.7667,
+      "medyan_pl": 2.4594
+     },
+     "ke-ruai": {
+      "asim": 0.3861,
+      "kullanilabilirlik": 0.875,
+      "yanlis_guven": 0.0083,
+      "kosullu_yanlis_guven": 0.0095,
+      "kabul_dogru": 0.8667,
+      "medyan_pl": 2.7103
+     },
+     "ke-dandora": {
+      "asim": 0.25,
+      "kullanilabilirlik": 0.7333,
+      "yanlis_guven": 0.0,
+      "kosullu_yanlis_guven": 0.0,
+      "kabul_dogru": 0.7333,
+      "medyan_pl": 3.4264
+     },
+     "np-bukacho": {
+      "asim": 0.2167,
+      "kullanilabilirlik": 0.3333,
+      "yanlis_guven": 0.0333,
+      "kosullu_yanlis_guven": 0.1,
+      "kabul_dogru": 0.3,
+      "medyan_pl": 7.5094
+     },
+     "np-kharipati": {
+      "asim": 0.1,
+      "kullanilabilirlik": 0.3167,
+      "yanlis_guven": 0.0,
+      "kosullu_yanlis_guven": 0.0,
+      "kabul_dogru": 0.3167,
+      "medyan_pl": 3.5185
+     },
+     "np-lamatar": {
+      "asim": 0.05,
+      "kullanilabilirlik": 0.0667,
+      "yanlis_guven": 0.0167,
+      "kosullu_yanlis_guven": 0.25,
+      "kabul_dogru": 0.05,
+      "medyan_pl": 12.0921
+     },
+     "ph-valenzuela": {
+      "asim": 0.0405,
+      "kullanilabilirlik": 0.1757,
+      "yanlis_guven": 0.0135,
+      "kosullu_yanlis_guven": 0.0769,
+      "kabul_dogru": 0.1622,
+      "medyan_pl": 7.6584
+     },
+     "us-denver": {
+      "asim": 0.1,
+      "kullanilabilirlik": 0.15,
+      "yanlis_guven": 0.0,
+      "kosullu_yanlis_guven": 0.0,
+      "kabul_dogru": 0.15,
+      "medyan_pl": 14.192
+     }
+    }
+   },
+   "kontrol/25": {
+    "asim": 0.177,
+    "kullanilabilirlik": 0.5237,
+    "yanlis_guven": 0.0031,
+    "kosullu_yanlis_guven": 0.0068,
+    "kabul_dogru": 0.5206,
+    "cevapli_asim": 0.2795,
+    "en_kotu_asim": 0.3861,
+    "medyan_pl": 6.3208,
+    "gruplar": {
+     "fl-fortmyers": {
+      "asim": 0.2833,
+      "kullanilabilirlik": 0.85,
+      "yanlis_guven": 0.0,
+      "kosullu_yanlis_guven": 0.0,
+      "kabul_dogru": 0.85,
+      "medyan_pl": 3.3208
+     },
+     "gm-banjul": {
+      "asim": 0.1667,
+      "kullanilabilirlik": 0.7833,
+      "yanlis_guven": 0.0083,
+      "kosullu_yanlis_guven": 0.0106,
+      "kabul_dogru": 0.775,
+      "medyan_pl": 2.4594
+     },
+     "ke-ruai": {
+      "asim": 0.3861,
+      "kullanilabilirlik": 0.9,
+      "yanlis_guven": 0.0028,
+      "kosullu_yanlis_guven": 0.0031,
+      "kabul_dogru": 0.8972,
+      "medyan_pl": 2.7103
+     },
+     "ke-dandora": {
+      "asim": 0.25,
+      "kullanilabilirlik": 0.75,
+      "yanlis_guven": 0.0,
+      "kosullu_yanlis_guven": 0.0,
+      "kabul_dogru": 0.75,
+      "medyan_pl": 3.4264
+     },
+     "np-bukacho": {
+      "asim": 0.2167,
+      "kullanilabilirlik": 0.4,
+      "yanlis_guven": 0.0,
+      "kosullu_yanlis_guven": 0.0,
+      "kabul_dogru": 0.4,
+      "medyan_pl": 7.5094
+     },
+     "np-kharipati": {
+      "asim": 0.1,
+      "kullanilabilirlik": 0.35,
+      "yanlis_guven": 0.0167,
+      "kosullu_yanlis_guven": 0.0476,
+      "kabul_dogru": 0.3333,
+      "medyan_pl": 3.5185
+     },
+     "np-lamatar": {
+      "asim": 0.05,
+      "kullanilabilirlik": 0.15,
+      "yanlis_guven": 0.0,
+      "kosullu_yanlis_guven": 0.0,
+      "kabul_dogru": 0.15,
+      "medyan_pl": 12.0921
+     },
+     "ph-valenzuela": {
+      "asim": 0.0405,
+      "kullanilabilirlik": 0.2297,
+      "yanlis_guven": 0.0,
+      "kosullu_yanlis_guven": 0.0,
+      "kabul_dogru": 0.2297,
+      "medyan_pl": 7.6584
+     },
+     "us-denver": {
+      "asim": 0.1,
+      "kullanilabilirlik": 0.3,
+      "yanlis_guven": 0.0,
+      "kosullu_yanlis_guven": 0.0,
+      "kabul_dogru": 0.3,
+      "medyan_pl": 14.192
+     }
+    }
+   },
+   "kontrol/50": {
+    "asim": 0.177,
+    "kullanilabilirlik": 0.5556,
+    "yanlis_guven": 0.0099,
+    "kosullu_yanlis_guven": 0.0199,
+    "kabul_dogru": 0.5457,
+    "cevapli_asim": 0.2795,
+    "en_kotu_asim": 0.3861,
+    "medyan_pl": 6.3208,
+    "gruplar": {
+     "fl-fortmyers": {
+      "asim": 0.2833,
+      "kullanilabilirlik": 0.8667,
+      "yanlis_guven": 0.0167,
+      "kosullu_yanlis_guven": 0.0192,
+      "kabul_dogru": 0.85,
+      "medyan_pl": 3.3208
+     },
+     "gm-banjul": {
+      "asim": 0.1667,
+      "kullanilabilirlik": 0.7917,
+      "yanlis_guven": 0.0167,
+      "kosullu_yanlis_guven": 0.0211,
+      "kabul_dogru": 0.775,
+      "medyan_pl": 2.4594
+     },
+     "ke-ruai": {
+      "asim": 0.3861,
+      "kullanilabilirlik": 0.9083,
+      "yanlis_guven": 0.0056,
+      "kosullu_yanlis_guven": 0.0061,
+      "kabul_dogru": 0.9028,
+      "medyan_pl": 2.7103
+     },
+     "ke-dandora": {
+      "asim": 0.25,
+      "kullanilabilirlik": 0.7833,
+      "yanlis_guven": 0.0,
+      "kosullu_yanlis_guven": 0.0,
+      "kabul_dogru": 0.7833,
+      "medyan_pl": 3.4264
+     },
+     "np-bukacho": {
+      "asim": 0.2167,
+      "kullanilabilirlik": 0.4667,
+      "yanlis_guven": 0.0,
+      "kosullu_yanlis_guven": 0.0,
+      "kabul_dogru": 0.4667,
+      "medyan_pl": 7.5094
+     },
+     "np-kharipati": {
+      "asim": 0.1,
+      "kullanilabilirlik": 0.3667,
+      "yanlis_guven": 0.0167,
+      "kosullu_yanlis_guven": 0.0455,
+      "kabul_dogru": 0.35,
+      "medyan_pl": 3.5185
+     },
+     "np-lamatar": {
+      "asim": 0.05,
+      "kullanilabilirlik": 0.15,
+      "yanlis_guven": 0.0,
+      "kosullu_yanlis_guven": 0.0,
+      "kabul_dogru": 0.15,
+      "medyan_pl": 12.0921
+     },
+     "ph-valenzuela": {
+      "asim": 0.0405,
+      "kullanilabilirlik": 0.2838,
+      "yanlis_guven": 0.0,
+      "kosullu_yanlis_guven": 0.0,
+      "kabul_dogru": 0.2838,
+      "medyan_pl": 7.6584
+     },
+     "us-denver": {
+      "asim": 0.1,
+      "kullanilabilirlik": 0.3833,
+      "yanlis_guven": 0.0333,
+      "kosullu_yanlis_guven": 0.087,
+      "kabul_dogru": 0.35,
+      "medyan_pl": 14.192
+     }
+    }
+   },
+   "degismis/10": {
+    "asim": 0.1248,
+    "kullanilabilirlik": 0.4625,
+    "yanlis_guven": 0.0042,
+    "kosullu_yanlis_guven": 0.0079,
+    "kabul_dogru": 0.4583,
+    "cevapli_asim": 0.2196,
+    "en_kotu_asim": 0.1778,
+    "medyan_pl": 8.1717,
+    "gruplar": {
+     "br-canoas": {
+      "asim": 0.1778,
+      "kullanilabilirlik": 0.8778,
+      "yanlis_guven": 0.0,
+      "kosullu_yanlis_guven": 0.0,
+      "kabul_dogru": 0.8778,
+      "medyan_pl": 2.9442
+     },
+     "br-cruzeiro": {
+      "asim": 0.0333,
+      "kullanilabilirlik": 0.05,
+      "yanlis_guven": 0.0,
+      "kosullu_yanlis_guven": 0.0,
+      "kabul_dogru": 0.05,
+      "medyan_pl": 20.1121
+     },
+     "fl-fortmyers": {
+      "asim": 0.1543,
+      "kullanilabilirlik": 0.7222,
+      "yanlis_guven": 0.0,
+      "kosullu_yanlis_guven": 0.0,
+      "kabul_dogru": 0.7222,
+      "medyan_pl": 4.2572
+     },
+     "jm-bn40": {
+      "asim": 0.05,
+      "kullanilabilirlik": 0.0667,
+      "yanlis_guven": 0.0,
+      "kosullu_yanlis_guven": 0.0,
+      "kabul_dogru": 0.0667,
+      "medyan_pl": 23.2221
+     },
+     "jm-crawford": {
+      "asim": 0.1667,
+      "kullanilabilirlik": 0.5167,
+      "yanlis_guven": 0.0,
+      "kosullu_yanlis_guven": 0.0,
+      "kabul_dogru": 0.5167,
+      "medyan_pl": 3.4171
+     },
+     "jm-mobay": {
+      "asim": 0.1667,
+      "kullanilabilirlik": 0.5167,
+      "yanlis_guven": 0.0167,
+      "kosullu_yanlis_guven": 0.0323,
+      "kabul_dogru": 0.5,
+      "medyan_pl": 3.3831
+     },
+     "np-dukuchhap": {
+      "asim": 0.1167,
+      "kullanilabilirlik": 0.4167,
+      "yanlis_guven": 0.0,
+      "kosullu_yanlis_guven": 0.0,
+      "kabul_dogru": 0.4167,
+      "medyan_pl": 3.0787
+     },
+     "us-asheville": {
+      "asim": 0.1333,
+      "kullanilabilirlik": 0.5333,
+      "yanlis_guven": 0.0167,
+      "kosullu_yanlis_guven": 0.0312,
+      "kabul_dogru": 0.5167,
+      "medyan_pl": 4.9594
+     }
+    }
+   },
+   "degismis/25": {
+    "asim": 0.1248,
+    "kullanilabilirlik": 0.5069,
+    "yanlis_guven": 0.0083,
+    "kosullu_yanlis_guven": 0.0246,
+    "kabul_dogru": 0.4986,
+    "cevapli_asim": 0.2196,
+    "en_kotu_asim": 0.1778,
+    "medyan_pl": 8.1717,
+    "gruplar": {
+     "br-canoas": {
+      "asim": 0.1778,
+      "kullanilabilirlik": 0.8944,
+      "yanlis_guven": 0.0,
+      "kosullu_yanlis_guven": 0.0,
+      "kabul_dogru": 0.8944,
+      "medyan_pl": 2.9442
+     },
+     "br-cruzeiro": {
+      "asim": 0.0333,
+      "kullanilabilirlik": 0.15,
+      "yanlis_guven": 0.0167,
+      "kosullu_yanlis_guven": 0.1111,
+      "kabul_dogru": 0.1333,
+      "medyan_pl": 20.1121
+     },
+     "fl-fortmyers": {
+      "asim": 0.1543,
+      "kullanilabilirlik": 0.7778,
+      "yanlis_guven": 0.0,
+      "kosullu_yanlis_guven": 0.0,
+      "kabul_dogru": 0.7778,
+      "medyan_pl": 4.2572
+     },
+     "jm-bn40": {
+      "asim": 0.05,
+      "kullanilabilirlik": 0.0833,
+      "yanlis_guven": 0.0,
+      "kosullu_yanlis_guven": 0.0,
+      "kabul_dogru": 0.0833,
+      "medyan_pl": 23.2221
+     },
+     "jm-crawford": {
+      "asim": 0.1667,
+      "kullanilabilirlik": 0.5167,
+      "yanlis_guven": 0.0,
+      "kosullu_yanlis_guven": 0.0,
+      "kabul_dogru": 0.5167,
+      "medyan_pl": 3.4171
+     },
+     "jm-mobay": {
+      "asim": 0.1667,
+      "kullanilabilirlik": 0.5667,
+      "yanlis_guven": 0.0333,
+      "kosullu_yanlis_guven": 0.0588,
+      "kabul_dogru": 0.5333,
+      "medyan_pl": 3.3831
+     },
+     "np-dukuchhap": {
+      "asim": 0.1167,
+      "kullanilabilirlik": 0.45,
+      "yanlis_guven": 0.0,
+      "kosullu_yanlis_guven": 0.0,
+      "kabul_dogru": 0.45,
+      "medyan_pl": 3.0787
+     },
+     "us-asheville": {
+      "asim": 0.1333,
+      "kullanilabilirlik": 0.6167,
+      "yanlis_guven": 0.0167,
+      "kosullu_yanlis_guven": 0.027,
+      "kabul_dogru": 0.6,
+      "medyan_pl": 4.9594
+     }
+    }
+   },
+   "degismis/50": {
+    "asim": 0.1248,
+    "kullanilabilirlik": 0.5238,
+    "yanlis_guven": 0.0125,
+    "kosullu_yanlis_guven": 0.0587,
+    "kabul_dogru": 0.5113,
+    "cevapli_asim": 0.2196,
+    "en_kotu_asim": 0.1778,
+    "medyan_pl": 8.1717,
+    "gruplar": {
+     "br-canoas": {
+      "asim": 0.1778,
+      "kullanilabilirlik": 0.8944,
+      "yanlis_guven": 0.0,
+      "kosullu_yanlis_guven": 0.0,
+      "kabul_dogru": 0.8944,
+      "medyan_pl": 2.9442
+     },
+     "br-cruzeiro": {
+      "asim": 0.0333,
+      "kullanilabilirlik": 0.1667,
+      "yanlis_guven": 0.0167,
+      "kosullu_yanlis_guven": 0.1,
+      "kabul_dogru": 0.15,
+      "medyan_pl": 20.1121
+     },
+     "fl-fortmyers": {
+      "asim": 0.1543,
+      "kullanilabilirlik": 0.7963,
+      "yanlis_guven": 0.0,
+      "kosullu_yanlis_guven": 0.0,
+      "kabul_dogru": 0.7963,
+      "medyan_pl": 4.2572
+     },
+     "jm-bn40": {
+      "asim": 0.05,
+      "kullanilabilirlik": 0.1167,
+      "yanlis_guven": 0.0333,
+      "kosullu_yanlis_guven": 0.2857,
+      "kabul_dogru": 0.0833,
+      "medyan_pl": 23.2221
+     },
+     "jm-crawford": {
+      "asim": 0.1667,
+      "kullanilabilirlik": 0.5167,
+      "yanlis_guven": 0.0,
+      "kosullu_yanlis_guven": 0.0,
+      "kabul_dogru": 0.5167,
+      "medyan_pl": 3.4171
+     },
+     "jm-mobay": {
+      "asim": 0.1667,
+      "kullanilabilirlik": 0.5667,
+      "yanlis_guven": 0.0333,
+      "kosullu_yanlis_guven": 0.0588,
+      "kabul_dogru": 0.5333,
+      "medyan_pl": 3.3831
+     },
+     "np-dukuchhap": {
+      "asim": 0.1167,
+      "kullanilabilirlik": 0.4667,
+      "yanlis_guven": 0.0,
+      "kosullu_yanlis_guven": 0.0,
+      "kabul_dogru": 0.4667,
+      "medyan_pl": 3.0787
+     },
+     "us-asheville": {
+      "asim": 0.1333,
+      "kullanilabilirlik": 0.6667,
+      "yanlis_guven": 0.0167,
+      "kosullu_yanlis_guven": 0.025,
+      "kabul_dogru": 0.65,
+      "medyan_pl": 4.9594
+     }
+    }
+   },
+   "kapi": true
+  }
+ },
+ "gecis": {
+  "ic": {
+   "kontrolden_afete": {
+    "esik": 1.091,
+    "kurulan_grup": 9,
+    "asim": 0.0408,
+    "kullanilabilirlik": 0.5051,
+    "yanlis_guven": 0.0049,
+    "kosullu_yanlis_guven": 0.0253,
+    "kabul_dogru": 0.5002,
+    "cevapli_asim": 0.084,
+    "en_kotu_asim": 0.0667,
+    "medyan_pl": 6.2892,
+    "gruplar": {
+     "br-canoas": {
+      "asim": 0.0333,
+      "kullanilabilirlik": 0.8944,
+      "yanlis_guven": 0.0,
+      "kosullu_yanlis_guven": 0.0,
+      "kabul_dogru": 0.8944,
+      "medyan_pl": 3.5337
+     },
+     "br-cruzeiro": {
+      "asim": 0.0167,
+      "kullanilabilirlik": 0.1333,
+      "yanlis_guven": 0.0,
+      "kosullu_yanlis_guven": 0.0,
+      "kabul_dogru": 0.1333,
+      "medyan_pl": 10.4172
+     },
+     "fl-fortmyers": {
+      "asim": 0.0432,
+      "kullanilabilirlik": 0.7963,
+      "yanlis_guven": 0.0062,
+      "kosullu_yanlis_guven": 0.0078,
+      "kabul_dogru": 0.7901,
+      "medyan_pl": 4.0622
+     },
+     "jm-bn40": {
+      "asim": 0.0333,
+      "kullanilabilirlik": 0.1,
+      "yanlis_guven": 0.0167,
+      "kosullu_yanlis_guven": 0.1667,
+      "kabul_dogru": 0.0833,
+      "medyan_pl": 10.4172
+     },
+     "jm-crawford": {
+      "asim": 0.0333,
+      "kullanilabilirlik": 0.55,
+      "yanlis_guven": 0.0,
+      "kosullu_yanlis_guven": 0.0,
+      "kabul_dogru": 0.55,
+      "medyan_pl": 5.7921
+     },
+     "jm-mobay": {
+      "asim": 0.0667,
+      "kullanilabilirlik": 0.5,
+      "yanlis_guven": 0.0,
+      "kosullu_yanlis_guven": 0.0,
+      "kabul_dogru": 0.5,
+      "medyan_pl": 5.7921
+     },
+     "np-dukuchhap": {
+      "asim": 0.0333,
+      "kullanilabilirlik": 0.4667,
+      "yanlis_guven": 0.0,
+      "kosullu_yanlis_guven": 0.0,
+      "kabul_dogru": 0.4667,
+      "medyan_pl": 4.5069
+     },
+     "us-asheville": {
+      "asim": 0.0667,
+      "kullanilabilirlik": 0.6,
+      "yanlis_guven": 0.0167,
+      "kosullu_yanlis_guven": 0.0278,
+      "kabul_dogru": 0.5833,
+      "medyan_pl": 5.7921
+     }
+    }
+   },
+   "afetten_kontrole": {
+    "esik": 1.0715,
+    "kurulan_grup": 8,
+    "asim": 0.1812,
+    "kullanilabilirlik": 0.5347,
+    "yanlis_guven": 0.0059,
+    "kosullu_yanlis_guven": 0.0157,
+    "kabul_dogru": 0.5288,
+    "cevapli_asim": 0.3076,
+    "en_kotu_asim": 0.4,
+    "medyan_pl": 3.602,
+    "gruplar": {
+     "fl-fortmyers": {
+      "asim": 0.3167,
+      "kullanilabilirlik": 0.7833,
+      "yanlis_guven": 0.0,
+      "kosullu_yanlis_guven": 0.0,
+      "kabul_dogru": 0.7833,
+      "medyan_pl": 3.1179
+     },
+     "gm-banjul": {
+      "asim": 0.075,
+      "kullanilabilirlik": 0.7833,
+      "yanlis_guven": 0.0,
+      "kosullu_yanlis_guven": 0.0,
+      "kabul_dogru": 0.7833,
+      "medyan_pl": 3.1179
+     },
+     "ke-ruai": {
+      "asim": 0.2944,
+      "kullanilabilirlik": 0.8917,
+      "yanlis_guven": 0.0028,
+      "kosullu_yanlis_guven": 0.0031,
+      "kabul_dogru": 0.8889,
+      "medyan_pl": 2.8315
+     },
+     "ke-dandora": {
+      "asim": 0.25,
+      "kullanilabilirlik": 0.7833,
+      "yanlis_guven": 0.0,
+      "kosullu_yanlis_guven": 0.0,
+      "kabul_dogru": 0.7833,
+      "medyan_pl": 3.1179
+     },
+     "np-bukacho": {
+      "asim": 0.4,
+      "kullanilabilirlik": 0.5,
+      "yanlis_guven": 0.0167,
+      "kosullu_yanlis_guven": 0.0333,
+      "kabul_dogru": 0.4833,
+      "medyan_pl": 3.1179
+     },
+     "np-kharipati": {
+      "asim": 0.05,
+      "kullanilabilirlik": 0.3333,
+      "yanlis_guven": 0.0,
+      "kosullu_yanlis_guven": 0.0,
+      "kabul_dogru": 0.3333,
+      "medyan_pl": 3.1179
+     },
+     "np-lamatar": {
+      "asim": 0.0667,
+      "kullanilabilirlik": 0.15,
+      "yanlis_guven": 0.0,
+      "kosullu_yanlis_guven": 0.0,
+      "kabul_dogru": 0.15,
+      "medyan_pl": 7.1164
+     },
+     "ph-valenzuela": {
+      "asim": 0.0946,
+      "kullanilabilirlik": 0.2703,
+      "yanlis_guven": 0.0,
+      "kosullu_yanlis_guven": 0.0,
+      "kabul_dogru": 0.2703,
+      "medyan_pl": 3.3329
+     },
+     "us-denver": {
+      "asim": 0.0833,
+      "kullanilabilirlik": 0.3167,
+      "yanlis_guven": 0.0333,
+      "kosullu_yanlis_guven": 0.1053,
+      "kabul_dogru": 0.2833,
+      "medyan_pl": 3.548
+     }
+    }
+   }
+  },
+  "dogrusal": {
+   "kontrolden_afete": {
+    "esik": 1.0973,
+    "kurulan_grup": 9,
+    "asim": 0.061,
+    "kullanilabilirlik": 0.4901,
+    "yanlis_guven": 0.0063,
+    "kosullu_yanlis_guven": 0.0115,
+    "kabul_dogru": 0.4839,
+    "cevapli_asim": 0.1237,
+    "en_kotu_asim": 0.1,
+    "medyan_pl": 11.8711,
+    "gruplar": {
+     "br-canoas": {
+      "asim": 0.0778,
+      "kullanilabilirlik": 0.8889,
+      "yanlis_guven": 0.0,
+      "kosullu_yanlis_guven": 0.0,
+      "kabul_dogru": 0.8889,
+      "medyan_pl": 4.1253
+     },
+     "br-cruzeiro": {
+      "asim": 0.0167,
+      "kullanilabilirlik": 0.1167,
+      "yanlis_guven": 0.0,
+      "kosullu_yanlis_guven": 0.0,
+      "kabul_dogru": 0.1167,
+      "medyan_pl": 31.4028
+     },
+     "fl-fortmyers": {
+      "asim": 0.0432,
+      "kullanilabilirlik": 0.7654,
+      "yanlis_guven": 0.0,
+      "kosullu_yanlis_guven": 0.0,
+      "kabul_dogru": 0.7654,
+      "medyan_pl": 5.4742
+     },
+     "jm-bn40": {
+      "asim": 0.05,
+      "kullanilabilirlik": 0.0833,
+      "yanlis_guven": 0.0,
+      "kosullu_yanlis_guven": 0.0,
+      "kabul_dogru": 0.0833,
+      "medyan_pl": 33.2641
+     },
+     "jm-crawford": {
+      "asim": 0.05,
+      "kullanilabilirlik": 0.5167,
+      "yanlis_guven": 0.0,
+      "kosullu_yanlis_guven": 0.0,
+      "kabul_dogru": 0.5167,
+      "medyan_pl": 5.036
+     },
+     "jm-mobay": {
+      "asim": 0.1,
+      "kullanilabilirlik": 0.5333,
+      "yanlis_guven": 0.0333,
+      "kosullu_yanlis_guven": 0.0625,
+      "kabul_dogru": 0.5,
+      "medyan_pl": 4.8562
+     },
+     "np-dukuchhap": {
+      "asim": 0.0667,
+      "kullanilabilirlik": 0.45,
+      "yanlis_guven": 0.0,
+      "kosullu_yanlis_guven": 0.0,
+      "kabul_dogru": 0.45,
+      "medyan_pl": 4.1096
+     },
+     "us-asheville": {
+      "asim": 0.0833,
+      "kullanilabilirlik": 0.5667,
+      "yanlis_guven": 0.0167,
+      "kosullu_yanlis_guven": 0.0294,
+      "kabul_dogru": 0.55,
+      "medyan_pl": 6.7006
+     }
+    }
+   },
+   "afetten_kontrole": {
+    "esik": 1.0646,
+    "kurulan_grup": 8,
+    "asim": 0.1588,
+    "kullanilabilirlik": 0.519,
+    "yanlis_guven": 0.0022,
+    "kosullu_yanlis_guven": 0.0056,
+    "kabul_dogru": 0.5168,
+    "cevapli_asim": 0.2667,
+    "en_kotu_asim": 0.3167,
+    "medyan_pl": 6.3858,
+    "gruplar": {
+     "fl-fortmyers": {
+      "asim": 0.2667,
+      "kullanilabilirlik": 0.85,
+      "yanlis_guven": 0.0,
+      "kosullu_yanlis_guven": 0.0,
+      "kabul_dogru": 0.85,
+      "medyan_pl": 3.9803
+     },
+     "gm-banjul": {
+      "asim": 0.0917,
+      "kullanilabilirlik": 0.7667,
+      "yanlis_guven": 0.0,
+      "kosullu_yanlis_guven": 0.0,
+      "kabul_dogru": 0.7667,
+      "medyan_pl": 3.6615
+     },
+     "ke-ruai": {
+      "asim": 0.3167,
+      "kullanilabilirlik": 0.8944,
+      "yanlis_guven": 0.0028,
+      "kosullu_yanlis_guven": 0.0031,
+      "kabul_dogru": 0.8917,
+      "medyan_pl": 3.3563
+     },
+     "ke-dandora": {
+      "asim": 0.2167,
+      "kullanilabilirlik": 0.75,
+      "yanlis_guven": 0.0,
+      "kosullu_yanlis_guven": 0.0,
+      "kabul_dogru": 0.75,
+      "medyan_pl": 3.4248
+     },
+     "np-bukacho": {
+      "asim": 0.2333,
+      "kullanilabilirlik": 0.4,
+      "yanlis_guven": 0.0,
+      "kosullu_yanlis_guven": 0.0,
+      "kabul_dogru": 0.4,
+      "medyan_pl": 7.6215
+     },
+     "np-kharipati": {
+      "asim": 0.0833,
+      "kullanilabilirlik": 0.35,
+      "yanlis_guven": 0.0167,
+      "kosullu_yanlis_guven": 0.0476,
+      "kabul_dogru": 0.3333,
+      "medyan_pl": 4.2108
+     },
+     "np-lamatar": {
+      "asim": 0.0667,
+      "kullanilabilirlik": 0.1333,
+      "yanlis_guven": 0.0,
+      "kosullu_yanlis_guven": 0.0,
+      "kabul_dogru": 0.1333,
+      "medyan_pl": 13.2412
+     },
+     "ph-valenzuela": {
+      "asim": 0.0541,
+      "kullanilabilirlik": 0.2432,
+      "yanlis_guven": 0.0,
+      "kosullu_yanlis_guven": 0.0,
+      "kabul_dogru": 0.2432,
+      "medyan_pl": 5.861
+     },
+     "us-denver": {
+      "asim": 0.1,
+      "kullanilabilirlik": 0.2833,
+      "yanlis_guven": 0.0,
+      "kosullu_yanlis_guven": 0.0,
+      "kabul_dogru": 0.2833,
+      "medyan_pl": 12.1152
+     }
+    }
+   }
+  }
+ }
+}

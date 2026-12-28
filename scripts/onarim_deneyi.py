@@ -14,7 +14,7 @@ import cv2
 import numpy as np
 
 from cift_referansi import CIFTLER, zinciri_tasi
-from guven_ortak import AL_M, oku, paket_egit, tablo
+from guven_ortak import AL_M, OLCEK_TURU, oku, paket_egit, tablo
 from tek_kare import KAMERA, YARICAP_M, kare_tanimlari, kare_yap, tohum
 from yitik import aday, cizge, eslestir, izgara, kayma, onarim, referans, yorunge
 from yitik.filtre import Olcumler, ParcacikFiltresi
@@ -23,7 +23,6 @@ from yitik.konumla import KareKonumlayici, Olcum
 
 KOK = Path(__file__).resolve().parents[1]
 VERI, CIKTI = KOK / "veri/gelistirme", KOK / "veri/sonuc/onarim"
-OLCEK_TURU = "ic"  # Faz 4 sonucuna gore
 SERIT_M, ADIM_M, PENCERE_M = 70.0, 35.0, 900.0
 KAPI_PL_M, KAPI_TUTARLI, KAPI_STD_M, KAPI_CEVRE_M, KAPI_ORAN = AL_M, 2, 5.0, 6.0, 1.10
 IKINCI_KARE = 60

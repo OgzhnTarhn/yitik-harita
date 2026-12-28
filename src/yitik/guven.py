@@ -450,6 +450,7 @@ def sinir_ozeti(
         basari_ind = (kabul & (ha <= al)).astype(np.float64)
 
     asim_ort, asim_g = grup_ortalamasi(asim_ind, ga)
+    cevapli_asim = grup_ortalamasi(np.where(cevapli, asim_ind, np.nan), ga)[0]  # cevapsiz kare orani seyreltmez
     kull_ort, kull_g = grup_ortalamasi(kull_ind, ga)
     yg_ort, yg_g = grup_ortalamasi(yg_ind, ga)
     kyg_ort, kyg_g = grup_ortalamasi(kyg_ind, ga)
@@ -486,6 +487,7 @@ def sinir_ozeti(
         "yanlis_guven": yg_ort,
         "kosullu_yanlis_guven": _nan_none(kyg_ort),
         "kabul_dogru": basari_ort,
+        "cevapli_asim": _nan_none(cevapli_asim),
         "en_kotu_asim": en_kotu_asim,
         "medyan_pl": medyan_ort,
         "gruplar": gruplar_ozet,
