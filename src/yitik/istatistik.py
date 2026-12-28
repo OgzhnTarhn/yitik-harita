@@ -153,9 +153,13 @@ def risk_kapsama_egrisi(guven: np.ndarray, hatali: np.ndarray) -> tuple[np.ndarr
 
 
 def aurc(guven: np.ndarray, hatali: np.ndarray) -> float:
-    """Risk-kapsama egrisinin altindaki alani dondurur; kucuk deger daha iyi siralama demektir."""
-    kapsama, risk = risk_kapsama_egrisi(guven, hatali)
-    if kapsama.size == 0:
+    """Risk-kapsama egrisinin altindaki alani dondurur; kucuk deger daha iyi siralama demektir.
+
+    Esit puanli kareler rastgele siralanmis sayilir ve beklenen alan alinir; boylece tam sayili puan cezalanmaz.
+    """
+    g, h = np.asarray(guven, dtype=np.float64), np.asarray(hatali, dtype=np.float64)
+    if g.size == 0:
         return float("nan")
-    genislik = np.diff(np.concatenate([[0.0], kapsama]))
-    return float(np.sum(genislik * risk))
+    _, blok = np.unique(-g, return_inverse=True)
+    beklenen = (np.bincount(blok, weights=h) / np.bincount(blok))[np.sort(blok)]
+    return float(np.mean(np.cumsum(beklenen) / np.arange(1, g.size + 1)))

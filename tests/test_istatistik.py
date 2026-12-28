@@ -129,6 +129,15 @@ def test_risk_kapsama_elle_ve_esitlik():
     assert np.allclose(r, [0.5, 1 / 3])
 
 
+def test_aurc_esitlik_puanin_inceligini_odullendirmez():
+    """Ek bilgi tasimayan, yalniz esitlikleri bozan puan ortalamada ayni alani verir."""
+    rng = np.random.default_rng(0)
+    kaba = np.repeat([20.0, 10.0], 5)
+    hatali = np.array([0, 0, 0, 0, 1, 1, 1, 0, 1, 1])
+    ince = [aurc(kaba + rng.random(10), hatali) for _ in range(4000)]
+    assert aurc(kaba, hatali) == pytest.approx(np.mean(ince), abs=0.004)
+
+
 def test_aurc_siralama():
     rng = np.random.default_rng(0)
     hatali = (rng.random(500) < 0.3).astype(float)
