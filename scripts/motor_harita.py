@@ -9,7 +9,7 @@ from pathlib import Path
 import cv2
 import numpy as np
 
-from yitik import izgara
+from yitik import izgara, resim
 
 
 def _l2_normla(vektorler: np.ndarray) -> np.ndarray:
@@ -55,12 +55,10 @@ def donustur(
     rgb = raster.rgb.copy()
     rgb[~raster.maske] = 0
     bgr = cv2.cvtColor(rgb, cv2.COLOR_RGB2BGR)
-    if not cv2.imwrite(str(cikti_klasor / "harita.png"), bgr):
-        raise RuntimeError(f"harita.png yazilamadi: {cikti_klasor}")
+    resim.yaz(cikti_klasor / "harita.png", bgr)
 
     maske_u8 = raster.maske.astype(np.uint8) * 255
-    if not cv2.imwrite(str(cikti_klasor / "maske.png"), maske_u8):
-        raise RuntimeError(f"maske.png yazilamadi: {cikti_klasor}")
+    resim.yaz(cikti_klasor / "maske.png", maske_u8)
 
     ustveri = {
         "x0": float(raster.x0),
