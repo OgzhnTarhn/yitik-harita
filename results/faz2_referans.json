@@ -1,0 +1,3354 @@
+{
+ "kapi": {
+  "harita_sayisi": 58,
+  "olculebilen_harita": 52,
+  "kullanilabilir_harita": 49,
+  "kayma_basina_1m_ici_oran": {
+   "1": 0.879,
+   "3": 0.845,
+   "5": 0.793,
+   "10": 0.776
+  },
+  "dort_kaymada_da_gecen_oran_tum": 0.759,
+  "dort_kaymada_da_gecen_oran_olculebilen": 0.846,
+  "sinir_oran": 0.9,
+  "u_ref_siniri_m": 8.33,
+  "medyan_kayma_m": 4.68,
+  "medyan_u_ref_m": 1.71,
+  "kullanilabilir_grup": 19,
+  "gecti": false
+ },
+ "bolgeler": [
+  {
+   "bolge": "br-canoas-25",
+   "grup": "br-canoas",
+   "rol": "degismis",
+   "epsg": 32722,
+   "olay_tarihi": "2024-04-30",
+   "drone_tarihi": "2024-05-25",
+   "drone_alani_ha": 68.7,
+   "tarih_adaylari": {
+    "2022-12-12": [
+     0.0,
+     1.0,
+     false
+    ],
+    "2024-02-02": [
+     1.0,
+     0.0175,
+     false
+    ],
+    "2024-05-07": [
+     1.0,
+     0.0047,
+     false
+    ]
+   },
+   "haritalar": {
+    "eski": {
+     "tarih": "2024-02-02",
+     "gri": false,
+     "dx_m": -4.568,
+     "dy_m": 6.549,
+     "egim": [
+      [
+       0.0,
+       0.0
+      ],
+      [
+       0.0,
+       0.0
+      ]
+     ],
+     "merkez": [
+      480023.7663265302,
+      6692348.068367346
+     ],
+     "tur": "sabit",
+     "kullanilan": 49,
+     "guclu_blok": 49,
+     "u_ref_m": 1.046,
+     "blok": 50,
+     "blok_adimi_m": 100.0,
+     "sinama_kaymasi_m": [
+      1.0,
+      3.0,
+      5.0,
+      10.0
+     ],
+     "sinama_hatasi_m": [
+      0.0,
+      0.005,
+      0.003,
+      0.032
+     ],
+     "olculebilir": true,
+     "kullanilabilir": true
+    },
+    "guncel": {
+     "tarih": "2024-05-07",
+     "gri": false,
+     "dx_m": -0.721,
+     "dy_m": 6.107,
+     "egim": [
+      [
+       0.0,
+       0.0
+      ],
+      [
+       0.0,
+       0.0
+      ]
+     ],
+     "merkez": [
+      480023.7663265302,
+      6692348.068367346
+     ],
+     "tur": "sabit",
+     "kullanilan": 49,
+     "guclu_blok": 49,
+     "u_ref_m": 1.041,
+     "blok": 50,
+     "blok_adimi_m": 100.0,
+     "sinama_kaymasi_m": [
+      1.0,
+      3.0,
+      5.0,
+      10.0
+     ],
+     "sinama_hatasi_m": [
+      0.001,
+      0.006,
+      0.006,
+      0.01
+     ],
+     "olculebilir": true,
+     "kullanilabilir": true
+    }
+   }
+  },
+  {
+   "bolge": "br-canoas-bati",
+   "grup": "br-canoas",
+   "rol": "degismis",
+   "epsg": 32722,
+   "olay_tarihi": "2024-04-30",
+   "drone_tarihi": "2024-05-26",
+   "drone_alani_ha": 152.5,
+   "tarih_adaylari": {
+    "2022-12-12": [
+     1.0,
+     0.0062,
+     false
+    ],
+    "2024-02-02": [
+     1.0,
+     0.0121,
+     false
+    ],
+    "2024-05-07": [
+     1.0,
+     0.0026,
+     false
+    ],
+    "2024-05-09": [
+     0.0,
+     1.0,
+     false
+    ]
+   },
+   "haritalar": {
+    "eski": {
+     "tarih": "2024-02-02",
+     "gri": false,
+     "dx_m": -3.835,
+     "dy_m": 3.427,
+     "egim": [
+      [
+       0.0,
+       0.0
+      ],
+      [
+       0.0,
+       0.0
+      ]
+     ],
+     "merkez": [
+      477305.7507518808,
+      6691992.772556391
+     ],
+     "tur": "sabit",
+     "kullanilan": 133,
+     "guclu_blok": 133,
+     "u_ref_m": 1.3,
+     "blok": 160,
+     "blok_adimi_m": 100.0,
+     "sinama_kaymasi_m": [
+      1.0,
+      3.0,
+      5.0,
+      10.0
+     ],
+     "sinama_hatasi_m": [
+      0.003,
+      0.008,
+      0.014,
+      0.023
+     ],
+     "olculebilir": true,
+     "kullanilabilir": true
+    },
+    "cok_eski": {
+     "tarih": "2022-12-12",
+     "gri": false,
+     "dx_m": -0.451,
+     "dy_m": 0.26,
+     "egim": [
+      [
+       0.0,
+       0.0
+      ],
+      [
+       0.0,
+       0.0
+      ]
+     ],
+     "merkez": [
+      477303.5602362215,
+      6691990.049212598
+     ],
+     "tur": "sabit",
+     "kullanilan": 127,
+     "guclu_blok": 127,
+     "u_ref_m": 1.175,
+     "blok": 160,
+     "blok_adimi_m": 100.0,
+     "sinama_kaymasi_m": [
+      1.0,
+      3.0,
+      5.0,
+      10.0
+     ],
+     "sinama_hatasi_m": [
+      0.001,
+      0.005,
+      0.008,
+      0.019
+     ],
+     "olculebilir": true,
+     "kullanilabilir": true
+    },
+    "guncel": {
+     "tarih": "2024-05-07",
+     "gri": false,
+     "dx_m": 1.023,
+     "dy_m": 2.753,
+     "egim": [
+      [
+       0.0,
+       0.0
+      ],
+      [
+       0.0,
+       0.0
+      ]
+     ],
+     "merkez": [
+      477306.1907407419,
+      6692004.490740741
+     ],
+     "tur": "sabit",
+     "kullanilan": 135,
+     "guclu_blok": 135,
+     "u_ref_m": 1.369,
+     "blok": 160,
+     "blok_adimi_m": 100.0,
+     "sinama_kaymasi_m": [
+      1.0,
+      3.0,
+      5.0,
+      10.0
+     ],
+     "sinama_hatasi_m": [
+      0.001,
+      0.004,
+      0.001,
+      0.034
+     ],
+     "olculebilir": true,
+     "kullanilabilir": true
+    }
+   }
+  },
+  {
+   "bolge": "br-canoas-dogu",
+   "grup": "br-canoas",
+   "rol": "degismis",
+   "epsg": 32722,
+   "olay_tarihi": "2024-04-30",
+   "drone_tarihi": "2024-05-26",
+   "drone_alani_ha": 241.5,
+   "tarih_adaylari": {
+    "2024-02-02": [
+     1.0,
+     0.0186,
+     false
+    ],
+    "2024-05-07": [
+     1.0,
+     0.0072,
+     false
+    ],
+    "2024-05-09": [
+     0.0,
+     1.0,
+     false
+    ]
+   },
+   "haritalar": {
+    "eski": {
+     "tarih": "2024-02-02",
+     "gri": false,
+     "dx_m": -3.591,
+     "dy_m": 4.93,
+     "egim": [
+      [
+       0.0029346252093558093,
+       -0.000228170694875534
+      ],
+      [
+       0.00039425243019172143,
+       -0.0018260044003597029
+      ]
+     ],
+     "merkez": [
+      481487.925257732,
+      6691988.2056701
+     ],
+     "tur": "dogrusal",
+     "kullanilan": 194,
+     "guclu_blok": 194,
+     "u_ref_m": 0.572,
+     "blok": 209,
+     "blok_adimi_m": 100.0,
+     "sinama_kaymasi_m": [
+      1.0,
+      3.0,
+      5.0,
+      10.0
+     ],
+     "sinama_hatasi_m": [
+      0.003,
+      0.007,
+      0.012,
+      0.021
+     ],
+     "olculebilir": true,
+     "kullanilabilir": true
+    },
+    "guncel": {
+     "tarih": "2024-05-07",
+     "gri": false,
+     "dx_m": 0.621,
+     "dy_m": 4.441,
+     "egim": [
+      [
+       0.0,
+       0.0
+      ],
+      [
+       0.0,
+       0.0
+      ]
+     ],
+     "merkez": [
+      481491.01804123714,
+      6691992.32938144
+     ],
+     "tur": "sabit",
+     "kullanilan": 193,
+     "guclu_blok": 194,
+     "u_ref_m": 2.354,
+     "blok": 209,
+     "blok_adimi_m": 100.0,
+     "sinama_kaymasi_m": [
+      1.0,
+      3.0,
+      5.0,
+      10.0
+     ],
+     "sinama_hatasi_m": [
+      0.006,
+      0.012,
+      0.018,
+      0.039
+     ],
+     "olculebilir": true,
+     "kullanilabilir": true
+    }
+   }
+  },
+  {
+   "bolge": "br-cruzeiro-1",
+   "grup": "br-cruzeiro",
+   "rol": "degismis",
+   "epsg": 32722,
+   "olay_tarihi": "2024-04-30",
+   "drone_tarihi": "2024-05-22",
+   "drone_alani_ha": 7.6,
+   "tarih_adaylari": {
+    "2023-01-21": [
+     1.0,
+     0.0,
+     false
+    ],
+    "2023-08-29": [
+     1.0,
+     0.0,
+     false
+    ],
+    "2023-10-02": [
+     1.0,
+     0.0004,
+     false
+    ]
+   },
+   "haritalar": {
+    "eski": {
+     "tarih": "2023-10-02",
+     "gri": false,
+     "dx_m": null,
+     "dy_m": null,
+     "egim": [
+      [
+       0.0,
+       0.0
+      ],
+      [
+       0.0,
+       0.0
+      ]
+     ],
+     "merkez": [
+      0.0,
+      0.0
+     ],
+     "tur": "yok",
+     "kullanilan": 0,
+     "guclu_blok": 0,
+     "u_ref_m": null,
+     "blok": 20,
+     "blok_adimi_m": 40.0,
+     "sinama_kaymasi_m": [
+      1.0,
+      3.0,
+      5.0,
+      10.0
+     ],
+     "sinama_hatasi_m": [
+      null,
+      null,
+      null,
+      null
+     ],
+     "olculebilir": false,
+     "kullanilabilir": false
+    },
+    "cok_eski": {
+     "tarih": "2023-01-21",
+     "gri": false,
+     "dx_m": null,
+     "dy_m": null,
+     "egim": [
+      [
+       0.0,
+       0.0
+      ],
+      [
+       0.0,
+       0.0
+      ]
+     ],
+     "merkez": [
+      0.0,
+      0.0
+     ],
+     "tur": "yok",
+     "kullanilan": 0,
+     "guclu_blok": 1,
+     "u_ref_m": null,
+     "blok": 20,
+     "blok_adimi_m": 40.0,
+     "sinama_kaymasi_m": [
+      1.0,
+      3.0,
+      5.0,
+      10.0
+     ],
+     "sinama_hatasi_m": [
+      null,
+      null,
+      null,
+      null
+     ],
+     "olculebilir": false,
+     "kullanilabilir": false
+    }
+   }
+  },
+  {
+   "bolge": "br-cruzeiro-a",
+   "grup": "br-cruzeiro",
+   "rol": "degismis",
+   "epsg": 32722,
+   "olay_tarihi": "2024-04-30",
+   "drone_tarihi": "2024-05-25",
+   "drone_alani_ha": 28.9,
+   "tarih_adaylari": {
+    "2023-01-21": [
+     1.0,
+     0.0003,
+     false
+    ],
+    "2023-08-29": [
+     1.0,
+     0.0,
+     false
+    ],
+    "2023-10-02": [
+     1.0,
+     0.0001,
+     false
+    ]
+   },
+   "haritalar": {
+    "eski": {
+     "tarih": "2023-10-02",
+     "gri": false,
+     "dx_m": null,
+     "dy_m": null,
+     "egim": [
+      [
+       0.0,
+       0.0
+      ],
+      [
+       0.0,
+       0.0
+      ]
+     ],
+     "merkez": [
+      0.0,
+      0.0
+     ],
+     "tur": "yok",
+     "kullanilan": 1,
+     "guclu_blok": 4,
+     "u_ref_m": null,
+     "blok": 35,
+     "blok_adimi_m": 100.0,
+     "sinama_kaymasi_m": [
+      1.0,
+      3.0,
+      5.0,
+      10.0
+     ],
+     "sinama_hatasi_m": [
+      null,
+      null,
+      null,
+      null
+     ],
+     "olculebilir": false,
+     "kullanilabilir": false
+    },
+    "cok_eski": {
+     "tarih": "2023-01-21",
+     "gri": false,
+     "dx_m": null,
+     "dy_m": null,
+     "egim": [
+      [
+       0.0,
+       0.0
+      ],
+      [
+       0.0,
+       0.0
+      ]
+     ],
+     "merkez": [
+      0.0,
+      0.0
+     ],
+     "tur": "yok",
+     "kullanilan": 0,
+     "guclu_blok": 1,
+     "u_ref_m": null,
+     "blok": 35,
+     "blok_adimi_m": 100.0,
+     "sinama_kaymasi_m": [
+      1.0,
+      3.0,
+      5.0,
+      10.0
+     ],
+     "sinama_hatasi_m": [
+      null,
+      null,
+      null,
+      null
+     ],
+     "olculebilir": false,
+     "kullanilabilir": false
+    }
+   }
+  },
+  {
+   "bolge": "br-cruzeiro-b",
+   "grup": "br-cruzeiro",
+   "rol": "degismis",
+   "epsg": 32722,
+   "olay_tarihi": "2024-04-30",
+   "drone_tarihi": "2024-05-24",
+   "drone_alani_ha": 22.3,
+   "tarih_adaylari": {
+    "2023-01-21": [
+     1.0,
+     0.0001,
+     false
+    ],
+    "2023-08-29": [
+     1.0,
+     0.0,
+     false
+    ],
+    "2023-10-02": [
+     1.0,
+     0.0,
+     false
+    ]
+   },
+   "haritalar": {
+    "eski": {
+     "tarih": "2023-10-02",
+     "gri": false,
+     "dx_m": 4.386,
+     "dy_m": -0.771,
+     "egim": [
+      [
+       0.0,
+       0.0
+      ],
+      [
+       0.0,
+       0.0
+      ]
+     ],
+     "merkez": [
+      403282.2166666666,
+      6727580.166666667
+     ],
+     "tur": "sabit",
+     "kullanilan": 4,
+     "guclu_blok": 6,
+     "u_ref_m": 2.637,
+     "blok": 20,
+     "blok_adimi_m": 100.0,
+     "sinama_kaymasi_m": [
+      1.0,
+      3.0,
+      5.0,
+      10.0
+     ],
+     "sinama_hatasi_m": [
+      0.012,
+      0.255,
+      0.247,
+      0.256
+     ],
+     "olculebilir": true,
+     "kullanilabilir": true
+    },
+    "cok_eski": {
+     "tarih": "2023-01-21",
+     "gri": false,
+     "dx_m": 0.742,
+     "dy_m": 3.887,
+     "egim": [
+      [
+       0.0,
+       0.0
+      ],
+      [
+       0.0,
+       0.0
+      ]
+     ],
+     "merkez": [
+      403132.2166666666,
+      6727563.5
+     ],
+     "tur": "sabit",
+     "kullanilan": 3,
+     "guclu_blok": 3,
+     "u_ref_m": 1.149,
+     "blok": 20,
+     "blok_adimi_m": 100.0,
+     "sinama_kaymasi_m": [
+      1.0,
+      3.0,
+      5.0,
+      10.0
+     ],
+     "sinama_hatasi_m": [
+      0.01,
+      null,
+      null,
+      null
+     ],
+     "olculebilir": true,
+     "kullanilabilir": true
+    }
+   }
+  },
+  {
+   "bolge": "fl-lcmc",
+   "grup": "fl-fortmyers",
+   "rol": "degismis",
+   "epsg": 32617,
+   "olay_tarihi": "2022-09-28",
+   "drone_tarihi": "2022-11-12",
+   "drone_alani_ha": 10.7,
+   "tarih_adaylari": {
+    "2021-04-29": [
+     1.0,
+     0.0004,
+     true
+    ],
+    "2022-01-21": [
+     1.0,
+     0.0027,
+     false
+    ],
+    "2022-09-30": [
+     1.0,
+     0.0006,
+     false
+    ],
+    "2022-10-03": [
+     0.9999,
+     0.0008,
+     false
+    ]
+   },
+   "haritalar": {
+    "eski": {
+     "tarih": "2022-01-21",
+     "gri": false,
+     "dx_m": -7.002,
+     "dy_m": 3.414,
+     "egim": [
+      [
+       0.0,
+       0.0
+      ],
+      [
+       0.0,
+       0.0
+      ]
+     ],
+     "merkez": [
+      410648.7999999999,
+      2929272.149999999
+     ],
+     "tur": "sabit",
+     "kullanilan": 14,
+     "guclu_blok": 14,
+     "u_ref_m": 0.283,
+     "blok": 14,
+     "blok_adimi_m": 40.0,
+     "sinama_kaymasi_m": [
+      1.0,
+      3.0,
+      5.0,
+      10.0
+     ],
+     "sinama_hatasi_m": [
+      0.001,
+      0.004,
+      0.006,
+      0.011
+     ],
+     "olculebilir": true,
+     "kullanilabilir": true
+    },
+    "guncel": {
+     "tarih": "2022-10-03",
+     "gri": false,
+     "dx_m": 4.303,
+     "dy_m": 0.993,
+     "egim": [
+      [
+       0.0,
+       0.0
+      ],
+      [
+       0.0,
+       0.0
+      ]
+     ],
+     "merkez": [
+      410648.7999999999,
+      2929272.149999999
+     ],
+     "tur": "sabit",
+     "kullanilan": 14,
+     "guclu_blok": 14,
+     "u_ref_m": 0.247,
+     "blok": 14,
+     "blok_adimi_m": 40.0,
+     "sinama_kaymasi_m": [
+      1.0,
+      3.0,
+      5.0,
+      10.0
+     ],
+     "sinama_hatasi_m": [
+      0.0,
+      0.013,
+      0.013,
+      0.001
+     ],
+     "olculebilir": true,
+     "kullanilabilir": true
+    }
+   }
+  },
+  {
+   "bolge": "fl-ne1",
+   "grup": "fl-fortmyers",
+   "rol": "degismis",
+   "epsg": 32617,
+   "olay_tarihi": "2022-09-28",
+   "drone_tarihi": "2022-11-12",
+   "drone_alani_ha": 45.3,
+   "tarih_adaylari": {
+    "2021-04-29": [
+     1.0,
+     0.0,
+     true
+    ],
+    "2021-08-17": [
+     0.0,
+     1.0,
+     false
+    ],
+    "2022-01-21": [
+     1.0,
+     0.0,
+     false
+    ],
+    "2022-09-30": [
+     1.0,
+     0.0,
+     false
+    ],
+    "2022-10-03": [
+     1.0,
+     0.0,
+     false
+    ]
+   },
+   "haritalar": {
+    "eski": {
+     "tarih": "2022-01-21",
+     "gri": false,
+     "dx_m": -8.491,
+     "dy_m": 3.607,
+     "egim": [
+      [
+       -0.0054383826154080755,
+       0.0005534212923042057
+      ],
+      [
+       0.001156899587086321,
+       -0.00029441774459150575
+      ]
+     ],
+     "merkez": [
+      411518.78571428574,
+      2928930.4285714286
+     ],
+     "tur": "dogrusal",
+     "kullanilan": 27,
+     "guclu_blok": 28,
+     "u_ref_m": 1.313,
+     "blok": 30,
+     "blok_adimi_m": 100.0,
+     "sinama_kaymasi_m": [
+      1.0,
+      3.0,
+      5.0,
+      10.0
+     ],
+     "sinama_hatasi_m": [
+      0.001,
+      0.004,
+      0.011,
+      0.068
+     ],
+     "olculebilir": true,
+     "kullanilabilir": true
+    },
+    "guncel": {
+     "tarih": "2022-10-03",
+     "gri": false,
+     "dx_m": 3.64,
+     "dy_m": 0.76,
+     "egim": [
+      [
+       0.0,
+       0.0
+      ],
+      [
+       0.0,
+       0.0
+      ]
+     ],
+     "merkez": [
+      411529.5,
+      2928934.0
+     ],
+     "tur": "sabit",
+     "kullanilan": 30,
+     "guclu_blok": 30,
+     "u_ref_m": 1.715,
+     "blok": 30,
+     "blok_adimi_m": 100.0,
+     "sinama_kaymasi_m": [
+      1.0,
+      3.0,
+      5.0,
+      10.0
+     ],
+     "sinama_hatasi_m": [
+      0.001,
+      0.003,
+      0.006,
+      0.011
+     ],
+     "olculebilir": true,
+     "kullanilabilir": true
+    }
+   }
+  },
+  {
+   "bolge": "fl-stonebridge",
+   "grup": "fl-fortmyers",
+   "rol": "degismis",
+   "epsg": 32617,
+   "olay_tarihi": "2022-09-28",
+   "drone_tarihi": "2022-11-08",
+   "drone_alani_ha": 24.2,
+   "tarih_adaylari": {
+    "2021-04-29": [
+     1.0,
+     0.0135,
+     true
+    ],
+    "2021-05-07": [
+     0.3769,
+     0.0231,
+     true
+    ],
+    "2022-01-21": [
+     1.0,
+     0.0162,
+     false
+    ],
+    "2022-09-30": [
+     0.9994,
+     0.0116,
+     false
+    ],
+    "2022-10-03": [
+     0.9986,
+     0.0136,
+     false
+    ]
+   },
+   "haritalar": {
+    "eski": {
+     "tarih": "2022-01-21",
+     "gri": false,
+     "dx_m": -9.328,
+     "dy_m": 3.9,
+     "egim": [
+      [
+       0.0,
+       0.0
+      ],
+      [
+       0.0,
+       0.0
+      ]
+     ],
+     "merkez": [
+      410632.6333333333,
+      2931863.6333333333
+     ],
+     "tur": "sabit",
+     "kullanilan": 6,
+     "guclu_blok": 6,
+     "u_ref_m": 2.615,
+     "blok": 12,
+     "blok_adimi_m": 100.0,
+     "sinama_kaymasi_m": [
+      1.0,
+      3.0,
+      5.0,
+      10.0
+     ],
+     "sinama_hatasi_m": [
+      0.012,
+      0.031,
+      1.674,
+      1.652
+     ],
+     "olculebilir": true,
+     "kullanilabilir": true
+    },
+    "guncel": {
+     "tarih": "2022-10-03",
+     "gri": false,
+     "dx_m": 3.501,
+     "dy_m": 1.271,
+     "egim": [
+      [
+       0.0,
+       0.0
+      ],
+      [
+       0.0,
+       0.0
+      ]
+     ],
+     "merkez": [
+      410627.0777777777,
+      2931891.4111111113
+     ],
+     "tur": "sabit",
+     "kullanilan": 9,
+     "guclu_blok": 9,
+     "u_ref_m": 2.709,
+     "blok": 12,
+     "blok_adimi_m": 100.0,
+     "sinama_kaymasi_m": [
+      1.0,
+      3.0,
+      5.0,
+      10.0
+     ],
+     "sinama_hatasi_m": [
+      0.006,
+      0.039,
+      0.078,
+      0.092
+     ],
+     "olculebilir": true,
+     "kullanilabilir": true
+    }
+   }
+  },
+  {
+   "bolge": "fl-winkler",
+   "grup": "fl-fortmyers",
+   "rol": "kontrol",
+   "epsg": 32617,
+   "olay_tarihi": null,
+   "drone_tarihi": "2022-09-04",
+   "drone_alani_ha": 13.0,
+   "tarih_adaylari": {
+    "2021-04-29": [
+     1.0,
+     0.0027,
+     true
+    ],
+    "2021-05-07": [
+     0.0,
+     1.0,
+     false
+    ],
+    "2022-01-21": [
+     1.0,
+     0.003,
+     false
+    ]
+   },
+   "haritalar": {
+    "eski": {
+     "tarih": "2022-01-21",
+     "gri": false,
+     "dx_m": -14.551,
+     "dy_m": 0.685,
+     "egim": [
+      [
+       0.0,
+       0.0
+      ],
+      [
+       0.0,
+       0.0
+      ]
+     ],
+     "merkez": [
+      410537.95,
+      2931540.0
+     ],
+     "tur": "sabit",
+     "kullanilan": 4,
+     "guclu_blok": 5,
+     "u_ref_m": 1.263,
+     "blok": 24,
+     "blok_adimi_m": 40.0,
+     "sinama_kaymasi_m": [
+      1.0,
+      3.0,
+      5.0,
+      10.0
+     ],
+     "sinama_hatasi_m": [
+      0.006,
+      0.017,
+      0.028,
+      0.107
+     ],
+     "olculebilir": true,
+     "kullanilabilir": true
+    }
+   }
+  },
+  {
+   "bolge": "gm-abuko",
+   "grup": "gm-banjul",
+   "rol": "kontrol",
+   "epsg": 32628,
+   "olay_tarihi": null,
+   "drone_tarihi": "2024-11-23",
+   "drone_alani_ha": 48.3,
+   "tarih_adaylari": {
+    "2022-03-15": [
+     1.0,
+     0.0005,
+     false
+    ],
+    "2022-08-13": [
+     0.1289,
+     0.0057,
+     false
+    ]
+   },
+   "haritalar": {
+    "eski": {
+     "tarih": "2022-03-15",
+     "gri": false,
+     "dx_m": 2.581,
+     "dy_m": -3.89,
+     "egim": [
+      [
+       0.0,
+       0.0
+      ],
+      [
+       0.0,
+       0.0
+      ]
+     ],
+     "merkez": [
+      320562.5486486489,
+      1482661.2364864864
+     ],
+     "tur": "sabit",
+     "kullanilan": 37,
+     "guclu_blok": 37,
+     "u_ref_m": 0.592,
+     "blok": 70,
+     "blok_adimi_m": 100.0,
+     "sinama_kaymasi_m": [
+      1.0,
+      3.0,
+      5.0,
+      10.0
+     ],
+     "sinama_hatasi_m": [
+      0.001,
+      0.005,
+      0.004,
+      0.007
+     ],
+     "olculebilir": true,
+     "kullanilabilir": true
+    }
+   }
+  },
+  {
+   "bolge": "gm-ebo",
+   "grup": "gm-banjul",
+   "rol": "kontrol",
+   "epsg": 32628,
+   "olay_tarihi": null,
+   "drone_tarihi": "2024-11-23",
+   "drone_alani_ha": 46.2,
+   "tarih_adaylari": {
+    "2022-03-15": [
+     1.0,
+     0.0006,
+     false
+    ],
+    "2022-08-13": [
+     0.6021,
+     0.0023,
+     false
+    ]
+   },
+   "haritalar": {
+    "eski": {
+     "tarih": "2022-03-15",
+     "gri": false,
+     "dx_m": 3.709,
+     "dy_m": -2.333,
+     "egim": [
+      [
+       0.0,
+       0.0
+      ],
+      [
+       0.0,
+       0.0
+      ]
+     ],
+     "merkez": [
+      320036.44032258086,
+      1485628.8112903219
+     ],
+     "tur": "sabit",
+     "kullanilan": 31,
+     "guclu_blok": 31,
+     "u_ref_m": 0.498,
+     "blok": 32,
+     "blok_adimi_m": 100.0,
+     "sinama_kaymasi_m": [
+      1.0,
+      3.0,
+      5.0,
+      10.0
+     ],
+     "sinama_hatasi_m": [
+      0.001,
+      0.003,
+      0.005,
+      0.018
+     ],
+     "olculebilir": true,
+     "kullanilabilir": true
+    }
+   }
+  },
+  {
+   "bolge": "jm-ar46",
+   "grup": "jm-ar46",
+   "rol": "degismis",
+   "epsg": 32618,
+   "olay_tarihi": "2025-10-28",
+   "drone_tarihi": "2025-11-15",
+   "drone_alani_ha": 9.7,
+   "tarih_adaylari": {
+    "2025-10-29": [
+     1.0,
+     0.0075,
+     false
+    ],
+    "2025-11-02": [
+     1.0,
+     0.0114,
+     true
+    ],
+    "2025-11-03": [
+     1.0,
+     0.0012,
+     false
+    ]
+   },
+   "haritalar": {
+    "guncel": {
+     "tarih": "2025-11-03",
+     "gri": false,
+     "dx_m": 0.491,
+     "dy_m": -4.49,
+     "egim": [
+      [
+       0.0,
+       0.0
+      ],
+      [
+       0.0,
+       0.0
+      ]
+     ],
+     "merkez": [
+      199704.7666666666,
+      1991018.399999999
+     ],
+     "tur": "sabit",
+     "kullanilan": 30,
+     "guclu_blok": 30,
+     "u_ref_m": 0.154,
+     "blok": 49,
+     "blok_adimi_m": 40.0,
+     "sinama_kaymasi_m": [
+      1.0,
+      3.0,
+      5.0,
+      10.0
+     ],
+     "sinama_hatasi_m": [
+      0.002,
+      0.005,
+      0.008,
+      0.015
+     ],
+     "olculebilir": true,
+     "kullanilabilir": true
+    }
+   }
+  },
+  {
+   "bolge": "jm-aw52",
+   "grup": "jm-aw52",
+   "rol": "degismis",
+   "epsg": 32618,
+   "olay_tarihi": "2025-10-28",
+   "drone_tarihi": "2025-12-07",
+   "drone_alani_ha": 89.3,
+   "tarih_adaylari": {
+    "2025-10-29": [
+     1.0,
+     0.0141,
+     false
+    ],
+    "2025-11-02": [
+     1.0,
+     0.0042,
+     false
+    ],
+    "2025-11-03": [
+     1.0,
+     0.008,
+     false
+    ]
+   },
+   "haritalar": {
+    "guncel": {
+     "tarih": "2025-11-03",
+     "gri": false,
+     "dx_m": -0.478,
+     "dy_m": -0.697,
+     "egim": [
+      [
+       0.0,
+       0.0
+      ],
+      [
+       0.0,
+       0.0
+      ]
+     ],
+     "merkez": [
+      208227.60194805224,
+      1979200.4097402627
+     ],
+     "tur": "sabit",
+     "kullanilan": 77,
+     "guclu_blok": 77,
+     "u_ref_m": 0.802,
+     "blok": 84,
+     "blok_adimi_m": 100.0,
+     "sinama_kaymasi_m": [
+      1.0,
+      3.0,
+      5.0,
+      10.0
+     ],
+     "sinama_hatasi_m": [
+      0.004,
+      0.008,
+      0.005,
+      0.021
+     ],
+     "olculebilir": true,
+     "kullanilabilir": true
+    }
+   }
+  },
+  {
+   "bolge": "jm-blackriver",
+   "grup": "jm-blackriver",
+   "rol": "degismis",
+   "epsg": 32618,
+   "olay_tarihi": "2025-10-28",
+   "drone_tarihi": "2025-11-20",
+   "drone_alani_ha": 89.0,
+   "tarih_adaylari": {
+    "2022-10-13": [
+     0.0,
+     1.0,
+     false
+    ],
+    "2025-10-29": [
+     1.0,
+     0.014,
+     false
+    ],
+    "2025-11-02": [
+     1.0,
+     0.0147,
+     true
+    ],
+    "2025-11-03": [
+     1.0,
+     0.0033,
+     false
+    ]
+   },
+   "haritalar": {
+    "guncel": {
+     "tarih": "2025-11-03",
+     "gri": false,
+     "dx_m": 1.452,
+     "dy_m": -4.938,
+     "egim": [
+      [
+       0.0,
+       0.0
+      ],
+      [
+       0.0,
+       0.0
+      ]
+     ],
+     "merkez": [
+      198202.71268656716,
+      1995493.8985074603
+     ],
+     "tur": "sabit",
+     "kullanilan": 67,
+     "guclu_blok": 67,
+     "u_ref_m": 0.484,
+     "blok": 154,
+     "blok_adimi_m": 100.0,
+     "sinama_kaymasi_m": [
+      1.0,
+      3.0,
+      5.0,
+      10.0
+     ],
+     "sinama_hatasi_m": [
+      0.001,
+      0.003,
+      0.005,
+      0.013
+     ],
+     "olculebilir": true,
+     "kullanilabilir": true
+    }
+   }
+  },
+  {
+   "bolge": "jm-bn40",
+   "grup": "jm-bn40",
+   "rol": "degismis",
+   "epsg": 32618,
+   "olay_tarihi": "2025-10-28",
+   "drone_tarihi": "2025-11-15",
+   "drone_alani_ha": 113.2,
+   "tarih_adaylari": {
+    "2022-10-13": [
+     1.0,
+     0.001,
+     false
+    ],
+    "2025-11-02": [
+     0.4417,
+     0.0006,
+     false
+    ],
+    "2025-11-03": [
+     1.0,
+     0.0007,
+     false
+    ]
+   },
+   "haritalar": {
+    "eski": {
+     "tarih": "2022-10-13",
+     "gri": false,
+     "dx_m": -0.3,
+     "dy_m": -0.299,
+     "egim": [
+      [
+       0.0,
+       0.0
+      ],
+      [
+       0.0,
+       0.0
+      ]
+     ],
+     "merkez": [
+      191540.17222222232,
+      2010907.3111111124
+     ],
+     "tur": "sabit",
+     "kullanilan": 29,
+     "guclu_blok": 36,
+     "u_ref_m": 1.083,
+     "blok": 121,
+     "blok_adimi_m": 100.0,
+     "sinama_kaymasi_m": [
+      1.0,
+      3.0,
+      5.0,
+      10.0
+     ],
+     "sinama_hatasi_m": [
+      0.005,
+      0.034,
+      0.119,
+      0.164
+     ],
+     "olculebilir": true,
+     "kullanilabilir": true
+    },
+    "guncel": {
+     "tarih": "2025-11-03",
+     "gri": false,
+     "dx_m": 0.779,
+     "dy_m": -1.715,
+     "egim": [
+      [
+       0.0,
+       0.0
+      ],
+      [
+       0.0,
+       0.0
+      ]
+     ],
+     "merkez": [
+      191375.7782828279,
+      2010904.7858585832
+     ],
+     "tur": "sabit",
+     "kullanilan": 99,
+     "guclu_blok": 99,
+     "u_ref_m": 1.175,
+     "blok": 121,
+     "blok_adimi_m": 100.0,
+     "sinama_kaymasi_m": [
+      1.0,
+      3.0,
+      5.0,
+      10.0
+     ],
+     "sinama_hatasi_m": [
+      0.007,
+      0.023,
+      0.032,
+      0.054
+     ],
+     "olculebilir": true,
+     "kullanilabilir": true
+    }
+   }
+  },
+  {
+   "bolge": "jm-crawford-a",
+   "grup": "jm-crawford",
+   "rol": "degismis",
+   "epsg": 32618,
+   "olay_tarihi": "2025-10-28",
+   "drone_tarihi": "2025-11-15",
+   "drone_alani_ha": 142.2,
+   "tarih_adaylari": {
+    "2022-10-13": [
+     1.0,
+     0.0031,
+     false
+    ],
+    "2025-10-29": [
+     1.0,
+     0.0098,
+     false
+    ],
+    "2025-11-02": [
+     1.0,
+     0.0058,
+     false
+    ],
+    "2025-11-03": [
+     1.0,
+     0.0055,
+     false
+    ]
+   },
+   "haritalar": {
+    "eski": {
+     "tarih": "2022-10-13",
+     "gri": false,
+     "dx_m": -4.547,
+     "dy_m": -1.116,
+     "egim": [
+      [
+       -0.008282210206267314,
+       -1.9432873328186733e-06
+      ],
+      [
+       0.0030027688300593184,
+       -0.011241798223462836
+      ]
+     ],
+     "merkez": [
+      191610.66010101014,
+      1996641.6601010137
+     ],
+     "tur": "dogrusal",
+     "kullanilan": 70,
+     "guclu_blok": 99,
+     "u_ref_m": 2.287,
+     "blok": 165,
+     "blok_adimi_m": 100.0,
+     "sinama_kaymasi_m": [
+      1.0,
+      3.0,
+      5.0,
+      10.0
+     ],
+     "sinama_hatasi_m": [
+      0.251,
+      0.277,
+      0.19,
+      0.376
+     ],
+     "olculebilir": true,
+     "kullanilabilir": true
+    },
+    "guncel": {
+     "tarih": "2025-11-03",
+     "gri": false,
+     "dx_m": -2.616,
+     "dy_m": -2.996,
+     "egim": [
+      [
+       -0.010151045326219849,
+       0.004319636904624784
+      ],
+      [
+       -0.00030536010955053717,
+       -0.01359418178344171
+      ]
+     ],
+     "merkez": [
+      191565.20555555527,
+      1996579.5388888929
+     ],
+     "tur": "dogrusal",
+     "kullanilan": 79,
+     "guclu_blok": 126,
+     "u_ref_m": 2.489,
+     "blok": 165,
+     "blok_adimi_m": 100.0,
+     "sinama_kaymasi_m": [
+      1.0,
+      3.0,
+      5.0,
+      10.0
+     ],
+     "sinama_hatasi_m": [
+      0.009,
+      0.499,
+      0.506,
+      0.526
+     ],
+     "olculebilir": true,
+     "kullanilabilir": true
+    }
+   }
+  },
+  {
+   "bolge": "jm-crawford-b",
+   "grup": "jm-crawford",
+   "rol": "degismis",
+   "epsg": 32618,
+   "olay_tarihi": "2025-10-28",
+   "drone_tarihi": "2025-11-22",
+   "drone_alani_ha": 140.2,
+   "tarih_adaylari": {
+    "2022-10-13": [
+     1.0,
+     0.0004,
+     false
+    ],
+    "2025-10-29": [
+     0.5503,
+     0.0031,
+     false
+    ],
+    "2025-10-31": [
+     0.0,
+     1.0,
+     false
+    ],
+    "2025-11-02": [
+     1.0,
+     0.0004,
+     false
+    ],
+    "2025-11-03": [
+     1.0,
+     0.0005,
+     false
+    ]
+   },
+   "haritalar": {
+    "eski": {
+     "tarih": "2022-10-13",
+     "gri": false,
+     "dx_m": -6.046,
+     "dy_m": 6.639,
+     "egim": [
+      [
+       -0.02561003026185342,
+       -0.00536316633045386
+      ],
+      [
+       0.021432707943783436,
+       -0.03288329330637144
+      ]
+     ],
+     "merkez": [
+      190841.37058823524,
+      1996717.0764705876
+     ],
+     "tur": "dogrusal",
+     "kullanilan": 8,
+     "guclu_blok": 17,
+     "u_ref_m": 1.712,
+     "blok": 154,
+     "blok_adimi_m": 100.0,
+     "sinama_kaymasi_m": [
+      1.0,
+      3.0,
+      5.0,
+      10.0
+     ],
+     "sinama_hatasi_m": [
+      0.003,
+      0.01,
+      3.993,
+      3.287
+     ],
+     "olculebilir": true,
+     "kullanilabilir": false
+    },
+    "guncel": {
+     "tarih": "2025-11-03",
+     "gri": false,
+     "dx_m": -9.708,
+     "dy_m": 5.049,
+     "egim": [
+      [
+       0.005128698681075496,
+       -0.03398202252673813
+      ],
+      [
+       0.024877814527138727,
+       -9.998875050726977e-05
+      ]
+     ],
+     "merkez": [
+      190767.5548672565,
+      1996701.563716818
+     ],
+     "tur": "dogrusal",
+     "kullanilan": 18,
+     "guclu_blok": 113,
+     "u_ref_m": 2.575,
+     "blok": 154,
+     "blok_adimi_m": 100.0,
+     "sinama_kaymasi_m": [
+      1.0,
+      3.0,
+      5.0,
+      10.0
+     ],
+     "sinama_hatasi_m": [
+      15.436,
+      6.561,
+      6.558,
+      6.255
+     ],
+     "olculebilir": true,
+     "kullanilabilir": false
+    }
+   }
+  },
+  {
+   "bolge": "jm-mobay",
+   "grup": "jm-mobay",
+   "rol": "degismis",
+   "epsg": 32618,
+   "olay_tarihi": "2025-10-28",
+   "drone_tarihi": "2025-11-05",
+   "drone_alani_ha": 233.5,
+   "tarih_adaylari": {
+    "2022-10-13": [
+     1.0,
+     0.0324,
+     false
+    ],
+    "2025-10-31": [
+     1.0,
+     0.0056,
+     false
+    ],
+    "2025-11-02": [
+     1.0,
+     0.0045,
+     false
+    ]
+   },
+   "haritalar": {
+    "eski": {
+     "tarih": "2022-10-13",
+     "gri": false,
+     "dx_m": -1.562,
+     "dy_m": -0.746,
+     "egim": [
+      [
+       0.0,
+       0.0
+      ],
+      [
+       0.0,
+       0.0
+      ]
+     ],
+     "merkez": [
+      191230.65074626912,
+      2047372.9455223929
+     ],
+     "tur": "sabit",
+     "kullanilan": 131,
+     "guclu_blok": 134,
+     "u_ref_m": 1.003,
+     "blok": 391,
+     "blok_adimi_m": 100.0,
+     "sinama_kaymasi_m": [
+      1.0,
+      3.0,
+      5.0,
+      10.0
+     ],
+     "sinama_hatasi_m": [
+      0.004,
+      0.007,
+      0.005,
+      0.007
+     ],
+     "olculebilir": true,
+     "kullanilabilir": true
+    },
+    "guncel": {
+     "tarih": "2025-11-02",
+     "gri": false,
+     "dx_m": -1.63,
+     "dy_m": -4.007,
+     "egim": [
+      [
+       0.0013051801335580374,
+       0.0018763422252650577
+      ],
+      [
+       -0.0014628303719579191,
+       -0.0027215764989317924
+      ]
+     ],
+     "merkez": [
+      191406.23478260907,
+      2047499.8760869633
+     ],
+     "tur": "dogrusal",
+     "kullanilan": 159,
+     "guclu_blok": 184,
+     "u_ref_m": 1.883,
+     "blok": 391,
+     "blok_adimi_m": 100.0,
+     "sinama_kaymasi_m": [
+      1.0,
+      3.0,
+      5.0,
+      10.0
+     ],
+     "sinama_hatasi_m": [
+      0.001,
+      0.024,
+      0.032,
+      0.046
+     ],
+     "olculebilir": true,
+     "kullanilabilir": true
+    }
+   }
+  },
+  {
+   "bolge": "jm-stelizabeth",
+   "grup": "jm-blackriver",
+   "rol": "degismis",
+   "epsg": 32618,
+   "olay_tarihi": "2025-10-28",
+   "drone_tarihi": "2025-12-02",
+   "drone_alani_ha": 224.0,
+   "tarih_adaylari": {
+    "2022-10-13": [
+     0.0309,
+     0.0,
+     false
+    ],
+    "2025-10-29": [
+     1.0,
+     0.2262,
+     false
+    ],
+    "2025-11-02": [
+     1.0,
+     0.0055,
+     true
+    ],
+    "2025-11-03": [
+     1.0,
+     0.0008,
+     false
+    ]
+   },
+   "haritalar": {
+    "guncel": {
+     "tarih": "2025-11-03",
+     "gri": false,
+     "dx_m": 0.223,
+     "dy_m": -0.862,
+     "egim": [
+      [
+       0.0,
+       0.0
+      ],
+      [
+       0.0,
+       0.0
+      ]
+     ],
+     "merkez": [
+      197531.55000000025,
+      1997354.1173913009
+     ],
+     "tur": "sabit",
+     "kullanilan": 184,
+     "guclu_blok": 184,
+     "u_ref_m": 0.664,
+     "blok": 198,
+     "blok_adimi_m": 100.0,
+     "sinama_kaymasi_m": [
+      1.0,
+      3.0,
+      5.0,
+      10.0
+     ],
+     "sinama_hatasi_m": [
+      0.001,
+      0.0,
+      0.002,
+      0.008
+     ],
+     "olculebilir": true,
+     "kullanilabilir": true
+    }
+   }
+  },
+  {
+   "bolge": "ke-chereni",
+   "grup": "ke-ruai",
+   "rol": "kontrol",
+   "epsg": 32737,
+   "olay_tarihi": null,
+   "drone_tarihi": "2024-05-31",
+   "drone_alani_ha": 51.2,
+   "tarih_adaylari": {
+    "2024-05-11": [
+     0.6698,
+     0.0006,
+     false
+    ]
+   },
+   "haritalar": {}
+  },
+  {
+   "bolge": "ke-chokka",
+   "grup": "ke-ruai",
+   "rol": "kontrol",
+   "epsg": 32737,
+   "olay_tarihi": null,
+   "drone_tarihi": "2024-05-31",
+   "drone_alani_ha": 112.3,
+   "tarih_adaylari": {
+    "2024-05-11": [
+     1.0,
+     0.0055,
+     false
+    ]
+   },
+   "haritalar": {
+    "eski": {
+     "tarih": "2024-05-11",
+     "gri": false,
+     "dx_m": -3.89,
+     "dy_m": 5.782,
+     "egim": [
+      [
+       -0.0016164634623561363,
+       0.00040790639853840533
+      ],
+      [
+       0.00782411429103932,
+       -0.0030030923866306764
+      ]
+     ],
+     "merkez": [
+      271531.4567901235,
+      9862297.745061742
+     ],
+     "tur": "dogrusal",
+     "kullanilan": 64,
+     "guclu_blok": 81,
+     "u_ref_m": 2.545,
+     "blok": 128,
+     "blok_adimi_m": 100.0,
+     "sinama_kaymasi_m": [
+      1.0,
+      3.0,
+      5.0,
+      10.0
+     ],
+     "sinama_hatasi_m": [
+      0.05,
+      0.102,
+      0.112,
+      0.116
+     ],
+     "olculebilir": true,
+     "kullanilabilir": true
+    }
+   }
+  },
+  {
+   "bolge": "ke-dandora-2",
+   "grup": "ke-ruai",
+   "rol": "kontrol",
+   "epsg": 32737,
+   "olay_tarihi": null,
+   "drone_tarihi": "2024-05-28",
+   "drone_alani_ha": 35.8,
+   "tarih_adaylari": {
+    "2024-05-11": [
+     1.0,
+     0.0026,
+     false
+    ]
+   },
+   "haritalar": {
+    "eski": {
+     "tarih": "2024-05-11",
+     "gri": false,
+     "dx_m": -5.299,
+     "dy_m": 5.462,
+     "egim": [
+      [
+       0.006737974086000273,
+       0.0007953836690690932
+      ],
+      [
+       0.0020594502886524414,
+       0.002138900418067353
+      ]
+     ],
+     "merkez": [
+      268602.4500000001,
+      9862447.699999996
+     ],
+     "tur": "dogrusal",
+     "kullanilan": 19,
+     "guclu_blok": 25,
+     "u_ref_m": 1.709,
+     "blok": 42,
+     "blok_adimi_m": 100.0,
+     "sinama_kaymasi_m": [
+      1.0,
+      3.0,
+      5.0,
+      10.0
+     ],
+     "sinama_hatasi_m": [
+      0.999,
+      0.993,
+      0.927,
+      0.926
+     ],
+     "olculebilir": true,
+     "kullanilabilir": true
+    }
+   }
+  },
+  {
+   "bolge": "ke-dandora-2026",
+   "grup": "ke-dandora",
+   "rol": "kontrol",
+   "epsg": 32737,
+   "olay_tarihi": null,
+   "drone_tarihi": "2026-04-01",
+   "drone_alani_ha": 157.3,
+   "tarih_adaylari": {
+    "2023-11-30": [
+     1.0,
+     0.0085,
+     false
+    ],
+    "2024-05-11": [
+     1.0,
+     0.0052,
+     false
+    ]
+   },
+   "haritalar": {
+    "eski": {
+     "tarih": "2024-05-11",
+     "gri": false,
+     "dx_m": -4.606,
+     "dy_m": 2.718,
+     "egim": [
+      [
+       -0.005399398131439624,
+       0.000577490122558674
+      ],
+      [
+       0.0019780490808685796,
+       -0.003549010050533335
+      ]
+     ],
+     "merkez": [
+      264627.09082568856,
+      9861722.476146806
+     ],
+     "tur": "dogrusal",
+     "kullanilan": 92,
+     "guclu_blok": 109,
+     "u_ref_m": 2.392,
+     "blok": 198,
+     "blok_adimi_m": 100.0,
+     "sinama_kaymasi_m": [
+      1.0,
+      3.0,
+      5.0,
+      10.0
+     ],
+     "sinama_hatasi_m": [
+      0.003,
+      0.022,
+      0.043,
+      0.125
+     ],
+     "olculebilir": true,
+     "kullanilabilir": true
+    },
+    "cok_eski": {
+     "tarih": "2023-11-30",
+     "gri": false,
+     "dx_m": 0.054,
+     "dy_m": -2.155,
+     "egim": [
+      [
+       -0.0025132895069610167,
+       -0.0007703053225514253
+      ],
+      [
+       0.0007082588067104803,
+       -0.002732010550153653
+      ]
+     ],
+     "merkez": [
+      264600.6000000006,
+      9861747.6625
+     ],
+     "tur": "dogrusal",
+     "kullanilan": 128,
+     "guclu_blok": 128,
+     "u_ref_m": 1.058,
+     "blok": 198,
+     "blok_adimi_m": 100.0,
+     "sinama_kaymasi_m": [
+      1.0,
+      3.0,
+      5.0,
+      10.0
+     ],
+     "sinama_hatasi_m": [
+      0.004,
+      0.004,
+      0.004,
+      0.013
+     ],
+     "olculebilir": true,
+     "kullanilabilir": true
+    }
+   }
+  },
+  {
+   "bolge": "ke-dandora-3",
+   "grup": "ke-ruai",
+   "rol": "kontrol",
+   "epsg": 32737,
+   "olay_tarihi": null,
+   "drone_tarihi": "2024-05-29",
+   "drone_alani_ha": 125.3,
+   "tarih_adaylari": {
+    "2024-05-11": [
+     1.0,
+     0.0006,
+     false
+    ]
+   },
+   "haritalar": {
+    "eski": {
+     "tarih": "2024-05-11",
+     "gri": false,
+     "dx_m": -2.719,
+     "dy_m": 6.334,
+     "egim": [
+      [
+       0.0,
+       0.0
+      ],
+      [
+       0.0,
+       0.0
+      ]
+     ],
+     "merkez": [
+      273653.3807692303,
+      9861759.71538463
+     ],
+     "tur": "sabit",
+     "kullanilan": 101,
+     "guclu_blok": 104,
+     "u_ref_m": 2.416,
+     "blok": 130,
+     "blok_adimi_m": 100.0,
+     "sinama_kaymasi_m": [
+      1.0,
+      3.0,
+      5.0,
+      10.0
+     ],
+     "sinama_hatasi_m": [
+      0.017,
+      0.038,
+      0.057,
+      0.047
+     ],
+     "olculebilir": true,
+     "kullanilabilir": true
+    }
+   }
+  },
+  {
+   "bolge": "ke-dandora-nisan",
+   "grup": "ke-dandora",
+   "rol": "kontrol",
+   "epsg": 32737,
+   "olay_tarihi": null,
+   "drone_tarihi": "2026-04-03",
+   "drone_alani_ha": 286.7,
+   "tarih_adaylari": {
+    "2023-11-30": [
+     1.0,
+     0.0085,
+     false
+    ],
+    "2024-05-11": [
+     1.0,
+     0.0071,
+     false
+    ]
+   },
+   "haritalar": {
+    "eski": {
+     "tarih": "2024-05-11",
+     "gri": false,
+     "dx_m": 0.902,
+     "dy_m": -2.752,
+     "egim": [
+      [
+       0.010038753160628926,
+       0.005355905550391189
+      ],
+      [
+       -0.0008586763750548108,
+       0.00986093288325413
+      ]
+     ],
+     "merkez": [
+      265040.4524390241,
+      9861997.415853629
+     ],
+     "tur": "dogrusal",
+     "kullanilan": 81,
+     "guclu_blok": 164,
+     "u_ref_m": 2.447,
+     "blok": 493,
+     "blok_adimi_m": 100.0,
+     "sinama_kaymasi_m": [
+      1.0,
+      3.0,
+      5.0,
+      10.0
+     ],
+     "sinama_hatasi_m": [
+      0.008,
+      0.272,
+      1.418,
+      1.555
+     ],
+     "olculebilir": true,
+     "kullanilabilir": false
+    },
+    "cok_eski": {
+     "tarih": "2023-11-30",
+     "gri": false,
+     "dx_m": 7.324,
+     "dy_m": -8.427,
+     "egim": [
+      [
+       0.013468612169971724,
+       0.004614011331373501
+      ],
+      [
+       0.001115580242567444,
+       0.005596991425021497
+      ]
+     ],
+     "merkez": [
+      265070.62834101287,
+      9862062.51082946
+     ],
+     "tur": "dogrusal",
+     "kullanilan": 136,
+     "guclu_blok": 217,
+     "u_ref_m": 2.484,
+     "blok": 493,
+     "blok_adimi_m": 100.0,
+     "sinama_kaymasi_m": [
+      1.0,
+      3.0,
+      5.0,
+      10.0
+     ],
+     "sinama_hatasi_m": [
+      0.133,
+      0.179,
+      0.176,
+      0.146
+     ],
+     "olculebilir": true,
+     "kullanilabilir": true
+    }
+   }
+  },
+  {
+   "bolge": "ke-nijiru-dogu",
+   "grup": "ke-ruai",
+   "rol": "kontrol",
+   "epsg": 32737,
+   "olay_tarihi": null,
+   "drone_tarihi": "2024-05-31",
+   "drone_alani_ha": 94.8,
+   "tarih_adaylari": {
+    "2024-05-11": [
+     1.0,
+     0.0004,
+     false
+    ]
+   },
+   "haritalar": {
+    "eski": {
+     "tarih": "2024-05-11",
+     "gri": false,
+     "dx_m": -1.646,
+     "dy_m": 4.269,
+     "egim": [
+      [
+       -0.0031352561528464056,
+       0.0012225363937603871
+      ],
+      [
+       -0.01748479391257048,
+       0.012539068715562074
+      ]
+     ],
+     "merkez": [
+      270313.1838709674,
+      9862663.898387108
+     ],
+     "tur": "dogrusal",
+     "kullanilan": 45,
+     "guclu_blok": 62,
+     "u_ref_m": 2.512,
+     "blok": 112,
+     "blok_adimi_m": 100.0,
+     "sinama_kaymasi_m": [
+      1.0,
+      3.0,
+      5.0,
+      10.0
+     ],
+     "sinama_hatasi_m": [
+      0.092,
+      0.048,
+      1.796,
+      0.371
+     ],
+     "olculebilir": true,
+     "kullanilabilir": true
+    }
+   }
+  },
+  {
+   "bolge": "ke-nijiru-ward",
+   "grup": "ke-ruai",
+   "rol": "kontrol",
+   "epsg": 32737,
+   "olay_tarihi": null,
+   "drone_tarihi": "2024-05-12",
+   "drone_alani_ha": 32.1,
+   "tarih_adaylari": {
+    "2024-05-11": [
+     1.0,
+     0.0049,
+     false
+    ]
+   },
+   "haritalar": {
+    "eski": {
+     "tarih": "2024-05-11",
+     "gri": false,
+     "dx_m": -7.982,
+     "dy_m": 5.272,
+     "egim": [
+      [
+       0.0,
+       0.0
+      ],
+      [
+       0.0,
+       0.0
+      ]
+     ],
+     "merkez": [
+      272207.64999999997,
+      9862238.599999998
+     ],
+     "tur": "sabit",
+     "kullanilan": 14,
+     "guclu_blok": 16,
+     "u_ref_m": 2.314,
+     "blok": 27,
+     "blok_adimi_m": 100.0,
+     "sinama_kaymasi_m": [
+      1.0,
+      3.0,
+      5.0,
+      10.0
+     ],
+     "sinama_hatasi_m": [
+      0.125,
+      0.105,
+      0.134,
+      0.11
+     ],
+     "olculebilir": true,
+     "kullanilabilir": true
+    }
+   }
+  },
+  {
+   "bolge": "ke-nijiru-yeni",
+   "grup": "ke-ruai",
+   "rol": "kontrol",
+   "epsg": 32737,
+   "olay_tarihi": null,
+   "drone_tarihi": "2024-05-30",
+   "drone_alani_ha": 122.2,
+   "tarih_adaylari": {
+    "2024-05-11": [
+     1.0,
+     0.0025,
+     false
+    ]
+   },
+   "haritalar": {
+    "eski": {
+     "tarih": "2024-05-11",
+     "gri": false,
+     "dx_m": -3.957,
+     "dy_m": 5.645,
+     "egim": [
+      [
+       0.004886824141924014,
+       -0.0020970250647565723
+      ],
+      [
+       0.0009800933000379106,
+       -0.001591590665218058
+      ]
+     ],
+     "merkez": [
+      272868.2672043006,
+      9861947.232795684
+     ],
+     "tur": "dogrusal",
+     "kullanilan": 87,
+     "guclu_blok": 93,
+     "u_ref_m": 1.996,
+     "blok": 132,
+     "blok_adimi_m": 100.0,
+     "sinama_kaymasi_m": [
+      1.0,
+      3.0,
+      5.0,
+      10.0
+     ],
+     "sinama_hatasi_m": [
+      0.024,
+      0.092,
+      0.06,
+      0.15
+     ],
+     "olculebilir": true,
+     "kullanilabilir": true
+    }
+   }
+  },
+  {
+   "bolge": "np-bukacho",
+   "grup": "np-bukacho",
+   "rol": "kontrol",
+   "epsg": 32645,
+   "olay_tarihi": null,
+   "drone_tarihi": "2025-02-21",
+   "drone_alani_ha": 32.6,
+   "tarih_adaylari": {
+    "2022-11-22": [
+     1.0,
+     0.0,
+     false
+    ],
+    "2024-01-13": [
+     1.0,
+     0.0001,
+     false
+    ],
+    "2024-04-25": [
+     1.0,
+     0.0,
+     false
+    ],
+    "2024-10-06": [
+     0.9912,
+     0.2541,
+     false
+    ]
+   },
+   "haritalar": {
+    "eski": {
+     "tarih": "2024-04-25",
+     "gri": false,
+     "dx_m": 3.301,
+     "dy_m": -17.65,
+     "egim": [
+      [
+       0.0,
+       0.0
+      ],
+      [
+       0.0,
+       0.0
+      ]
+     ],
+     "merkez": [
+      346554.9777777778,
+      3057108.3000000003
+     ],
+     "tur": "sabit",
+     "kullanilan": 5,
+     "guclu_blok": 9,
+     "u_ref_m": 2.727,
+     "blok": 30,
+     "blok_adimi_m": 100.0,
+     "sinama_kaymasi_m": [
+      1.0,
+      3.0,
+      5.0,
+      10.0
+     ],
+     "sinama_hatasi_m": [
+      0.035,
+      2.962,
+      0.411,
+      3.485
+     ],
+     "olculebilir": true,
+     "kullanilabilir": true
+    },
+    "cok_eski": {
+     "tarih": "2022-11-22",
+     "gri": false,
+     "dx_m": null,
+     "dy_m": null,
+     "egim": [
+      [
+       0.0,
+       0.0
+      ],
+      [
+       0.0,
+       0.0
+      ]
+     ],
+     "merkez": [
+      0.0,
+      0.0
+     ],
+     "tur": "yok",
+     "kullanilan": 1,
+     "guclu_blok": 6,
+     "u_ref_m": null,
+     "blok": 30,
+     "blok_adimi_m": 100.0,
+     "sinama_kaymasi_m": [
+      1.0,
+      3.0,
+      5.0,
+      10.0
+     ],
+     "sinama_hatasi_m": [
+      null,
+      null,
+      null,
+      null
+     ],
+     "olculebilir": false,
+     "kullanilabilir": false
+    }
+   }
+  },
+  {
+   "bolge": "np-dukuchhap",
+   "grup": "np-dukuchhap",
+   "rol": "degismis",
+   "epsg": 32645,
+   "olay_tarihi": "2024-09-27",
+   "drone_tarihi": "2024-10-01",
+   "drone_alani_ha": 83.2,
+   "tarih_adaylari": {
+    "2023-04-04": [
+     1.0,
+     0.0006,
+     false
+    ],
+    "2024-01-13": [
+     1.0,
+     0.0001,
+     false
+    ]
+   },
+   "haritalar": {
+    "eski": {
+     "tarih": "2024-01-13",
+     "gri": false,
+     "dx_m": 0.886,
+     "dy_m": 0.574,
+     "egim": [
+      [
+       0.0,
+       0.0
+      ],
+      [
+       0.0,
+       0.0
+      ]
+     ],
+     "merkez": [
+      333332.02457627153,
+      3056643.5
+     ],
+     "tur": "sabit",
+     "kullanilan": 58,
+     "guclu_blok": 59,
+     "u_ref_m": 1.741,
+     "blok": 95,
+     "blok_adimi_m": 100.0,
+     "sinama_kaymasi_m": [
+      1.0,
+      3.0,
+      5.0,
+      10.0
+     ],
+     "sinama_hatasi_m": [
+      0.003,
+      0.011,
+      0.012,
+      0.022
+     ],
+     "olculebilir": true,
+     "kullanilabilir": true
+    },
+    "cok_eski": {
+     "tarih": "2023-04-04",
+     "gri": false,
+     "dx_m": -2.97,
+     "dy_m": 1.357,
+     "egim": [
+      [
+       0.0,
+       0.0
+      ],
+      [
+       0.0,
+       0.0
+      ]
+     ],
+     "merkez": [
+      333326.775806452,
+      3056617.693548387
+     ],
+     "tur": "sabit",
+     "kullanilan": 62,
+     "guclu_blok": 62,
+     "u_ref_m": 0.962,
+     "blok": 95,
+     "blok_adimi_m": 100.0,
+     "sinama_kaymasi_m": [
+      1.0,
+      3.0,
+      5.0,
+      10.0
+     ],
+     "sinama_hatasi_m": [
+      0.004,
+      0.012,
+      0.023,
+      0.039
+     ],
+     "olculebilir": true,
+     "kullanilabilir": true
+    }
+   }
+  },
+  {
+   "bolge": "np-kharipati",
+   "grup": "np-kharipati",
+   "rol": "kontrol",
+   "epsg": 32645,
+   "olay_tarihi": null,
+   "drone_tarihi": "2026-05-05",
+   "drone_alani_ha": 34.9,
+   "tarih_adaylari": {
+    "2022-11-22": [
+     1.0,
+     0.0005,
+     false
+    ],
+    "2024-01-13": [
+     1.0,
+     0.0014,
+     false
+    ],
+    "2024-04-25": [
+     1.0,
+     0.0003,
+     false
+    ],
+    "2024-10-06": [
+     1.0,
+     0.0697,
+     false
+    ]
+   },
+   "haritalar": {
+    "eski": {
+     "tarih": "2024-10-06",
+     "gri": false,
+     "dx_m": -1.407,
+     "dy_m": -8.089,
+     "egim": [
+      [
+       0.0,
+       0.0
+      ],
+      [
+       0.0,
+       0.0
+      ]
+     ],
+     "merkez": [
+      348646.64999999997,
+      3063530.8999999994
+     ],
+     "tur": "sabit",
+     "kullanilan": 8,
+     "guclu_blok": 10,
+     "u_ref_m": 1.746,
+     "blok": 36,
+     "blok_adimi_m": 100.0,
+     "sinama_kaymasi_m": [
+      1.0,
+      3.0,
+      5.0,
+      10.0
+     ],
+     "sinama_hatasi_m": [
+      0.008,
+      0.025,
+      0.048,
+      0.073
+     ],
+     "olculebilir": true,
+     "kullanilabilir": true
+    },
+    "cok_eski": {
+     "tarih": "2022-11-22",
+     "gri": false,
+     "dx_m": -0.497,
+     "dy_m": -6.245,
+     "egim": [
+      [
+       0.0,
+       0.0
+      ],
+      [
+       0.0,
+       0.0
+      ]
+     ],
+     "merkez": [
+      348626.6500000001,
+      3063605.899999999
+     ],
+     "tur": "sabit",
+     "kullanilan": 18,
+     "guclu_blok": 20,
+     "u_ref_m": 2.506,
+     "blok": 36,
+     "blok_adimi_m": 100.0,
+     "sinama_kaymasi_m": [
+      1.0,
+      3.0,
+      5.0,
+      10.0
+     ],
+     "sinama_hatasi_m": [
+      0.005,
+      0.016,
+      0.178,
+      0.152
+     ],
+     "olculebilir": true,
+     "kullanilabilir": true
+    }
+   }
+  },
+  {
+   "bolge": "np-lamatar",
+   "grup": "np-lamatar",
+   "rol": "kontrol",
+   "epsg": 32645,
+   "olay_tarihi": null,
+   "drone_tarihi": "2026-03-02",
+   "drone_alani_ha": 15.9,
+   "tarih_adaylari": {
+    "2022-11-22": [
+     1.0,
+     0.001,
+     false
+    ],
+    "2023-04-04": [
+     1.0,
+     0.0012,
+     false
+    ],
+    "2024-01-13": [
+     1.0,
+     0.001,
+     false
+    ],
+    "2024-04-25": [
+     1.0,
+     0.0,
+     false
+    ],
+    "2024-10-06": [
+     1.0,
+     0.0,
+     false
+    ]
+   },
+   "haritalar": {
+    "eski": {
+     "tarih": "2024-10-06",
+     "gri": false,
+     "dx_m": -2.271,
+     "dy_m": -0.363,
+     "egim": [
+      [
+       0.0,
+       0.0
+      ],
+      [
+       0.0,
+       0.0
+      ]
+     ],
+     "merkez": [
+      341589.39999999997,
+      3056000.3
+     ],
+     "tur": "sabit",
+     "kullanilan": 4,
+     "guclu_blok": 5,
+     "u_ref_m": 0.864,
+     "blok": 12,
+     "blok_adimi_m": 100.0,
+     "sinama_kaymasi_m": [
+      1.0,
+      3.0,
+      5.0,
+      10.0
+     ],
+     "sinama_hatasi_m": [
+      0.004,
+      0.387,
+      0.389,
+      0.396
+     ],
+     "olculebilir": true,
+     "kullanilabilir": true
+    },
+    "cok_eski": {
+     "tarih": "2022-11-22",
+     "gri": false,
+     "dx_m": -1.371,
+     "dy_m": -0.093,
+     "egim": [
+      [
+       0.0,
+       0.0
+      ],
+      [
+       0.0,
+       0.0
+      ]
+     ],
+     "merkez": [
+      341679.39999999997,
+      3055926.966666667
+     ],
+     "tur": "sabit",
+     "kullanilan": 4,
+     "guclu_blok": 6,
+     "u_ref_m": 2.178,
+     "blok": 12,
+     "blok_adimi_m": 100.0,
+     "sinama_kaymasi_m": [
+      1.0,
+      3.0,
+      5.0,
+      10.0
+     ],
+     "sinama_hatasi_m": [
+      0.117,
+      0.373,
+      0.385,
+      0.328
+     ],
+     "olculebilir": true,
+     "kullanilabilir": true
+    }
+   }
+  },
+  {
+   "bolge": "ph-bagong",
+   "grup": "ph-valenzuela",
+   "rol": "kontrol",
+   "epsg": 32651,
+   "olay_tarihi": null,
+   "drone_tarihi": "2026-10-30",
+   "drone_alani_ha": 8.1,
+   "tarih_adaylari": {
+    "2025-11-11": [
+     1.0,
+     0.0235,
+     true
+    ]
+   },
+   "haritalar": {
+    "eski": {
+     "tarih": "2025-11-11",
+     "gri": true,
+     "dx_m": 4.344,
+     "dy_m": -2.416,
+     "egim": [
+      [
+       0.0,
+       0.0
+      ],
+      [
+       0.0,
+       0.0
+      ]
+     ],
+     "merkez": [
+      284629.13333333324,
+      1627786.1500000001
+     ],
+     "tur": "sabit",
+     "kullanilan": 12,
+     "guclu_blok": 12,
+     "u_ref_m": 1.699,
+     "blok": 15,
+     "blok_adimi_m": 40.0,
+     "sinama_kaymasi_m": [
+      1.0,
+      3.0,
+      5.0,
+      10.0
+     ],
+     "sinama_hatasi_m": [
+      0.019,
+      0.061,
+      0.54,
+      0.219
+     ],
+     "olculebilir": true,
+     "kullanilabilir": true
+    }
+   }
+  },
+  {
+   "bolge": "ph-mapulang",
+   "grup": "ph-valenzuela",
+   "rol": "kontrol",
+   "epsg": 32651,
+   "olay_tarihi": null,
+   "drone_tarihi": "2026-10-30",
+   "drone_alani_ha": 14.2,
+   "tarih_adaylari": {
+    "2025-11-11": [
+     1.0,
+     0.0404,
+     true
+    ]
+   },
+   "haritalar": {
+    "eski": {
+     "tarih": "2025-11-11",
+     "gri": true,
+     "dx_m": 1.837,
+     "dy_m": -2.449,
+     "egim": [
+      [
+       0.02782763125522579,
+       0.0007404993835196433
+      ],
+      [
+       -0.007242476223660466,
+       0.00634250337274333
+      ]
+     ],
+     "merkez": [
+      285017.65000000014,
+      1626829.6333333328
+     ],
+     "tur": "dogrusal",
+     "kullanilan": 28,
+     "guclu_blok": 30,
+     "u_ref_m": 1.719,
+     "blok": 45,
+     "blok_adimi_m": 40.0,
+     "sinama_kaymasi_m": [
+      1.0,
+      3.0,
+      5.0,
+      10.0
+     ],
+     "sinama_hatasi_m": [
+      0.008,
+      0.026,
+      0.122,
+      0.139
+     ],
+     "olculebilir": true,
+     "kullanilabilir": true
+    }
+   }
+  },
+  {
+   "bolge": "ph-mapulang-ekim",
+   "grup": "ph-valenzuela",
+   "rol": "kontrol",
+   "epsg": 32651,
+   "olay_tarihi": null,
+   "drone_tarihi": "2026-10-02",
+   "drone_alani_ha": 6.0,
+   "tarih_adaylari": {
+    "2025-11-11": [
+     1.0,
+     0.0365,
+     true
+    ]
+   },
+   "haritalar": {
+    "eski": {
+     "tarih": "2025-11-11",
+     "gri": true,
+     "dx_m": 4.548,
+     "dy_m": -1.283,
+     "egim": [
+      [
+       0.0,
+       0.0
+      ],
+      [
+       0.0,
+       0.0
+      ]
+     ],
+     "merkez": [
+      285067.08888888895,
+      1626812.4611111109
+     ],
+     "tur": "sabit",
+     "kullanilan": 9,
+     "guclu_blok": 9,
+     "u_ref_m": 1.761,
+     "blok": 15,
+     "blok_adimi_m": 40.0,
+     "sinama_kaymasi_m": [
+      1.0,
+      3.0,
+      5.0,
+      10.0
+     ],
+     "sinama_hatasi_m": [
+      0.004,
+      0.01,
+      0.003,
+      0.175
+     ],
+     "olculebilir": true,
+     "kullanilabilir": true
+    }
+   }
+  },
+  {
+   "bolge": "us-asheville",
+   "grup": "us-asheville",
+   "rol": "degismis",
+   "epsg": 32617,
+   "olay_tarihi": "2024-09-27",
+   "drone_tarihi": "2025-04-21",
+   "drone_alani_ha": 14.3,
+   "tarih_adaylari": {
+    "2019-11-09": [
+     1.0,
+     0.0011,
+     false
+    ]
+   },
+   "haritalar": {
+    "eski": {
+     "tarih": "2019-11-09",
+     "gri": false,
+     "dx_m": null,
+     "dy_m": null,
+     "egim": [
+      [
+       0.0,
+       0.0
+      ],
+      [
+       0.0,
+       0.0
+      ]
+     ],
+     "merkez": [
+      0.0,
+      0.0
+     ],
+     "tur": "yok",
+     "kullanilan": 0,
+     "guclu_blok": 1,
+     "u_ref_m": null,
+     "blok": 12,
+     "blok_adimi_m": 100.0,
+     "sinama_kaymasi_m": [
+      1.0,
+      3.0,
+      5.0,
+      10.0
+     ],
+     "sinama_hatasi_m": [
+      null,
+      null,
+      null,
+      null
+     ],
+     "olculebilir": false,
+     "kullanilabilir": false
+    }
+   }
+  },
+  {
+   "bolge": "us-asheville-cap",
+   "grup": "us-asheville",
+   "rol": "degismis",
+   "epsg": 32617,
+   "olay_tarihi": "2024-09-27",
+   "drone_tarihi": "2024-10-04",
+   "drone_alani_ha": 286.2,
+   "tarih_adaylari": {
+    "2019-11-09": [
+     1.0,
+     0.0072,
+     false
+    ]
+   },
+   "haritalar": {
+    "eski": {
+     "tarih": "2019-11-09",
+     "gri": false,
+     "dx_m": -12.074,
+     "dy_m": 1.091,
+     "egim": [
+      [
+       -0.0007383146122071522,
+       -0.0001953623294209306
+      ],
+      [
+       -0.000516609014672089,
+       0.0001878937390611127
+      ]
+     ],
+     "merkez": [
+      357509.95769230684,
+      3939746.453846162
+     ],
+     "tur": "dogrusal",
+     "kullanilan": 100,
+     "guclu_blok": 130,
+     "u_ref_m": 2.156,
+     "blok": 238,
+     "blok_adimi_m": 100.0,
+     "sinama_kaymasi_m": [
+      1.0,
+      3.0,
+      5.0,
+      10.0
+     ],
+     "sinama_hatasi_m": [
+      0.405,
+      0.581,
+      0.581,
+      0.148
+     ],
+     "olculebilir": true,
+     "kullanilabilir": true
+    }
+   }
+  },
+  {
+   "bolge": "us-hoyt",
+   "grup": "us-denver",
+   "rol": "kontrol",
+   "epsg": 32613,
+   "olay_tarihi": null,
+   "drone_tarihi": "2026-06-03",
+   "drone_alani_ha": 24.5,
+   "tarih_adaylari": {
+    "2021-12-30": [
+     1.0,
+     0.08,
+     true
+    ]
+   },
+   "haritalar": {
+    "eski": {
+     "tarih": "2021-12-30",
+     "gri": true,
+     "dx_m": 5.769,
+     "dy_m": 1.874,
+     "egim": [
+      [
+       0.0,
+       0.0
+      ],
+      [
+       0.0,
+       0.0
+      ]
+     ],
+     "merkez": [
+      491404.9388888888,
+      4419571.05
+     ],
+     "tur": "sabit",
+     "kullanilan": 9,
+     "guclu_blok": 9,
+     "u_ref_m": 2.661,
+     "blok": 16,
+     "blok_adimi_m": 100.0,
+     "sinama_kaymasi_m": [
+      1.0,
+      3.0,
+      5.0,
+      10.0
+     ],
+     "sinama_hatasi_m": [
+      0.002,
+      0.004,
+      0.007,
+      1.713
+     ],
+     "olculebilir": true,
+     "kullanilabilir": true
+    }
+   }
+  }
+ ]
+}
