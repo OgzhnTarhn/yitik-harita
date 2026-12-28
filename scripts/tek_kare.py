@@ -142,7 +142,7 @@ def konum_sozluk(k):
     }
 
 
-def bolge_kos(bolge, eslestirici, tanimlayici, ortam, roller, adet, tur):
+def bolge_kos(bolge, eslestirici, tanimlayici, ortam, roller, adet, tur, olculemeyen=False):
     klasor = VERI / bolge
     haz = json.loads((klasor / "hazirlik.json").read_text(encoding="utf8"))
     drone = izgara.oku(klasor / "drone.tif")
@@ -168,8 +168,10 @@ def bolge_kos(bolge, eslestirici, tanimlayici, ortam, roller, adet, tur):
     for rol, bilgi in haz["haritalar"].items():
         if roller and rol not in roller:
             continue
-        if not referans.kullanilabilir(bilgi):
+        if referans.kullanilabilir(bilgi) == olculemeyen:
             continue
+        if olculemeyen:  # ADR 0002 ikincil cozumleme: kayma sifir sayilir, yalniz 50 m ustu hata yanlis sayilir
+            bilgi = {"dx_m": 0.0, "dy_m": 0.0}
         harita = izgara.oku(klasor / f"harita_{rol}.tif")
         yol = klasor / f"dizin_{rol}.npz"
         if yol.exists():
@@ -222,7 +224,10 @@ def main():
     p.add_argument("--tur", default="nokta", choices=["nokta", "ucus"])
     p.add_argument("--adet", type=int, default=KARE_SAYISI)
     p.add_argument("--ek", default="", help="cikti klasorune ek ad (deneme kosulari icin)")
+    p.add_argument("--olculemeyen", action="store_true", help="yalniz referansi olculemeyen haritalar")
     a = p.parse_args()
+    if a.olculemeyen:
+        a.ek += "_olculemeyen"
     bolgeler = a.bolge or sorted(q.parent.name for q in VERI.glob("*/hazirlik.json"))
     klasor = CIKTI / ("ucus" if a.tur == "ucus" else "tek_kare") / a.ortam / (a.eslestirici + a.ek)
     klasor.mkdir(parents=True, exist_ok=True)
@@ -232,7 +237,7 @@ def main():
     e, d = eslestir.eslestirici_yap(a.eslestirici), aday.DinoTanimlayici()
     for b in kalan:
         bas = time.time()
-        s = bolge_kos(b, e, d, a.ortam, a.roller, a.adet, a.tur)
+        s = bolge_kos(b, e, d, a.ortam, a.roller, a.adet, a.tur, a.olculemeyen)
         (klasor / f"{b}.json").write_text(json.dumps(s), encoding="utf8")
         ozet = {}
         for rol, L in s["sonuclar"].items():

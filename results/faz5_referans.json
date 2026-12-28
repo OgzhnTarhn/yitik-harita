@@ -63,6 +63,27 @@
   }
  },
  {
+  "cift": "dandora",
+  "a": "ke-dandora-2026",
+  "b": "ke-dandora-nisan",
+  "grup": "ke-dandora",
+  "rol": "kontrol",
+  "tarih_a": "2026-04-01",
+  "tarih_b": "2026-04-03",
+  "yol": "zincir",
+  "u_ref_m": 3.362,
+  "iki_yolun_farki_m": null,
+  "b_a_olcumu": {
+   "dx_m": 0.06,
+   "dy_m": -10.191,
+   "tur": "dogrusal",
+   "kullanilan": 85,
+   "guclu_blok": 116,
+   "blok": 189,
+   "u_ref_m": 2.363
+  }
+ },
+ {
   "cift": "ruai-ward-chokka",
   "a": "ke-nijiru-ward",
   "b": "ke-chokka",
