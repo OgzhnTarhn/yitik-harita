@@ -19,7 +19,9 @@ def durum(satirlar: list[dict]) -> dict[str, np.ndarray]:
 
 
 def oranlar(satirlar: list[dict]) -> dict[str, float]:
-    return {ad: float(v.mean()) for ad, v in durum(satirlar).items()}
+    d = durum(satirlar)
+    kosullu = d["yanlis"].sum() / d["kabul"].sum() if d["kabul"].any() else np.nan
+    return {ad: float(v.mean()) for ad, v in d.items()} | {"kosullu_yanlis": float(kosullu)}
 
 
 def fark(eski: list[dict], yeni: list[dict]) -> dict[str, float]:
@@ -62,6 +64,17 @@ def onarim(kayitlar: list[dict]) -> dict:
             **topla([fark(k["eski"], k["politikalar"][p]["ikinci"]) for k in kayitlar], grup)}
         for p in POLITIKALAR
     }  # fmt: skip
+    # Kontrol ciftlerindeki kazanc sensor benzerligidir; degisime ozgu yarar ikisinin farkidir (ADR 0004)
+    s["role_gore"] = {}
+    for rol in sorted({k["rol"] for k in kayitlar}):
+        r = [k for k in kayitlar if k["rol"] == rol]
+        s["role_gore"][rol] = {"cift": len(r), "grup_sayisi": len({k["grup"] for k in r})} | {
+            p: topla([fark(k["eski"], k["politikalar"][p]["ikinci"]) for k in r], [k["grup"] for k in r])
+            for p in POLITIKALAR
+        }
+    if {"degismis", "kontrol"} <= set(s["role_gore"]):
+        a, b = (s["role_gore"][r]["uc_kapi"]["basari_artisi"]["deger"] for r in ("degismis", "kontrol"))
+        s["degisime_ozgu_basari_artisi"] = a - b
     ana = s["politikalar"]["uc_kapi"]
     s["kapi"] = {
         "basari_artisi": ana["basari_artisi"]["deger"], "yanlis_guven_artisi": ana["yanlis_guven_artisi"]["deger"],
@@ -87,8 +100,16 @@ def zehir(kayitlar: list[dict]) -> list[dict]:
             v = [k["kosullar"][i][p] for k in kayitlar]
             s[p] = {
                 **topla([fark(k["eski"], x["ikinci"]) for k, x in zip(kayitlar, v, strict=True)], grup),
-                "zehirli_yazilan_orani": float(np.mean([x["zehirli_yazilan"] / max(1, x["zehirli"]) for x in v])),
-                "yazilan_orani": float(np.mean([x["yazilan"] / x["kare"] for x in v])),
+                **topla(
+                    [
+                        {
+                            "zehirli_yazilan_orani": x["zehirli_yazilan"] / x["zehirli"] if x["zehirli"] else 0.0,
+                            "yazilan_orani": x["yazilan"] / x["kare"],
+                        }
+                        for x in v
+                    ],
+                    grup,
+                ),
             }
         satirlar.append(s)
     return satirlar
