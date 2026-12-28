@@ -1,0 +1,300 @@
+{
+ "kabul_kurali": "ic >= LORO esik (yanlis guven hedefi 0.05)",
+ "esikler": {
+  "br-canoas": 0.0,
+  "br-cruzeiro": 0.0,
+  "fl-fortmyers": 0.0,
+  "gm-banjul": 0.0,
+  "jm-ar46": 0.0,
+  "jm-aw52": 0.0,
+  "jm-blackriver": 0.0,
+  "jm-bn40": 0.0,
+  "jm-crawford": 0.0,
+  "jm-mobay": 0.0,
+  "ke-dandora": 0.0,
+  "ke-ruai": 0.0,
+  "np-bukacho": 0.0,
+  "np-dukuchhap": 0.0,
+  "np-kharipati": 0.0,
+  "np-lamatar": 0.0,
+  "ph-valenzuela": 0.0,
+  "us-asheville": 0.0,
+  "us-denver": 0.0
+ },
+ "uyuma_gore": {
+  "0.00-0.25": {
+   "kare": 360,
+   "grup": 5,
+   "medyan_m": 3.41,
+   "p95_m": 278.3,
+   "basari": {
+    "deger": 0.4017,
+    "alt": 0.1867,
+    "ust": 0.63
+   },
+   "kabul": {
+    "deger": 0.44,
+    "alt": 0.2433,
+    "ust": 0.66
+   },
+   "yanlis_guven": {
+    "deger": 0.0383,
+    "alt": 0.02,
+    "ust": 0.0617
+   },
+   "kosullu_yanlis_guven": {
+    "deger": 0.1608,
+    "alt": 0.04,
+    "ust": 0.3372
+   }
+  },
+  "0.25-0.60": {
+   "kare": 1080,
+   "grup": 11,
+   "medyan_m": 2.3,
+   "p95_m": 19.8,
+   "basari": {
+    "deger": 0.6625,
+    "alt": 0.5083,
+    "ust": 0.8008
+   },
+   "kabul": {
+    "deger": 0.703,
+    "alt": 0.5591,
+    "ust": 0.8288
+   },
+   "yanlis_guven": {
+    "deger": 0.0405,
+    "alt": 0.0227,
+    "ust": 0.0614
+   },
+   "kosullu_yanlis_guven": {
+    "deger": 0.0859,
+    "alt": 0.0344,
+    "ust": 0.1426
+   }
+  },
+  "0.60-1.00": {
+   "kare": 1312,
+   "grup": 11,
+   "medyan_m": 1.78,
+   "p95_m": 4.3,
+   "basari": {
+    "deger": 0.7991,
+    "alt": 0.6668,
+    "ust": 0.9022
+   },
+   "kabul": {
+    "deger": 0.8129,
+    "alt": 0.6831,
+    "ust": 0.9145
+   },
+   "yanlis_guven": {
+    "deger": 0.0138,
+    "alt": 0.0057,
+    "ust": 0.0224
+   },
+   "kosullu_yanlis_guven": {
+    "deger": 0.0227,
+    "alt": 0.0066,
+    "ust": 0.0459
+   }
+  }
+ },
+ "role_gore": {
+  "kontrol/eski": {
+   "kare": 914,
+   "grup": 9,
+   "medyan_m": 2.4,
+   "p95_m": 11.1,
+   "basari": {
+    "deger": 0.5593,
+    "alt": 0.3917,
+    "ust": 0.7288
+   },
+   "kabul": {
+    "deger": 0.591,
+    "alt": 0.4333,
+    "ust": 0.7549
+   },
+   "yanlis_guven": {
+    "deger": 0.0317,
+    "alt": 0.0179,
+    "ust": 0.05
+   },
+   "kosullu_yanlis_guven": {
+    "deger": 0.0774,
+    "alt": 0.034,
+    "ust": 0.1252
+   }
+  },
+  "kontrol/cok_eski": {
+   "kare": 240,
+   "grup": 3,
+   "medyan_m": 2.02,
+   "p95_m": 140.8,
+   "basari": {
+    "deger": 0.4611,
+    "alt": 0.05,
+    "ust": 0.9167
+   },
+   "kabul": {
+    "deger": 0.5194,
+    "alt": 0.1,
+    "ust": 0.9417
+   },
+   "yanlis_guven": {
+    "deger": 0.0583,
+    "alt": 0.025,
+    "ust": 0.1
+   },
+   "kosullu_yanlis_guven": {
+    "deger": 0.24,
+    "alt": 0.0265,
+    "ust": 0.5
+   }
+  },
+  "degismis/eski": {
+   "kare": 702,
+   "grup": 8,
+   "medyan_m": 1.91,
+   "p95_m": 59.3,
+   "basari": {
+    "deger": 0.5366,
+    "alt": 0.3479,
+    "ust": 0.7049
+   },
+   "kabul": {
+    "deger": 0.5806,
+    "alt": 0.4041,
+    "ust": 0.7397
+   },
+   "yanlis_guven": {
+    "deger": 0.0441,
+    "alt": 0.0204,
+    "ust": 0.0718
+   },
+   "kosullu_yanlis_guven": {
+    "deger": 0.1274,
+    "alt": 0.0351,
+    "ust": 0.2456
+   }
+  },
+  "degismis/cok_eski": {
+   "kare": 180,
+   "grup": 3,
+   "medyan_m": 1.86,
+   "p95_m": 5.0,
+   "basari": {
+    "deger": 0.5722,
+    "alt": 0.2167,
+    "ust": 0.9333
+   },
+   "kabul": {
+    "deger": 0.5833,
+    "alt": 0.25,
+    "ust": 0.9333
+   },
+   "yanlis_guven": {
+    "deger": 0.0111,
+    "alt": 0.0,
+    "ust": 0.0333
+   },
+   "kosullu_yanlis_guven": {
+    "deger": 0.0444,
+    "alt": 0.0,
+    "ust": 0.1333
+   }
+  },
+  "degismis/guncel": {
+   "kare": 716,
+   "grup": 8,
+   "medyan_m": 1.77,
+   "p95_m": 4.5,
+   "basari": {
+    "deger": 0.8826,
+    "alt": 0.8263,
+    "ust": 0.9367
+   },
+   "kabul": {
+    "deger": 0.89,
+    "alt": 0.8386,
+    "ust": 0.939
+   },
+   "yanlis_guven": {
+    "deger": 0.0074,
+    "alt": 0.001,
+    "ust": 0.0172
+   },
+   "kosullu_yanlis_guven": {
+    "deger": 0.0091,
+    "alt": 0.0011,
+    "ust": 0.0214
+   }
+  }
+ },
+ "olculemeyen": {
+  "not": "kayma sifir sayildi, sinir 50 m",
+  "tum": {
+   "kare": 420,
+   "grup": 5,
+   "medyan_m": 14.49,
+   "p95_m": 167.0,
+   "basari": {
+    "deger": 0.3783,
+    "alt": 0.1933,
+    "ust": 0.5317
+   },
+   "kabul": {
+    "deger": 0.4117,
+    "alt": 0.22,
+    "ust": 0.5667
+   },
+   "yanlis_guven": {
+    "deger": 0.0333,
+    "alt": 0.02,
+    "ust": 0.0467
+   },
+   "kosullu_yanlis_guven": {
+    "deger": 0.1627,
+    "alt": 0.0446,
+    "ust": 0.36
+   }
+  },
+  "br-cruzeiro-a/cok_eski": {
+   "basari_50": 0.033,
+   "kabul": 0.083,
+   "yanlis_guven": 0.05
+  },
+  "br-cruzeiro-a/eski": {
+   "basari_50": 0.033,
+   "kabul": 0.067,
+   "yanlis_guven": 0.033
+  },
+  "jm-crawford-b/eski": {
+   "basari_50": 0.033,
+   "kabul": 0.15,
+   "yanlis_guven": 0.117
+  },
+  "jm-crawford-b/guncel": {
+   "basari_50": 0.883,
+   "kabul": 0.883,
+   "yanlis_guven": 0.0
+  },
+  "ke-dandora-nisan/eski": {
+   "basari_50": 0.633,
+   "kabul": 0.65,
+   "yanlis_guven": 0.017
+  },
+  "np-bukacho/cok_eski": {
+   "basari_50": 0.3,
+   "kabul": 0.317,
+   "yanlis_guven": 0.017
+  },
+  "us-asheville/eski": {
+   "basari_50": 0.467,
+   "kabul": 0.5,
+   "yanlis_guven": 0.033
+  }
+ }
+}

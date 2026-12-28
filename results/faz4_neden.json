@@ -1,0 +1,60 @@
+{
+ "bolge": 9,
+ "kare": 522,
+ "ornek": {
+  "harita_degismis": 110,
+  "yanlis_eslesme": 42,
+  "goruntu_bozuk": 108,
+  "dokusuz": 3
+ },
+ "siniflar": [
+  "harita_degismis",
+  "goruntu_bozuk",
+  "yanlis_eslesme"
+ ],
+ "etiket_denetimi": {
+  "degismis_orani": 0.2107,
+  "ters_oran": 0.0977
+ },
+ "f1": {
+  "model": 0.6459,
+  "elle_kural": 0.5264,
+  "en_sik": 0.1479
+ },
+ "f1_aralik": [
+  0.5985,
+  0.6796
+ ],
+ "fark_aralik": {
+  "elle_kural": [
+   0.0421,
+   0.189
+  ],
+  "en_sik": [
+   0.4458,
+   0.5416
+  ]
+ },
+ "model_kullanilir": true,
+ "karisiklik": {
+  "satir": "etiket",
+  "sutun": "tahmin",
+  "tablo": [
+   [
+    56,
+    1,
+    53
+   ],
+   [
+    0,
+    108,
+    0
+   ],
+   [
+    21,
+    1,
+    20
+   ]
+  ]
+ }
+}

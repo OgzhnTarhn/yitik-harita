@@ -1,0 +1,275 @@
+{
+ "ucus_harita_sayisi": 131,
+ "sonuclar": {
+  "kontrol/eski": {
+   "kare": 1271,
+   "grup": 9,
+   "yalniz_odometri": {
+    "medyan_m": 146.87,
+    "p95_m": 200.6,
+    "cevap_orani": {
+     "deger": 1.0,
+     "alt": 1.0,
+     "ust": 1.0
+    },
+    "basari_25": {
+     "deger": 0.0143,
+     "alt": 0.0,
+     "ust": 0.0382
+    },
+    "hata_50_ustu": {
+     "deger": 0.9584,
+     "alt": 0.8891,
+     "ust": 1.0
+    }
+   },
+   "yalniz_harita": {
+    "medyan_m": 2.38,
+    "p95_m": 15.76,
+    "cevap_orani": {
+     "deger": 0.5541,
+     "alt": 0.4005,
+     "ust": 0.7137
+    },
+    "basari_25": {
+     "deger": 0.4991,
+     "alt": 0.325,
+     "ust": 0.6851
+    },
+    "hata_50_ustu": {
+     "deger": 0.0505,
+     "alt": 0.0201,
+     "ust": 0.0858
+    }
+   },
+   "filtre_saf": {
+    "medyan_m": 4.41,
+    "p95_m": 29.09,
+    "cevap_orani": {
+     "deger": 1.0,
+     "alt": 1.0,
+     "ust": 1.0
+    },
+    "basari_25": {
+     "deger": 0.9267,
+     "alt": 0.8327,
+     "ust": 1.0
+    },
+    "hata_50_ustu": {
+     "deger": 0.0657,
+     "alt": 0.0,
+     "ust": 0.1481
+    }
+   },
+   "filtre_guvenli": {
+    "medyan_m": 4.29,
+    "p95_m": 25.26,
+    "cevap_orani": {
+     "deger": 1.0,
+     "alt": 1.0,
+     "ust": 1.0
+    },
+    "basari_25": {
+     "deger": 0.9275,
+     "alt": 0.8327,
+     "ust": 1.0
+    },
+    "hata_50_ustu": {
+     "deger": 0.0657,
+     "alt": 0.0,
+     "ust": 0.1481
+    },
+    "emin_orani": {
+     "deger": 0.9221,
+     "alt": 0.8431,
+     "ust": 0.9976
+    },
+    "emin_ama_yanlis": {
+     "deger": 0.0366,
+     "alt": 0.0,
+     "ust": 0.1083
+    }
+   }
+  },
+  "degismis/eski": {
+   "kare": 1023,
+   "grup": 8,
+   "yalniz_odometri": {
+    "medyan_m": 150.41,
+    "p95_m": 200.45,
+    "cevap_orani": {
+     "deger": 1.0,
+     "alt": 1.0,
+     "ust": 1.0
+    },
+    "basari_25": {
+     "deger": 0.0,
+     "alt": 0.0,
+     "ust": 0.0
+    },
+    "hata_50_ustu": {
+     "deger": 1.0,
+     "alt": 1.0,
+     "ust": 1.0
+    }
+   },
+   "yalniz_harita": {
+    "medyan_m": 1.99,
+    "p95_m": 51.5,
+    "cevap_orani": {
+     "deger": 0.6259,
+     "alt": 0.4368,
+     "ust": 0.7908
+    },
+    "basari_25": {
+     "deger": 0.5932,
+     "alt": 0.4005,
+     "ust": 0.7616
+    },
+    "hata_50_ustu": {
+     "deger": 0.032,
+     "alt": 0.0157,
+     "ust": 0.0475
+    }
+   },
+   "filtre_saf": {
+    "medyan_m": 4.48,
+    "p95_m": 251.94,
+    "cevap_orani": {
+     "deger": 1.0,
+     "alt": 1.0,
+     "ust": 1.0
+    },
+    "basari_25": {
+     "deger": 0.7986,
+     "alt": 0.6418,
+     "ust": 0.9431
+    },
+    "hata_50_ustu": {
+     "deger": 0.2014,
+     "alt": 0.0569,
+     "ust": 0.3582
+    }
+   },
+   "filtre_guvenli": {
+    "medyan_m": 3.95,
+    "p95_m": 133.89,
+    "cevap_orani": {
+     "deger": 1.0,
+     "alt": 1.0,
+     "ust": 1.0
+    },
+    "basari_25": {
+     "deger": 0.8333,
+     "alt": 0.6707,
+     "ust": 0.9583
+    },
+    "hata_50_ustu": {
+     "deger": 0.1505,
+     "alt": 0.0255,
+     "ust": 0.3093
+    },
+    "emin_orani": {
+     "deger": 0.8293,
+     "alt": 0.6451,
+     "ust": 0.9597
+    },
+    "emin_ama_yanlis": {
+     "deger": 0.0175,
+     "alt": 0.0,
+     "ust": 0.0524
+    }
+   }
+  },
+  "degismis/guncel": {
+   "kare": 1023,
+   "grup": 7,
+   "yalniz_odometri": {
+    "medyan_m": 165.51,
+    "p95_m": 202.45,
+    "cevap_orani": {
+     "deger": 1.0,
+     "alt": 1.0,
+     "ust": 1.0
+    },
+    "basari_25": {
+     "deger": 0.0,
+     "alt": 0.0,
+     "ust": 0.0
+    },
+    "hata_50_ustu": {
+     "deger": 1.0,
+     "alt": 1.0,
+     "ust": 1.0
+    }
+   },
+   "yalniz_harita": {
+    "medyan_m": 1.96,
+    "p95_m": 6.08,
+    "cevap_orani": {
+     "deger": 0.8525,
+     "alt": 0.8049,
+     "ust": 0.9017
+    },
+    "basari_25": {
+     "deger": 0.829,
+     "alt": 0.7701,
+     "ust": 0.8843
+    },
+    "hata_50_ustu": {
+     "deger": 0.0228,
+     "alt": 0.0069,
+     "ust": 0.0438
+    }
+   },
+   "filtre_saf": {
+    "medyan_m": 3.35,
+    "p95_m": 17.22,
+    "cevap_orani": {
+     "deger": 1.0,
+     "alt": 1.0,
+     "ust": 1.0
+    },
+    "basari_25": {
+     "deger": 0.9821,
+     "alt": 0.9462,
+     "ust": 1.0
+    },
+    "hata_50_ustu": {
+     "deger": 0.0159,
+     "alt": 0.0,
+     "ust": 0.0476
+    }
+   },
+   "filtre_guvenli": {
+    "medyan_m": 3.39,
+    "p95_m": 11.04,
+    "cevap_orani": {
+     "deger": 1.0,
+     "alt": 1.0,
+     "ust": 1.0
+    },
+    "basari_25": {
+     "deger": 0.9841,
+     "alt": 0.9524,
+     "ust": 1.0
+    },
+    "hata_50_ustu": {
+     "deger": 0.0159,
+     "alt": 0.0,
+     "ust": 0.0476
+    },
+    "emin_orani": {
+     "deger": 0.9841,
+     "alt": 0.9524,
+     "ust": 1.0
+    },
+    "emin_ama_yanlis": {
+     "deger": 0.0,
+     "alt": 0.0,
+     "ust": 0.0
+    }
+   }
+  }
+ }
+}

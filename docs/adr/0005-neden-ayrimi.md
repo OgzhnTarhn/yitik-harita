@@ -39,3 +39,17 @@ Bunun ölçüsü olarak ters durum da sayılır: eski haritada başarılı, olay
 Neden ayrımı ikincil hedeftir, geçme kapısı yoktur. Arayüz modeli yalnız şu koşulda kullanır: sınıf ortalamalı F1 iki tabandan
 da yüksek ve farkın %95 aralığı sıfırın üstünde. Tutmazsa arayüz tek neden söylemez, yalnız ölçülen belirtileri gösterir.
 Bir sınıfta 20'den az örnek varsa o sınıf modele girmez ve bu yazılır.
+
+## Ek: "harita değişmiş" ile "yanlış eşleşme" ayrımı (28 Aralık 2026)
+
+İlk ölçüm yukarıdaki ölçütü geçti: F1 0,65, elle kural 0,53. Ama karışıklık tablosu bu sayının yanıltıcı olduğunu gösterdi. "Görüntü
+bozuk" örnekleri bizim yapay bozduğumuz karelerdir ve model hepsini tanıyor; F1'i bu sınıf yükseltiyor. İki doğal neden arasında ise
+"değişmiş" karelerin 56/110'u, "yanlış eşleşme" karelerinin 20/42'si doğru: yazı tura düzeyi. "Dokusuz" 3 örnekle zaten elendi.
+
+Ölçütteki eksik, kolay sınıfın zor ayrımı gizleyebilmesiydi. Ölçüt gevşetilmiyor, bir koşul ekleniyor:
+
+- Yalnız bu iki sınıfın karelerinde, P(değişmiş) / (P(değişmiş) + P(yanlış eşleşme)) puanının AUC'si grup dışarıda bırakılarak
+  ölçülür; aralığı grup bootstrap ile bulunur.
+- Aralığın altı 0,5'in üstünde değilse arayüz iki nedeni ayırmaz. Olasılıklarını toplar ve "görüntü haritayla uyuşmuyor; harita
+  değişmiş ya da kare benzer bir yerle karışmış olabilir" der.
+- README ve sonuçlar ekranı F1'i tek başına vermez, bu AUC ile birlikte verir.
