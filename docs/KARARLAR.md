@@ -35,3 +35,8 @@ Her satır: tarih, karar, bakılan seçenekler, neden.
     olarak giren: cevapsız kare sınır ayarında sıfır hata sayıldığı için sistem az cevap verdikçe sınır daralır; sınır, referansın
     kendi belirsizliğini kapsamaz; Faz 4, Faz 3 kapısını tutturamayan eşleştiriciyle ölçülmüştür.
 16. **Neden modeli "harita değişmiş" demez (ADR 0005 eki).** Bu ayrımın AUC'si şanstan ayırt edilemiyor.
+17. **Onarım kapısı tuttu, ama değişime özgü yarar gösterilemedi (ADR 0009).** Kontrol çiftleri afet çiftlerinden çok kazandı.
+    Varsayılan politika üç kapıdır: hata yokken "yalnız sınır"dan az kazandırır, konumu yanlış uçuşta çok daha az zarar verir.
+18. **RoMa önce kontrol bölgelerinde koşar.** Bölge başına sekiz dakikayı geçtiği için sıra değişti: Faz 3 hükmü yalnız kontrol
+    gruplarının eski haritasına bakar. Kapsam ve kare sayısı aynı, afet bölgeleri ardından gelir. Karar RoMa'nın hiçbir sonucu
+    görülmeden verildi. LoFTR'nin hükmü o sırada belliydi: %64, sınır %70.

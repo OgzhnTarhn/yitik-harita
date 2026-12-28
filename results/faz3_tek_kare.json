@@ -1,5 +1,153 @@
 {
  "eslestiriciler": {
+  "bozuk/aliked-lightglue": {
+   "degismis/eski": {
+    "kare": 702,
+    "bolge": 12,
+    "grup": 8,
+    "cevap_orani": {
+     "deger": 0.4367,
+     "alt": 0.2667,
+     "ust": 0.5985
+    },
+    "medyan_hata_m": 2.15,
+    "grup_medyan_hata_m": {
+     "br-canoas": 1.95,
+     "br-cruzeiro": 216.16,
+     "fl-fortmyers": 2.05,
+     "jm-bn40": 86.01,
+     "jm-crawford": 2.54,
+     "jm-mobay": 2.54,
+     "np-dukuchhap": 2.35,
+     "us-asheville": 3.19
+    },
+    "sure_p50_s": 0.487,
+    "sure_p95_s": 1.032,
+    "basari_10": {
+     "deger": 0.37,
+     "alt": 0.2042,
+     "ust": 0.5294
+    },
+    "basari_25": {
+     "deger": 0.3783,
+     "alt": 0.2125,
+     "ust": 0.5358
+    },
+    "basari_50": {
+     "deger": 0.3819,
+     "alt": 0.2139,
+     "ust": 0.541
+    },
+    "grup_basari_25": {
+     "br-canoas": 0.744,
+     "br-cruzeiro": 0.0,
+     "fl-fortmyers": 0.599,
+     "jm-bn40": 0.05,
+     "jm-crawford": 0.467,
+     "jm-mobay": 0.35,
+     "np-dukuchhap": 0.433,
+     "us-asheville": 0.383
+    }
+   },
+   "degismis/guncel": {
+    "kare": 716,
+    "bolge": 13,
+    "grup": 8,
+    "cevap_orani": {
+     "deger": 0.792,
+     "alt": 0.7021,
+     "ust": 0.8771
+    },
+    "medyan_hata_m": 1.92,
+    "grup_medyan_hata_m": {
+     "br-canoas": 2.04,
+     "fl-fortmyers": 1.79,
+     "jm-ar46": 2.04,
+     "jm-aw52": 1.77,
+     "jm-blackriver": 1.75,
+     "jm-bn40": 1.9,
+     "jm-crawford": 2.15,
+     "jm-mobay": 2.31
+    },
+    "sure_p50_s": 0.528,
+    "sure_p95_s": 1.05,
+    "basari_10": {
+     "deger": 0.7476,
+     "alt": 0.6535,
+     "ust": 0.8431
+    },
+    "basari_25": {
+     "deger": 0.7526,
+     "alt": 0.659,
+     "ust": 0.847
+    },
+    "basari_50": {
+     "deger": 0.7526,
+     "alt": 0.659,
+     "ust": 0.847
+    },
+    "grup_basari_25": {
+     "br-canoas": 0.644,
+     "fl-fortmyers": 0.735,
+     "jm-ar46": 1.0,
+     "jm-aw52": 0.85,
+     "jm-blackriver": 0.708,
+     "jm-bn40": 0.483,
+     "jm-crawford": 0.817,
+     "jm-mobay": 0.783
+    }
+   },
+   "kontrol/eski": {
+    "kare": 914,
+    "bolge": 16,
+    "grup": 9,
+    "cevap_orani": {
+     "deger": 0.5656,
+     "alt": 0.4378,
+     "ust": 0.6951
+    },
+    "medyan_hata_m": 2.61,
+    "grup_medyan_hata_m": {
+     "fl-fortmyers": 3.16,
+     "gm-banjul": 1.93,
+     "ke-dandora": 2.4,
+     "ke-ruai": 2.54,
+     "np-bukacho": 10.85,
+     "np-kharipati": 2.34,
+     "np-lamatar": 2.83,
+     "ph-valenzuela": 2.56,
+     "us-denver": 2.8
+    },
+    "sure_p50_s": 0.601,
+    "sure_p95_s": 1.131,
+    "basari_10": {
+     "deger": 0.4729,
+     "alt": 0.3287,
+     "ust": 0.6241
+    },
+    "basari_25": {
+     "deger": 0.4895,
+     "alt": 0.351,
+     "ust": 0.6337
+    },
+    "basari_50": {
+     "deger": 0.4938,
+     "alt": 0.3542,
+     "ust": 0.6395
+    },
+    "grup_basari_25": {
+     "fl-fortmyers": 0.817,
+     "gm-banjul": 0.558,
+     "ke-dandora": 0.683,
+     "ke-ruai": 0.789,
+     "np-bukacho": 0.217,
+     "np-kharipati": 0.333,
+     "np-lamatar": 0.217,
+     "ph-valenzuela": 0.392,
+     "us-denver": 0.4
+    }
+   }
+  },
   "temiz/aliked-lightglue": {
    "degismis/eski": {
     "kare": 702,
@@ -223,9 +371,391 @@
      "np-lamatar": 0.05
     }
    }
+  },
+  "temiz/loftr": {
+   "degismis/eski": {
+    "kare": 702,
+    "bolge": 12,
+    "grup": 8,
+    "cevap_orani": {
+     "deger": 0.9369,
+     "alt": 0.8805,
+     "ust": 0.9828
+    },
+    "medyan_hata_m": 2.68,
+    "grup_medyan_hata_m": {
+     "br-canoas": 2.07,
+     "br-cruzeiro": 74.81,
+     "fl-fortmyers": 3.02,
+     "jm-bn40": 130.61,
+     "jm-crawford": 2.9,
+     "jm-mobay": 2.45,
+     "np-dukuchhap": 2.19,
+     "us-asheville": 2.86
+    },
+    "sure_p50_s": 1.565,
+    "sure_p95_s": 2.684,
+    "basari_10": {
+     "deger": 0.6402,
+     "alt": 0.4777,
+     "ust": 0.7873
+    },
+    "basari_25": {
+     "deger": 0.6626,
+     "alt": 0.4938,
+     "ust": 0.8125
+    },
+    "basari_50": {
+     "deger": 0.6766,
+     "alt": 0.5183,
+     "ust": 0.8167
+    },
+    "grup_basari_25": {
+     "br-canoas": 0.817,
+     "br-cruzeiro": 0.4,
+     "fl-fortmyers": 0.784,
+     "jm-bn40": 0.167,
+     "jm-crawford": 0.817,
+     "jm-mobay": 0.617,
+     "np-dukuchhap": 0.833,
+     "us-asheville": 0.867
+    }
+   },
+   "degismis/guncel": {
+    "kare": 716,
+    "bolge": 13,
+    "grup": 8,
+    "cevap_orani": {
+     "deger": 0.9956,
+     "alt": 0.9894,
+     "ust": 1.0
+    },
+    "medyan_hata_m": 2.13,
+    "grup_medyan_hata_m": {
+     "br-canoas": 2.78,
+     "fl-fortmyers": 2.43,
+     "jm-ar46": 1.88,
+     "jm-aw52": 1.6,
+     "jm-blackriver": 1.77,
+     "jm-bn40": 2.04,
+     "jm-crawford": 2.21,
+     "jm-mobay": 2.66
+    },
+    "sure_p50_s": 1.583,
+    "sure_p95_s": 2.618,
+    "basari_10": {
+     "deger": 0.8923,
+     "alt": 0.8305,
+     "ust": 0.9417
+    },
+    "basari_25": {
+     "deger": 0.8965,
+     "alt": 0.8338,
+     "ust": 0.9458
+    },
+    "basari_50": {
+     "deger": 0.8972,
+     "alt": 0.8354,
+     "ust": 0.9458
+    },
+    "grup_basari_25": {
+     "br-canoas": 0.711,
+     "fl-fortmyers": 0.827,
+     "jm-ar46": 1.0,
+     "jm-aw52": 0.917,
+     "jm-blackriver": 0.933,
+     "jm-bn40": 0.9,
+     "jm-crawford": 0.967,
+     "jm-mobay": 0.917
+    }
+   },
+   "kontrol/eski": {
+    "kare": 914,
+    "bolge": 16,
+    "grup": 9,
+    "cevap_orani": {
+     "deger": 0.9621,
+     "alt": 0.9364,
+     "ust": 0.9862
+    },
+    "medyan_hata_m": 3.15,
+    "grup_medyan_hata_m": {
+     "fl-fortmyers": 3.77,
+     "gm-banjul": 1.51,
+     "ke-dandora": 2.89,
+     "ke-ruai": 2.53,
+     "np-bukacho": 7.36,
+     "np-kharipati": 188.21,
+     "np-lamatar": 156.28,
+     "ph-valenzuela": 4.59,
+     "us-denver": 127.06
+    },
+    "sure_p50_s": 1.358,
+    "sure_p95_s": 2.283,
+    "basari_10": {
+     "deger": 0.6205,
+     "alt": 0.4557,
+     "ust": 0.7852
+    },
+    "basari_25": {
+     "deger": 0.6399,
+     "alt": 0.4751,
+     "ust": 0.802
+    },
+    "basari_50": {
+     "deger": 0.6501,
+     "alt": 0.4908,
+     "ust": 0.8074
+    },
+    "grup_basari_25": {
+     "fl-fortmyers": 0.933,
+     "gm-banjul": 0.867,
+     "ke-dandora": 0.783,
+     "ke-ruai": 0.908,
+     "np-bukacho": 0.733,
+     "np-kharipati": 0.333,
+     "np-lamatar": 0.233,
+     "ph-valenzuela": 0.568,
+     "us-denver": 0.4
+    }
+   }
+  },
+  "temiz/sift": {
+   "degismis/eski": {
+    "kare": 702,
+    "bolge": 12,
+    "grup": 8,
+    "cevap_orani": {
+     "deger": 0.1617,
+     "alt": 0.0604,
+     "ust": 0.279
+    },
+    "medyan_hata_m": 1.73,
+    "grup_medyan_hata_m": {
+     "br-canoas": 1.94,
+     "fl-fortmyers": 1.6,
+     "jm-crawford": 1.85,
+     "jm-mobay": 1.52,
+     "np-dukuchhap": 2.64,
+     "us-asheville": 1.7
+    },
+    "sure_p50_s": 0.665,
+    "sure_p95_s": 1.211,
+    "basari_10": {
+     "deger": 0.1596,
+     "alt": 0.0583,
+     "ust": 0.2749
+    },
+    "basari_25": {
+     "deger": 0.1617,
+     "alt": 0.0604,
+     "ust": 0.279
+    },
+    "basari_50": {
+     "deger": 0.1617,
+     "alt": 0.0604,
+     "ust": 0.279
+    },
+    "grup_basari_25": {
+     "br-canoas": 0.528,
+     "br-cruzeiro": 0.0,
+     "fl-fortmyers": 0.216,
+     "jm-bn40": 0.0,
+     "jm-crawford": 0.183,
+     "jm-mobay": 0.217,
+     "np-dukuchhap": 0.033,
+     "us-asheville": 0.117
+    }
+   },
+   "degismis/guncel": {
+    "kare": 716,
+    "bolge": 13,
+    "grup": 8,
+    "cevap_orani": {
+     "deger": 0.6584,
+     "alt": 0.5305,
+     "ust": 0.7896
+    },
+    "medyan_hata_m": 1.91,
+    "grup_medyan_hata_m": {
+     "br-canoas": 2.03,
+     "fl-fortmyers": 1.67,
+     "jm-ar46": 1.91,
+     "jm-aw52": 1.76,
+     "jm-blackriver": 1.91,
+     "jm-bn40": 1.92,
+     "jm-crawford": 2.19,
+     "jm-mobay": 2.26
+    },
+    "sure_p50_s": 0.631,
+    "sure_p95_s": 1.185,
+    "basari_10": {
+     "deger": 0.6522,
+     "alt": 0.5242,
+     "ust": 0.7835
+    },
+    "basari_25": {
+     "deger": 0.6564,
+     "alt": 0.5284,
+     "ust": 0.7875
+    },
+    "basari_50": {
+     "deger": 0.6584,
+     "alt": 0.5305,
+     "ust": 0.7896
+    },
+    "grup_basari_25": {
+     "br-canoas": 0.383,
+     "fl-fortmyers": 0.426,
+     "jm-ar46": 1.0,
+     "jm-aw52": 0.583,
+     "jm-blackriver": 0.625,
+     "jm-bn40": 0.65,
+     "jm-crawford": 0.917,
+     "jm-mobay": 0.667
+    }
+   },
+   "kontrol/eski": {
+    "kare": 914,
+    "bolge": 16,
+    "grup": 9,
+    "cevap_orani": {
+     "deger": 0.0793,
+     "alt": 0.0055,
+     "ust": 0.1599
+    },
+    "medyan_hata_m": 2.44,
+    "grup_medyan_hata_m": {
+     "fl-fortmyers": 4.07,
+     "gm-banjul": 1.23,
+     "ke-dandora": 2.36,
+     "ke-ruai": 2.57
+    },
+    "sure_p50_s": 0.582,
+    "sure_p95_s": 1.101,
+    "basari_10": {
+     "deger": 0.079,
+     "alt": 0.0055,
+     "ust": 0.1587
+    },
+    "basari_25": {
+     "deger": 0.0793,
+     "alt": 0.0055,
+     "ust": 0.1599
+    },
+    "basari_50": {
+     "deger": 0.0793,
+     "alt": 0.0055,
+     "ust": 0.1599
+    },
+    "grup_basari_25": {
+     "fl-fortmyers": 0.017,
+     "gm-banjul": 0.15,
+     "ke-dandora": 0.233,
+     "ke-ruai": 0.314,
+     "np-bukacho": 0.0,
+     "np-kharipati": 0.0,
+     "np-lamatar": 0.0,
+     "ph-valenzuela": 0.0,
+     "us-denver": 0.0
+    }
+   }
   }
  },
  "olgusal_karsit": {
+  "bozuk/aliked-lightglue": {
+   "bolge": 9,
+   "grup": 5,
+   "eski": {
+    "kare": 522,
+    "bolge": 9,
+    "grup": 5,
+    "cevap_orani": {
+     "deger": 0.5121,
+     "alt": 0.3087,
+     "ust": 0.6975
+    },
+    "medyan_hata_m": 2.09,
+    "grup_medyan_hata_m": {
+     "br-canoas": 1.95,
+     "fl-fortmyers": 2.05,
+     "jm-bn40": 86.01,
+     "jm-crawford": 2.54,
+     "jm-mobay": 2.54
+    },
+    "sure_p50_s": 0.469,
+    "sure_p95_s": 0.908,
+    "basari_10": {
+     "deger": 0.4353,
+     "alt": 0.2394,
+     "ust": 0.6306
+    },
+    "basari_25": {
+     "deger": 0.442,
+     "alt": 0.2428,
+     "ust": 0.6306
+    },
+    "basari_50": {
+     "deger": 0.4444,
+     "alt": 0.2452,
+     "ust": 0.6356
+    },
+    "grup_basari_25": {
+     "br-canoas": 0.744,
+     "fl-fortmyers": 0.599,
+     "jm-bn40": 0.05,
+     "jm-crawford": 0.467,
+     "jm-mobay": 0.35
+    }
+   },
+   "guncel": {
+    "kare": 522,
+    "bolge": 9,
+    "grup": 5,
+    "cevap_orani": {
+     "deger": 0.7472,
+     "alt": 0.63,
+     "ust": 0.8367
+    },
+    "medyan_hata_m": 2.03,
+    "grup_medyan_hata_m": {
+     "br-canoas": 2.04,
+     "fl-fortmyers": 1.79,
+     "jm-bn40": 1.9,
+     "jm-crawford": 2.15,
+     "jm-mobay": 2.31
+    },
+    "sure_p50_s": 0.478,
+    "sure_p95_s": 1.057,
+    "basari_10": {
+     "deger": 0.6846,
+     "alt": 0.58,
+     "ust": 0.7723
+    },
+    "basari_25": {
+     "deger": 0.6925,
+     "alt": 0.58,
+     "ust": 0.7869
+    },
+    "basari_50": {
+     "deger": 0.6925,
+     "alt": 0.58,
+     "ust": 0.7869
+    },
+    "grup_basari_25": {
+     "br-canoas": 0.644,
+     "fl-fortmyers": 0.735,
+     "jm-bn40": 0.483,
+     "jm-crawford": 0.817,
+     "jm-mobay": 0.783
+    }
+   },
+   "basari_25_farki_guncel_eksi_eski": {
+    "deger": 0.2505,
+    "alt": 0.08,
+    "ust": 0.4167
+   }
+  },
   "temiz/aliked-lightglue": {
    "bolge": 9,
    "grup": 5,
@@ -318,15 +848,200 @@
     "alt": 0.0138,
     "ust": 0.5
    }
+  },
+  "temiz/loftr": {
+   "bolge": 9,
+   "grup": 5,
+   "eski": {
+    "kare": 522,
+    "bolge": 9,
+    "grup": 5,
+    "cevap_orani": {
+     "deger": 0.9323,
+     "alt": 0.849,
+     "ust": 0.9879
+    },
+    "medyan_hata_m": 2.59,
+    "grup_medyan_hata_m": {
+     "br-canoas": 2.07,
+     "fl-fortmyers": 3.02,
+     "jm-bn40": 130.61,
+     "jm-crawford": 2.9,
+     "jm-mobay": 2.45
+    },
+    "sure_p50_s": 1.739,
+    "sure_p95_s": 2.718,
+    "basari_10": {
+     "deger": 0.6277,
+     "alt": 0.3833,
+     "ust": 0.7943
+    },
+    "basari_25": {
+     "deger": 0.6401,
+     "alt": 0.3867,
+     "ust": 0.8101
+    },
+    "basari_50": {
+     "deger": 0.6559,
+     "alt": 0.4267,
+     "ust": 0.8126
+    },
+    "grup_basari_25": {
+     "br-canoas": 0.817,
+     "fl-fortmyers": 0.784,
+     "jm-bn40": 0.167,
+     "jm-crawford": 0.817,
+     "jm-mobay": 0.617
+    }
+   },
+   "guncel": {
+    "kare": 522,
+    "bolge": 9,
+    "grup": 5,
+    "cevap_orani": {
+     "deger": 0.9963,
+     "alt": 0.9889,
+     "ust": 1.0
+    },
+    "medyan_hata_m": 2.4,
+    "grup_medyan_hata_m": {
+     "br-canoas": 2.78,
+     "fl-fortmyers": 2.43,
+     "jm-bn40": 2.04,
+     "jm-crawford": 2.21,
+     "jm-mobay": 2.66
+    },
+    "sure_p50_s": 1.7,
+    "sure_p95_s": 2.649,
+    "basari_10": {
+     "deger": 0.8577,
+     "alt": 0.78,
+     "ust": 0.9254
+    },
+    "basari_25": {
+     "deger": 0.8643,
+     "alt": 0.7867,
+     "ust": 0.9333
+    },
+    "basari_50": {
+     "deger": 0.8656,
+     "alt": 0.7867,
+     "ust": 0.9333
+    },
+    "grup_basari_25": {
+     "br-canoas": 0.711,
+     "fl-fortmyers": 0.827,
+     "jm-bn40": 0.9,
+     "jm-crawford": 0.967,
+     "jm-mobay": 0.917
+    }
+   },
+   "basari_25_farki_guncel_eksi_eski": {
+    "deger": 0.2242,
+    "alt": 0.0051,
+    "ust": 0.4789
+   }
+  },
+  "temiz/sift": {
+   "bolge": 9,
+   "grup": 5,
+   "eski": {
+    "kare": 522,
+    "bolge": 9,
+    "grup": 5,
+    "cevap_orani": {
+     "deger": 0.2288,
+     "alt": 0.0865,
+     "ust": 0.3967
+    },
+    "medyan_hata_m": 1.74,
+    "grup_medyan_hata_m": {
+     "br-canoas": 1.94,
+     "fl-fortmyers": 1.6,
+     "jm-crawford": 1.85,
+     "jm-mobay": 1.52
+    },
+    "sure_p50_s": 0.668,
+    "sure_p95_s": 1.227,
+    "basari_10": {
+     "deger": 0.2254,
+     "alt": 0.0831,
+     "ust": 0.3965
+    },
+    "basari_25": {
+     "deger": 0.2288,
+     "alt": 0.0865,
+     "ust": 0.3967
+    },
+    "basari_50": {
+     "deger": 0.2288,
+     "alt": 0.0865,
+     "ust": 0.3967
+    },
+    "grup_basari_25": {
+     "br-canoas": 0.528,
+     "fl-fortmyers": 0.216,
+     "jm-bn40": 0.0,
+     "jm-crawford": 0.183,
+     "jm-mobay": 0.217
+    }
+   },
+   "guncel": {
+    "kare": 522,
+    "bolge": 9,
+    "grup": 5,
+    "cevap_orani": {
+     "deger": 0.6119,
+     "alt": 0.4537,
+     "ust": 0.7719
+    },
+    "medyan_hata_m": 1.93,
+    "grup_medyan_hata_m": {
+     "br-canoas": 2.03,
+     "fl-fortmyers": 1.67,
+     "jm-bn40": 1.92,
+     "jm-crawford": 2.19,
+     "jm-mobay": 2.26
+    },
+    "sure_p50_s": 0.563,
+    "sure_p95_s": 1.131,
+    "basari_10": {
+     "deger": 0.6019,
+     "alt": 0.4504,
+     "ust": 0.7652
+    },
+    "basari_25": {
+     "deger": 0.6085,
+     "alt": 0.4537,
+     "ust": 0.7685
+    },
+    "basari_50": {
+     "deger": 0.6119,
+     "alt": 0.4537,
+     "ust": 0.7719
+    },
+    "grup_basari_25": {
+     "br-canoas": 0.383,
+     "fl-fortmyers": 0.426,
+     "jm-bn40": 0.65,
+     "jm-crawford": 0.917,
+     "jm-mobay": 0.667
+    }
+   },
+   "basari_25_farki_guncel_eksi_eski": {
+    "deger": 0.3798,
+    "alt": 0.0933,
+    "ust": 0.6433
+   }
   }
  },
  "kapi": {
-  "en_iyi": "temiz/aliked-lightglue",
-  "medyan_hata_m": 2.4,
+  "en_iyi": "temiz/loftr",
+  "medyan_hata_m": 3.15,
   "basari_25": {
-   "deger": 0.5593,
-   "alt": 0.3917,
-   "ust": 0.7288
+   "deger": 0.6399,
+   "alt": 0.4751,
+   "ust": 0.802
   },
   "gecti": false
  }
