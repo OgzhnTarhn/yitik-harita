@@ -118,7 +118,10 @@ def main():
     p = argparse.ArgumentParser()
     p.add_argument("--indir", action="store_true")
     p.add_argument("--bolge", nargs="*")
+    p.add_argument("--izgara", type=float, default=0.5, help="metre; buyuk bolgede kapsama icin kaba izgara")
     a = p.parse_args()
+    global IZGARA_M
+    IZGARA_M = a.izgara
     kayit = drone_kayitlari()
     adlar = a.bolge or list(BOLGELER)
     cikti = [olc(ad, kayit[ad], a.indir) for ad in adlar]

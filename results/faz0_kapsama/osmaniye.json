@@ -1,0 +1,35 @@
+{
+ "bolge": "osmaniye",
+ "oam_id": "640e3d2dc2655600066c2a56",
+ "lisans": "CC BY-NC 4.0",
+ "drone_tarihi": "2023-02-14",
+ "drone_gsd_m": 0.111,
+ "epsg": 32637,
+ "drone_alani_ha": 3098.7,
+ "oncesi": [
+  {
+   "tarih": "2021-09-27",
+   "gsd_m": 0.51,
+   "katalog": [
+    "10300500BFF94C00"
+   ],
+   "bakis_acisi": 17.6,
+   "kare_bulut_yuzde": 0.0,
+   "ortusme_orani": 0.9119,
+   "ortusme_ha": 2825.6,
+   "parlak_piksel_orani": 0.007
+  },
+  {
+   "tarih": "2022-12-27",
+   "gsd_m": 0.5,
+   "katalog": [
+    "10300100DF069700"
+   ],
+   "bakis_acisi": 16.1,
+   "kare_bulut_yuzde": 0.0,
+   "ortusme_orani": 0.7347,
+   "ortusme_ha": 2276.5,
+   "parlak_piksel_orani": 0.0057
+  }
+ ]
+}

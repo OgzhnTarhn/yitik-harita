@@ -16,9 +16,9 @@ haritada karşılığı olan oranıdır.
 | Hatay, Uçuş 1 | Antakya | 79,5 ha | 0,064 m | 2021-09-27, 2022-12-22 | %100 | %0 |
 | Kahramanmaraş, stadyum | Kahramanmaraş | 24,7 ha | 0,038 m | 2022-07-26 | %100 | %0 |
 | İslahiye | İslahiye | 179,1 ha | 0,078 m | 2022-12-27 | %100 | %0 |
-| Osmaniye Merkez | Osmaniye | bkz. sonuç dosyası | 0,111 m | 2021-09-27, 2022-12-27 | bkz. sonuç dosyası | |
+| Osmaniye Merkez | Osmaniye | 3098,7 ha | 0,111 m | 2021-09-27, 2022-12-27 | %91,2 (2021), %73,5 (2022) | %0 |
 
-- **Kapı geçti:** en az 5 kullanılabilir çift gerekiyordu, 7 bölge ölçüldü ve 7'si kullanılabilir.
+- **Kapı geçti:** en az 5 kullanılabilir çift gerekiyordu, 8 bölgenin 8'i kullanılabilir.
 - Görüntüler gözle de bakıldı (yalnız kalite için). Bulut yok. Narlıca mozaiğinde aşırı parlama var. Drone ile harita arasında
   birkaç metrelik kayma gözle görülüyor; Faz 2'de bağımsız araçla ölçülecek.
 - Beş Antakya mozaiği birbirine komşu. İstatistikte **dört grup** sayılır: Antakya, Kahramanmaraş, İslahiye, Osmaniye.
