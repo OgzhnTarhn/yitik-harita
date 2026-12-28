@@ -7,10 +7,7 @@ name = "yitik-harita"
 version = "0.1.0"
 requires-python = ">=3.12"
 dependencies = [
-    "kornia>=0.10.0",
-    "lightglue",
     "numpy>=2.5.5",
-    "onnx>=1.24.0",
     "onnxruntime>=1.32.0",
     "opencv-python-headless>=5.1.0.95",
     "pandas>=3.1.2",
@@ -18,12 +15,9 @@ dependencies = [
     "pyproj>=3.8.0",
     "rasterio>=1.5.2",
     "requests>=2.34.2",
-    "romatch>=0.1.2",
     "scikit-learn>=1.10.0",
     "scipy>=1.18.1",
     "shapely>=2.2.0",
-    "torch==2.11.0",
-    "torchvision>=0.26.0",
 ]
 
 [[tool.uv.index]]
@@ -53,6 +47,15 @@ target-version = "py312"
 select = ["E", "F", "I", "B", "UP"]
 
 [dependency-groups]
+# Olcum ve model aktarimi icin; demo ve CI bunlara ihtiyac duymaz
+model = [
+    "kornia>=0.10.0",
+    "lightglue",
+    "onnx>=1.24.0",
+    "romatch>=0.1.2",
+    "torch==2.11.0",
+    "torchvision>=0.26.0",
+]
 dev = [
     "pytest>=9.2.0",
     "ruff>=0.17.8",
