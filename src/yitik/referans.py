@@ -90,3 +90,26 @@ def kullanilabilir(olcum: dict) -> bool:
         return False
     n = olcum["kullanilan"]
     return bool(n >= EN_AZ_BLOK and n / guclu >= EN_AZ_UZLASMA and u <= U_REF_SINIRI_M)
+
+
+def capraz_belirsizlik(olcum: dict) -> float:
+    """Uzlasan her blogu disarida birakip alani kalanlardan yeniden kurar; disaridaki farkin %90'lik degeri (ADR 0006).
+
+    `u_ref_m` alanin uyduruldugu bloklarda olculdugu icin kucuk cikar; bu deger o yanliligi tasimaz.
+    """
+    b = np.asarray(olcum.get("bloklar") or np.empty((0, 4)), float)[:, :4]
+    if not len(b) or not math.isfinite(olcum["dx_m"]):
+        return float("nan")
+    en, kayma = b[:, :2], b[:, 2:]
+    uye = np.hypot(*(haritaya_tasi(olcum, en) - en - kayma).T) <= ESIK_M + 0.02  # kayitta iki basamak yuvarlama var
+    en, kayma, fark = en[uye], kayma[uye], []
+    for i in range(len(en)):
+        d = np.arange(len(en)) != i
+        if olcum["tur"] == "dogrusal":
+            m = en[d].mean(axis=0)
+            k = np.linalg.lstsq(_tasarim(en[d], m), kayma[d], rcond=None)[0]
+            tahmin = _tasarim(en[i : i + 1], m) @ k
+        else:
+            tahmin = np.median(kayma[d], axis=0)[None]
+        fark.append(np.hypot(*(tahmin - kayma[i])[0]))
+    return float(np.percentile(fark, 90)) if len(fark) > 1 else float("nan")

@@ -5,7 +5,7 @@ import math
 import numpy as np
 import pytest
 
-from yitik.referans import alan_uydur, haritaya_tasi, kullanilabilir
+from yitik.referans import alan_uydur, capraz_belirsizlik, haritaya_tasi, kullanilabilir
 
 IYI = {"dx_m": 3.0, "u_ref_m": 1.2, "kullanilan": 6, "guclu_blok": 8}
 
@@ -52,3 +52,19 @@ def test_sabit_kayma_dogrusal_secmez_ve_gurultu_reddedilir() -> None:
     assert o["tur"] == "sabit" and abs(o["dx_m"] - 3) < 0.3 and o["egim"] == [[0.0, 0.0], [0.0, 0.0]]
     assert not any(kullanilabilir(alan_uydur(en, rng.uniform(-40, 40, en.shape), tohum=i)) for i in range(5))
     assert not kullanilabilir(alan_uydur(en[:2], np.zeros((2, 2))))
+
+
+def test_capraz_belirsizlik_uydurma_yanliligini_gorur() -> None:
+    """Alti blokluk dogrusal alanda, alanin uyduruldugu bloklardaki fark gercekten kucuktur; capraz deger bunu acar."""
+    ic, capraz = [], []
+    for tohum in range(20):
+        rng = np.random.default_rng(tohum)
+        en = np.array([[e, n] for e in (0.0, 200.0, 400.0) for n in (0.0, 200.0)])
+        kayma = en @ np.array([[0.03, 0.0], [0.0, 0.03]]) + rng.normal(0, 0.8, (6, 2))
+        o = alan_uydur(en, kayma)
+        if o["tur"] != "dogrusal":
+            continue
+        ic.append(o["u_ref_m"])
+        capraz.append(capraz_belirsizlik(o | {"bloklar": np.column_stack([en, kayma]).tolist()}))
+    assert len(ic) >= 10
+    assert np.mean(capraz) > 1.5 * np.mean(ic)
