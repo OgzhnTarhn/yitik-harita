@@ -31,7 +31,7 @@ Ayrıntı ve kaynak: `arastirma/01-yakin-calismalar.md`.
 
 | İddia | Durum |
 |---|---|
-| Eski harita konum bulmayı bozar | Ölçülmüş (OrthoSLAM, 2611.37888) |
+| Eski harita konum bulmayı bozar | Ölçülmüş (OrthoSLAM arXiv 2612.04261 gerçek uçuşla; arXiv 2611.37888 uydu görüntüsüyle) |
 | Sistem "bilmiyorum" diyebilir | Yapılmış (GeoAnchor, UASTHN) |
 | Konumla ve değişimi bul | Yapılmış (ICCP 2024) |
 | Drone görüntüsüyle haritayı güncelle | Fikir var (Wing patenti), deney yok |
