@@ -31,8 +31,8 @@ class Tablo:
 
 
 def en_iyi_aday(x: np.ndarray) -> int:
-    """Eslestiricinin kendi secimi: en cok ic noktali aday (log_ic ilk sutundur)."""
-    return int(np.argmax(x[:, 0]))
+    """Eslestiricinin kendi secimi: en cok ic noktali aday, esitlikte artigi (rms) kucuk olan."""
+    return int(np.lexsort((x[:, guven.ADAY_OZELLIKLERI.index("rms")], -x[:, 0]))[0])
 
 
 def oku(tur: str, ortam: str, eslestirici: str) -> list[dict]:

@@ -165,10 +165,10 @@ Karar GuvenPaketi::karar(const std::vector<Aday>& adaylar, double olc_yaw, doubl
     const double z = std::clamp(olasilik_.deger(x[i]), -500.0, 500.0);
     k.olasiliklar.push_back(1.0 / (1.0 + std::exp(-z)));
   }
-  // eslestiricinin secimi: en cok ic noktali aday (ilk en buyuk)
+  // eslestiricinin secimi: en cok ic noktali aday, esitlikte artigi (rms, 3. sutun) kucuk olan
   size_t en = 0;
   for (size_t i = 1; i < x.size(); ++i)
-    if (x[i][0] > x[en][0]) en = i;
+    if (x[i][0] > x[en][0] || (x[i][0] == x[en][0] && x[i][3] < x[en][3])) en = i;
 
   const double ic = std::expm1(x[en][0]);
   double olcek = 1.0;
