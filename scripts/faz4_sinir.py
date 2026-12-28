@@ -54,7 +54,8 @@ def gecis(t: Tablo, olcek_turu: str) -> dict:
     """Yalniz afet yasamamis gruplarla kur, afet bolgelerinde olc (ve tersi)."""
     sonuc = {}
     for ad, kaynak in (("kontrolden_afete", "kontrol"), ("afetten_kontrole", "degismis")):
-        k, h = t.rol == kaynak, t.rol != kaynak
+        k = t.rol == kaynak
+        h = (t.rol != kaynak) & ~np.isin(t.grup, np.unique(t.grup[k]))
         puan = {}
         for g in np.unique(t.grup[k]):
             ic, dis = k & (t.grup == g), k & (t.grup != g)

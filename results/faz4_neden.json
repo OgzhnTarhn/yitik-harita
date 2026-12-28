@@ -1,5 +1,6 @@
 {
  "bolge": 9,
+ "grup": 5,
  "kare": 522,
  "ornek": {
   "harita_degismis": 110,
@@ -42,6 +43,31 @@
   "ust": 0.8331
  },
  "nedenler_birlesik": true,
+ "birlesik": {
+  "siniflar": [
+   "harita_uyusmuyor",
+   "goruntu_bozuk"
+  ],
+  "f1": {
+   "model": 0.996,
+   "elle_kural": 0.8503,
+   "en_sik": 0.3009
+  },
+  "f1_aralik": [
+   0.9854,
+   1.0
+  ],
+  "fark_aralik": {
+   "elle_kural": [
+    0.0828,
+    0.2108
+   ],
+   "en_sik": [
+    0.6142,
+    0.8005
+   ]
+  }
+ },
  "karisiklik": {
   "satir": "etiket",
   "sutun": "tahmin",

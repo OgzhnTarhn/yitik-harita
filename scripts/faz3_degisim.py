@@ -1,7 +1,7 @@
 """Harita uyumuna gore hata ve yanlis guven; referansi olculemeyen haritalar ikincil cozumlemede -> results/faz3_degisim.json
 
 Uyum orani eslestiriciden bagimsizdir: 200 m'lik bloklarin kaci, haritanin kayma alaniyla 3 m icinde uyusuyor.
-Klasik kabul kurali: ic nokta sayisi esigi, olculen grup disarida birakilarak yanlis guveni %5 altinda tutacak bicimde secilir.
+Kabul kurali: yalniz eski haritadan grup disarida birakilarak egitilen guven paketiyle pl <= 25 m.
 """  # noqa: E501
 
 import json
@@ -9,20 +9,34 @@ import json
 import numpy as np
 
 from faz3_ozet import aralik
-from guven_ortak import AL_M, KOK, oku, tablo
-from yitik.guven import dogru_esik
+from guven_ortak import AL_M, KOK, OLCEK_TURU, oku, paket_egit, tablo
 
-ESLESTIRICI, HEDEF = "aliked-lightglue", 0.05
+ESLESTIRICI = "aliked-lightglue"
 ARALIKLAR = ((0.0, 0.25), (0.25, 0.6), (0.6, 1.01))
+
+
+def kabul_et(t, paketler: dict, genel) -> np.ndarray:
+    """Her kareye kendi grubunun (yoksa genel) guven paketiyle pl <= AL_M kuralini uygular."""
+    pl = np.full(len(t.hata), np.inf)
+    for g in set(t.grup):
+        m = (t.grup == g) & np.isfinite(t.hata)
+        if m.any():
+            p = paketler.get(g, genel)
+            pl[m] = p.esik * p.olcek.olcek(t.x[m], t.ic[m])
+    return pl <= AL_M
 
 
 def ozetle(hata, kabul, grup, sinir=AL_M):
     dolu = np.nan_to_num(hata, nan=1e9)
     var = np.isfinite(hata)
+    medyan_grup = (
+        round(float(np.mean([np.median(hata[var & (grup == k)]) for k in set(grup[var])])), 2) if var.any() else None
+    )
     return {
         "kare": len(hata),
         "grup": len(set(grup)),
         "medyan_m": round(float(np.median(hata[var])), 2) if var.any() else None,
+        "medyan_grup_m": medyan_grup,
         "p95_m": round(float(np.percentile(hata[var], 95)), 1) if var.any() else None,
         "basari": aralik((dolu <= sinir).astype(float), grup),
         "kabul": aralik(kabul.astype(float), grup),
@@ -33,6 +47,7 @@ def ozetle(hata, kabul, grup, sinir=AL_M):
 
 def main():
     kayitlar = oku("tek_kare", "temiz", ESLESTIRICI)
+    t_egitim = tablo(kayitlar)
     t = tablo(kayitlar, ("eski", "guncel", "cok_eski"))
     uyum_h = {
         (b["bolge"], r): h["kullanilan"] / max(1, h["blok"])
@@ -41,13 +56,11 @@ def main():
         if r != "oz"
     }  # noqa: E501
     uyum = np.array([uyum_h[(b, r)] for b, r in zip(t.bolge, t.harita, strict=True)])
-    esik = {
-        g: dogru_esik(t.ic[t.grup != g], t.hata[t.grup != g], t.grup[t.grup != g], AL_M, HEDEF) for g in set(t.grup)
-    }
-    kabul = np.isfinite(t.hata) & (t.ic >= np.array([esik[g] for g in t.grup]))
+    paketler = {g: paket_egit(t_egitim, g, OLCEK_TURU) for g in set(t.grup)}
+    genel = paket_egit(t_egitim, None, OLCEK_TURU)
+    kabul = kabul_et(t, paketler, genel)
     c = {
-        "kabul_kurali": f"ic >= LORO esik (yanlis guven hedefi {HEDEF})",
-        "esikler": {str(g): float(v) for g, v in sorted(esik.items())},
+        "kabul_kurali": f"LORO paket ({OLCEK_TURU}, yalniz eski harita) pl <= {AL_M:.0f} m",
         "uyuma_gore": {},
         "role_gore": {},
     }
@@ -63,9 +76,14 @@ def main():
     ek = oku("tek_kare", "temiz", ESLESTIRICI + "_olculemeyen")
     if ek:
         q = tablo(ek, ("eski", "guncel", "cok_eski"))
-        genel = dogru_esik(t.ic, t.hata, t.grup, AL_M, HEDEF)
-        k = np.isfinite(q.hata) & (q.ic >= np.array([esik.get(g, genel) for g in q.grup]))
-        c["olculemeyen"] = {"not": "kayma sifir sayildi, sinir 50 m", "tum": ozetle(q.hata, k, q.grup, 50.0)}
+        k = kabul_et(q, paketler, genel)
+        c["olculemeyen"] = {
+            "not": (
+                "kayma sifir sayildi, sinir 50 m; kabul ayni kural (pl <= 25 m), "
+                "yanlis guven kabul edilip 50 m'yi asan kare"
+            ),
+            "tum": ozetle(q.hata, k, q.grup, 50.0),
+        }
         for b in sorted(set(q.bolge)):
             for h in sorted(set(q.harita[q.bolge == b])):
                 m = (q.bolge == b) & (q.harita == h)
@@ -75,7 +93,6 @@ def main():
                     "yanlis_guven": round(float(np.mean(k[m] & (np.nan_to_num(q.hata[m], nan=1e9) > 50))), 3),
                 }
     (KOK / "results/faz3_degisim.json").write_text(json.dumps(c, indent=1, ensure_ascii=False), encoding="utf8")
-    print(c["esikler"])
     for ad in ("uyuma_gore", "role_gore"):
         for k2, v in c[ad].items():
             print(ad, k2, v)

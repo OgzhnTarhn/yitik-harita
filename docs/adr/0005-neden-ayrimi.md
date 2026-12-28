@@ -53,3 +53,12 @@ bozuk" örnekleri bizim yapay bozduğumuz karelerdir ve model hepsini tanıyor; 
 - Aralığın altı 0,5'in üstünde değilse arayüz iki nedeni ayırmaz. Olasılıklarını toplar ve "görüntü haritayla uyuşmuyor; harita
   değişmiş ya da kare benzer bir yerle karışmış olabilir" der.
 - README ve sonuçlar ekranı F1'i tek başına vermez, bu AUC ile birlikte verir.
+
+### Ölçüm ve bağımsız inceleme (28 Aralık 2026)
+
+- AUC 0,54, aralık [0,42, 0,83]: iki doğal neden **ayrılamıyor**, arayüz ikisini birleştiriyor.
+- Birleşik sorunda model F1 0,996, elle kural 0,850; farkın aralığı sıfırın üstünde, model bu hâliyle kullanılır. Bu yüksek sayı
+  yalnız **yapay bozulmayı** tanımayı ölçer; gerçek bulanık ya da karanlık kamera görüntüsünde sınanmadı.
+- Ters oran 0,098, "değişmiş" oranı 0,211. Yani "harita değişmiş" etiketinin yaklaşık yarısı kadar kare, tersine eski haritada
+  bulunup yenisinde bulunamıyor. Etiketin bir bölümü değişim değil, iki uydu görüntüsü arasındaki çekim farkıdır.
+- Ölçüm 9 bölge ve 5 coğrafi grupla yapıldı.

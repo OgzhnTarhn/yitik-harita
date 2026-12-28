@@ -3631,14 +3631,14 @@
    "kontrolden_afete": {
     "esik": 1.091,
     "kurulan_grup": 9,
-    "asim": 0.0408,
-    "kullanilabilirlik": 0.5051,
-    "yanlis_guven": 0.0049,
-    "kosullu_yanlis_guven": 0.0253,
-    "kabul_dogru": 0.5002,
-    "cevapli_asim": 0.084,
+    "asim": 0.0405,
+    "kullanilabilirlik": 0.4635,
+    "yanlis_guven": 0.0048,
+    "kosullu_yanlis_guven": 0.0278,
+    "kabul_dogru": 0.4587,
+    "cevapli_asim": 0.0887,
     "en_kotu_asim": 0.0667,
-    "medyan_pl": 6.2892,
+    "medyan_pl": 6.6073,
     "gruplar": {
      "br-canoas": {
       "asim": 0.0333,
@@ -3655,14 +3655,6 @@
       "kosullu_yanlis_guven": 0.0,
       "kabul_dogru": 0.1333,
       "medyan_pl": 10.4172
-     },
-     "fl-fortmyers": {
-      "asim": 0.0432,
-      "kullanilabilirlik": 0.7963,
-      "yanlis_guven": 0.0062,
-      "kosullu_yanlis_guven": 0.0078,
-      "kabul_dogru": 0.7901,
-      "medyan_pl": 4.0622
      },
      "jm-bn40": {
       "asim": 0.0333,
@@ -3709,23 +3701,15 @@
    "afetten_kontrole": {
     "esik": 1.0715,
     "kurulan_grup": 8,
-    "asim": 0.1812,
-    "kullanilabilirlik": 0.5347,
-    "yanlis_guven": 0.0059,
-    "kosullu_yanlis_guven": 0.0157,
-    "kabul_dogru": 0.5288,
-    "cevapli_asim": 0.3076,
+    "asim": 0.1643,
+    "kullanilabilirlik": 0.5036,
+    "yanlis_guven": 0.0066,
+    "kosullu_yanlis_guven": 0.0177,
+    "kabul_dogru": 0.497,
+    "cevapli_asim": 0.3004,
     "en_kotu_asim": 0.4,
-    "medyan_pl": 3.602,
+    "medyan_pl": 3.6626,
     "gruplar": {
-     "fl-fortmyers": {
-      "asim": 0.3167,
-      "kullanilabilirlik": 0.7833,
-      "yanlis_guven": 0.0,
-      "kosullu_yanlis_guven": 0.0,
-      "kabul_dogru": 0.7833,
-      "medyan_pl": 3.1179
-     },
      "gm-banjul": {
       "asim": 0.075,
       "kullanilabilirlik": 0.7833,
@@ -3797,14 +3781,14 @@
    "kontrolden_afete": {
     "esik": 1.0973,
     "kurulan_grup": 9,
-    "asim": 0.061,
-    "kullanilabilirlik": 0.4901,
-    "yanlis_guven": 0.0063,
-    "kosullu_yanlis_guven": 0.0115,
-    "kabul_dogru": 0.4839,
-    "cevapli_asim": 0.1237,
+    "asim": 0.0635,
+    "kullanilabilirlik": 0.4508,
+    "yanlis_guven": 0.0071,
+    "kosullu_yanlis_guven": 0.0131,
+    "kabul_dogru": 0.4437,
+    "cevapli_asim": 0.134,
     "en_kotu_asim": 0.1,
-    "medyan_pl": 11.8711,
+    "medyan_pl": 12.7849,
     "gruplar": {
      "br-canoas": {
       "asim": 0.0778,
@@ -3821,14 +3805,6 @@
       "kosullu_yanlis_guven": 0.0,
       "kabul_dogru": 0.1167,
       "medyan_pl": 31.4028
-     },
-     "fl-fortmyers": {
-      "asim": 0.0432,
-      "kullanilabilirlik": 0.7654,
-      "yanlis_guven": 0.0,
-      "kosullu_yanlis_guven": 0.0,
-      "kabul_dogru": 0.7654,
-      "medyan_pl": 5.4742
      },
      "jm-bn40": {
       "asim": 0.05,
@@ -3875,23 +3851,15 @@
    "afetten_kontrole": {
     "esik": 1.0646,
     "kurulan_grup": 8,
-    "asim": 0.1588,
-    "kullanilabilirlik": 0.519,
-    "yanlis_guven": 0.0022,
-    "kosullu_yanlis_guven": 0.0056,
-    "kabul_dogru": 0.5168,
-    "cevapli_asim": 0.2667,
+    "asim": 0.1453,
+    "kullanilabilirlik": 0.4776,
+    "yanlis_guven": 0.0024,
+    "kosullu_yanlis_guven": 0.0063,
+    "kabul_dogru": 0.4752,
+    "cevapli_asim": 0.2615,
     "en_kotu_asim": 0.3167,
-    "medyan_pl": 6.3858,
+    "medyan_pl": 6.6865,
     "gruplar": {
-     "fl-fortmyers": {
-      "asim": 0.2667,
-      "kullanilabilirlik": 0.85,
-      "yanlis_guven": 0.0,
-      "kosullu_yanlis_guven": 0.0,
-      "kabul_dogru": 0.85,
-      "medyan_pl": 3.9803
-     },
      "gm-banjul": {
       "asim": 0.0917,
       "kullanilabilirlik": 0.7667,

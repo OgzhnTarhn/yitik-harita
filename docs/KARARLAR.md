@@ -27,3 +27,11 @@ Her satır: tarih, karar, bakılan seçenekler, neden.
     %70). Seçenekler: ölçütü gevşetmek (yasak), kötü bölgeleri atmak (sonuca bakarak seçmek olur), veri hazırlığındaki kusuru
     düzeltmek. Üçüncüsü denendi: kontrast eşitleme başarıyı 8,5 puan düşürdü, 10 aday eşiğin altında kaldı; ayar değişmedi.
 13. **Deney kuyruğu ALIKED öne alınarak yeniden sıralandı.** Faz 4-6 yalnız onun sonuçlarına bağlı; LoFTR, RoMa ve SIFT sonra koşar.
+14. **Onarım deneyinde ölçülen 6 çift var: 3 afet, 3 kontrol (ADR 0004 ek 2).** Crawford ve ruai-ward-yeni de örtüşmeden düştü;
+    Canoas'ın 28 Mayıs uçuşuyla iki afet çifti eklendi. İkisi aynı yerden olduğu için afet tarafı 2 coğrafi gruptur.
+15. **Faz 3-4 sonuçlarının bağımsız incelemesi (Gemini), dokuz bulgu.** Kodda düzeltilen: değişim tablosunda her cevabı kabul eden
+    eşik yerine seçilen 25 m kuralı; rol geçişinde ortak coğrafi grup; neden modelinin birleşik sorunda sınanması; ilk adımların
+    dahil edildiği uçuş tablosu; eşli eski-güncel karşılaştırması; grup medyanı. Ölçütler ve hükümler değişmedi. Rapora kısıt
+    olarak giren: cevapsız kare sınır ayarında sıfır hata sayıldığı için sistem az cevap verdikçe sınır daralır; sınır, referansın
+    kendi belirsizliğini kapsamaz; Faz 4, Faz 3 kapısını tutturamayan eşleştiriciyle ölçülmüştür.
+16. **Neden modeli "harita değişmiş" demez (ADR 0005 eki).** Bu ayrımın AUC'si şanstan ayırt edilemiyor.
