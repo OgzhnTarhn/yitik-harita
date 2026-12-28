@@ -12,12 +12,8 @@ from sklearn.metrics import confusion_matrix, f1_score
 from sklearn.preprocessing import StandardScaler
 
 from guven_ortak import AL_M, KOK, oku
+from yitik.neden import GIRDI, SINIFLAR, girdi
 
-SINIFLAR = ("harita_degismis", "dokusuz", "goruntu_bozuk", "yanlis_eslesme")
-GORUNUM = ("parlaklik", "kontrast", "netlik", "duz_oran")
-OZELLIK = ("ic", "ic_orani", "eslesme", "yayilim", "guven_ort", "aday_skoru", "aday_farki", "ikinci_ic", "yaw_fark",
-           "h_fark", "on_uzaklik")  # fmt: skip
-LOG = {"ic", "eslesme", "ikinci_ic", "on_uzaklik"}
 AZ, TEKRAR = 20, 2000
 
 
@@ -25,13 +21,14 @@ def basarili(s: dict) -> bool:
     return s["hata"] is not None and s["hata"] <= AL_M
 
 
-def girdi(kare: dict, s: dict) -> list[float]:
-    """Ucusta bilinen sayilar; konum yoksa harita parcasi sayilari sifirdir ve bunu ayri bir isaret soyler."""
-    o = s["ozellik"]
-    x = [float(np.log1p(o[a])) if a in LOG else float(o[a]) for a in OZELLIK]
-    h = s["harita_gorunum"]
-    x += [kare["gorunum"][a] for a in GORUNUM] + [h[a] if h else 0.0 for a in GORUNUM] + [float(h is None)]
-    return x
+def vektor(k: dict, s: dict) -> np.ndarray:
+    olcum = {
+        "yaw": k["olc_yaw"],
+        "h": k["olc_h"],
+        "on_e": s["gercek"][0] + k["on_de"],
+        "on_n": s["gercek"][1] + k["on_dn"],
+    }
+    return girdi(s["adaylar"], olcum, k["gorunum"], s["harita_gorunum"])
 
 
 def etiketle(temiz: dict, bozuk: dict | None):
@@ -45,12 +42,12 @@ def etiketle(temiz: dict, bozuk: dict | None):
         if basarili(e):
             continue
         ad = "dokusuz" if not basarili(o) else "harita_degismis" if basarili(g) else "yanlis_eslesme"
-        x.append((girdi(k, e), ad))
+        x.append((vektor(k, e), ad))
     if bozuk is not None:
         eski = {r["no"]: r for r in s["eski"]}
         for k, b in zip(bozuk["kareler"], bozuk["sonuclar"]["eski"], strict=True):
             if k["no"] in eski and basarili(eski[k["no"]]) and not basarili(b):
-                x.append((girdi(k, b), "goruntu_bozuk"))
+                x.append((vektor(k, b), "goruntu_bozuk"))
     return x, {"kare": len(s["eski"]), "ters": ters}
 
 
@@ -68,8 +65,7 @@ def uydur(x, y, grup):
 
 def kural(x_egitim, y_egitim, x):
     """Iki esikli el kurali; esikler egitim gruplarindan (bozuk/dokusuz olmayanlarin %10 ve %90 kantili)."""
-    n = len(OZELLIK)
-    net, duz = n + GORUNUM.index("netlik"), n + GORUNUM.index("duz_oran")
+    net, duz = GIRDI.index("kare_netlik"), GIRDI.index("kare_duz_oran")
     en, ed = (
         np.quantile(x_egitim[y_egitim != "goruntu_bozuk", net], 0.1),
         np.quantile(x_egitim[y_egitim != "dokusuz", duz], 0.9),
@@ -133,7 +129,7 @@ def main():
     yol = KOK / "results/faz4_neden.json"
     yol.write_text(json.dumps(sonuc, ensure_ascii=False, indent=1) + "\n", encoding="utf8")
     o, model = uydur(x, y, grup)
-    paket = {"siniflar": model.classes_.tolist(), "ozellik": OZELLIK, "gorunum": GORUNUM, "ort": o.mean_.tolist(),
+    paket = {"siniflar": model.classes_.tolist(), "girdi": GIRDI, "ort": o.mean_.tolist(),
              "olcek": o.scale_.tolist(), "katsayi": model.coef_.tolist(), "sabit": model.intercept_.tolist(),
              "kullanilir": sonuc["model_kullanilir"]}  # fmt: skip
     yol = KOK / "veri/sonuc/guven/neden.json"
