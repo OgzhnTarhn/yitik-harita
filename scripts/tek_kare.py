@@ -12,10 +12,10 @@ import zlib
 from pathlib import Path
 
 import numpy as np
-from yitik.konumla import KareKonumlayici, Olcum
 
 from yitik import aday, eslestir, izgara, referans, yorunge
 from yitik.kamera import Kamera, Poz, boz, kare_uret
+from yitik.konumla import KareKonumlayici, Olcum
 
 KOK = Path(__file__).resolve().parents[1]
 VERI = KOK / "veri/gelistirme"

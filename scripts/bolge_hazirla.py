@@ -7,6 +7,7 @@ Cikti: veri/gelistirme/<bolge>/{drone.tif, harita_<rol>.tif, hazirlik.json}
 import argparse
 import json
 from collections import defaultdict
+from functools import partial
 from pathlib import Path
 
 import cv2
@@ -53,6 +54,10 @@ def rolleri_sec(adaylar, olay_tarihi):
     if sonra:
         rol["guncel"] = sonra[-1]
     return rol
+
+
+def kayma_olc(drone_rgb, drone_maske, harita_maske, x0, y0, harita_rgb, adim_m):
+    return kayma.bolge_kaymasi(drone_rgb, harita_rgb, drone_maske, harita_maske, KAYMA_GSD, x0, y0, adim_m=adim_m)
 
 
 def main():
@@ -113,18 +118,7 @@ def main():
         d, m = kaba_drone.rgb[:boy, :en], kaba_drone.maske[:boy, :en]
         h_rgb, h_m = kaba.rgb[:boy, :en], kaba.maske[:boy, :en]
 
-        def olc(harita_rgb, adim_m):
-            return kayma.bolge_kaymasi(
-                d,
-                harita_rgb,
-                m,
-                h_m,
-                KAYMA_GSD,
-                kaba_drone.x0,
-                kaba_drone.y0,
-                adim_m=adim_m,  # noqa: B023
-            )
-
+        olc = partial(kayma_olc, d, m, h_m, kaba_drone.x0, kaba_drone.y0)
         adim_m = 100.0
         r = olc(h_rgb, adim_m)
         if r.blok_sayisi < 12:  # kucuk bolgede uzlasma sayilabilsin diye bloklar sik dizilir

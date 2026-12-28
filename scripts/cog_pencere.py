@@ -16,9 +16,16 @@ import rasterio
 from rasterio.warp import transform_bounds
 from rasterio.windows import Window, from_bounds
 
-AYAR = dict(GDAL_DISABLE_READDIR_ON_OPEN="EMPTY_DIR", GDAL_HTTP_MAX_RETRY="6", GDAL_HTTP_RETRY_DELAY="2",
-            GDAL_HTTP_TIMEOUT="90", CPL_VSIL_CURL_CHUNK_SIZE="524288", VSI_CACHE="TRUE",
-            GDAL_INGESTED_BYTES_AT_OPEN="65536", CPL_VSIL_CURL_ALLOWED_EXTENSIONS=".tif")
+AYAR = dict(
+    GDAL_DISABLE_READDIR_ON_OPEN="EMPTY_DIR",
+    GDAL_HTTP_MAX_RETRY="6",
+    GDAL_HTTP_RETRY_DELAY="2",
+    GDAL_HTTP_TIMEOUT="90",
+    CPL_VSIL_CURL_CHUNK_SIZE="524288",
+    VSI_CACHE="TRUE",
+    GDAL_INGESTED_BYTES_AT_OPEN="65536",
+    CPL_VSIL_CURL_ALLOWED_EXTENSIONS=".tif",
+)
 
 
 def metre_gsd(k):
@@ -60,21 +67,39 @@ def pencere_indir(url, cikti, gsd, kutu=None, is_parcacigi=8, blok=1024):
                 raise ValueError("kutu goruntunun disinda")
             w = Window(x0, y0, x1 - x0, y1 - y0)
         bantlar = list(range(1, min(k.count, 3) + 1))
-        parcalar = [Window(w.col_off + x, w.row_off + y, min(blok, w.width - x), min(blok, w.height - y))
-                    for y in range(0, int(w.height), blok) for x in range(0, int(w.width), blok)]
-        profil = dict(driver="GTiff", width=int(w.width), height=int(w.height), count=len(bantlar) + 1,
-                      dtype="uint8", crs=k.crs, transform=k.window_transform(w), tiled=True, blockxsize=256,
-                      blockysize=256, compress="deflate", BIGTIFF="IF_SAFER")
+        parcalar = [
+            Window(w.col_off + x, w.row_off + y, min(blok, w.width - x), min(blok, w.height - y))
+            for y in range(0, int(w.height), blok)
+            for x in range(0, int(w.width), blok)
+        ]
+        profil = dict(
+            driver="GTiff",
+            width=int(w.width),
+            height=int(w.height),
+            count=len(bantlar) + 1,
+            dtype="uint8",
+            crs=k.crs,
+            transform=k.window_transform(w),
+            tiled=True,
+            blockxsize=256,
+            blockysize=256,
+            compress="deflate",
+            BIGTIFF="IF_SAFER",
+        )
         gecici = cikti.with_suffix(f".{os.getpid()}.gecici")
         kilit = threading.Lock()
         with rasterio.open(gecici, "w", **profil) as c:
+
             def oku(p):
                 d = ac().read(bantlar, window=p)
                 m = ac().dataset_mask(window=p)
                 m = np.where(d.max(0) > 0, m, 0).astype("uint8")
                 with kilit:
-                    c.write(np.concatenate([d.astype("uint8"), m[None]]),
-                            window=Window(p.col_off - w.col_off, p.row_off - w.row_off, p.width, p.height))
+                    c.write(
+                        np.concatenate([d.astype("uint8"), m[None]]),
+                        window=Window(p.col_off - w.col_off, p.row_off - w.row_off, p.width, p.height),
+                    )
+
             with ThreadPoolExecutor(is_parcacigi) as h:
                 list(h.map(oku, parcalar))
     os.replace(gecici, cikti)

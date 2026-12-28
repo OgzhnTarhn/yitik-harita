@@ -33,9 +33,7 @@ def test_gecerli_merkezler_ve_kare_noktalari_aralik() -> None:
     assert not gecerli[48, 55]
 
     rng = np.random.default_rng(42)
-    noktalar = yorunge.kare_noktalari(
-        maske, x0, y0, gsd, yaricap_m=yaricap_m, adet=40, en_az_aralik_m=12.0, rng=rng
-    )
+    noktalar = yorunge.kare_noktalari(maske, x0, y0, gsd, yaricap_m=yaricap_m, adet=40, en_az_aralik_m=12.0, rng=rng)
     assert noktalar.shape[1] == 2
     assert len(noktalar) >= 10
     assert _en_gecerli_mi(noktalar, gecerli, x0, y0, gsd)

@@ -62,8 +62,7 @@ class KareSonucu:
         uzaklar = [
             a
             for a in self.adaylar
-            if a.konum is not None
-            and math.hypot(a.konum.e - birinci.konum.e, a.konum.n - birinci.konum.n) > 25.0
+            if a.konum is not None and math.hypot(a.konum.e - birinci.konum.e, a.konum.n - birinci.konum.n) > 25.0
         ]
         if not uzaklar:
             return None

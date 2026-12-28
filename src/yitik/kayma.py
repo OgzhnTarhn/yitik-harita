@@ -129,13 +129,9 @@ def bolge_kaymasi(
             dx = dy = oran = float("nan")
             kullan = False
             if dolu >= en_az_dolu:
-                dx, dy, oran = blok_kaymasi(
-                    (ga[0][s], ga[1][s]), (gb[0][s], gb[1][s]), ma[s], mb[s], gsd, en_cok_m
-                )
+                dx, dy, oran = blok_kaymasi((ga[0][s], ga[1][s]), (gb[0][s], gb[1][s]), ma[s], mb[s], gsd, en_cok_m)
                 kullan = bool(np.isfinite(dx) and oran >= en_az_tepe)
-            bloklar.append(
-                {"e": e, "n": n, "dx": dx, "dy": dy, "tepe_orani": oran, "kullanildi": kullan}
-            )
+            bloklar.append({"e": e, "n": n, "dx": dx, "dy": dy, "tepe_orani": oran, "kullanildi": kullan})
     idx = [i for i, d in enumerate(bloklar) if d["kullanildi"]]
     nan = float("nan")
     if not idx:

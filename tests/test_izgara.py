@@ -182,7 +182,14 @@ def test_tek_renkli_iki_bantli_kaynak_uc_kanala_kopyalanir(tmp_path: Path) -> No
     maske = np.full((40, 40), 255, np.uint8)
     maske[:, 30:] = 0
     with rasterio.open(
-        yol, "w", driver="GTiff", height=40, width=40, count=2, dtype="uint8", crs="EPSG:32636",
+        yol,
+        "w",
+        driver="GTiff",
+        height=40,
+        width=40,
+        count=2,
+        dtype="uint8",
+        crs="EPSG:32636",
         transform=rasterio.transform.from_origin(500000, 4000040, 1.0, 1.0),
     ) as ds:
         ds.write(np.stack([gri, maske]))

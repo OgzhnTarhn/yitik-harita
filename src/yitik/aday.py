@@ -241,9 +241,7 @@ class HaritaDizini:
         secilenler: list[tuple[np.ndarray, float, int]] = []
         aralik2 = float(en_az_aralik_m) ** 2
         for merkez, skor in zip(aday_merkezler, skorlar, strict=True):
-            if any(
-                (merkez[0] - s_m[0]) ** 2 + (merkez[1] - s_m[1]) ** 2 < aralik2 for s_m, _, _ in secilenler
-            ):
+            if any((merkez[0] - s_m[0]) ** 2 + (merkez[1] - s_m[1]) ** 2 < aralik2 for s_m, _, _ in secilenler):
                 continue
             secilenler.append((merkez.copy(), float(skor), len(secilenler)))
             if len(secilenler) >= k:

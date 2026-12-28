@@ -44,6 +44,7 @@ addopts = "-m 'not gpu and not veri'"
 
 [tool.ruff]
 line-length = 120
+src = ["src", "scripts"]
 target-version = "py312"
 
 [tool.ruff.lint]

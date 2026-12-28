@@ -1,4 +1,4 @@
-﻿from __future__ import annotations
+from __future__ import annotations
 
 import numpy as np
 
@@ -71,4 +71,3 @@ def test_cok_uzak_olcum_nan_yok() -> None:
     f.guncelle(_olc(np.array([1e6, 1e6]), 0.9, 1.0))
     k = f.kestirim()
     assert all(np.isfinite(v) for v in (k.e, k.n, k.std_m, k.ess, k.mod_e, k.mod_n, k.mod_kutle))
-
