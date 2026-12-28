@@ -1,0 +1,59 @@
+{
+ "giris": "Bütün sayılar gerçek drone mozaiklerinden kesilmiş karelerle, benzetimle ölçüldü. Gerçek uçuş yapılmadı. Oranlar önce her yerde, sonra yerlerin ortalaması alınarak hesaplandı.",
+ "sorular": [
+  {
+   "soru": "Harita eskiyince konum bulma ne kadar bozuluyor?",
+   "cevap": "Aynı kareler, aynı yerler: afetten önceki haritadan afetten sonrakine geçince uçuş boyunca başarı yükseliyor. Yalnız beş ayrı yer ölçülebildi, bu yüzden farkın büyüklüğü kesin değil.",
+   "olcumler": [
+    {"ad": "Eski haritayla 25 m içinde bulunan kare", "kaynak": "faz3_ucus.json#degismis_eslenik/filtre_guvenli/eski", "aralik": true, "birim": "oran"},
+    {"ad": "Güncel haritayla 25 m içinde bulunan kare", "kaynak": "faz3_ucus.json#degismis_eslenik/filtre_guvenli/guncel", "aralik": true, "birim": "oran"},
+    {"ad": "Hiç harita kullanılmazsa", "kaynak": "faz3_ucus.json#sonuclar/degismis/eski/yalniz_odometri/basari_25", "aralik": true, "birim": "oran"}
+   ],
+   "kaynak": "results/faz3_ucus.json"
+  },
+  {
+   "soru": "Sistem yanıldığını biliyor mu?",
+   "cevap": "Çoğunlukla evet. Harita değiştikçe daha az cevap veriyor, yanlışına güvenmesi düşük kalıyor. Bedeli, değişmiş yerde sık sık susması.",
+   "olcumler": [
+    {"ad": "Haritanın dörtte birinden azı hâlâ doğruyken cevap verdiği kare", "kaynak": "faz3_degisim.json#uyuma_gore/0.00-0.25/kabul", "aralik": true, "birim": "oran"},
+    {"ad": "Aynı yerlerde güvenip yanıldığı kare", "kaynak": "faz3_degisim.json#uyuma_gore/0.00-0.25/yanlis_guven", "aralik": true, "birim": "oran"},
+    {"ad": "Harita büyük ölçüde doğruyken cevap verdiği kare", "kaynak": "faz3_degisim.json#uyuma_gore/0.60-1.00/kabul", "aralik": true, "birim": "oran"},
+    {"ad": "Aynı yerlerde güvenip yanıldığı kare (harita doğru)", "kaynak": "faz3_degisim.json#uyuma_gore/0.60-1.00/yanlis_guven", "aralik": true, "birim": "oran"}
+   ],
+   "kaynak": "results/faz3_degisim.json"
+  },
+  {
+   "soru": "Neden emin olmadığını söyleyebiliyor mu?",
+   "cevap": "Kısmen. Kötü görüntüyü haritayla uyuşmamaktan ayırıyor, ama yalnız yapay bozulmuş görüntüyle sınandı. Haritanın gerçekten değiştiğini yanlış eşleşmeden ayıramıyor; bu yüzden ekranda ikisi tek neden olarak yazılıyor.",
+   "olcumler": [
+    {"ad": "Görüntü mü harita mı ayrımı (F1, model)", "kaynak": "faz4_neden.json#birlesik/f1/model", "birim": "oran", "not": "Elle yazılmış kural aşağıda"},
+    {"ad": "Aynı ayrım, elle yazılmış kural", "kaynak": "faz4_neden.json#birlesik/f1/elle_kural", "birim": "oran"},
+    {"ad": "Değişmiş harita ile yanlış eşleşme ayrımı (AUC; yazı tura %50)", "kaynak": "faz4_neden.json#degisim_ayrimi_auc", "aralik": true, "birim": "oran"}
+   ],
+   "kaynak": "results/faz4_neden.json"
+  },
+  {
+   "soru": "İlk uçuşla onarılan harita ikinci uçuşa yarıyor mu?",
+   "cevap": "Evet, ama kazancın çoğu değişime özgü değil: hiçbir şeyin değişmediği yerler daha çok kazandı. Aynı tür görüntüyle eşleşmek zaten daha kolay. Konumu 50 m kaymış bir uçuş üç kapıya rağmen haritayı bozabiliyor.",
+   "olcumler": [
+    {"ad": "Onarımsız haritada başarı", "kaynak": "faz5_onarim.json#onarim/eski/basari", "aralik": true, "birim": "oran"},
+    {"ad": "Üç kapıyla onarılmış haritada başarı", "kaynak": "faz5_onarim.json#onarim/politikalar/uc_kapi/basari", "aralik": true, "birim": "oran"},
+    {"ad": "Onarımın bozduğu kare", "kaynak": "faz5_onarim.json#onarim/politikalar/uc_kapi/zarar", "aralik": true, "birim": "oran"},
+    {"ad": "Bütün uçuş 50 m kaymışsa bozduğu kare", "kaynak": "faz5_onarim.json#zehir/13/uc_kapi/zarar", "aralik": true, "birim": "oran"}
+   ],
+   "kaynak": "results/faz5_onarim.json"
+  }
+ ],
+ "kapilar": [],
+ "sinirlar": [
+  "Kareler drone mozaiklerinden kesildi. Yer düz kabul edildi; hareket bulanıklığı, titreşim ve gerçek lens hatası yok.",
+  "En çok değişen haritaların referansı ölçülemediği için ana tablolara giremedi. Sonuçlar bu yönden iyimserdir.",
+  "Onarım deneyinde yalnız iki afet yeri var. Canoas'taki uçuşların arası iki üç gündür.",
+  "Hata sınırı bir garanti değildir; yeni bir yerde beklenenden sık aşılabilir.",
+  "Ayarlar geliştirme bölgelerinde seçildi."
+ ],
+ "atif": [
+  "Drone mozaikleri: OpenAerialMap katkıcıları (çoğu CC BY 4.0, bölge listesi depodadır) ve US Civil Air Patrol",
+  "Uydu görüntüleri: Maxar Technologies, Maxar Open Data Program (CC BY-NC 4.0)"
+ ]
+}

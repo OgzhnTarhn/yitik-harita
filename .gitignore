@@ -32,3 +32,8 @@ motor/build*/
 node_modules/
 .next/
 build/
+
+# Demo paketi: küçük ve lisansı uygun; motorun PNG haritası kapta taban.tif'ten üretilir
+!demo/paket/**/*.tif
+demo/paket/motor/eski/harita.png
+demo/paket/motor/eski/maske.png

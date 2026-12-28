@@ -38,6 +38,7 @@ IZGARA_M = 200.0
 GECIS_M = 1.5
 GECERSIZ_RENK = (225, 224, 218)
 HARITA_EN_UZUN_PX = 2400
+PAKET_KALITE = 92  # pakete giren GeoTIFF'lerin JPEG kalitesi; paket git'e girdigi icin kucuk tutulur
 HARITA_KALITE = 85
 KARE_GENISLIK_PX = 480
 KARE_KALITE = 80
@@ -471,7 +472,7 @@ def paket_kur(
 
     cikti.mkdir(parents=True, exist_ok=True)
     taban_yol = cikti / "taban.tif"
-    izgara.yaz(taban_yol, taban)
+    izgara.yaz(taban_yol, taban, PAKET_KALITE)
     katman.kaydet(cikti / "katman")
     _motor_harita_yaz(taban, taban_yol, cikti / "motor" / "eski", dizin_yol)
 
@@ -487,7 +488,7 @@ def paket_kur(
     goruntu_yaz(bolge_birlesik(katman, etiket), cikti / "harita" / "yeni.jpg")
 
     drone_kesik = raster_kes(drone_b, b_gecerli)
-    izgara.yaz(cikti / "ucus" / "drone.tif", drone_kesik)
+    izgara.yaz(cikti / "ucus" / "drone.tif", drone_kesik, PAKET_KALITE)
     json_yaz(cikti / "ucus" / "bilgi.json", {"cift": cift, "halkalar": halkalar, "tarih": ucus2_tarih})
 
     if guven_yol is not None:

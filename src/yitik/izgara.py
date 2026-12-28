@@ -142,30 +142,40 @@ def oku_ortak(
     return Raster(rgb=rgb, maske=maske, x0=x0, y0=y0, gsd=gsd, epsg=epsg)
 
 
-def yaz(yol: str | Path, raster: Raster) -> Path:
-    """Rasteri 4 bantli, deflate sikistirmali ve 256 karolu GeoTIFF olarak yazar."""
+def yaz(yol: str | Path, raster: Raster, kalite: int | None = None) -> Path:
+    """Rasteri 256 karolu GeoTIFF yazar: 4 bantli deflate, `kalite` verilirse JPEG ve kayipsiz ic maske."""
     guvenli_yol = kilit.denetle(yol)
     hedef = Path(guvenli_yol)
     hedef.parent.mkdir(parents=True, exist_ok=True)
     yukseklik, genislik = raster.rgb.shape[:2]
     donusum = from_origin(raster.x0, raster.y0, raster.gsd, raster.gsd)
-    with rasterio.open(
-        hedef,
-        "w",
-        driver="GTiff",
-        height=yukseklik,
-        width=genislik,
-        count=4,
-        dtype="uint8",
-        crs=CRS.from_epsg(raster.epsg),
-        transform=donusum,
-        compress="deflate",
-        tiled=True,
-        blockxsize=256,
-        blockysize=256,
-    ) as ds:
+    if kalite is None:
+        bicim = {"count": 4, "compress": "deflate"}
+    else:
+        bicim = {"count": 3, "compress": "jpeg", "photometric": "ycbcr", "jpeg_quality": kalite}
+    with (
+        rasterio.Env(GDAL_TIFF_INTERNAL_MASK=True),
+        rasterio.open(
+            hedef,
+            "w",
+            driver="GTiff",
+            height=yukseklik,
+            width=genislik,
+            dtype="uint8",
+            crs=CRS.from_epsg(raster.epsg),
+            transform=donusum,
+            tiled=True,
+            blockxsize=256,
+            blockysize=256,
+            **bicim,
+        ) as ds,
+    ):
         ds.write(np.transpose(raster.rgb.astype(np.uint8, copy=False), (2, 0, 1)), [1, 2, 3])
-        ds.write(raster.maske.astype(np.uint8) * 255, 4)
+        maske = raster.maske.astype(np.uint8) * 255
+        if kalite is None:
+            ds.write(maske, 4)
+        else:
+            ds.write_mask(maske)
     return hedef
 
 

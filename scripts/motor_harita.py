@@ -19,6 +19,15 @@ def _l2_normla(vektorler: np.ndarray) -> np.ndarray:
     return np.where(normlar > 1e-12, dizi / np.maximum(normlar, 1e-12), 0.0).astype(np.float32, copy=False)
 
 
+def goruntu_yaz(raster: izgara.Raster, cikti_klasor: Path) -> None:
+    """Haritanin goruntusunu ve maskesini motorun okuyacagi PNG'ler olarak yazar."""
+    cikti_klasor.mkdir(parents=True, exist_ok=True)
+    rgb = raster.rgb.copy()
+    rgb[~raster.maske] = 0
+    resim.yaz(cikti_klasor / "harita.png", cv2.cvtColor(rgb, cv2.COLOR_RGB2BGR))
+    resim.yaz(cikti_klasor / "maske.png", raster.maske.astype(np.uint8) * 255)
+
+
 def donustur(
     harita_yol: Path,
     dizin_yol: Path,
@@ -50,15 +59,7 @@ def donustur(
     if len(merkezler) > 0 and tanimlar.shape != (len(merkezler), 768):
         raise ValueError(f"Beklenmeyen tanimlar sekli: {tanimlar.shape}")
 
-    cikti_klasor.mkdir(parents=True, exist_ok=True)
-
-    rgb = raster.rgb.copy()
-    rgb[~raster.maske] = 0
-    bgr = cv2.cvtColor(rgb, cv2.COLOR_RGB2BGR)
-    resim.yaz(cikti_klasor / "harita.png", bgr)
-
-    maske_u8 = raster.maske.astype(np.uint8) * 255
-    resim.yaz(cikti_klasor / "maske.png", maske_u8)
+    goruntu_yaz(raster, cikti_klasor)
 
     ustveri = {
         "x0": float(raster.x0),
@@ -77,12 +78,15 @@ def main() -> None:
     """Komut satiri argumanlarini cozumleyip donusumu calistirir."""
     ayristirici = argparse.ArgumentParser(description="GeoTIFF + npz haritayi motor klasor bicimine cevirir.")
     ayristirici.add_argument("harita", type=Path, help="Girdi GeoTIFF dosyasi")
-    ayristirici.add_argument("dizin", type=Path, help="Girdi HaritaDizini npz dosyasi")
+    ayristirici.add_argument("dizin", help="Girdi HaritaDizini npz dosyasi; '-' yalniz goruntuyu yazar")
     ayristirici.add_argument("cikti", type=Path, help="Cikti klasor yolu")
     ayristirici.add_argument("--sinir", type=float, nargs=4, metavar=("XMIN", "YMIN", "XMAX", "YMAX"))
     arg = ayristirici.parse_args()
     sinir = tuple(arg.sinir) if arg.sinir is not None else None
-    donustur(arg.harita, arg.dizin, arg.cikti, sinir=sinir)
+    if arg.dizin == "-":
+        goruntu_yaz(izgara.oku(arg.harita), arg.cikti)
+    else:
+        donustur(arg.harita, Path(arg.dizin), arg.cikti, sinir=sinir)
 
 
 if __name__ == "__main__":

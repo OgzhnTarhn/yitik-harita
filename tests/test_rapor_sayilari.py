@@ -26,3 +26,12 @@ def test_uyusmayan_sayi_yakalanir_ve_duzeltilir(tmp_path):
 def test_kaynaksiz_tablo_sayisi_yakalanir():
     assert r.kaynaksiz("| hata | 3.4 m |") != []
     assert r.kaynaksiz("| hata | 3.4<!--=a.json#m--> m |\nmetin 5.6") == []
+
+
+def test_anahtardaki_bolu_isareti_okunur(tmp_path):
+    (tmp_path / "results").mkdir()
+    (tmp_path / "results/a.json").write_text(json.dumps({"s": {"degismis/eski": {"x": 0.5}, "degismis": {"y": 0.7}}}))
+    assert r.deger_bul(tmp_path, "a.json", "s/degismis/eski/x") == 0.5
+    assert r.deger_bul(tmp_path, "a.json", "s/degismis/y") == 0.7
+    with pytest.raises(KeyError):
+        r.deger_bul(tmp_path, "a.json", "s/kontrol/x")

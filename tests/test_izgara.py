@@ -197,3 +197,14 @@ def test_tek_renkli_iki_bantli_kaynak_uc_kanala_kopyalanir(tmp_path: Path) -> No
     assert r.rgb.shape == (40, 40, 3)
     assert np.all(r.rgb[5, 5] == 90)
     assert r.maske[:, :29].all() and not r.maske[:, 31:].any()
+
+
+def test_jpeg_yazimda_maske_kayipsiz_goruntu_yakin(tmp_path):
+    y, x = np.mgrid[0:300, 0:280]
+    rgb = np.stack([x // 2, y // 2, (x + y) // 4], -1).astype(np.uint8) + 20
+    maske = (x > 40) & (y < 260)
+    ilk = izgara.Raster(rgb, maske, 500000.0, 4000000.0, 0.3, 32636)
+    son = izgara.oku(izgara.yaz(tmp_path / "a.tif", ilk, 92))
+    assert (son.maske == maske).all()
+    assert np.abs(son.rgb[maske].astype(int) - rgb[maske]).mean() < 3
+    assert (son.x0, son.y0, son.epsg) == (ilk.x0, ilk.y0, ilk.epsg)

@@ -25,8 +25,17 @@ def raporlar(kok: Path = KOK) -> list[Path]:
 
 def deger_bul(kok: Path, dosya: str, yol: str) -> float:
     d = json.loads((kok / "results" / dosya).read_text(encoding="utf8"))
-    for parca in yol.split("/"):
-        d = d[int(parca)] if isinstance(d, list) else d[parca]
+    parcalar = yol.split("/")
+    while parcalar:
+        if isinstance(d, list):
+            d = d[int(parcalar.pop(0))]
+            continue
+        # Bazi anahtarlarin icinde "/" var ("degismis/eski"): var olan en uzun anahtar secilir
+        n = next((n for n in range(len(parcalar), 0, -1) if "/".join(parcalar[:n]) in d), None)
+        if n is None:
+            raise KeyError(f"{dosya}#{yol}: {parcalar[0]}")
+        d = d["/".join(parcalar[:n])]
+        parcalar = parcalar[n:]
     return float(d)
 
 

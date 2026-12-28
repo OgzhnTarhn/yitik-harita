@@ -103,6 +103,10 @@ Modeller::Modeller(const std::string& klasor, bool ekran_karti, int is_parcacigi
   ayar.SetGraphOptimizationLevel(GraphOptimizationLevel::ORT_ENABLE_ALL);
   ayar.SetIntraOpNumThreads(is_parcacigi > 0 ? is_parcacigi : 1);
 
+  // Bellek havuzu, ALIKED'in ara haritalarini oturum basina saklayip islemcide 5 GB'i asiyordu
+  ayar.DisableCpuMemArena();
+  ayar.DisableMemPattern();
+
   if (ekran_karti) {
     try {
       OrtCUDAProviderOptions cuda_ayar{};
