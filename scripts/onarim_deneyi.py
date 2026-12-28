@@ -27,6 +27,11 @@ OLCEK_TURU = "ic"  # Faz 4 sonucuna gore
 SERIT_M, ADIM_M, PENCERE_M = 70.0, 35.0, 900.0
 KAPI_PL_M, KAPI_TUTARLI, KAPI_STD_M, KAPI_CEVRE_M, KAPI_ORAN = AL_M, 2, 5.0, 6.0, 1.10
 IKINCI_KARE = 60
+EN_AZ_ILK, EN_AZ_IKINCI = 10, 20  # ADR 0004 eki
+
+
+class KucukCift(Exception):
+    """Ortusme bu cift icin yeterli kare vermiyor."""
 
 
 def hazirlik(bolge):
@@ -69,6 +74,8 @@ def ucus1(cift, eslestirici, tanimlayici):
     gecerli = yorunge.gecerli_merkezler(da.maske, da.x0, da.y0, da.gsd, YARICAP_M)
     yol = tarama_yolu(gecerli, da, ortusme(da, db))
     del db
+    if len(yol) < EN_AZ_ILK:
+        raise KucukCift(f"birinci ucusa {len(yol)} kare sigiyor")
     rng = np.random.default_rng(tohum("onarim", cift))
     harita = izgara.oku(VERI / a / "harita_eski.tif")
     motor = KareKonumlayici(KAMERA, eslestirici, aday.HaritaDizini(harita, tanimlayici))
@@ -233,6 +240,8 @@ class Ikinci:
             c, r = np.rint(taban.piksel(g)).astype(int)
             if 0 <= r < ort.shape[0] and 0 <= c < ort.shape[1] and ort[r, c] >= 0.8 and len(self.kareler) < IKINCI_KARE:
                 self.kareler.append((t, g, kare_yap(t, db, "temiz")[0]))
+        if len(self.kareler) < EN_AZ_IKINCI:
+            raise KucukCift(f"ikinci ucustan onarilan yere {len(self.kareler)} kare dusuyor")
         self.paket = guven_paketi(hb["grup"], eslestirici.ad)
         self.taban_dizin = aday.HaritaDizini(taban, tanimlayici)
 
@@ -383,14 +392,19 @@ def main():
     p.add_argument("--eslestirici", default="aliked-lightglue")
     a = p.parse_args()
     ad = {"ucus": "ucus1", "onar": "onar", "zehir": "zehir"}[a.asama]
-    kalan = [c for c in a.cift if not (CIKTI / c / f"{ad}.json").exists()]
+    kalan = [c for c in a.cift if not any((CIKTI / c / f"{x}.json").exists() for x in (ad, "elendi"))]
     if not kalan:
         return
     e, d = eslestir.eslestirici_yap(a.eslestirici), aday.DinoTanimlayici()
     for c in kalan:
         bas = time.time()
         (CIKTI / c).mkdir(parents=True, exist_ok=True)
-        s = {"ucus": ucus1, "onar": deney_onar, "zehir": deney_zehir}[a.asama](c, e, d)
+        try:
+            s = {"ucus": ucus1, "onar": deney_onar, "zehir": deney_zehir}[a.asama](c, e, d)
+        except KucukCift as neden:
+            (CIKTI / c / "elendi.json").write_text(json.dumps({"cift": c, "neden": str(neden)}), encoding="utf8")
+            print(c, "elendi:", neden, flush=True)
+            continue
         (CIKTI / c / f"{ad}.json").write_text(json.dumps(s), encoding="utf8")
         if a.asama == "ucus":
             h = np.array(

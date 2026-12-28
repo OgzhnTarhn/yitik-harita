@@ -37,3 +37,15 @@ verilir ve güven aralığı bölge düzeyinde geniş çıkarsa olduğu gibi yaz
 
 Aynı sensörle çekilmiş yama, hiçbir şey değişmemiş olsa bile eşleştirmeyi kolaylaştırır. Kontrol gruplarındaki kazanç bu etkiyi ölçer.
 Onarımın **değişime** özgü yararı, afet çiftlerindeki kazançtan kontrol çiftlerindeki kazanç çıkarılarak okunur.
+
+## Ek: küçük örtüşmeler (28 Aralık 2026, deney koşulmadan)
+
+Uçuşlar kurulurken kaç kare sığdığı sayıldı (yalnız geometri; hiçbir konum ölçülmedi). Kural: birinci uçuşta en az 10 kare, ikinci
+uçuşta onarılan yere düşen en az 20 kare yoksa çift dışarıda kalır.
+
+- **valenzuela** düşer: ph-mapulang-ekim 6 hektar ve girintili, hiçbir kare mozaiğin içine sığmıyor. Yönü çevirmek çözmez, ikinci
+  uçuş da aynı mozaikten çekilir.
+- **canoas** düşer: iki uçuş yalnız 104 m genişlikte bir şeritte örtüşüyor, birinci uçuşa 5 kare sığıyor.
+
+Geriye 6 çift, 4 coğrafi grup kalır; bunların **yalnız ikisi afet çifti** (crawford, asheville). Bu sayıyla afet bölgelerinin geneli
+için güven aralığı verilemez. Sonuç "bu iki yerde böyle oldu" diye okunur ve çift çift yazılır.

@@ -120,7 +120,7 @@ def main():
         return [json.loads(p.read_text(encoding="utf8")) for p in sorted(GIRDI.glob(f"*/{ad}.json"))]
 
     o, z = oku("onar"), oku("zehir")
-    s = {"onarim": onarim(o), "zehir": zehir(z) if z else []}
+    s = {"elenen": {x["cift"]: x["neden"] for x in oku("elendi")}, "onarim": onarim(o), "zehir": zehir(z) if z else []}
     (KOK / "results/faz5_onarim.json").write_text(
         json.dumps(yuvarla(s) | {"zehir": [yuvarla(x) for x in s["zehir"]]}, ensure_ascii=False, indent=1) + "\n",
         encoding="utf8",
