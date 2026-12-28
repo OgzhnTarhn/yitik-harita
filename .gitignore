@@ -7,8 +7,8 @@ ozel/
 !.env.example
 
 # Veri ve modeller
-data/
-veri/
+/data/
+/veri/
 *.tif
 *.tiff
 *.onnx
@@ -26,6 +26,7 @@ veri/
 # Python, Node, C++
 __pycache__/
 .venv/
+motor/build*/
 .pytest_cache/
 .ruff_cache/
 node_modules/

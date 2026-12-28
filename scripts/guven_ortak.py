@@ -88,7 +88,7 @@ class GuvenPaketi:
             "ozellikler": list(guven.ADAY_OZELLIKLERI),
             "olasilik": self.olasilik.sozluk(),
             "olcek": self.olcek.sozluk(),
-            "esik": self.esik,
+            "esik": self.esik if np.isfinite(self.esik) else None,  # sonsuz: sinir verilemez
         }
 
 
