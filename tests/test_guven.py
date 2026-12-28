@@ -242,7 +242,7 @@ def test_sinir_ozeti_el_ornegi() -> None:
     assert math.isclose(ozet["kullanilabilirlik"], 0.25)
     assert math.isclose(ozet["yanlis_guven"], 0.125)
     assert math.isclose(ozet["kosullu_yanlis_guven"], 0.5)
-    assert math.isclose(ozet["basari"], 0.125)
+    assert math.isclose(ozet["kabul_dogru"], 0.125)
     assert math.isclose(ozet["en_kotu_asim"], 0.5)
     assert math.isclose(ozet["medyan_pl"], 32.5)
 

@@ -476,7 +476,7 @@ def sinir_ozeti(
             "kullanilabilirlik": kull_g[ad],
             "yanlis_guven": yg_g[ad],
             "kosullu_yanlis_guven": _nan_none(kyg_g[ad]),
-            "basari": basari_g[ad],
+            "kabul_dogru": basari_g[ad],
             "medyan_pl": medyan_g[ad],
         }
 
@@ -485,7 +485,7 @@ def sinir_ozeti(
         "kullanilabilirlik": kull_ort,
         "yanlis_guven": yg_ort,
         "kosullu_yanlis_guven": _nan_none(kyg_ort),
-        "basari": basari_ort,
+        "kabul_dogru": basari_ort,
         "en_kotu_asim": en_kotu_asim,
         "medyan_pl": medyan_ort,
         "gruplar": gruplar_ozet,

@@ -118,7 +118,7 @@ def main():
                         "kullanilabilirlik",
                         "yanlis_guven",
                         "kosullu_yanlis_guven",
-                        "basari",
+                        "kabul_dogru",
                         "medyan_pl",
                     )
                 },
