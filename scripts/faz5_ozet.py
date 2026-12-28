@@ -36,6 +36,22 @@ def fark(eski: list[dict], yeni: list[dict]) -> dict[str, float]:
     }
 
 
+def grupla(kayitlar: list[dict], gruplar: list[str], ikinci) -> list[tuple[list[dict], list[dict]]]:
+    """Ayni grubun ciftlerini kare kare birlestirir: once grup ici oran, sonra gruplarin ortalamasi (ADR 0001)."""
+    c = {g: ([], []) for g in gruplar}
+    for k, g in zip(kayitlar, gruplar, strict=True):
+        c[g][0].extend(k["eski"])
+        c[g][1].extend(ikinci(k))
+    return list(c.values())
+
+
+def olc(kayitlar: list[dict], ikinci) -> tuple[list[dict], list[str]]:
+    """Her grup icin ikinci ucusun oranlari ve eskiye gore farki."""
+    grup = [k["grup"] for k in kayitlar]
+    ciftler = grupla(kayitlar, grup, ikinci)
+    return [oranlar(y) | fark(e, y) for e, y in ciftler], list(dict.fromkeys(grup))
+
+
 def topla(satirlar: list[dict], gruplar: list[str]) -> dict:
     """Grup ortalamasi ve grup bootstrap araligi."""
     c = {}
@@ -47,7 +63,8 @@ def topla(satirlar: list[dict], gruplar: list[str]) -> dict:
 
 def onarim(kayitlar: list[dict]) -> dict:
     grup = [k["grup"] for k in kayitlar]
-    s = {"grup_sayisi": len(set(grup)), "ciftler": {}, "eski": topla([oranlar(k["eski"]) for k in kayitlar], grup)}
+    s = {"grup_sayisi": len(set(grup)), "ciftler": {}, "eski": topla(*olc(kayitlar, lambda k: k["eski"]))}
+    s["eski"] = {a: s["eski"][a] for a in oranlar(kayitlar[0]["eski"])}
     for k in kayitlar:
         s["ciftler"][k["cift"]] = {
             "grup": k["grup"], "rol": k["rol"], "referans": k["referans"], "ikinci_kare": k["ikinci_kare"],
@@ -59,19 +76,20 @@ def onarim(kayitlar: list[dict]) -> dict:
                 for p, v in k["politikalar"].items()
             },
         }  # fmt: skip
-    s["politikalar"] = {
-        p: {**topla([oranlar(k["politikalar"][p]["ikinci"]) for k in kayitlar], grup),
-            **topla([fark(k["eski"], k["politikalar"][p]["ikinci"]) for k in kayitlar], grup)}
-        for p in POLITIKALAR
-    }  # fmt: skip
+    s["politikalar"] = {p: topla(*olc(kayitlar, lambda k, p=p: k["politikalar"][p]["ikinci"])) for p in POLITIKALAR}
     # Kontrol ciftlerindeki kazanc sensor benzerligidir; degisime ozgu yarar ikisinin farkidir (ADR 0004)
     s["role_gore"] = {}
     for rol in sorted({k["rol"] for k in kayitlar}):
         r = [k for k in kayitlar if k["rol"] == rol]
-        s["role_gore"][rol] = {"cift": len(r), "grup_sayisi": len({k["grup"] for k in r})} | {
-            p: topla([fark(k["eski"], k["politikalar"][p]["ikinci"]) for k in r], [k["grup"] for k in r])
-            for p in POLITIKALAR
-        }
+        s["role_gore"][rol] = {"cift": len(r), "grup_sayisi": len({k["grup"] for k in r})}
+        for p in POLITIKALAR:
+            # Iki grupla guven araligi anlamsizdir; grup degerleri yazilir
+            satir, g = olc(r, lambda k, p=p: k["politikalar"][p]["ikinci"])
+            s["role_gore"][rol][p] = {
+                a: {"deger": float(np.mean([x[a] for x in satir])),
+                    "gruplar": {ad: x[a] for ad, x in zip(g, satir, strict=True)}}
+                for a in satir[0]
+            }  # fmt: skip
     if {"degismis", "kontrol"} <= set(s["role_gore"]):
         a, b = (s["role_gore"][r]["uc_kapi"]["basari_artisi"]["deger"] for r in ("degismis", "kontrol"))
         s["degisime_ozgu_basari_artisi"] = a - b
@@ -99,7 +117,7 @@ def zehir(kayitlar: list[dict]) -> list[dict]:
         for p in ("yalniz_sinir", "sinir_odometri", "uc_kapi"):
             v = [k["kosullar"][i][p] for k in kayitlar]
             s[p] = {
-                **topla([fark(k["eski"], x["ikinci"]) for k, x in zip(kayitlar, v, strict=True)], grup),
+                **topla(*olc(kayitlar, lambda k, i=i, p=p: k["kosullar"][i][p]["ikinci"])),
                 **topla(
                     [
                         {
