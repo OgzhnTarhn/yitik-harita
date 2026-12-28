@@ -16,3 +16,6 @@ Her satır: tarih, karar, bakılan seçenekler, neden.
    kaymasında da 1 m içinde kaldı. Tek düzeltme turu (geniş pencere, doğrusal alan) oranı belirgin değiştirmedi. Karar: kapsam
    daraltıldı; ADR 0002 kuralını geçen 49 harita (19 grup) ana değerlendirmede, geçemeyen 9'u dışarıda. Dışarıda kalanların çoğu
    en çok değişen (sel çamuru) ya da en dik yerler; bu, sonuçları **iyimser** yönde etkiler ve sınırlar bölümünde yazılır.
+8. **Yazarlar arasında `orkestra` yerine konsey yazarları (Gemini) kullanıldı.** EVREN anahtarı aynı anda kullanıcının başka
+   oturumunda çalışıyordu; aynı kotayı bölüşmemek için. İş bölümü ve doğrulama değişmedi.
+9. **Torch ana bağımlılık değil.** Demo ve CI ONNX ile çalışır; torch yalnız `model` grubunda (ölçüm ve model aktarımı).
