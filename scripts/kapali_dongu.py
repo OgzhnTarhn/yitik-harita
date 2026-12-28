@@ -10,6 +10,8 @@ Cikti: veri/sonuc/kapali/<cift>/<harita_adi>.json
 import argparse
 import json
 import math
+from collections.abc import Iterator
+from dataclasses import dataclass
 from pathlib import Path
 
 import cv2
@@ -45,28 +47,58 @@ def yola_uzaklik(p: np.ndarray, rota: np.ndarray) -> float:
     return float(np.hypot(*(a + t[:, None] * d - p).T).min())
 
 
-def ucus(sunucu: str, drone, halkalar, cift: str, no: int, yalniz_odometri: bool) -> dict | None:
+class Sunucu:
+    """yitik_sunucu istemcisi; harita verilirse ucus o haritayla acilir."""
+
+    def __init__(self, adres: str, harita: str | None = None) -> None:
+        self.adres, self.harita, self.oturum = adres.rstrip("/"), harita, requests.Session()
+
+    def baslat(self, bas: np.ndarray, std_m: float) -> None:
+        k = {"genislik": KAMERA.genislik, "yukseklik": KAMERA.yukseklik, "yatay_fov": KAMERA.yatay_fov}
+        g = {"e": float(bas[0]), "n": float(bas[1]), "std_m": std_m, "kamera": k}
+        if self.harita:
+            g["harita"] = self.harita
+        self._denetle(self.oturum.post(f"{self.adres}/ucus", json=g, timeout=60))
+
+    def kare(self, kare: np.ndarray, olcum: dict) -> dict:
+        _, png = cv2.imencode(".png", cv2.cvtColor(kare, cv2.COLOR_RGB2BGR))
+        dosya = {"kare": ("k.png", png.tobytes(), "image/png")}
+        r = self.oturum.post(f"{self.adres}/kare", files=dosya, data={"olcum": json.dumps(olcum)}, timeout=120)
+        return self._denetle(r).json()
+
+    @staticmethod
+    def _denetle(r: requests.Response) -> requests.Response:
+        if not r.ok:
+            raise RuntimeError(f"Konum motoru {r.status_code}: {r.text[:200]}")
+        return r
+
+
+@dataclass
+class Adim:
+    kayit: dict  # JSON'a yazilan ozet
+    kare: np.ndarray  # aracin gordugu goruntu
+    olcum: dict  # motora gonderilen
+    cevap: dict  # motorun yaniti
+
+
+def ucus(motor, drone, halkalar, cift: str, no: int, yalniz_odometri: bool = False) -> Iterator[dict | Adim]:
+    """Once {"rota"}, sonra her karede Adim, en son {"durum", "varis_hatasi_m"} verir."""
     secim = rota_sec(drone, halkalar, cift, no)
     if secim is None:
-        return None
+        return
     rota_d, rng = secim  # drone cercevesi
     rota = zinciri_tasi(halkalar, rota_d)  # harita cercevesi: gorev plani haritada cizilir
+    yield {"rota": np.round(rota, 2).tolist()}
     gercek_d = rota_d[0].copy()
     olcek, yon = 1 + rng.normal(0, 0.02), 0.0
-    pusula, h_olcek = (
-        math.radians(float(np.clip(rng.normal(0, 4), -8, 8))),
-        1 + float(np.clip(rng.normal(0, 0.03), -0.05, 0.05)),
-    )
+    pusula = math.radians(float(np.clip(rng.normal(0, 4), -8, 8)))
+    h_olcek = 1 + float(np.clip(rng.normal(0, 0.03), -0.05, 0.05))
     ruzgar = rng.normal(0, RUZGAR_STD_MS, 2)
     bas = rota[0] + rng.normal(0, BASLANGIC_STD_M, 2)
-    k = {"genislik": KAMERA.genislik, "yukseklik": KAMERA.yukseklik, "yatay_fov": KAMERA.yatay_fov}
-    requests.post(
-        f"{sunucu}/ucus", json={"e": bas[0], "n": bas[1], "std_m": 10.0, "kamera": k}, timeout=30
-    ).raise_for_status()
-    tahmin, std, hedef, kayit = bas.copy(), 10.0, 1, []
+    motor.baslat(bas, 10.0)
+    tahmin, std, hedef = bas.copy(), 10.0, 1
     toplam, yaw, durum = np.zeros(2), 0.0, "sure_bitti"
-    en_cok_adim = int(1.6 * UZUNLUK_M / (HIZ_MS * DT_S))
-    for adim in range(en_cok_adim):
+    for adim in range(int(1.6 * UZUNLUK_M / (HIZ_MS * DT_S))):
         fark = rota[hedef] - tahmin
         if np.hypot(*fark) <= VARIS_M:
             hedef += 1
@@ -81,9 +113,8 @@ def ucus(sunucu: str, drone, halkalar, cift: str, no: int, yalniz_odometri: bool
         gercek_d = gercek_d + hareket
         yon += rng.normal(0, math.radians(0.35))
         c, s = math.cos(yon), math.sin(yon)
-        toplam += olcek * np.array([c * hareket[0] - s * hareket[1], s * hareket[0] + c * hareket[1]]) + rng.normal(
-            0, 0.2, 2
-        )
+        toplam += olcek * np.array([c * hareket[0] - s * hareket[1], s * hareket[0] + c * hareket[1]])
+        toplam += rng.normal(0, 0.2, 2)
         if (adim + 1) % KARE_ADIMI:
             tahmin = tahmin + hareket  # kareler arasinda komutla ilerle; filtre karede duzeltir
             continue
@@ -100,37 +131,45 @@ def ucus(sunucu: str, drone, halkalar, cift: str, no: int, yalniz_odometri: bool
         if oran < 0.5:
             durum = "goruntu_alanindan_cikti"
             break
-        ok, png = cv2.imencode(".png", cv2.cvtColor(kare, cv2.COLOR_RGB2BGR))
-        r = requests.post(f"{sunucu}/kare", files={"kare": ("k.png", png.tobytes(), "image/png")},
-                          data={"olcum": json.dumps(olcum)}, timeout=60)  # fmt: skip
-        r.raise_for_status()
-        c_ = r.json()
+        cevap = motor.kare(kare, olcum)
         toplam = np.zeros(2)
-        tahmin, std = np.array([c_["filtre"]["e"], c_["filtre"]["n"]]), c_["filtre"]["std_m"]
+        tahmin, std = np.array([cevap["filtre"]["e"], cevap["filtre"]["n"]]), cevap["filtre"]["std_m"]
         gercek = zinciri_tasi(halkalar, gercek_d)
-        o = c_.get("olcum") or {}
-        kayit.append({"adim": adim, "gercek": np.round(gercek, 2).tolist(), "tahmin": np.round(tahmin, 2).tolist(),
-                      "std": round(std, 2),
-                      "pl": o.get("pl_m"), "p": o.get("p"), "konum": o.get("konum"), "sure_ms": o.get("sure_ms"),
-                      "yol_uzakligi": round(yola_uzaklik(gercek, rota), 2)})  # fmt: skip
+        o = cevap["olcum"]
+        kayit = {"adim": adim, "gercek": np.round(gercek, 2).tolist(), "tahmin": np.round(tahmin, 2).tolist(),
+                 "std": round(std, 2), "pl": o["pl_m"], "p": o["p"], "konum": o["konum"], "sure_ms": o["sure_ms"],
+                 "yol_uzakligi": round(yola_uzaklik(gercek, rota), 2)}  # fmt: skip
+        yield Adim(kayit, kare, olcum, cevap)
         if std > DUR_STD_M:
             durum = "belirsizlikte_durdu"
             break
     gercek = zinciri_tasi(halkalar, gercek_d)
-    return {"no": no, "durum": durum, "varis_hatasi_m": round(float(np.hypot(*(gercek - rota[-1]))), 2),
-            "rota": np.round(rota, 2).tolist(), "adimlar": kayit}  # fmt: skip
+    yield {"durum": durum, "varis_hatasi_m": round(float(np.hypot(*(gercek - rota[-1]))), 2)}
+
+
+def topla(olaylar: Iterator[dict | Adim], no: int) -> dict | None:
+    """Ucusu sonuna kadar yurutur ve kaydedilecek ozeti kurar."""
+    s = {"no": no, "adimlar": []}
+    for o in olaylar:
+        if isinstance(o, Adim):
+            s["adimlar"].append(o.kayit)
+        else:
+            s.update(o)
+    return s if "durum" in s else None
 
 
 def main():
     p = argparse.ArgumentParser()
     p.add_argument("cift", choices=list(CIFTLER))
-    p.add_argument("harita", help="odometri icin 'odometri' yaz; digerleri yalniz cikti adidir, harita sunucudan gelir")
+    p.add_argument("harita", help="sunucunun harita klasoru yanindaki ad; 'odometri' kareleri kullanmaz")
     p.add_argument("--port", type=int, default=8090)
     p.add_argument("--ucus", type=int, default=5)
     a = p.parse_args()
     halkalar = json.loads((KOK / "veri/sonuc/onarim" / a.cift / "referans.json").read_text(encoding="utf8"))["halkalar"]
     drone = izgara.oku(VERI / CIFTLER[a.cift][1] / "drone.tif")
-    s = [ucus(f"http://127.0.0.1:{a.port}", drone, halkalar, a.cift, i, a.harita == "odometri") for i in range(a.ucus)]
+    odometri = a.harita == "odometri"
+    motor = Sunucu(f"http://127.0.0.1:{a.port}", None if odometri else a.harita)
+    s = [topla(ucus(motor, drone, halkalar, a.cift, i, odometri), i) for i in range(a.ucus)]
     s = [x for x in s if x]
     yol = KOK / "veri/sonuc/kapali" / a.cift / f"{a.harita}.json"
     yol.parent.mkdir(parents=True, exist_ok=True)
