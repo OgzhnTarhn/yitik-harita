@@ -20,6 +20,9 @@ CIFTLER = {  # ad: (birinci ucus, farkli tarihli ikinci ucus)
     "crawford": ("jm-crawford-a", "jm-crawford-b"),
     "asheville": ("us-asheville-cap", "us-asheville"),
     "canoas": ("br-canoas-25", "br-canoas-dogu"),
+    # "ikinci/" altindaki ucus yalniz bu deneyde kullanilir, Faz 3 bolge taramasina girmez
+    "canoas-25-28": ("br-canoas-25", "ikinci/br-canoas-28"),
+    "canoas-dogu-28": ("br-canoas-dogu", "ikinci/br-canoas-28"),
     "ruai-ward-yeni": ("ke-nijiru-ward", "ke-nijiru-yeni"),
     "ruai-ward-chokka": ("ke-nijiru-ward", "ke-chokka"),
     "ruai-yeni-dandora3": ("ke-nijiru-yeni", "ke-dandora-3"),

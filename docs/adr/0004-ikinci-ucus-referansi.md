@@ -49,3 +49,22 @@ uçuşta onarılan yere düşen en az 20 kare yoksa çift dışarıda kalır.
 
 Geriye 6 çift, 4 coğrafi grup kalır; bunların **yalnız ikisi afet çifti** (crawford, asheville). Bu sayıyla afet bölgelerinin geneli
 için güven aralığı verilemez. Sonuç "bu iki yerde böyle oldu" diye okunur ve çift çift yazılır.
+
+## Ek 2: düşen çiftlerin yerine Canoas 28 Mayıs uçuşu (28 Aralık 2026)
+
+Aynı kural koşu sırasında iki çift daha düşürdü: **crawford** (iki uçuş dar bir şeritte örtüşüyor, onarılan yere 0 kare düşüyor) ve
+**ruai-ward-yeni** (5 kare). Afet tarafında yalnız asheville kaldı.
+
+OpenAerialMap'te elimizdeki 20 değişmiş bölgenin hepsi için tekrar uçuş arandı. Örtüşmesi yeterli ve renkli tek aday, Canoas'ın
+28 Mayıs 2024 uçuşu (CC-BY 4.0): 25 ve 26 Mayıs uçuşlarının alanını kaplıyor. İki çift eklendi:
+
+| Ad | A | B | Tür |
+|---|---|---|---|
+| canoas-25-28 | br-canoas-25 | ikinci/br-canoas-28 | afet |
+| canoas-dogu-28 | br-canoas-dogu | ikinci/br-canoas-28 | afet |
+
+- Bu karar yazıldığında onarılmış haritayla alınmış hiçbir sonuç görülmemişti. Görülen tek sayı, asheville'in **onarımsız** ölçümüdür
+  (25 m başarı 0,38).
+- Yeni uçuş yalnız bu deneyde kullanılır. Faz 3 ve Faz 4 tablolarındaki bölge kümesi değişmez.
+- İki çift aynı coğrafi gruptandır ve tek grup sayılır. Uçuşların arası 2-3 gündür; Asheville'deki altı aylık arayla aynı şey değildir.
+- Kabul ölçütleri, yama kapısı ve sabitler aynıdır. Yeni çiftler kural ya da referans koşulunu geçemezse onlar da düşer.

@@ -779,5 +779,25 @@
   ],
   "olay": "Typhoon-Kalmaegi-Nov-2025",
   "olay_tarihi": null
+ },
+ {
+  "ad": "ikinci/br-canoas-28",
+  "grup": "br-canoas",
+  "rol": "degismis",
+  "oam_id": "6657419a4aae4f00011eb86b",
+  "baslik": "20240528_mathiasvelholeste_RGB",
+  "drone_url": "https://oin-hotosm-temp.s3.us-east-1.amazonaws.com/66573d8a4aae4f00011eb866/0/66573d8a4aae4f00011eb867.tif",
+  "drone_tarihi": "2024-05-28",
+  "gsd_m": 0.043,
+  "lisans": "CC-BY 4.0",
+  "saglayici": "CBPMESP - Corpo de Bombeiros do Estado de São Paulo",
+  "kutu": [
+   -51.213809,
+   -29.909368,
+   -51.180445,
+   -29.896142
+  ],
+  "olay": "Brazil-Flooding-May24",
+  "olay_tarihi": "2024-04-30"
  }
 ]
