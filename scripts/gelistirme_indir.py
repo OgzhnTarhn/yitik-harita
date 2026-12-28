@@ -46,7 +46,8 @@ def isler(bolgeler, kat):
     zonlar = {epsg for _, epsg, _, _ in kat}
     for r in bolgeler:
         k = genis_kutu(r["kutu"])
-        liste.append((r["drone_url"], HEDEF / r["ad"] / "ham" / "drone.tif", 0.105, None))
+        liste.append((r["drone_url"], HEDEF / r["ad"] / "ham" / "drone.tif", 0.105,
+                      r["kutu"] if r.get("drone_kirp") else None))
         utm = {}
         for epsg in zonlar:
             if abs((k[0] + k[2]) / 2 - ((epsg % 100) * 6 - 183)) < 4 and (epsg // 100 == 326) == (k[1] > 0):

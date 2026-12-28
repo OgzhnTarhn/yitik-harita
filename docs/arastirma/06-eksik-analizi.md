@@ -34,7 +34,7 @@ belirsizliğinden yakın kareler ayrıca raporlanır.
 ## 6. "Sekiz Türkiye bölgesiyle istatistik yapılmaz."
 
 Doğru. Üstelik beşi Antakya'da ve birbirine komşu; bağımsız grup sayısı dört. **Kabul:** Türkiye sonucu garanti değil,
-betimleyici sonuçtur. Kalibrasyon Türkiye dışındaki 21 coğrafi grupta yapılır.
+betimleyici sonuçtur. Kalibrasyon Türkiye dışındaki 19 coğrafi grupta yapılır.
 
 ## 7. "Conformal garanti, harita değişince geçersizdir."
 
@@ -90,7 +90,7 @@ Türkiye'den seçilmez; silah ya da hedefleme işlevi eklenmez.
 
 | Önceki plan | Yeni plan |
 |---|---|
-| Geliştirme verisi CRASAR + NAIP (221 GB, ABD) | OpenAerialMap + Maxar çiftleri: 33 mozaik, 21 grup, 7 ülke, birkaç GB. Saklı testle aynı veri türü |
+| Geliştirme verisi CRASAR + NAIP (221 GB, ABD) | OpenAerialMap + Maxar çiftleri: 39 mozaik, 19 grup, 7 ülke, birkaç GB. Saklı testle aynı veri türü |
 | Yalnız afet öncesi harita | Aynı kare için afet öncesi **ve** afet sonrası uydu haritası |
 | Aynı mozaikten ikinci uçuş | Farklı tarihli ikinci uçuş |
 | Hata garantisi | Ölçülmüş kapsama ve ne zaman bozulduğu |

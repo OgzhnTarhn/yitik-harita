@@ -31,11 +31,11 @@ Data kataloğundaki bütün olaylarla karşılaştırıldı. Saklı testle **ayn
 
 | | Sayı |
 |---|---:|
-| Seçilen mozaik | 33 |
-| Bağımsız coğrafi grup | 21 |
+| Seçilen mozaik | 39 |
+| Bağımsız coğrafi grup (1 km'den yakın olanlar tek grup) | 19 |
 | Ülke | 7 (Jamaika, ABD, Brezilya, Nepal, Gambiya, Kenya, Filipinler) |
-| Afet yaşamış mozaik | 17 |
-| Kontrol mozaiği | 16 |
+| Afet yaşamış mozaik | 20 |
+| Kontrol mozaiği | 19 |
 
 Liste: `configs/gelistirme_bolgeleri.json`. Afetler: Melissa Kasırgası (Jamaika, 2025), Ian Kasırgası (Florida, 2022), Rio Grande do
 Sul seli (Brezilya, 2024), Nepal seli (2024).
@@ -44,8 +44,8 @@ Sul seli (Brezilya, 2024), Nepal seli (2024).
 
 1. Çoğu afet bölgesinde hem afet öncesi hem afetten birkaç gün sonraki Maxar görüntüsü var. Aynı drone karesi eski ve güncel
    haritayla denenebilir; böylece harita eskimesi, drone-uydu sensör farkından ayrılır.
-2. Aynı yerin farklı tarihli iki drone uçuşu var (Crawford 15 ve 22 Kasım 2025; Cruzeiro do Sul 22 ve 24 Mayıs 2024; Dandora
-   2024 ve 2026). Onarım deneyinde ikinci uçuş, birinci uçuşun piksellerini kullanmak zorunda kalmaz.
+2. Aynı yerin farklı tarihli iki drone uçuşu var (Crawford 15 ve 22 Kasım 2025, 77 ha; Asheville Ekim 2024 ve Nisan
+   2025, 21 ha; Cruzeiro do Sul 24 ve 25 Mayıs 2024, 5 ha; Dandora 1 ve 3 Nisan 2026, 242 ha). Onarım deneyinde ikinci uçuş, birinci uçuşun piksellerini kullanmak zorunda kalmaz.
 
 ## 3. Lisans
 
