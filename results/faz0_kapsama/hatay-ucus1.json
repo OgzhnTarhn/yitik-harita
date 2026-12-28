@@ -1,0 +1,35 @@
+{
+ "bolge": "hatay-ucus1",
+ "oam_id": "63f21e8c525f0700077ed4e4",
+ "lisans": "CC-BY 4.0",
+ "drone_tarihi": "2023-02-12",
+ "drone_gsd_m": 0.064,
+ "epsg": 32637,
+ "drone_alani_ha": 79.5,
+ "oncesi": [
+  {
+   "tarih": "2021-09-27",
+   "gsd_m": 0.58,
+   "katalog": [
+    "10300500BFF95000"
+   ],
+   "bakis_acisi": 27.3,
+   "kare_bulut_yuzde": 0.0,
+   "ortusme_orani": 0.9996,
+   "ortusme_ha": 79.5,
+   "parlak_piksel_orani": 0.0138
+  },
+  {
+   "tarih": "2022-12-22",
+   "gsd_m": 0.5,
+   "katalog": [
+    "10300100DF6BFE00"
+   ],
+   "bakis_acisi": 17.5,
+   "kare_bulut_yuzde": 0.0,
+   "ortusme_orani": 1.0,
+   "ortusme_ha": 79.5,
+   "parlak_piksel_orani": 0.0014
+  }
+ ]
+}

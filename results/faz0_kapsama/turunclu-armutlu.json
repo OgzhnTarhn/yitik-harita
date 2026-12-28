@@ -1,0 +1,35 @@
+{
+ "bolge": "turunclu-armutlu",
+ "oam_id": "63eb829fca43600005f4d927",
+ "lisans": "CC-BY 4.0",
+ "drone_tarihi": "2023-02-09",
+ "drone_gsd_m": 0.039,
+ "epsg": 32637,
+ "drone_alani_ha": 16.2,
+ "oncesi": [
+  {
+   "tarih": "2021-09-27",
+   "gsd_m": 0.57,
+   "katalog": [
+    "10300500BFF95000"
+   ],
+   "bakis_acisi": 27.1,
+   "kare_bulut_yuzde": 0.0,
+   "ortusme_orani": 1.0,
+   "ortusme_ha": 16.2,
+   "parlak_piksel_orani": 0.0205
+  },
+  {
+   "tarih": "2022-12-22",
+   "gsd_m": 0.51,
+   "katalog": [
+    "10300100DF6BFE00"
+   ],
+   "bakis_acisi": 17.8,
+   "kare_bulut_yuzde": 0.0,
+   "ortusme_orani": 1.0,
+   "ortusme_ha": 16.2,
+   "parlak_piksel_orani": 0.001
+  }
+ ]
+}

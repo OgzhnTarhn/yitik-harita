@@ -1,0 +1,23 @@
+{
+ "bolge": "islahiye",
+ "oam_id": "63eef9a4525f0700077ed49a",
+ "lisans": "CC-BY 4.0",
+ "drone_tarihi": "2023-02-14",
+ "drone_gsd_m": 0.078,
+ "epsg": 32637,
+ "drone_alani_ha": 179.1,
+ "oncesi": [
+  {
+   "tarih": "2022-12-27",
+   "gsd_m": 0.49,
+   "katalog": [
+    "10300100E0287700"
+   ],
+   "bakis_acisi": 15.1,
+   "kare_bulut_yuzde": 0.0,
+   "ortusme_orani": 1.0,
+   "ortusme_ha": 179.1,
+   "parlak_piksel_orani": 0.0051
+  }
+ ]
+}

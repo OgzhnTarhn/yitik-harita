@@ -1,0 +1,629 @@
+[
+ {
+  "ad": "jm-crawford-a",
+  "grup": "jm-crawford",
+  "rol": "degismis",
+  "oam_id": "6929b01e5763aa41202a252e",
+  "baslik": "JAM-HM-SEL-AM42-9  AM43-3 Crawford",
+  "drone_url": "https://oin-hotosm-temp.s3.us-east-1.amazonaws.com/6929ac575763aa41202a201a/0/6929ac575763aa41202a201b.tif",
+  "drone_tarihi": "2025-11-15",
+  "gsd_m": 0.036,
+  "lisans": "CC-BY 4.0",
+  "saglayici": "Atlas Logistique / UNDAC",
+  "kutu": [
+   -77.919182,
+   18.029195,
+   -77.907571,
+   18.04352
+  ],
+  "olay": "Hurricane-Melissa-Oct-2025"
+ },
+ {
+  "ad": "jm-crawford-b",
+  "grup": "jm-crawford",
+  "rol": "degismis",
+  "oam_id": "692f12897f51a189af9229de",
+  "baslik": "JAM-HM-SEL-AM42_7-8 AM43_1-2 Crawford",
+  "drone_url": "https://oin-hotosm-temp.s3.us-east-1.amazonaws.com/692f0f057f51a189af92250c/0/692f0f057f51a189af92250d.tif",
+  "drone_tarihi": "2025-11-22",
+  "gsd_m": 0.046,
+  "lisans": "CC-BY 4.0",
+  "saglayici": "Atlas Logistique / UNDAC",
+  "kutu": [
+   -77.926218,
+   18.029609,
+   -77.914502,
+   18.043732
+  ],
+  "olay": "Hurricane-Melissa-Oct-2025"
+ },
+ {
+  "ad": "jm-aw52",
+  "grup": "jm-aw52",
+  "rol": "degismis",
+  "oam_id": "6a1cc3b5d79856a9ce1ced49",
+  "baslik": "JAM-HM-SEL-AW-52-1",
+  "drone_url": "https://oin-hotosm-temp.s3.us-east-1.amazonaws.com/6a1cc160d79856a9ce1ced11/0/6a1cc160d79856a9ce1ced12.tif",
+  "drone_tarihi": "2025-12-07",
+  "gsd_m": 0.042,
+  "lisans": "CC-BY 4.0",
+  "saglayici": "tanzania jamaica flyingLabs, esri, NERGIST, WeRobotics, HOT, Humanitarian, OSM, OpenStreetMap Team, CSOD, GeoTechVision, ",
+  "kutu": [
+   -77.763285,
+   17.87889,
+   -77.741675,
+   17.883446
+  ],
+  "olay": "Hurricane-Melissa-Oct-2025"
+ },
+ {
+  "ad": "jm-stelizabeth",
+  "grup": "jm-stelizabeth",
+  "rol": "degismis",
+  "oam_id": "6a1cabfbd79856a9ce1cdb2f",
+  "baslik": "Jamaica-Hurricane Melissa _St-Elizabeth_Grid-AQ-42-1",
+  "drone_url": "https://oin-hotosm-temp.s3.us-east-1.amazonaws.com/6a1ca6c1d79856a9ce1cd547/0/6a1ca6c1d79856a9ce1cd548.tif",
+  "drone_tarihi": "2025-12-02",
+  "gsd_m": 0.024,
+  "lisans": "CC-BY 4.0",
+  "saglayici": "JFL / HOT /WeRobotics / Panama Flying Labs",
+  "kutu": [
+   -77.862791,
+   18.034728,
+   -77.850911,
+   18.052361
+  ],
+  "olay": "Hurricane-Melissa-Oct-2025"
+ },
+ {
+  "ad": "jm-blackriver",
+  "grup": "jm-blackriver",
+  "rol": "degismis",
+  "oam_id": "693c31115031d65a77d2754e",
+  "baslik": "Black_River_Downtown_Post-Melissa1",
+  "drone_url": "https://oin-hotosm-temp.s3.us-east-1.amazonaws.com/693c2e5b5031d65a77d2717f/0/693c2e5b5031d65a77d27180.tif",
+  "drone_tarihi": "2025-11-20",
+  "gsd_m": 0.047,
+  "lisans": "CC BY-NC 4.0",
+  "saglayici": "Philip Hippolyte at HOT",
+  "kutu": [
+   -77.859723,
+   18.020797,
+   -77.845068,
+   18.031885
+  ],
+  "olay": "Hurricane-Melissa-Oct-2025"
+ },
+ {
+  "ad": "jm-mobay",
+  "grup": "jm-mobay",
+  "rol": "degismis",
+  "oam_id": "6a8f41828f75f1daf8b3b27e",
+  "baslik": "JAM-Melissa-MBJ-West1",
+  "drone_url": "https://oin-hotosm-temp.s3.us-east-1.amazonaws.com/6a8f3e518f75f1daf8b3af92/0/6a8f3e518f75f1daf8b3af93.tif",
+  "drone_tarihi": "2025-11-05",
+  "gsd_m": 0.05,
+  "lisans": "CC BY-NC 4.0",
+  "saglayici": "HOTOSM JFL",
+  "kutu": [
+   -77.931129,
+   18.483414,
+   -77.91372,
+   18.505266
+  ],
+  "olay": "Hurricane-Melissa-Oct-2025"
+ },
+ {
+  "ad": "jm-bn40",
+  "grup": "jm-bn40",
+  "rol": "degismis",
+  "oam_id": "691f14332f68caabc01428a4",
+  "baslik": "JAM_HMel_MAN_BN40-PART",
+  "drone_url": "https://oin-hotosm-temp.s3.us-east-1.amazonaws.com/691f1181b5fcd2fda80a741b/0/691f1181b5fcd2fda80a741c.tif",
+  "drone_tarihi": "2025-11-15",
+  "gsd_m": 0.047,
+  "lisans": "CC BY-NC 4.0",
+  "saglayici": "HOT-PH",
+  "kutu": [
+   -77.92245,
+   18.159854,
+   -77.911256,
+   18.170829
+  ],
+  "olay": "Hurricane-Melissa-Oct-2025"
+ },
+ {
+  "ad": "jm-ar46",
+  "grup": "jm-ar46",
+  "rol": "degismis",
+  "oam_id": "691eb730b64419d57d9e12de",
+  "baslik": "Jamaica_AR-46_STE_HMel_partial_Test",
+  "drone_url": "https://oin-hotosm-temp.s3.us-east-1.amazonaws.com/691eb548b64419d57d9e1073/0/691eb548b64419d57d9e1074.tif",
+  "drone_tarihi": "2025-11-15",
+  "gsd_m": 0.095,
+  "lisans": "CC BY-NC 4.0",
+  "saglayici": "PH",
+  "kutu": [
+   -77.837491,
+   17.984945,
+   -77.833256,
+   17.988913
+  ],
+  "olay": "Hurricane-Melissa-Oct-2025"
+ },
+ {
+  "ad": "fl-stonebridge",
+  "grup": "fl-fortmyers",
+  "rol": "degismis",
+  "oam_id": "636b3b00cf5a200008023183",
+  "baslik": "StoneBridge - 300ft - 11/8/2022",
+  "drone_url": "https://oin-hotosm-temp.s3.amazonaws.com/636b3a9ccf5a200008023181/0/636b3a9ccf5a200008023182.tif",
+  "drone_tarihi": "2022-11-08",
+  "gsd_m": 0.057,
+  "lisans": "CC-BY 4.0",
+  "saglayici": "WebODM",
+  "kutu": [
+   -81.899647,
+   26.502006,
+   -81.893995,
+   26.506397
+  ],
+  "olay": "Hurricane-Ian-9-26-2022"
+ },
+ {
+  "ad": "fl-lcmc",
+  "grup": "fl-fortmyers",
+  "rol": "degismis",
+  "oam_id": "637013d4cf5a20000802320c",
+  "baslik": "LCMC - 11/12/2022 - 300ft",
+  "drone_url": "https://oin-hotosm-temp.s3.amazonaws.com/6370137ccf5a20000802320a/0/6370137ccf5a20000802320b.tif",
+  "drone_tarihi": "2022-11-12",
+  "gsd_m": 0.057,
+  "lisans": "CC-BY 4.0",
+  "saglayici": "WebODM",
+  "kutu": [
+   -81.898676,
+   26.47982,
+   -81.893944,
+   26.482133
+  ],
+  "olay": "Hurricane-Ian-9-26-2022"
+ },
+ {
+  "ad": "fl-ne1",
+  "grup": "fl-fortmyers",
+  "rol": "degismis",
+  "oam_id": "6370259fcf5a200008023213",
+  "baslik": "NE1 - 11/12/2022",
+  "drone_url": "https://oin-hotosm-temp.s3.amazonaws.com/63702524cf5a200008023211/0/63702524cf5a200008023212.tif",
+  "drone_tarihi": "2022-11-12",
+  "gsd_m": 0.063,
+  "lisans": "CC-BY 4.0",
+  "saglayici": "WebODM",
+  "kutu": [
+   -81.890601,
+   26.474397,
+   -81.884043,
+   26.481208
+  ],
+  "olay": "Hurricane-Ian-9-26-2022"
+ },
+ {
+  "ad": "br-cruzeiro-a",
+  "grup": "br-cruzeiro",
+  "rol": "degismis",
+  "oam_id": "66538f9449dd860001fae212",
+  "baslik": "20240524_CruzeirodoSulRS_setorsul_alpha",
+  "drone_url": "https://oin-hotosm-temp.s3.us-east-1.amazonaws.com/66538c8949dd860001fae210/0/66538c8949dd860001fae211.tif",
+  "drone_tarihi": "2024-05-25",
+  "gsd_m": 0.022,
+  "lisans": "CC-BY 4.0",
+  "saglayici": "CBPMESP - Corpo de Bombeiros de São Paulo",
+  "kutu": [
+   -51.99941,
+   -29.575622,
+   -51.991054,
+   -29.569561
+  ],
+  "olay": "Brazil-Flooding-May24"
+ },
+ {
+  "ad": "br-cruzeiro-b",
+  "grup": "br-cruzeiro",
+  "rol": "degismis",
+  "oam_id": "665396e249dd860001fae215",
+  "baslik": "20240524_CruzeirodoSulRS_setorsul_bravo",
+  "drone_url": "https://oin-hotosm-temp.s3.us-east-1.amazonaws.com/6653948649dd860001fae213/0/6653948649dd860001fae214.tif",
+  "drone_tarihi": "2024-05-24",
+  "gsd_m": 0.027,
+  "lisans": "CC-BY 4.0",
+  "saglayici": "CBPMESP - Corpo de Bombeiros de São Paulo",
+  "kutu": [
+   -52.001809,
+   -29.58006,
+   -51.995886,
+   -29.574363
+  ],
+  "olay": "Brazil-Flooding-May24"
+ },
+ {
+  "ad": "br-cruzeiro-1",
+  "grup": "br-cruzeiro",
+  "rol": "degismis",
+  "oam_id": "6653277549dd860001fae203",
+  "baslik": "20240522 - Cruzeiro do Sul -RS - Setor Sul",
+  "drone_url": "https://oin-hotosm-temp.s3.us-east-1.amazonaws.com/6653250149dd860001fae1ff/0/6653250149dd860001fae200.tif",
+  "drone_tarihi": "2024-05-22",
+  "gsd_m": 0.019,
+  "lisans": "CC-BY 4.0",
+  "saglayici": "CBPMESP - Corpo de Bombeiros de São Paulo",
+  "kutu": [
+   -51.989033,
+   -29.561639,
+   -51.986278,
+   -29.556585
+  ],
+  "olay": "Brazil-Flooding-May24"
+ },
+ {
+  "ad": "br-canoas-bati",
+  "grup": "br-canoas",
+  "rol": "degismis",
+  "oam_id": "6653094e49dd860001fae1f9",
+  "baslik": "20240525 - Canoas - Mathias Velho - RS - Setor Oeste",
+  "drone_url": "https://oin-hotosm-temp.s3.us-east-1.amazonaws.com/6653074d49dd860001fae1f7/0/6653074d49dd860001fae1f8.tif",
+  "drone_tarihi": "2024-05-26",
+  "gsd_m": 0.151,
+  "lisans": "CC-BY 4.0",
+  "saglayici": "CBPMESP - Corpo de Bombeiros de São Paulo",
+  "kutu": [
+   -51.241476,
+   -29.910629,
+   -51.229949,
+   -29.89449
+  ],
+  "olay": "Brazil-Flooding-May24"
+ },
+ {
+  "ad": "br-canoas-dogu",
+  "grup": "br-canoas",
+  "rol": "degismis",
+  "oam_id": "6653e06349dd860001fae223",
+  "baslik": "20240526_mathiasvelho_setorleste_rgb",
+  "drone_url": "https://oin-hotosm-temp.s3.us-east-1.amazonaws.com/6653dbc349dd860001fae221/0/6653dbc349dd860001fae222.tif",
+  "drone_tarihi": "2024-05-26",
+  "gsd_m": 0.041,
+  "lisans": "CC-BY 4.0",
+  "saglayici": "CBPMESP - Corpo de Bombeiros do Estado de São Paulo",
+  "kutu": [
+   -51.201986,
+   -29.908427,
+   -51.180835,
+   -29.89689
+  ],
+  "olay": "Brazil-Flooding-May24"
+ },
+ {
+  "ad": "np-dukuchhap",
+  "grup": "np-dukuchhap",
+  "rol": "degismis",
+  "oam_id": "66ff858d780b5d00014e67ea",
+  "baslik": "Dukuchhap_Sunakothi1",
+  "drone_url": "https://oin-hotosm-temp.s3.us-east-1.amazonaws.com/66ff82dc780b5d00014e67e3/0/66ff82dc780b5d00014e67e4.tif",
+  "drone_tarihi": "2024-10-01",
+  "gsd_m": 0.1,
+  "lisans": "CC-BY 4.0",
+  "saglayici": "Niroj Karmachaya,NEC",
+  "kutu": [
+   85.30788,
+   27.614142,
+   85.313876,
+   27.632556
+  ],
+  "olay": "Nepal-Floods-Sept-2024"
+ },
+ {
+  "ad": "gm-abuko",
+  "grup": "gm-banjul",
+  "rol": "kontrol",
+  "oam_id": "6748639ce059320001709caf",
+  "baslik": "Abuko, Kanifing Municipality",
+  "drone_url": "https://oin-hotosm-temp.s3.us-east-1.amazonaws.com/67486102e059320001709cab/0/67486102e059320001709cac.tif",
+  "drone_tarihi": "2024-11-23",
+  "gsd_m": 0.064,
+  "lisans": "CC-BY 4.0",
+  "saglayici": "GDS Gambia",
+  "kutu": [
+   -16.662264,
+   13.402349,
+   -16.65209,
+   13.40993
+  ],
+  "olay": "Gambia-flooding-8-11-2022"
+ },
+ {
+  "ad": "gm-ebo",
+  "grup": "gm-banjul",
+  "rol": "kontrol",
+  "oam_id": "67486e71e059320001709cb5",
+  "baslik": "Ebo Town, Kanifing Municipality",
+  "drone_url": "https://oin-hotosm-temp.s3.us-east-1.amazonaws.com/67486bc8e059320001709cb3/0/67486bc8e059320001709cb4.tif",
+  "drone_tarihi": "2024-11-23",
+  "gsd_m": 0.065,
+  "lisans": "CC-BY 4.0",
+  "saglayici": "GDS Gambia",
+  "kutu": [
+   -16.666508,
+   13.430395,
+   -16.657635,
+   13.435291
+  ],
+  "olay": "Gambia-flooding-8-11-2022"
+ },
+ {
+  "ad": "ke-nijiru-ward",
+  "grup": "ke-nijiru",
+  "rol": "kontrol",
+  "oam_id": "6642dfb76049ef00013b85dc",
+  "baslik": " Kenya_Nairobi_Nijiru_ward",
+  "drone_url": "https://oin-hotosm-temp.s3.us-east-1.amazonaws.com/6642dde06049ef00013b85da/0/6642dde06049ef00013b85db.tif",
+  "drone_tarihi": "2024-05-12",
+  "gsd_m": 0.066,
+  "lisans": "CC-BY 4.0",
+  "saglayici": "Help.NGO",
+  "kutu": [
+   36.94858,
+   -1.248105,
+   36.957574,
+   -1.243651
+  ],
+  "olay": "Kenya-Flooding-May24"
+ },
+ {
+  "ad": "ke-nijiru-dogu",
+  "grup": "ke-nijiru",
+  "rol": "kontrol",
+  "oam_id": "665989304aae4f00011eb8d4",
+  "baslik": "Nairobi River Nijiru Eastern Side from Komarock Mwiki Road t",
+  "drone_url": "https://oin-hotosm-temp.s3.us-east-1.amazonaws.com/665987064aae4f00011eb8d0/0/665987064aae4f00011eb8d1.tif",
+  "drone_tarihi": "2024-05-31",
+  "gsd_m": 0.074,
+  "lisans": "CC-BY 4.0",
+  "saglayici": "Help.NGO",
+  "kutu": [
+   36.926981,
+   -1.245771,
+   36.942836,
+   -1.238493
+  ],
+  "olay": "Kenya-Flooding-May24"
+ },
+ {
+  "ad": "ke-chokka",
+  "grup": "ke-chokka",
+  "rol": "kontrol",
+  "oam_id": "665984574aae4f00011eb8ce",
+  "baslik": "Nairobi River West Chokka Slum Area Ngong River North of Kan",
+  "drone_url": "https://oin-hotosm-temp.s3.us-east-1.amazonaws.com/6659826d4aae4f00011eb8c9/0/6659826d4aae4f00011eb8ca.tif",
+  "drone_tarihi": "2024-05-31",
+  "gsd_m": 0.111,
+  "lisans": "CC-BY 4.0",
+  "saglayici": "Help.NGO",
+  "kutu": [
+   36.939377,
+   -1.249916,
+   36.954719,
+   -1.241675
+  ],
+  "olay": "Kenya-Flooding-May24"
+ },
+ {
+  "ad": "ke-chereni",
+  "grup": "ke-chereni",
+  "rol": "kontrol",
+  "oam_id": "66598fc34aae4f00011eb8e8",
+  "baslik": "Chereni South of Kangundo Road",
+  "drone_url": "https://oin-hotosm-temp.s3.us-east-1.amazonaws.com/66598e984aae4f00011eb8e3/0/66598e984aae4f00011eb8e4.tif",
+  "drone_tarihi": "2024-05-31",
+  "gsd_m": 0.085,
+  "lisans": "CC-BY 4.0",
+  "saglayici": "Help.NGO",
+  "kutu": [
+   36.967704,
+   -1.259183,
+   36.975012,
+   -1.2497
+  ],
+  "olay": "Kenya-Flooding-May24"
+ },
+ {
+  "ad": "ke-dandora-2",
+  "grup": "ke-dandora",
+  "rol": "kontrol",
+  "oam_id": "66793a311b35ab0001a53652",
+  "baslik": "Dandora2",
+  "drone_url": "https://oin-hotosm-temp.s3.us-east-1.amazonaws.com/667938eb1b35ab0001a5364f/0/667938eb1b35ab0001a53650.tif",
+  "drone_tarihi": "2024-05-28",
+  "gsd_m": 0.045,
+  "lisans": "CC-BY 4.0",
+  "saglayici": "Help.NGO, KRCS",
+  "kutu": [
+   36.916476,
+   -1.247088,
+   36.923871,
+   -1.240256
+  ],
+  "olay": "Kenya-Flooding-May24"
+ },
+ {
+  "ad": "ke-dandora-2026",
+  "grup": "ke-dandora",
+  "rol": "kontrol",
+  "oam_id": "6a1cd4fed79856a9ce1cf639",
+  "baslik": "Dandora_reprocess_with_experimental_z-correction_and_ODM",
+  "drone_url": "https://oin-hotosm-temp.s3.us-east-1.amazonaws.com/6a1cd270d79856a9ce1cf49b/0/6a1cd270d79856a9ce1cf49c.tif",
+  "drone_tarihi": "2026-04-01",
+  "gsd_m": 0.05,
+  "lisans": "CC BY-SA 4.0",
+  "saglayici": "HOTOSM East and Southern Africa Hub",
+  "kutu": [
+   36.87407,
+   -1.254947,
+   36.89499,
+   -1.245229
+  ],
+  "olay": "Kenya-Flooding-May24"
+ },
+ {
+  "ad": "np-bukacho",
+  "grup": "np-bhaktapur",
+  "rol": "kontrol",
+  "oam_id": "67b8a9e17a96cad2b468a06e",
+  "baslik": "Bukacho Gadhi Field Test",
+  "drone_url": "https://oin-hotosm-temp.s3.us-east-1.amazonaws.com/67b8a6d27a96cad2b4689ce0/0/67b8a6d27a96cad2b4689ce1.tif",
+  "drone_tarihi": "2025-02-21",
+  "gsd_m": 0.057,
+  "lisans": "CC-BY 4.0",
+  "saglayici": "Naxa Test",
+  "kutu": [
+   85.440986,
+   27.626286,
+   85.4483,
+   27.631994
+  ],
+  "olay": "Nepal-Floods-Sept-2024"
+ },
+ {
+  "ad": "np-kharipati",
+  "grup": "np-bhaktapur",
+  "rol": "kontrol",
+  "oam_id": "6a4b881d6332d62593123314",
+  "baslik": "Kharipati/Sudal Imagery",
+  "drone_url": "https://oin-hotosm-temp.s3.us-east-1.amazonaws.com/6a4b84f46332d625931228a9/0/6a4b84f46332d625931228aa.tif",
+  "drone_tarihi": "2026-05-05",
+  "gsd_m": 0.017,
+  "lisans": "CC-BY 4.0",
+  "saglayici": "Rabi Shrestha",
+  "kutu": [
+   85.461542,
+   27.684817,
+   85.469255,
+   27.691095
+  ],
+  "olay": "Nepal-Floods-Sept-2024"
+ },
+ {
+  "ad": "np-lamatar",
+  "grup": "np-lamatar",
+  "rol": "kontrol",
+  "oam_id": "6a4b476a6332d6259311d49d",
+  "baslik": "Lamatar Orthomosaic",
+  "drone_url": "https://oin-hotosm-temp.s3.us-east-1.amazonaws.com/6a4b453d6332d6259311cf3c/0/6a4b453d6332d6259311cf3d.tif",
+  "drone_tarihi": "2026-03-02",
+  "gsd_m": 0.019,
+  "lisans": "CC-BY 4.0",
+  "saglayici": "Rabi Shrestha",
+  "kutu": [
+   85.393018,
+   27.616352,
+   85.398106,
+   27.620182
+  ],
+  "olay": "Nepal-Floods-Sept-2024"
+ },
+ {
+  "ad": "ph-mapulang",
+  "grup": "ph-valenzuela",
+  "rol": "kontrol",
+  "oam_id": "6aea88b6b382180109597858",
+  "baslik": "Brgy. Mapulang Lupa, Valenzuela Nov 2026",
+  "drone_url": "https://oin-hotosm-temp.s3.us-east-1.amazonaws.com/6aea86f4b382180109597089/1/6aea86f4b38218010959708c.tif",
+  "drone_tarihi": "2026-10-30",
+  "gsd_m": 0.05,
+  "lisans": "CC-BY 4.0",
+  "saglayici": "OMM/PACSII/@geoleighyers",
+  "kutu": [
+   121.000658,
+   14.705032,
+   121.005616,
+   14.708329
+  ],
+  "olay": "Typhoon-Kalmaegi-Nov-2025"
+ },
+ {
+  "ad": "ph-bagong",
+  "grup": "ph-valenzuela",
+  "rol": "kontrol",
+  "oam_id": "6aea88b9b382180109597868",
+  "baslik": "Bagong Nayon, Bagbaguin, Valenzuela Nov2026",
+  "drone_url": "https://oin-hotosm-temp.s3.us-east-1.amazonaws.com/6aea86f4b382180109597089/0/6aea86f4b38218010959708a.tif",
+  "drone_tarihi": "2026-10-30",
+  "gsd_m": 0.05,
+  "lisans": "CC-BY 4.0",
+  "saglayici": "OMM/PACSII/@geoleighyers",
+  "kutu": [
+   120.998075,
+   14.713684,
+   121.001595,
+   14.716492
+  ],
+  "olay": "Typhoon-Kalmaegi-Nov-2025"
+ },
+ {
+  "ad": "us-hoyt",
+  "grup": "us-denver",
+  "rol": "kontrol",
+  "oam_id": "6a20fa38f21fb52c46821a8b",
+  "baslik": "830 Hoyt",
+  "drone_url": "https://oin-hotosm-temp.s3.us-east-1.amazonaws.com/6a20f796f21fb52c468215b6/0/6a20f796f21fb52c468215b7.tif",
+  "drone_tarihi": "2026-06-03",
+  "gsd_m": 0.016,
+  "lisans": "CC-BY 4.0",
+  "saglayici": "North Metro Fire Rescue District",
+  "kutu": [
+   -105.10396,
+   39.923996,
+   -105.097219,
+   39.9289
+  ],
+  "olay": "Marshall-Fire-21-Update"
+ },
+ {
+  "ad": "us-asheville",
+  "grup": "us-asheville",
+  "rol": "kontrol",
+  "oam_id": "68065404d27579434aec385e",
+  "baslik": " French Broad River Greenway East",
+  "drone_url": "https://oin-hotosm-temp.s3.us-east-1.amazonaws.com/680652e3d27579434aec3693/0/680652e3d27579434aec3694.tif",
+  "drone_tarihi": "2025-04-21",
+  "gsd_m": 0.055,
+  "lisans": "CC BY-NC 4.0",
+  "saglayici": "Philip Gandy",
+  "kutu": [
+   -82.574543,
+   35.589171,
+   -82.569948,
+   35.593787
+  ],
+  "olay": "HurricaneHelene-Oct24"
+ },
+ {
+  "ad": "fl-winkler",
+  "grup": "fl-fortmyers",
+  "rol": "kontrol",
+  "oam_id": "6316858514f1ff00081de813",
+  "baslik": "Winkler Road - 9/4/2022 - STD REZ",
+  "drone_url": "https://oin-hotosm-temp.s3.amazonaws.com/6316852d14f1ff00081de811/0/6316852d14f1ff00081de812.tif",
+  "drone_tarihi": "2022-09-04",
+  "gsd_m": 0.05,
+  "lisans": "CC-BY 4.0",
+  "saglayici": "WebODM",
+  "kutu": [
+   -81.899223,
+   26.500087,
+   -81.894292,
+   26.502714
+  ],
+  "olay": "Hurricane-Ian-9-26-2022"
+ }
+]

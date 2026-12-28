@@ -1,0 +1,35 @@
+{
+ "bolge": "defne-elektrik",
+ "oam_id": "63eb78a0ca43600005f4d920",
+ "lisans": "CC-BY 4.0",
+ "drone_tarihi": "2023-02-09",
+ "drone_gsd_m": 0.034,
+ "epsg": 32637,
+ "drone_alani_ha": 14.9,
+ "oncesi": [
+  {
+   "tarih": "2021-09-27",
+   "gsd_m": 0.57,
+   "katalog": [
+    "10300500BFF95000"
+   ],
+   "bakis_acisi": 27.1,
+   "kare_bulut_yuzde": 0.0,
+   "ortusme_orani": 1.0,
+   "ortusme_ha": 14.9,
+   "parlak_piksel_orani": 0.0105
+  },
+  {
+   "tarih": "2022-12-22",
+   "gsd_m": 0.51,
+   "katalog": [
+    "10300100DF6BFE00"
+   ],
+   "bakis_acisi": 17.8,
+   "kare_bulut_yuzde": 0.0,
+   "ortusme_orani": 1.0,
+   "ortusme_ha": 14.9,
+   "parlak_piksel_orani": 0.0023
+  }
+ ]
+}

@@ -1,0 +1,23 @@
+{
+ "bolge": "kahramanmaras-stadyum",
+ "oam_id": "63eb7f38ca43600005f4d924",
+ "lisans": "CC-BY 4.0",
+ "drone_tarihi": "2023-02-09",
+ "drone_gsd_m": 0.038,
+ "epsg": 32637,
+ "drone_alani_ha": 24.7,
+ "oncesi": [
+  {
+   "tarih": "2022-07-26",
+   "gsd_m": 0.54,
+   "katalog": [
+    "10300100D797E100"
+   ],
+   "bakis_acisi": 23.1,
+   "kare_bulut_yuzde": 0.0,
+   "ortusme_orani": 1.0,
+   "ortusme_ha": 24.7,
+   "parlak_piksel_orani": 0.0161
+  }
+ ]
+}

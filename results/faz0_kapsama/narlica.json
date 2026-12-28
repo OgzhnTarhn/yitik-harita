@@ -1,0 +1,35 @@
+{
+ "bolge": "narlica",
+ "oam_id": "63eb83f7ca43600005f4d92a",
+ "lisans": "CC-BY 4.0",
+ "drone_tarihi": "2023-02-09",
+ "drone_gsd_m": 0.066,
+ "epsg": 32637,
+ "drone_alani_ha": 14.6,
+ "oncesi": [
+  {
+   "tarih": "2021-09-27",
+   "gsd_m": 0.58,
+   "katalog": [
+    "10300500BFF95000"
+   ],
+   "bakis_acisi": 27.3,
+   "kare_bulut_yuzde": 0.0,
+   "ortusme_orani": 0.7562,
+   "ortusme_ha": 11.0,
+   "parlak_piksel_orani": 0.009
+  },
+  {
+   "tarih": "2022-12-22",
+   "gsd_m": 0.5,
+   "katalog": [
+    "10300100DF6BFE00"
+   ],
+   "bakis_acisi": 17.5,
+   "kare_bulut_yuzde": 0.0,
+   "ortusme_orani": 0.7562,
+   "ortusme_ha": 11.0,
+   "parlak_piksel_orani": 0.0002
+  }
+ ]
+}

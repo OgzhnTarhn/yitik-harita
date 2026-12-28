@@ -1,0 +1,35 @@
+{
+ "bolge": "narlica-ortaokul",
+ "oam_id": "63eb85eeca43600005f4d92d",
+ "lisans": "CC-BY 4.0",
+ "drone_tarihi": "2023-02-12",
+ "drone_gsd_m": 0.058,
+ "epsg": 32637,
+ "drone_alani_ha": 7.8,
+ "oncesi": [
+  {
+   "tarih": "2021-09-27",
+   "gsd_m": 0.58,
+   "katalog": [
+    "10300500BFF95000"
+   ],
+   "bakis_acisi": 27.3,
+   "kare_bulut_yuzde": 0.0,
+   "ortusme_orani": 1.0,
+   "ortusme_ha": 7.8,
+   "parlak_piksel_orani": 0.0021
+  },
+  {
+   "tarih": "2022-12-22",
+   "gsd_m": 0.5,
+   "katalog": [
+    "10300100DF6BFE00"
+   ],
+   "bakis_acisi": 17.5,
+   "kare_bulut_yuzde": 0.0,
+   "ortusme_orani": 1.0,
+   "ortusme_ha": 7.8,
+   "parlak_piksel_orani": 0.0002
+  }
+ ]
+}
