@@ -1,0 +1,138 @@
+"""Parcacik filtresi: odometri artimlarini cok hipotezli harita duzeltmeleriyle birlestirir."""
+
+from __future__ import annotations
+
+from dataclasses import dataclass
+
+import numpy as np
+from scipy.special import logsumexp
+
+
+@dataclass(frozen=True)
+class Olcumler:
+    """Aday konumlar (m,2), her adayin dogru olma olasiligi (m,) ve std (m,); artan kutle aykiridir."""
+
+    konumlar: np.ndarray
+    olasiliklar: np.ndarray
+    std_m: np.ndarray
+
+
+@dataclass(frozen=True)
+class FiltreAyari:
+    """Parcacik filtresi ayarlari."""
+
+    parcacik: int = 1500
+    olcek_std: float = 0.02
+    yon_std: float = float(np.deg2rad(2.0))
+    yon_yuruyus: float = float(np.deg2rad(0.5))
+    adim_std_m: float = 0.5
+    aykiri_yogunluk: float = 1.0 / (600.0 * 600.0)
+    yumusatma: float = 1.0
+    rastgele_oran: float = 0.0
+
+
+@dataclass(frozen=True)
+class FiltreDurumu:
+    """Filtre kestirimi: ortalama, belirsizlik, etkin ornek sayisi ve yogun mod."""
+
+    e: float
+    n: float
+    std_m: float
+    ess: float
+    mod_e: float
+    mod_n: float
+    mod_kutle: float
+
+
+class ParcacikFiltresi:
+    """Her parcacigin kendi olcegi ve yon yanlisi olan parcacik filtresi."""
+
+    def __init__(self, on_konum: np.ndarray, on_std_m: float, ayar: FiltreAyari | None = None, tohum: int = 0) -> None:
+        """On konum ve std ile parcaciklari baslatir."""
+        self.ayar = ayar or FiltreAyari()
+        self._rng = np.random.default_rng(tohum)
+        k = self.ayar.parcacik
+        on = np.asarray(on_konum, dtype=np.float64).reshape(2)
+        self.x = on + self._rng.normal(0.0, on_std_m, size=(k, 2))
+        self.olcek = 1.0 + self._rng.normal(0.0, self.ayar.olcek_std, size=k)
+        self.yon = self._rng.normal(0.0, self.ayar.yon_std, size=k)
+        self.logw = np.full(k, -np.log(k))
+
+    def ilerle(self, artim_en: np.ndarray) -> None:
+        """Odometri artimini (E,N) her parcacik icin kendi olcek ve yon yanlisiyla uygular."""
+        a = np.asarray(artim_en, dtype=np.float64).reshape(2)
+        k = self.x.shape[0]
+        self.yon = self.yon + self._rng.normal(0.0, self.ayar.yon_yuruyus, size=k)
+        c, s = np.cos(self.yon), np.sin(self.yon)
+        de = self.olcek * (c * a[0] - s * a[1])
+        dn = self.olcek * (s * a[0] + c * a[1])
+        gurultu = self._rng.normal(0.0, self.ayar.adim_std_m, size=(k, 2))
+        self.x = self.x + np.stack([de, dn], axis=1) + gurultu
+
+    def _agirlik(self) -> np.ndarray:
+        w = np.exp(self.logw - logsumexp(self.logw))
+        return w / w.sum()
+
+    def guncelle(self, olcumler: Olcumler | None) -> None:
+        """Olcum karisimiyla agirliklari gunceller; gerekirse yeniden ornekler."""
+        if olcumler is None or len(olcumler.olasiliklar) == 0:
+            return
+        z = np.asarray(olcumler.konumlar, dtype=np.float64).reshape(-1, 2)
+        p = np.clip(np.asarray(olcumler.olasiliklar, dtype=np.float64), 0.0, 1.0)
+        sd = np.maximum(np.asarray(olcumler.std_m, dtype=np.float64), 1e-3)
+        aykiri = max(1.0 - float(p.sum()), 0.0)
+        d2 = ((self.x[:, None, :] - z[None, :, :]) ** 2).sum(axis=2)
+        log_n = -d2 / (2.0 * sd**2) - np.log(2.0 * np.pi * sd**2)
+        terimler = np.log(np.maximum(p, 1e-300))[None, :] + log_n
+        ayk = np.full((self.x.shape[0], 1), np.log(max(aykiri * self.ayar.aykiri_yogunluk, 1e-300)))
+        log_olas = logsumexp(np.concatenate([terimler, ayk], axis=1), axis=1)
+        self.logw = self.logw + self.ayar.yumusatma * log_olas
+        self.logw = self.logw - logsumexp(self.logw)
+        w = self._agirlik()
+        ess = 1.0 / float((w**2).sum())
+        if ess < self.x.shape[0] / 2.0:
+            self._yeniden_ornekle(w)
+        if self.ayar.rastgele_oran > 0.0:
+            self._rastgele_ekle(z, p, sd)
+
+    def _yeniden_ornekle(self, w: np.ndarray) -> None:
+        k = self.x.shape[0]
+        konum = (self._rng.random() + np.arange(k)) / k
+        idx = np.minimum(np.searchsorted(np.cumsum(w), konum), k - 1)
+        ort = w @ self.x
+        std = np.sqrt(np.maximum(w @ (self.x - ort) ** 2, 0.0))
+        jit = np.maximum(0.1 * std * k ** (-0.25), 0.05)
+        self.x = self.x[idx] + self._rng.normal(0.0, 1.0, size=(k, 2)) * jit
+        self.olcek = self.olcek[idx] + self._rng.normal(0.0, 0.1 * self.ayar.olcek_std * k ** (-0.25), size=k)
+        self.yon = self.yon[idx] + self._rng.normal(0.0, 0.1 * self.ayar.yon_std * k ** (-0.25), size=k)
+        self.logw = np.full(k, -np.log(k))
+
+    def _rastgele_ekle(self, z: np.ndarray, p: np.ndarray, sd: np.ndarray) -> None:
+        k = self.x.shape[0]
+        m = int(round(self.ayar.rastgele_oran * k))
+        if m <= 0 or p.sum() <= 0.0:
+            return
+        j = self._rng.choice(len(p), size=m, p=p / p.sum())
+        yeni = z[j] + self._rng.normal(0.0, 1.0, size=(m, 2)) * sd[j, None]
+        sec = self._rng.choice(k, size=m, replace=False)
+        self.x[sec] = yeni
+        self.logw[sec] = -np.log(k)
+        self.logw = self.logw - logsumexp(self.logw)
+
+    def kestirim(self) -> FiltreDurumu:
+        """Agirlikli ortalama, belirsizlik ve en yogun modu dondurur."""
+        w = self._agirlik()
+        ort = w @ self.x
+        fark = self.x - ort
+        kov = (fark * w[:, None]).T @ fark
+        std = float(np.sqrt(max(np.linalg.eigvalsh(kov)[-1], 0.0)))
+        ess = 1.0 / float((w**2).sum())
+        hucre = np.floor(self.x / 5.0).astype(np.int64)
+        _, ters = np.unique(hucre, axis=0, return_inverse=True)
+        kutle = np.bincount(ters.ravel(), weights=w)
+        en = int(np.argmax(kutle))
+        merkez = (hucre[np.argmax(ters.ravel() == en)] + 0.5) * 5.0
+        ic = ((self.x - merkez) ** 2).sum(axis=1) <= 15.0**2
+        mk = float(w[ic].sum())
+        mod = (w[ic] @ self.x[ic]) / mk if mk > 0 else merkez
+        return FiltreDurumu(float(ort[0]), float(ort[1]), std, ess, float(mod[0]), float(mod[1]), mk)

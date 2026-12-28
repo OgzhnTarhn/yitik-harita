@@ -1,0 +1,74 @@
+﻿from __future__ import annotations
+
+import numpy as np
+
+from yitik.filtre import FiltreAyari, Olcumler, ParcacikFiltresi
+
+
+def _olc(z: np.ndarray, p: float = 0.8, std: float = 4.0) -> Olcumler:
+    return Olcumler(np.asarray(z, dtype=float).reshape(1, 2), np.array([p]), np.array([std]))
+
+
+def _kos(filtre: ParcacikFiltresi, gercek0: np.ndarray, adet: int, olcum) -> np.ndarray:
+    g = gercek0.copy()
+    rng = np.random.default_rng(9)
+    for i in range(adet):
+        a = np.array([15.0, 5.0])
+        g = g + a
+        filtre.ilerle(a)
+        filtre.guncelle(olcum(g, i, rng))
+    return g
+
+
+def test_sadece_odometri_std_buyur() -> None:
+    f = ParcacikFiltresi(np.zeros(2), 10.0, FiltreAyari(), 1)
+    s0 = f.kestirim().std_m
+    for _ in range(30):
+        f.ilerle(np.array([20.0, 0.0]))
+        f.guncelle(None)
+    assert f.kestirim().std_m > s0
+
+
+def test_dogru_olcumler_yakinsar() -> None:
+    f = ParcacikFiltresi(np.array([100.0, 0.0]), 100.0, FiltreAyari(), 2)
+    g = _kos(f, np.zeros(2), 25, lambda g, i, r: _olc(g + r.normal(0, 2, 2)))
+    k = f.kestirim()
+    assert np.hypot(k.e - g[0], k.n - g[1]) < 3.0
+
+
+def test_yanlis_olcumler_bozmaz() -> None:
+    def olcum(g: np.ndarray, i: int, r: np.random.Generator) -> Olcumler:
+        if r.random() < 0.4:
+            return _olc(g + r.uniform(-300, 300, 2), 0.5)
+        return _olc(g + r.normal(0, 2, 2), 0.5)
+
+    f = ParcacikFiltresi(np.array([60.0, -50.0]), 100.0, FiltreAyari(), 3)
+    g = _kos(f, np.zeros(2), 60, olcum)
+    k = f.kestirim()
+    assert np.hypot(k.e - g[0], k.n - g[1]) < 6.0
+
+
+def test_tutarli_yanlis_olcum_ceker() -> None:
+    f = ParcacikFiltresi(np.zeros(2), 60.0, FiltreAyari(), 4)
+    sapma = np.array([40.0, 0.0])
+    g = _kos(f, np.zeros(2), 20, lambda g, i, r: _olc(g + sapma, 0.9))
+    k = f.kestirim()
+    assert np.hypot(k.e - (g[0] + 40.0), k.n - g[1]) < 15.0
+
+
+def test_belirlenimci() -> None:
+    sonuc = []
+    for _ in range(2):
+        f = ParcacikFiltresi(np.zeros(2), 30.0, FiltreAyari(parcacik=300), 7)
+        _kos(f, np.zeros(2), 5, lambda g, i, r: _olc(g))
+        k = f.kestirim()
+        sonuc.append((k.e, k.n, k.std_m))
+    assert sonuc[0] == sonuc[1]
+
+
+def test_cok_uzak_olcum_nan_yok() -> None:
+    f = ParcacikFiltresi(np.zeros(2), 30.0, FiltreAyari(rastgele_oran=0.05), 8)
+    f.guncelle(_olc(np.array([1e6, 1e6]), 0.9, 1.0))
+    k = f.kestirim()
+    assert all(np.isfinite(v) for v in (k.e, k.n, k.std_m, k.ess, k.mod_e, k.mod_n, k.mod_kutle))
+
