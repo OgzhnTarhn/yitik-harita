@@ -78,16 +78,17 @@ def main():
     izgara.yaz(klasor / "drone.tif", drone)
     kaba_drone = kucult(drone, KAYMA_GSD)
 
-    adaylar, rasterlar = {}, {}
-    for gun, dosyalar in tarihler(klasor).items():
-        h = izgara.oku_ortak(dosyalar, epsg, dis, HARITA_GSD)
-        orta = h.kes(*drone.sinir)
+    drone_sinir, drone_ha = drone.sinir, round(float(drone.maske.sum()) * DRONE_GSD**2 / 1e4, 1)
+    del drone
+
+    # Tarih secimi kaba cozunurlukte yapilir; tam cozunurlukte ayni anda tek harita bellekte durur
+    adaylar, gunler = {}, tarihler(klasor)
+    for gun, dosyalar in gunler.items():
+        orta = izgara.oku_ortak(dosyalar, epsg, drone_sinir, 1.0)
         dolu = float(orta.maske.mean())
         parlak = float((orta.rgb.min(-1) > 225)[orta.maske].mean()) if orta.maske.any() else 1.0
         gri = bool(orta.maske.any() and np.ptp(orta.rgb[orta.maske].astype("int16"), axis=1).max() == 0)
         adaylar[gun] = (round(dolu, 4), round(parlak, 4), gri)
-        if dolu >= 0.9 and parlak <= 0.25:
-            rasterlar[gun] = h
     roller = rolleri_sec(adaylar, b.get("olay_tarihi"))
 
     sonuc = {
@@ -97,12 +98,12 @@ def main():
         "epsg": epsg,
         "olay_tarihi": b.get("olay_tarihi"),
         "drone_tarihi": b["drone_tarihi"],
-        "drone_alani_ha": round(float(drone.maske.sum()) * DRONE_GSD**2 / 1e4, 1),
+        "drone_alani_ha": drone_ha,
         "tarih_adaylari": adaylar,
         "haritalar": {},
     }
     for rol, gun in roller.items():
-        h = rasterlar[gun]
+        h = izgara.oku_ortak(gunler[gun], epsg, dis, HARITA_GSD)
         izgara.yaz(klasor / f"harita_{rol}.tif", h)
         kaba = kucult(h, KAYMA_GSD).kes(*kaba_drone.sinir)
         en = min(kaba.rgb.shape[1], kaba_drone.rgb.shape[1])

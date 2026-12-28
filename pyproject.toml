@@ -17,6 +17,7 @@ dependencies = [
     "rasterio>=1.5.2",
     "requests>=2.34.2",
     "romatch>=0.1.2",
+    "scikit-learn>=1.10.0",
     "scipy>=1.18.1",
     "shapely>=2.2.0",
     "torch==2.11.0",
