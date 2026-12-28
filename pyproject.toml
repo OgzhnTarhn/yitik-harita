@@ -35,6 +35,7 @@ packages = ["src/yitik"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]
+pythonpath = ["scripts"]
 markers = ["gpu: ekran karti ve model agirligi ister", "veri: yerel veri klasoru ister"]
 addopts = "-m 'not gpu and not veri'"
 
