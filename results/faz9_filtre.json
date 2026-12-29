@@ -1,0 +1,114 @@
+{
+ "tohum": 3,
+ "roller": {
+  "kontrol": {
+   "grup": 9,
+   "ucus": 44,
+   "onceki": {
+    "basari": {
+     "deger": 0.9184,
+     "alt": 0.8364,
+     "ust": 0.9992
+    },
+    "emin": {
+     "deger": 0.9037,
+     "alt": 0.8047,
+     "ust": 0.9964
+    },
+    "emin_ama_yanlis": {
+     "deger": 0.0007,
+     "alt": 0.0,
+     "ust": 0.0016
+    }
+   },
+   "kurtarma": {
+    "basari": {
+     "deger": 0.8984,
+     "alt": 0.8192,
+     "ust": 0.9753
+    },
+    "emin": {
+     "deger": 0.7745,
+     "alt": 0.6174,
+     "ust": 0.918
+    },
+    "emin_ama_yanlis": {
+     "deger": 0.0072,
+     "alt": 0.0,
+     "ust": 0.0215
+    }
+   },
+   "basari_farki": {
+    "deger": -0.02,
+    "alt": -0.0681,
+    "ust": 0.0079
+   }
+  },
+  "degismis": {
+   "grup": 8,
+   "ucus": 33,
+   "onceki": {
+    "basari": {
+     "deger": 0.8819,
+     "alt": 0.7383,
+     "ust": 0.9917
+    },
+    "emin": {
+     "deger": 0.8963,
+     "alt": 0.7578,
+     "ust": 0.9917
+    },
+    "emin_ama_yanlis": {
+     "deger": 0.022,
+     "alt": 0.0,
+     "ust": 0.0641
+    }
+   },
+   "kurtarma": {
+    "basari": {
+     "deger": 0.897,
+     "alt": 0.7343,
+     "ust": 0.9973
+    },
+    "emin": {
+     "deger": 0.7579,
+     "alt": 0.5896,
+     "ust": 0.8849
+    },
+    "emin_ama_yanlis": {
+     "deger": 0.0027,
+     "alt": 0.0,
+     "ust": 0.0081
+    }
+   },
+   "basari_farki": {
+    "deger": 0.015,
+    "alt": -0.0363,
+    "ust": 0.0753
+   }
+  }
+ },
+ "yanlis_kareler": {
+  "onceki": {
+   "degismis/jm-crawford-a/5": 2,
+   "degismis/jm-mobay/3": 47,
+   "kontrol/ke-chokka/4": 4,
+   "kontrol/np-kharipati/4": 1
+  },
+  "kurtarma": {
+   "degismis/jm-mobay/5": 6,
+   "kontrol/us-hoyt/3": 18
+  }
+ },
+ "en_uzun_yanlis_kare": {
+  "onceki": 18,
+  "kurtarma": 6
+ },
+ "kapi": {
+  "yanlis": true,
+  "dusus": true,
+  "emin": true,
+  "gecti": true,
+  "onceki_de_yanlis_sinirinda": false
+ }
+}

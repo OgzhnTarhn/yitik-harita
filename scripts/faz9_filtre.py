@@ -33,17 +33,27 @@ def kapi(roller: dict) -> dict[str, bool]:
     }
 
 
+def en_uzun_dizi(isaretler) -> int:
+    """Art arda en cok kac karede emin ama yanlis kaldi."""
+    en, simdi = 0, 0
+    for x in isaretler:
+        simdi = simdi + 1 if x else 0
+        en = max(en, simdi)
+    return en
+
+
 def main() -> None:
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument("--ek", default="_yeni")
     ucuslar = kararlar(p.parse_args().ek)
     satir = {a: [] for a in AYARLAR}
-    kunye, yanlis = [], {a: {} for a in AYARLAR}
+    kunye, yanlis, dizi = [], {a: {} for a in AYARLAR}, dict.fromkeys(AYARLAR, 0)
     for x in ucuslar:
         for t in range(TOHUM):
             for ad, ayar in AYARLAR.items():
                 s = ucus_filtrele(x, ayar, t)
                 satir[ad] += s
+                dizi[ad] = max(dizi[ad], en_uzun_dizi(q[2] for q in s))
                 if n := sum(q[2] for q in s):
                     anahtar = f"{x['rol']}/{x['bolge']}/{x['u']}"
                     yanlis[ad][anahtar] = yanlis[ad].get(anahtar, 0) + n
@@ -56,7 +66,13 @@ def main() -> None:
         roller[r] = {"grup": len(set(grup[m])), "ucus": sum(x["rol"] == r for x in ucuslar)}
         roller[r] |= {a: {o: aralik(d[a][m, i], grup[m]) for i, o in enumerate(OLCULER)} for a in AYARLAR}
         roller[r]["basari_farki"] = aralik(d["kurtarma"][m, 0], grup[m], d["onceki"][m, 0])
-    cikti = {"tohum": TOHUM, "roller": roller, "yanlis_kareler": yanlis, "kapi": kapi(roller)}
+    cikti = {
+        "tohum": TOHUM,
+        "roller": roller,
+        "yanlis_kareler": yanlis,
+        "en_uzun_yanlis_kare": dizi,
+        "kapi": kapi(roller),
+    }
     (KOK / "results/faz9_filtre.json").write_text(
         json.dumps(cikti, indent=1, ensure_ascii=False) + "\n", encoding="utf8"
     )

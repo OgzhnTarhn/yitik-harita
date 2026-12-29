@@ -2,7 +2,7 @@
 
 import pytest
 
-from faz9_filtre import kapi
+from faz9_filtre import en_uzun_dizi, kapi
 
 
 def _rol(yanlis=0.005, fark=-0.02, emin=0.8, onceki=0.04):
@@ -26,3 +26,8 @@ def test_kapi_tek_rolde_bile_duser(bozuk, dusen):
 def test_onceki_ayar_da_siniri_gecerse_belirtilir():
     assert kapi({"kontrol": _rol(onceki=0.0), "degismis": _rol(onceki=0.01)})["onceki_de_yanlis_sinirinda"]
     assert not kapi({"kontrol": _rol(onceki=0.0), "degismis": _rol()})["onceki_de_yanlis_sinirinda"]
+
+
+def test_en_uzun_dizi_kesintide_sifirlanir():
+    assert en_uzun_dizi([]) == 0
+    assert en_uzun_dizi([True, True, False, True, True, True, False]) == 3
