@@ -1,4 +1,88 @@
 {
+ "islemci": {
+  "kare": 160,
+  "ikisi_de_cevapli": 126,
+  "biri_cevapli": 14,
+  "medyan_fark_m": 0.1735,
+  "p95_fark_m": 2.8667,
+  "fark_2m_ustu_orani": 0.0873,
+  "pl_medyan_fark_m": 0.1374,
+  "kabul_ayni_orani": 0.9688,
+  "basari_python": 0.7812,
+  "basari_motor": 0.7875,
+  "sure_p50_ms": 40322.3737,
+  "sure_p95_ms": 44660.076,
+  "bellek_mb": 2051.4336,
+  "bolgeler": {
+   "ke-chokka": {
+    "kare": 40,
+    "ikisi_de_cevapli": 40,
+    "biri_cevapli": 0,
+    "medyan_fark_m": 0.1103,
+    "p95_fark_m": 0.7081,
+    "fark_2m_ustu_orani": 0.025,
+    "pl_medyan_fark_m": 0.0806,
+    "kabul_ayni_orani": 1.0,
+    "basari_python": 1.0,
+    "basari_motor": 1.0,
+    "sure_p50_ms": 39875.6346,
+    "sure_p95_ms": 45534.543,
+    "bellek_mb": 1953.4648
+   },
+   "gm-ebo": {
+    "kare": 40,
+    "ikisi_de_cevapli": 37,
+    "biri_cevapli": 3,
+    "medyan_fark_m": 0.1146,
+    "p95_fark_m": 1.0035,
+    "fark_2m_ustu_orani": 0.0,
+    "pl_medyan_fark_m": 0.1292,
+    "kabul_ayni_orani": 0.925,
+    "basari_python": 0.925,
+    "basari_motor": 0.95,
+    "sure_p50_ms": 36926.8385,
+    "sure_p95_ms": 43636.0639,
+    "bellek_mb": 1877.5195
+   },
+   "jm-crawford-a": {
+    "kare": 40,
+    "ikisi_de_cevapli": 22,
+    "biri_cevapli": 7,
+    "medyan_fark_m": 0.1889,
+    "p95_fark_m": 25.332,
+    "fark_2m_ustu_orani": 0.1364,
+    "pl_medyan_fark_m": 0.1738,
+    "kabul_ayni_orani": 0.95,
+    "basari_python": 0.55,
+    "basari_motor": 0.55,
+    "sure_p50_ms": 40215.3228,
+    "sure_p95_ms": 43841.2859,
+    "bellek_mb": 2011.3672
+   },
+   "us-asheville-cap": {
+    "kare": 40,
+    "ikisi_de_cevapli": 27,
+    "biri_cevapli": 4,
+    "medyan_fark_m": 0.6583,
+    "p95_fark_m": 3.0246,
+    "fark_2m_ustu_orani": 0.2593,
+    "pl_medyan_fark_m": 0.5177,
+    "kabul_ayni_orani": 1.0,
+    "basari_python": 0.65,
+    "basari_motor": 0.65,
+    "sure_p50_ms": 42060.7403,
+    "sure_p95_ms": 44542.0456,
+    "bellek_mb": 2051.4336
+   }
+  },
+  "kapi": {
+   "medyan_fark": true,
+   "fark_2m_ustu": false,
+   "sure_p95": false,
+   "bellek": false,
+   "gecti": false
+  }
+ },
  "ekran-karti": {
   "kare": 160,
   "ikisi_de_cevapli": 126,

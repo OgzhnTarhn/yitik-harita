@@ -14,6 +14,9 @@ Docker içinde. İlk üç kare ısınma sayıldı.
 | Python ile fark, ortanca | 0,5 m | 0,16<!--=faz6_motor.json#ekran-karti/medyan_fark_m--> m | Tuttu |
 | 2 m'den çok ayrılan kare | %5 | %7,1<!--=faz6_motor.json#ekran-karti/fark_2m_ustu_orani*100--> | Tutmadı |
 
+İşlemcide (4 çekirdek, aynı kareler) kare başına ortanca 40322<!--=faz6_motor.json#islemci/sure_p50_ms--> ms (yaklaşık 40 saniye) sürüyor, bellek 2051<!--=faz6_motor.json#islemci/bellek_mb--> MB; ikisi de tutmadı. Python ile
+farkın ortancası 0,17<!--=faz6_motor.json#islemci/medyan_fark_m--> m, 2 m'den çok ayrılan kare %8,7<!--=faz6_motor.json#islemci/fark_2m_ustu_orani*100-->.
+
 ## Neden
 
 - **Süre:** Kare başına beş harita parçasının özelliği ve eşlemesi sırayla hesaplanıyor. Harita özellikleri uçuşta değişmediği için
@@ -26,7 +29,8 @@ Docker içinde. İlk üç kare ısınma sayıldı.
 ## Karar
 
 Kapı tutmadı. Tek düzeltme turu bellek için kullanıldı (KARARLAR 20), ölçüt gevşetilmedi. Motor demoda ve kapalı döngüde bu hâliyle
-kullanılıyor: kare aralığı 2 saniye olduğu için yetişiyor. Gömülü cihazda ölçüm yapılmadı, hız iddiası yok.
+kullanılıyor: kare aralığı 2 saniye olduğu için ekran kartıyla yetişiyor. İşlemciyle yetişmiyor; demo bu yüzden kayıtlı uçuşlarla
+da açılıyor, canlı uçuş için ekran kartı gerekiyor. Gömülü cihazda ölçüm yapılmadı, hız iddiası yok.
 
 Sonraki iş: harita özelliklerini hazırlık aşamasında hesaplamak ve ölçümü yeni bir ölçütle tekrarlamak.
 

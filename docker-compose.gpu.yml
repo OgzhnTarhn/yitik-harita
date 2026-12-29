@@ -1,0 +1,5 @@
+# Canli ucus icin NVIDIA ekran karti: docker compose -f docker-compose.yml -f docker-compose.gpu.yml up --build
+services:
+  motor:
+    build: { context: motor, target: ekran-karti }
+    gpus: all
