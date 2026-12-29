@@ -111,11 +111,16 @@ def onarim(kayitlar: list[dict]) -> dict:
 
 def zehir(kayitlar: list[dict]) -> list[dict]:
     """Her zehirleme kosulu ve politika icin grup ortalamalari."""
-    grup, satirlar = [k["grup"] for k in kayitlar], []
+    satirlar, gruplar = [], sorted({k["grup"] for k in kayitlar})
     for i, ilk in enumerate(kayitlar[0]["kosullar"]):
         s = {a: ilk[a] for a in ("tur", "kayma_m", "oran")}
         for p in ("yalniz_sinir", "sinir_odometri", "uc_kapi"):
-            v = [k["kosullar"][i][p] for k in kayitlar]
+            # Ayni grubun ciftleri once birlestirilir (ADR 0001)
+            v = [
+                {a: sum(k["kosullar"][i][p][a] for k in kayitlar if k["grup"] == g)
+                 for a in ("zehirli_yazilan", "zehirli", "yazilan", "kare")}
+                for g in gruplar
+            ]  # fmt: skip
             s[p] = {
                 **topla(*olc(kayitlar, lambda k, i=i, p=p: k["kosullar"][i][p]["ikinci"])),
                 **topla(
@@ -126,7 +131,7 @@ def zehir(kayitlar: list[dict]) -> list[dict]:
                         }
                         for x in v
                     ],
-                    grup,
+                    gruplar,
                 ),
             }
         satirlar.append(s)

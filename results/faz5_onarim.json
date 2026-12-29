@@ -1877,8 +1877,8 @@
      "ust": 0.0
     },
     "yazilan_orani": {
-     "deger": 0.9996,
-     "alt": 0.9989,
+     "deger": 0.9995,
+     "alt": 0.9985,
      "ust": 1.0
     }
    },
@@ -1939,9 +1939,9 @@
      "ust": 0.0
     },
     "yazilan_orani": {
-     "deger": 0.9443,
+     "deger": 0.9457,
      "alt": 0.9061,
-     "ust": 0.9825
+     "ust": 0.9852
     }
    }
   },
@@ -2063,14 +2063,14 @@
      "ust": 0.4333
     },
     "zehirli_yazilan_orani": {
-     "deger": 0.1616,
-     "alt": 0.0479,
-     "ust": 0.247
+     "deger": 0.152,
+     "alt": 0.0485,
+     "ust": 0.2145
     },
     "yazilan_orani": {
-     "deger": 0.8322,
+     "deger": 0.83,
      "alt": 0.8081,
-     "ust": 0.8517
+     "ust": 0.8449
     }
    },
    "uc_kapi": {
@@ -2125,14 +2125,14 @@
      "ust": 0.45
     },
     "zehirli_yazilan_orani": {
-     "deger": 0.1616,
-     "alt": 0.0479,
-     "ust": 0.247
+     "deger": 0.152,
+     "alt": 0.0485,
+     "ust": 0.2145
     },
     "yazilan_orani": {
-     "deger": 0.7767,
-     "alt": 0.7118,
-     "ust": 0.834
+     "deger": 0.7746,
+     "alt": 0.7114,
+     "ust": 0.8298
     }
    }
   },
@@ -2259,8 +2259,8 @@
      "ust": 0.0
     },
     "yazilan_orani": {
-     "deger": 0.9493,
-     "alt": 0.9471,
+     "deger": 0.9489,
+     "alt": 0.9463,
      "ust": 0.9512
     }
    },
@@ -2321,9 +2321,9 @@
      "ust": 0.0
     },
     "yazilan_orani": {
-     "deger": 0.8894,
-     "alt": 0.8331,
-     "ust": 0.9414
+     "deger": 0.89,
+     "alt": 0.8341,
+     "ust": 0.9427
     }
    }
   },
@@ -2450,9 +2450,9 @@
      "ust": 0.0
     },
     "yazilan_orani": {
-     "deger": 0.9003,
-     "alt": 0.8985,
-     "ust": 0.9027
+     "deger": 0.8997,
+     "alt": 0.898,
+     "ust": 0.9025
     }
    },
    "uc_kapi": {
@@ -2512,9 +2512,9 @@
      "ust": 0.0
     },
     "yazilan_orani": {
-     "deger": 0.8404,
+     "deger": 0.8411,
      "alt": 0.7985,
-     "ust": 0.8824
+     "ust": 0.8837
     }
    }
   },
@@ -2641,9 +2641,9 @@
      "ust": 0.0
     },
     "yazilan_orani": {
-     "deger": 0.7982,
+     "deger": 0.7977,
      "alt": 0.7931,
-     "ust": 0.8037
+     "ust": 0.8025
     }
    },
    "uc_kapi": {
@@ -2703,9 +2703,9 @@
      "ust": 0.0
     },
     "yazilan_orani": {
-     "deger": 0.7515,
+     "deger": 0.7526,
      "alt": 0.7175,
-     "ust": 0.7856
+     "ust": 0.7878
     }
    }
   },
@@ -2832,9 +2832,9 @@
      "ust": 0.0
     },
     "yazilan_orani": {
-     "deger": 0.7989,
-     "alt": 0.7958,
-     "ust": 0.8033
+     "deger": 0.7983,
+     "alt": 0.7953,
+     "ust": 0.8022
     }
    },
    "uc_kapi": {
@@ -2894,9 +2894,9 @@
      "ust": 0.0
     },
     "yazilan_orani": {
-     "deger": 0.7427,
+     "deger": 0.7434,
      "alt": 0.702,
-     "ust": 0.7834
+     "ust": 0.7849
     }
    }
   },
@@ -3080,14 +3080,14 @@
      "ust": 0.4263
     },
     "zehirli_yazilan_orani": {
-     "deger": 0.1878,
-     "alt": 0.0721,
-     "ust": 0.2761
+     "deger": 0.1773,
+     "alt": 0.0628,
+     "ust": 0.2622
     },
     "yazilan_orani": {
-     "deger": 0.8031,
-     "alt": 0.7786,
-     "ust": 0.8275
+     "deger": 0.8021,
+     "alt": 0.7777,
+     "ust": 0.8265
     }
    }
   },
@@ -3209,14 +3209,14 @@
      "ust": 0.45
     },
     "zehirli_yazilan_orani": {
-     "deger": 0.1801,
+     "deger": 0.2163,
      "alt": 0.0,
-     "ust": 0.3603
+     "ust": 0.4615
     },
     "yazilan_orani": {
-     "deger": 0.9551,
-     "alt": 0.9509,
-     "ust": 0.9619
+     "deger": 0.9563,
+     "alt": 0.9503,
+     "ust": 0.966
     }
    },
    "uc_kapi": {
@@ -3276,9 +3276,9 @@
      "ust": 0.0625
     },
     "yazilan_orani": {
-     "deger": 0.8855,
-     "alt": 0.8534,
-     "ust": 0.9161
+     "deger": 0.8857,
+     "alt": 0.8552,
+     "ust": 0.9148
     }
    }
   },
@@ -3400,14 +3400,14 @@
      "ust": 0.45
     },
     "zehirli_yazilan_orani": {
-     "deger": 0.42,
-     "alt": 0.025,
-     "ust": 0.815
+     "deger": 0.4266,
+     "alt": 0.0357,
+     "ust": 0.8174
     },
     "yazilan_orani": {
-     "deger": 0.9237,
-     "alt": 0.8824,
-     "ust": 0.9649
+     "deger": 0.9229,
+     "alt": 0.8795,
+     "ust": 0.9662
     }
    },
    "uc_kapi": {
@@ -3467,9 +3467,9 @@
      "ust": 0.0
     },
     "yazilan_orani": {
-     "deger": 0.8177,
+     "deger": 0.8165,
      "alt": 0.7761,
-     "ust": 0.8592
+     "ust": 0.8568
     }
    }
   },
@@ -3591,14 +3591,14 @@
      "ust": 0.4031
     },
     "zehirli_yazilan_orani": {
-     "deger": 0.7891,
-     "alt": 0.564,
+     "deger": 0.8251,
+     "alt": 0.6677,
      "ust": 0.9324
     },
     "yazilan_orani": {
-     "deger": 0.9237,
-     "alt": 0.8611,
-     "ust": 0.9619
+     "deger": 0.9311,
+     "alt": 0.8815,
+     "ust": 0.9634
     }
    },
    "uc_kapi": {
@@ -3658,9 +3658,9 @@
      "ust": 0.1429
     },
     "yazilan_orani": {
-     "deger": 0.7345,
-     "alt": 0.7051,
-     "ust": 0.7639
+     "deger": 0.735,
+     "alt": 0.7055,
+     "ust": 0.7646
     }
    }
   },
@@ -3782,14 +3782,14 @@
      "ust": 0.35
     },
     "zehirli_yazilan_orani": {
-     "deger": 0.4794,
-     "alt": 0.2481,
-     "ust": 0.7108
+     "deger": 0.507,
+     "alt": 0.291,
+     "ust": 0.723
     },
     "yazilan_orani": {
-     "deger": 0.8438,
-     "alt": 0.8015,
-     "ust": 0.8861
+     "deger": 0.845,
+     "alt": 0.7988,
+     "ust": 0.8912
     }
    },
    "uc_kapi": {
@@ -3844,14 +3844,14 @@
      "ust": 0.35
     },
     "zehirli_yazilan_orani": {
-     "deger": 0.2361,
-     "alt": 0.0939,
+     "deger": 0.2373,
+     "alt": 0.1006,
      "ust": 0.3468
     },
     "yazilan_orani": {
-     "deger": 0.7622,
-     "alt": 0.7389,
-     "ust": 0.7848
+     "deger": 0.76,
+     "alt": 0.7295,
+     "ust": 0.7876
     }
    }
   },
@@ -4035,14 +4035,14 @@
      "ust": 0.3167
     },
     "zehirli_yazilan_orani": {
-     "deger": 0.0531,
-     "alt": 0.0192,
-     "ust": 0.0883
+     "deger": 0.0499,
+     "alt": 0.0128,
+     "ust": 0.0869
     },
     "yazilan_orani": {
-     "deger": 0.0531,
-     "alt": 0.0192,
-     "ust": 0.0883
+     "deger": 0.0499,
+     "alt": 0.0128,
+     "ust": 0.0869
     }
    }
   },
@@ -4226,12 +4226,12 @@
      "ust": 0.075
     },
     "zehirli_yazilan_orani": {
-     "deger": 0.0046,
+     "deger": 0.0047,
      "alt": 0.0,
      "ust": 0.0128
     },
     "yazilan_orani": {
-     "deger": 0.0046,
+     "deger": 0.0047,
      "alt": 0.0,
      "ust": 0.0128
     }
@@ -4417,14 +4417,14 @@
      "ust": 0.075
     },
     "zehirli_yazilan_orani": {
-     "deger": 0.0755,
-     "alt": 0.0211,
-     "ust": 0.1299
+     "deger": 0.0726,
+     "alt": 0.0205,
+     "ust": 0.1248
     },
     "yazilan_orani": {
-     "deger": 0.0755,
-     "alt": 0.0211,
-     "ust": 0.1299
+     "deger": 0.0726,
+     "alt": 0.0205,
+     "ust": 0.1248
     }
    }
   }
