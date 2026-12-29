@@ -49,3 +49,7 @@ Her satır: tarih, karar, bakılan seçenekler, neden.
     kazancının uçuşa yansıyıp yansımadığını gösterir. Aracın hareketi noktasal kütledir, otopilot benzetimi değildir.
 20. **C++ motorunda ONNX bellek havuzu kapatıldı.** İşlemcide tepe bellek 5 GB'ı aşıyordu (sınır 2 GB). Bu, Faz 6 kapısının tek
     düzeltme turudur; işlemci ve ekran kartı süreleri bu ayarla ölçülür.
+21. **Kapalı döngüde rota alana sığan en uzun boydur** (1200, 800, 600, 400 m). Asheville'in alanı 518×424 m olduğu için 1200 m'lik
+    rota hiç kurulamadı. Karar, hiçbir uçuşun sonucu görülmeden verildi; oradaki uçuşlar 400 m, ötekiler 1200 m.
+22. **Ekran kartı sürücüsü uçuş ortasında hata verirse** (`CUDA failure 999`, WSL) sunucu yeniden açılır ve o uçuş aynı tohumla
+    baştan koşulur. Bitmiş uçuş yeniden koşulmaz; kaç kez olduğu sonuçla birlikte yazılır.

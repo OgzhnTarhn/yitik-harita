@@ -25,18 +25,20 @@ from yitik import izgara, yorunge
 KOK = Path(__file__).resolve().parents[1]
 VERI = KOK / "veri/gelistirme"
 HIZ_MS, DT_S, KARE_ADIMI = 10.0, 1.0, 2  # her 2 saniyede bir kare (20 m)
-NOKTA_ARALIGI_M, VARIS_M, UZUNLUK_M = 100.0, 15.0, 1200.0
+NOKTA_ARALIGI_M, VARIS_M = 100.0, 15.0
+UZUNLUKLAR_M = (1200.0, 800.0, 600.0, 400.0)  # alana sigan ilk uzunluk kullanilir
 RUZGAR_STD_MS, BASLANGIC_STD_M = 0.8, 5.0
 DUR_STD_M = 50.0  # filtre belirsizligi bunu asarsa arac gorevi durdurur
 
 
-def rota_sec(drone, halkalar, cift: str, no: int):
-    """Drone alaninda rastgele yumusak rota; yol noktalari 100 m aralikli."""
-    rng = np.random.default_rng(tohum("kapali", cift, no))
-    yol = yorunge.yorunge_uret(drone.maske, drone.x0, drone.y0, drone.gsd, YARICAP_M + 25, UZUNLUK_M, 20.0, rng)
-    if yol is None:
-        return None
-    return yol[:: int(NOKTA_ARALIGI_M / 20)], rng
+def rota_sec(drone, cift: str, no: int) -> tuple[np.ndarray, np.random.Generator, float] | None:
+    """Drone alaninda rastgele yumusak rota, uretec ve uzunluk; yol noktalari 100 m aralikli."""
+    for uzunluk in UZUNLUKLAR_M:
+        rng = np.random.default_rng(tohum("kapali", cift, no))
+        yol = yorunge.yorunge_uret(drone.maske, drone.x0, drone.y0, drone.gsd, YARICAP_M + 25, uzunluk, 20.0, rng)
+        if yol is not None:
+            return yol[:: int(NOKTA_ARALIGI_M / 20)], rng, uzunluk
+    return None
 
 
 def yola_uzaklik(p: np.ndarray, rota: np.ndarray) -> float:
@@ -83,10 +85,10 @@ class Adim:
 
 def ucus(motor, drone, halkalar, cift: str, no: int, yalniz_odometri: bool = False) -> Iterator[dict | Adim]:
     """Once {"rota"}, sonra her karede Adim, en son {"durum", "varis_hatasi_m"} verir."""
-    secim = rota_sec(drone, halkalar, cift, no)
+    secim = rota_sec(drone, cift, no)
     if secim is None:
         return
-    rota_d, rng = secim  # drone cercevesi
+    rota_d, rng, uzunluk = secim  # drone cercevesi
     rota = zinciri_tasi(halkalar, rota_d)  # harita cercevesi: gorev plani haritada cizilir
     yield {"rota": np.round(rota, 2).tolist()}
     gercek_d = rota_d[0].copy()
@@ -98,7 +100,7 @@ def ucus(motor, drone, halkalar, cift: str, no: int, yalniz_odometri: bool = Fal
     motor.baslat(bas, 10.0)
     tahmin, std, hedef = bas.copy(), 10.0, 1
     toplam, yaw, durum = np.zeros(2), 0.0, "sure_bitti"
-    for adim in range(int(1.6 * UZUNLUK_M / (HIZ_MS * DT_S))):
+    for adim in range(int(1.6 * uzunluk / (HIZ_MS * DT_S))):
         fark = rota[hedef] - tahmin
         if np.hypot(*fark) <= VARIS_M:
             hedef += 1
@@ -169,11 +171,16 @@ def main():
     drone = izgara.oku(VERI / CIFTLER[a.cift][1] / "drone.tif")
     odometri = a.harita == "odometri"
     motor = Sunucu(f"http://127.0.0.1:{a.port}", None if odometri else a.harita)
-    s = [topla(ucus(motor, drone, halkalar, a.cift, i, odometri), i) for i in range(a.ucus)]
-    s = [x for x in s if x]
     yol = KOK / "veri/sonuc/kapali" / a.cift / f"{a.harita}.json"
     yol.parent.mkdir(parents=True, exist_ok=True)
-    yol.write_text(json.dumps({"cift": a.cift, "harita": a.harita, "ucuslar": s}), encoding="utf8")
+    s = json.loads(yol.read_text(encoding="utf8"))["ucuslar"] if yol.exists() else []
+    for i in range(a.ucus):
+        if any(x["no"] == i for x in s):
+            continue
+        x = topla(ucus(motor, drone, halkalar, a.cift, i, odometri), i)
+        if x:
+            s.append(x)
+            yol.write_text(json.dumps({"cift": a.cift, "harita": a.harita, "ucuslar": s}), encoding="utf8")
     for x in s:
         u = [q["yol_uzakligi"] for q in x["adimlar"]] or [0.0]
         print(a.cift, a.harita, x["no"], x["durum"], "varis", x["varis_hatasi_m"], "yol medyan",

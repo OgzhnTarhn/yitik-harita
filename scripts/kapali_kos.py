@@ -70,19 +70,30 @@ def sunucu_ac(cift: str) -> None:
     raise SystemExit(f"{cift}: sunucu acilmadi")
 
 
-def kos(ciftler: list[str], adet: int) -> None:
+def biten(cift: str, harita: str) -> int:
+    yol = KAPALI / cift / f"{harita}.json"
+    return len(json.loads(yol.read_text(encoding="utf8"))["ucuslar"]) if yol.exists() else 0
+
+
+def kos(ciftler: list[str], adet: int, deneme: int = 6) -> None:
+    """Motor duserse sunucu yeniden acilir; yarim kalan ucus ayni tohumla bastan kosulur, bitenler kalir."""
     for c in ciftler:
-        kalan = [h for h in HARITALAR if not (KAPALI / c / f"{h}.json").exists()]
-        if not kalan:
-            continue
-        sunucu_ac(c)
-        try:
-            for h in kalan:
-                subprocess.run(
-                    [sys.executable, "scripts/kapali_dongu.py", c, h, "--ucus", str(adet)], check=True, cwd=KOK
-                )
-        finally:
-            subprocess.run(["docker", "rm", "-f", KAP], capture_output=True)
+        for d in range(deneme):
+            kalan = [h for h in HARITALAR if biten(c, h) < adet]
+            if not kalan:
+                break
+            if d:
+                print(f"{c}: motor dustu, {d}. yeniden acilis", flush=True)
+            sunucu_ac(c)
+            try:
+                for h in kalan:
+                    komut = [sys.executable, "scripts/kapali_dongu.py", c, h, "--ucus", str(adet)]
+                    if subprocess.run(komut, cwd=KOK).returncode:
+                        break
+            finally:
+                gunluk = subprocess.run(["docker", "logs", "--tail", "20", KAP], capture_output=True)
+                (KAPALI / f"motor-{c}-{d}.log").write_bytes(gunluk.stdout + gunluk.stderr)
+                subprocess.run(["docker", "rm", "-f", KAP], capture_output=True)
 
 
 def ucus_ozeti(u: dict) -> dict[str, float]:
@@ -97,7 +108,7 @@ def ucus_ozeti(u: dict) -> dict[str, float]:
 def ozet() -> dict:
     s, satirlar = {"ciftler": {}, "haritalar": {}}, []
     for c in hazir_ciftler():
-        if not all((KAPALI / c / f"{h}.json").exists() for h in HARITALAR):
+        if not all(biten(c, h) for h in HARITALAR):
             continue
         grup = json.loads((ONARIM / c / "onar.json").read_text(encoding="utf8"))["grup"]
         s["ciftler"][c] = {}
