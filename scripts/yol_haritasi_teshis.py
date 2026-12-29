@@ -21,9 +21,9 @@ ROLLER = ("kontrol", "degismis")
 NEDENLER = ("basari", "secim", "esleme", "arama")
 ARAMALAR = {"k5": (5, 1.0), "k10": (10, 1.0), "k20": (20, 1.0), "k5_yakin": (5, 0.25)}  # aday sayisi, on hata carpani
 SECENEKLER = {
-    "simdiki": FiltreAyari(rastgele_oran=0.0),
-    "kurtarma_2": FiltreAyari(rastgele_oran=0.02),
-    "kurtarma_5": FiltreAyari(rastgele_oran=0.05),
+    "simdiki": FiltreAyari(yumusatma=1.0, rastgele_oran=0.0),
+    "kurtarma_2": FiltreAyari(yumusatma=1.0, rastgele_oran=0.02, kurtarma_kaniti=0.0),
+    "kurtarma_5": FiltreAyari(yumusatma=1.0, rastgele_oran=0.05, kurtarma_kaniti=0.0),
     "yumusatma": FiltreAyari(rastgele_oran=0.0, yumusatma=0.5),
 }
 TOHUM, ISINMA, YAKIN_M, DOGRU_M = 3, 10, 60.0, 25.0

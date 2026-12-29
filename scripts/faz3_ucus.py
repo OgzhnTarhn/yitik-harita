@@ -13,7 +13,7 @@ from yitik.filtre import FiltreAyari, Olcumler, ParcacikFiltresi
 
 ESLESTIRICI = "aliked-lightglue"
 OLCUM_STD_M, ON_STD_M, SAF_P = 5.0, 110.0, 0.9
-FAZ3_AYARI = FiltreAyari(rastgele_oran=0.0)  # yayimlanan olcum kurtarma acilmadan yapildi (ADR 0012)
+FAZ3_AYARI = FiltreAyari(yumusatma=1.0, rastgele_oran=0.0)  # yayimlanan olcumun ayari; sonraki: ADR 0012
 FILTRELER = ("filtre_saf", "filtre_cok_aday", "filtre_guvenli")
 YONTEMLER = ("yalniz_odometri", "yalniz_harita", *FILTRELER)
 

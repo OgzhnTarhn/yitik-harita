@@ -83,8 +83,8 @@ def ucus1(cift, eslestirici, tanimlayici):
     artim = yorunge.odometri_uret(yol, yorunge.OdometriModeli(yon_kayma_std=np.deg2rad(0.2)), rng)
     gercek = referans.haritaya_tasi(bilgi, yol)
     bas = gercek[0] + rng.normal(0, 40, 2)
-    # Yayimlanan olcum kurtarma acilmadan yapildi (ADR 0012)
-    filtre = ParcacikFiltresi(bas, 60.0, FiltreAyari(rastgele_oran=0.0), tohum=1)
+    # Yayimlanan olcumun ayari; sonraki: ADR 0012
+    filtre = ParcacikFiltresi(bas, 60.0, FiltreAyari(yumusatma=1.0, rastgele_oran=0.0), tohum=1)
     fark = np.gradient(yol, axis=0)
     pusula, h_olcek = np.clip(rng.normal(0, 4), -8, 8), 1 + float(np.clip(rng.normal(0, 0.03), -0.05, 0.05))
     satirlar = []

@@ -97,3 +97,32 @@ def test_varsayilan_filtre_yanlis_yerden_kurtulur() -> None:
 
 def test_kurtarma_kapaliyken_yanlis_yerde_kalir() -> None:
     assert min(_yanlis_yerden(FiltreAyari(rastgele_oran=0.0))[-5:]) > 100.0
+
+
+def _oturmus_filtre(ayar: FiltreAyari) -> tuple[ParcacikFiltresi, np.ndarray]:
+    f, g = ParcacikFiltresi(np.zeros(2), 10.0, ayar, 12), np.zeros(2)
+    for _ in range(5):
+        g = g + [20.0, 0.0]
+        f.ilerle(np.array([20.0, 0.0]))
+        f.guncelle(_olc(g, 0.95, 5.0))
+    return f, g
+
+
+def test_tek_guclu_yanlis_eslesme_belirsizligi_patlatmaz() -> None:
+    """Kapali dongude gorulen durum: oturmus filtreye 180 m yanlis, cok guclu tek eslesme geliyor."""
+    f, g = _oturmus_filtre(FiltreAyari())
+    for uzak in (180.0, 0.0, 180.0, 0.0):
+        g = g + [20.0, 0.0]
+        f.ilerle(np.array([20.0, 0.0]))
+        f.guncelle(_olc(g + [0.0, uzak], 0.98, 5.0))
+        k = f.kestirim()
+        assert k.std_m < 12.5 and np.hypot(k.e - g[0], k.n - g[1]) < 25.0
+
+
+def test_zayif_yanlis_adaylar_kurtarmayi_baslatmaz() -> None:
+    f, g = _oturmus_filtre(FiltreAyari())
+    for i in range(6):
+        g = g + [20.0, 0.0]
+        f.ilerle(np.array([20.0, 0.0]))
+        f.guncelle(_olc(g + [150.0 * (-1) ** i, 150.0], 0.1, 5.0))
+        assert f.kestirim().std_m < 12.5

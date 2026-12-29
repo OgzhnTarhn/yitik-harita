@@ -14,8 +14,10 @@ struct FiltreAyari {
   double yon_yuruyus = 0.008726646259971648;
   double adim_std_m = 0.5;
   double aykiri_yogunluk = 1.0 / (600.0 * 600.0);
-  double yumusatma = 1.0;
+  double yumusatma = 0.5;  // art arda kareler ayni yanlisi birlikte yapabilir (ADR 0012)
   double rastgele_oran = 0.02;  // yanlis yere toplaninca kurtulma payi (ADR 0012)
+  // filtreyi desteklemeyen art arda olcumlerin toplam olasiligi buna varinca kurtarma baslar
+  double kurtarma_kaniti = 2.0;
 };
 
 struct FiltreDurumu {
@@ -34,6 +36,7 @@ class ParcacikFiltresi {
   FiltreAyari ayar_;
   std::mt19937_64 rng_;
   std::vector<double> x_, y_, olcek_, yon_, logw_;
+  double karsi_kanit_ = 0.0;
   void yeniden_ornekle();
 };
 

@@ -88,21 +88,28 @@ void ParcacikFiltresi::guncelle(const std::vector<cv::Point2d>& konumlar, const 
   }
   const double aykiri = std::max(1.0 - toplam_p, 0.0);
   const double log_ayk = std::log(std::max(aykiri * ayar_.aykiri_yogunluk, 1e-300));
-  std::vector<double> terim(m + 1);
+  std::vector<double> terim(m + 1), acik(m), acik_parcacik(k);
+  const double log_w_toplam = logtoplamexp(logw_);
   for (size_t i = 0; i < k; ++i) {
     for (size_t j = 0; j < m; ++j) {
       const double dx = x_[i] - konumlar[j].x, dy = y_[i] - konumlar[j].y;
       const double d2 = dx * dx + dy * dy;
       terim[j] = std::log(std::max(p[j], 1e-300)) + (-d2 / (2.0 * sd[j] * sd[j]) - std::log(2.0 * kPi * sd[j] * sd[j]));
     }
+    std::copy(terim.begin(), terim.begin() + static_cast<std::ptrdiff_t>(m), acik.begin());
+    acik_parcacik[i] = logw_[i] + logtoplamexp(acik);
     terim[m] = log_ayk;
     logw_[i] += ayar_.yumusatma * logtoplamexp(terim);
   }
+  // Olcumun filtrenin durdugu yerden aciklanma olasiligi; dusukse olcum filtreye karsi kanit sayilir
+  const double log_acik = logtoplamexp(acik_parcacik) - log_w_toplam;
+  const double destek = 1.0 / (1.0 + std::exp(std::clamp(log_ayk - log_acik, -700.0, 700.0)));
+  karsi_kanit_ = destek >= 0.5 ? 0.0 : karsi_kanit_ + std::min(toplam_p, 1.0);
   const double lse = logtoplamexp(logw_);
   for (double& d : logw_) d -= lse;
   if (etkin_sayi(agirliklar(logw_)) < static_cast<double>(k) / 2.0) yeniden_ornekle();
 
-  if (ayar_.rastgele_oran > 0.0) {
+  if (ayar_.rastgele_oran > 0.0 && karsi_kanit_ >= ayar_.kurtarma_kaniti) {
     const long long adet = std::llround(std::nearbyint(ayar_.rastgele_oran * static_cast<double>(k)));
     if (adet <= 0 || toplam_p <= 0.0) return;
     const size_t mm = static_cast<size_t>(std::min<long long>(adet, static_cast<long long>(k)));

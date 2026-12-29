@@ -27,8 +27,9 @@ class FiltreAyari:
     yon_yuruyus: float = float(np.deg2rad(0.5))
     adim_std_m: float = 0.5
     aykiri_yogunluk: float = 1.0 / (600.0 * 600.0)
-    yumusatma: float = 1.0
+    yumusatma: float = 0.5  # art arda kareler ayni yanlisi birlikte yapabilir, kanitlari tam sayilmaz (ADR 0012)
     rastgele_oran: float = 0.02  # yanlis yere toplaninca kurtulma payi (ADR 0012)
+    kurtarma_kaniti: float = 2.0  # filtreyi desteklemeyen art arda olcumlerin toplam olasiligi buna varinca kurtar
 
 
 @dataclass(frozen=True)
@@ -57,6 +58,7 @@ class ParcacikFiltresi:
         self.olcek = 1.0 + self._rng.normal(0.0, self.ayar.olcek_std, size=k)
         self.yon = self._rng.normal(0.0, self.ayar.yon_std, size=k)
         self.logw = np.full(k, -np.log(k))
+        self._karsi_kanit = 0.0
 
     def ilerle(self, artim_en: np.ndarray) -> None:
         """Odometri artimini (E,N) her parcacik icin kendi olcek ve yon yanlisiyla uygular."""
@@ -86,13 +88,17 @@ class ParcacikFiltresi:
         terimler = np.log(np.maximum(p, 1e-300))[None, :] + log_n
         ayk = np.full((self.x.shape[0], 1), np.log(max(aykiri * self.ayar.aykiri_yogunluk, 1e-300)))
         log_olas = logsumexp(np.concatenate([terimler, ayk], axis=1), axis=1)
+        # Olcumun filtrenin durdugu yerden aciklanma olasiligi; dusukse olcum filtreye karsi kanit sayilir
+        log_acik = logsumexp(self.logw[:, None] + terimler) - logsumexp(self.logw)
+        destek = 1.0 / (1.0 + np.exp(np.clip(ayk[0, 0] - log_acik, -700.0, 700.0)))
+        self._karsi_kanit = 0.0 if destek >= 0.5 else self._karsi_kanit + min(float(p.sum()), 1.0)
         self.logw = self.logw + self.ayar.yumusatma * log_olas
         self.logw = self.logw - logsumexp(self.logw)
         w = self._agirlik()
         ess = 1.0 / float((w**2).sum())
         if ess < self.x.shape[0] / 2.0:
             self._yeniden_ornekle(w)
-        if self.ayar.rastgele_oran > 0.0:
+        if self.ayar.rastgele_oran > 0.0 and self._karsi_kanit >= self.ayar.kurtarma_kaniti:
             self._rastgele_ekle(z, p, sd)
 
     def _yeniden_ornekle(self, w: np.ndarray) -> None:

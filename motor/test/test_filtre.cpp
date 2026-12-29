@@ -83,3 +83,25 @@ TEST_CASE("filtre: yanlis yere toplanmisken dogru olcumlerle kurtulur, kurtarma 
     CHECK((acik ? hata < 25.0 : hata > 100.0));
   }
 }
+
+TEST_CASE("filtre: tek guclu ya da zayif yanlis eslesmeler oturmus filtrenin belirsizligini patlatmaz") {
+  for (const bool guclu : {true, false}) {
+    ParcacikFiltresi f({0.0, 0.0}, 10.0, FiltreAyari{}, 12);
+    double e = 0.0;
+    for (int i = 0; i < 5; ++i) {
+      e += 20.0;
+      f.ilerle({20.0, 0.0});
+      f.guncelle(std::vector<cv::Point2d>{{e, 0.0}}, std::vector<double>{0.95}, std::vector<double>{5.0});
+    }
+    for (int i = 0; i < 6; ++i) {
+      e += 20.0;
+      f.ilerle({20.0, 0.0});
+      const double uzak = (guclu && i % 2 == 1) ? 0.0 : 180.0;
+      f.guncelle(std::vector<cv::Point2d>{{e, uzak}}, std::vector<double>{guclu ? 0.98 : 0.1},
+                 std::vector<double>{5.0});
+      const auto d = f.kestirim();
+      CHECK(d.std_m < 12.5);
+      CHECK(std::hypot(d.e - e, d.n) < 25.0);
+    }
+  }
+}
