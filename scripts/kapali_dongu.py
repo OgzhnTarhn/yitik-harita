@@ -4,7 +4,7 @@ Kareler GERCEK konumdan uretilir, konumu C++ sunucusu (yitik_sunucu) verir, yonl
 konum hatasi araci gercekten yoldan cikarir. Arac noktasal kutledir; gercek ucus ya da otopilot benzetimi degildir.
 
 Kullanim: python scripts/kapali_dongu.py CIFT HARITA_ADI --port 8090 [--ucus 5]
-Cikti: veri/sonuc/kapali/<cift>/<harita_adi>.json
+Cikti: veri/sonuc/kapali<ek>/<cift>/<harita_adi>.json
 """
 
 import argparse
@@ -192,13 +192,14 @@ def main():
     p.add_argument("harita", help="sunucunun harita klasoru yanindaki ad; 'odometri' kareleri kullanmaz")
     p.add_argument("--port", type=int, default=8090)
     p.add_argument("--ucus", type=int, default=5)
+    p.add_argument("--ek", default="", help="cikti klasorune ek ad")
     a = p.parse_args()
     halkalar = json.loads((KOK / "veri/sonuc/onarim" / a.cift / "referans.json").read_text(encoding="utf8"))["halkalar"]
     drone = izgara.oku(VERI / CIFTLER[a.cift][1] / "drone.tif")
     alan = rota_alani(drone, halkalar, izgara.oku(VERI / CIFTLER[a.cift][0] / "drone.tif"))
     odometri = a.harita == "odometri"
     motor = Sunucu(f"http://127.0.0.1:{a.port}", None if odometri else a.harita)
-    yol = KOK / "veri/sonuc/kapali" / a.cift / f"{a.harita}.json"
+    yol = KOK / f"veri/sonuc/kapali{a.ek}" / a.cift / f"{a.harita}.json"
     yol.parent.mkdir(parents=True, exist_ok=True)
     s = json.loads(yol.read_text(encoding="utf8"))["ucuslar"] if yol.exists() else []
     for i in range(a.ucus):

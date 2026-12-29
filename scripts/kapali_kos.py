@@ -1,6 +1,7 @@
 """Kapali donguyu butun onarim ciftlerinde kosar ve ozetler -> results/faz6_kapali.json
 
-Kullanim: python scripts/kapali_kos.py hazirla|kos|ozet [--cift ad ...]
+Kullanim: python scripts/kapali_kos.py hazirla|kos|ozet [--cift ad ...] [--ek _faz9 --imaj ad --harita eski onarilmis]
+Ek verilirse kosular ayri klasore, ozet results/faz6_kapali<ek>.json dosyasina yazilir.
 Her cift icin sunucu bir kez acilir; guven paketi o ciftin grubu gorulmeden kurulur. Biten kosu atlanir.
 """
 
@@ -53,11 +54,11 @@ def hazirla(ciftler: list[str]) -> None:
         print("hazir", c, flush=True)
 
 
-def sunucu_ac(cift: str) -> None:
+def sunucu_ac(cift: str, imaj: str = IMAJ) -> None:
     subprocess.run(
         ["docker", "run", "--rm", "-d", "--gpus", "all", "--name", KAP, "-p", f"127.0.0.1:{PORT}:8090",
          "-v", f"{(KAPALI / 'harita' / cift).as_posix()}:/h:ro", "-v", f"{(KOK / 'veri/onnx').as_posix()}:/m:ro",
-         IMAJ, "--harita", "/h/eski", "--modeller", "/m", "--guven", "/h/guven.json",
+         imaj, "--harita", "/h/eski", "--modeller", "/m", "--guven", "/h/guven.json",
          "--adres", "0.0.0.0", "--port", "8090"],
         check=True, capture_output=True,
     )  # fmt: skip
@@ -72,29 +73,29 @@ def sunucu_ac(cift: str) -> None:
     raise SystemExit(f"{cift}: sunucu acilmadi")
 
 
-def biten(cift: str, harita: str) -> int:
-    yol = KAPALI / cift / f"{harita}.json"
+def biten(cift: str, harita: str, ek: str = "") -> int:
+    yol = KOK / f"veri/sonuc/kapali{ek}" / cift / f"{harita}.json"
     return len(json.loads(yol.read_text(encoding="utf8"))["ucuslar"]) if yol.exists() else 0
 
 
-def kos(ciftler: list[str], adet: int, deneme: int = 6) -> None:
+def kos(ciftler: list[str], adet: int, deneme: int = 6, haritalar=HARITALAR, ek: str = "", imaj: str = IMAJ) -> None:
     """Motor duserse sunucu yeniden acilir; yarim kalan ucus ayni tohumla bastan kosulur, bitenler kalir."""
     for c in ciftler:
         for d in range(deneme):
-            kalan = [h for h in HARITALAR if biten(c, h) < adet]
+            kalan = [h for h in haritalar if biten(c, h, ek) < adet]
             if not kalan:
                 break
             if d:
                 print(f"{c}: motor dustu, {d}. yeniden acilis", flush=True)
-            sunucu_ac(c)
+            sunucu_ac(c, imaj)
             try:
                 for h in kalan:
-                    komut = [sys.executable, "scripts/kapali_dongu.py", c, h, "--ucus", str(adet)]
+                    komut = [sys.executable, "scripts/kapali_dongu.py", c, h, "--ucus", str(adet), "--ek", ek]
                     if subprocess.run(komut, cwd=KOK).returncode:
                         break
             finally:
                 gunluk = subprocess.run(["docker", "logs", "--tail", "20", KAP], capture_output=True)
-                (KAPALI / f"motor-{c}-{d}.log").write_bytes(gunluk.stdout + gunluk.stderr)
+                (KAPALI / f"motor-{c}-{d}{ek}.log").write_bytes(gunluk.stdout + gunluk.stderr)
                 subprocess.run(["docker", "rm", "-f", KAP], capture_output=True)
 
 
@@ -107,25 +108,26 @@ def ucus_ozeti(u: dict) -> dict[str, float]:
             "yol_uzakligi_m": float(np.median([a["yol_uzakligi"] for a in u["adimlar"]] or [np.nan]))}  # fmt: skip
 
 
-def ozet() -> dict:
+def ozet(haritalar=HARITALAR, ek: str = "") -> dict:
     s, satirlar = {"ciftler": {}, "haritalar": {}}, []
     for c in hazir_ciftler():
-        if not all(biten(c, h) for h in HARITALAR):
+        if not all(biten(c, h, ek) for h in haritalar):
             continue
         grup = json.loads((ONARIM / c / "onar.json").read_text(encoding="utf8"))["grup"]
         s["ciftler"][c] = {}
-        for h in HARITALAR:
-            u = [ucus_ozeti(x) for x in json.loads((KAPALI / c / f"{h}.json").read_text(encoding="utf8"))["ucuslar"]]
+        for h in haritalar:
+            kayit = json.loads((KOK / f"veri/sonuc/kapali{ek}" / c / f"{h}.json").read_text(encoding="utf8"))
+            u = [ucus_ozeti(x) for x in kayit["ucuslar"]]
             satirlar += [{"grup": grup, "harita": h, **x} for x in u]
             s["ciftler"][c][h] = {"ucus": len(u)} | {a: float(np.mean([x[a] for x in u])) for a in u[0]}
-    for h in HARITALAR:
+    for h in haritalar:
         r = [x for x in satirlar if x["harita"] == h]
         g = np.array([x["grup"] for x in r])
         s["haritalar"][h] = {"ucus": len(r), "grup": len(set(g))}
         for a in ("vardi", "yanlis_vardi", "durdu", "yol_uzakligi_m"):
             o, alt, ust = grup_bootstrap(np.array([x[a] for x in r]), g)
             s["haritalar"][h][a] = {"deger": o, "alt": alt, "ust": ust}
-    (KOK / "results/faz6_kapali.json").write_text(
+    (KOK / f"results/faz6_kapali{ek}.json").write_text(
         json.dumps(yuvarla(s), ensure_ascii=False, indent=1) + "\n", encoding="utf8"
     )
     for h, v in s["haritalar"].items():
@@ -138,14 +140,17 @@ def main() -> None:
     p.add_argument("asama", choices=["hazirla", "kos", "ozet"])
     p.add_argument("--cift", nargs="*")
     p.add_argument("--ucus", type=int, default=5)
+    p.add_argument("--harita", nargs="*", choices=HARITALAR, default=HARITALAR)
+    p.add_argument("--ek", default="")
+    p.add_argument("--imaj", default=IMAJ)
     a = p.parse_args()
     ciftler = a.cift or hazir_ciftler()
     if a.asama == "hazirla":
         hazirla(ciftler)
     elif a.asama == "kos":
-        kos(ciftler, a.ucus)
+        kos(ciftler, a.ucus, haritalar=a.harita, ek=a.ek, imaj=a.imaj)
     else:
-        ozet()
+        ozet(a.harita, a.ek)
 
 
 if __name__ == "__main__":
