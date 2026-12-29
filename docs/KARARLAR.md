@@ -40,3 +40,12 @@ Her satır: tarih, karar, bakılan seçenekler, neden.
 18. **RoMa önce kontrol bölgelerinde koşar.** Bölge başına sekiz dakikayı geçtiği için sıra değişti: Faz 3 hükmü yalnız kontrol
     gruplarının eski haritasına bakar. Kapsam ve kare sayısı aynı, afet bölgeleri ardından gelir. Karar RoMa'nın hiçbir sonucu
     görülmeden verildi. LoFTR'nin hükmü o sırada belliydi: %64, sınır %70.
+
+## 29 Aralık 2026
+
+19. **Kapalı döngünün ölçüsü ölçümden önce yazıldı.** Altı onarım çifti, çift başına beş uçuş, aynı rotalar üç hâlde: eski harita,
+    onarılmış harita (üç kapı), yalnız odometri. Varış = araç son noktaya vardığını sanıyor **ve** gerçekten en çok 25 m uzakta.
+    Vardığını sanıp uzakta olmak ayrı sayılır, belirsizlikte durmak da ayrı. Bu bir kapı değildir; Faz 5'in kareler üzerindeki
+    kazancının uçuşa yansıyıp yansımadığını gösterir. Aracın hareketi noktasal kütledir, otopilot benzetimi değildir.
+20. **C++ motorunda ONNX bellek havuzu kapatıldı.** İşlemcide tepe bellek 5 GB'ı aşıyordu (sınır 2 GB). Bu, Faz 6 kapısının tek
+    düzeltme turudur; işlemci ve ekran kartı süreleri bu ayarla ölçülür.
