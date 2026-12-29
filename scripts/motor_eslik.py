@@ -1,6 +1,7 @@
 """Python ile C++ motorunun ayrildigi karelerin nedenini ayirir -> results/motor_eslik_teshis.json
 
-Ayni kareler Python'da dort kez cozulur: LightGlue budamali/budamasiz ve RANSAC tohumu 0/1. Motor budamasiz calisir.
+Kayitli Python kosusu LightGlue'yu budamali calistirir, motor budamasiz. Kareler budamasiz ayarla iki RANSAC tohumunda
+yeniden cozulur; tohumlar arasi fark, iki surumun rastgeleliginden gelen tabani verir.
 Kullanim: python scripts/motor_eslik.py kos --bolge gm-ebo | ozet   (her bolge ayri surecte kosabilir)
 """
 
@@ -18,7 +19,7 @@ from guven_ortak import KOK, OLCEK_TURU, oku, paket_egit, tablo
 from tek_kare import KAMERA, konum_sozluk
 from yitik import aday, eslestir, izgara, konumla
 
-DENEMELER = {f"{b}_{t}": (b, t) for b in ("budamali", "budamasiz") for t in (0, 1)}
+DENEMELER = {f"budamasiz_{t}": ("budamasiz", t) for t in (0, 1)}
 
 
 def python_kos(bolge: str, denemeler: dict = DENEMELER) -> None:
@@ -58,8 +59,9 @@ def satirlar(bolge: str, t, donanim: str = "ekran-karti") -> dict[str, list[dict
     kayit = json.loads((KOK / f"veri/sonuc/tek_kare/temiz/aliked-lightglue/{bolge}.json").read_text(encoding="utf8"))
     paket = paket_egit(t, kayit["grup"], OLCEK_TURU)  # guven.json ile ayni paket
     gercek = [s["gercek"] for s in kayit["sonuclar"]["eski"][: len(kareler)]]
+    listeler = {"budamali_0": [s["adaylar"] for s in kayit["sonuclar"]["eski"][: len(kareler)]]}
     cozumler = {}
-    for ad, liste in json.loads((klasor / "python_eslik.json").read_text(encoding="utf8")).items():
+    for ad, liste in (listeler | json.loads((klasor / "python_eslik.json").read_text(encoding="utf8"))).items():
         cozumler[ad] = []
         for q, g, adaylar in zip(kareler, gercek, liste, strict=True):
             karar = paket.karar({"adaylar": adaylar}, q["yaw"], q["h"])
@@ -80,7 +82,7 @@ def ozet(bolgeler: list[str]) -> None:
         for ad, s in satirlar(b, t).items():
             toplam.setdefault(ad, []).extend(s)
     ciftler = [("budamali_0", "motor"), ("budamasiz_0", "motor"), ("budamasiz_1", "motor"),
-               ("budamali_0", "budamali_1"), ("budamasiz_0", "budamasiz_1"), ("budamali_0", "budamasiz_0")]  # fmt: skip
+               ("budamasiz_0", "budamasiz_1"), ("budamali_0", "budamasiz_0")]  # fmt: skip
     atla = {"sure_p50_ms", "sure_p95_ms"}
     sonuc = {
         f"{a}-{b}": {k: v for k, v in karsilastir(toplam[a], toplam[b]).items() if k not in atla} for a, b in ciftler

@@ -90,3 +90,9 @@ tutmazsa filtre önceki ayarına (kurtarma kapalı, yumuşatma 1) döner.
 **Bu ölçüm kurtarmanın yararını kanıtlamıyor.** Yeni uçuşlarda önceki ayar da sınırın içindeydi. Bedeli ise görülüyor: değişmemiş
 yerlerde "emin" oranı ve 25 m içindeki kare azaldı, ikisi de sınırın içinde. Yararı gösteren kanıt, tasarımda kullanılan 0-5 numaralı
 uçuşlar ile filtrenin yanlış yerden döndüğünü sınayan birim testidir.
+
+## Kapalı döngü kısaltıldı
+
+Tasarımdaki 60 uçuş yaklaşık bir saat daha sürecekti. Kullanıcı kısa ölçüm istediği için koşu 15 uçuştan sonra (hepsi vardı) durduruldu.
+Kalan çift ve haritalarda beş yerine birer uçuş yapılacak. Bu sayı, kalan uçuşların sonucu görülmeden yazıldı. Bu yüzden 5. ölçüt (harita
+başına 30 uçuşta en az 29 varış) **tam sınanmış sayılmaz**; sonuç kısa bir denetimdir ve öyle anılır.

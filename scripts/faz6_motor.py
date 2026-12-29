@@ -3,6 +3,7 @@
 import argparse
 import json
 import math
+import re
 import subprocess
 import sys
 
@@ -102,19 +103,27 @@ def hazirla(bolgeler: list[str], kare_sayisi: int) -> None:
         print(f"hazirla: {bolge} ({len(kareler)} kare)", flush=True)
 
 
-def kos(bolgeler: list[str], ekran_karti: bool) -> None:
-    """Her bolge icin Docker icinde Release derleyip yitik_motor'u calistirir."""
+def kos(bolgeler: list[str], ekran_karti: bool, cikti_eki: str = "", hazir: bool = False) -> None:
+    """Her bolge icin Docker icinde Release derleyip yitik_motor'u calistirir.
+
+    hazir: harita ozellikleri once ayri bir surecte yazilir; olculen sure ve bellek yalniz ucus surecinindir.
+    """
     donanim = "ekran-karti" if ekran_karti else "islemci"
     imaj = "yitik-motor-dev-gpu" if ekran_karti else "yitik-motor-dev"
     ek = " --ekran-karti" if ekran_karti else ""
     for bolge in bolgeler:
         cikti_klasor = MOTOR_KLASOR / bolge
         cikti_klasor.mkdir(parents=True, exist_ok=True)
+        depo = cikti_klasor / "harita/ozellikler.bin"
+        depo.unlink(missing_ok=True)  # onceki kosudan kalan depo olcumu degistirmesin
+        motor = (
+            "/tmp/b/yitik_motor --harita /cikti/harita --modeller /veri/onnx --guven /cikti/guven.json"
+            f" --kareler /cikti/kareler.json --cikti /cikti/cikti_{donanim}{cikti_eki}.json --is 4{ek}"
+        )
+        hazirla_komutu = f" && {motor} --ozellik-yaz && date +%s.%N >&2" if hazir else ""
         kabuk = (
             "cmake -S /motor -B /tmp/b -G Ninja -DCMAKE_BUILD_TYPE=Release && cmake --build /tmp/b --target yitik_motor"
-            f" && /tmp/b/yitik_motor --harita /veri/sonuc/motor/{bolge}/harita --modeller /veri/onnx"
-            f" --guven /veri/sonuc/motor/{bolge}/guven.json --kareler /veri/sonuc/motor/{bolge}/kareler.json"
-            f" --cikti /cikti/cikti_{donanim}.json --is 4{ek}"
+            f" && date +%s.%N >&2{hazirla_komutu} && {motor}"
         )
         komut = ["docker", "run", "--rm", "--name", "yitik-olcum"] + (["--gpus", "all"] if ekran_karti else []) + [
             "-v", f"{(KOK / 'veri').as_posix()}:/veri:ro", "-v", f"{(KOK / 'motor').as_posix()}:/motor:ro",
@@ -125,7 +134,16 @@ def kos(bolgeler: list[str], ekran_karti: bool) -> None:
             kuyruk = "\n".join(p.stderr.splitlines()[-40:])
             print(f"Hata ({bolge}, {donanim}, kod={p.returncode}):\n{kuyruk}", file=sys.stderr)
             sys.exit(p.returncode)
-        print(f"kos: {bolge} ({donanim}) tamam", flush=True)
+        if hazir:
+            an = [float(s) for s in p.stderr.splitlines() if re.fullmatch(r"\d+\.\d+", s)]
+            yol = cikti_klasor / f"cikti_{donanim}{cikti_eki}.json"
+            cikti = json.loads(yol.read_text(encoding="utf8"))
+            if not cikti["hazir_ozellik"]:
+                raise RuntimeError(f"{bolge}: ozellik deposu kullanilmadi")
+            parca = (cikti_klasor / "harita/merkezler.bin").stat().st_size // 16
+            cikti["hazirlik"] = {"sure_s": an[1] - an[0], "boyut_mb": depo.stat().st_size / 2**20, "parca": parca}
+            yol.write_text(json.dumps(cikti, indent=1), encoding="utf8")
+        print(f"kos: {bolge} ({donanim}{cikti_eki}) tamam", flush=True)
 
 
 def ozet(bolgeler: list[str]) -> dict:
@@ -177,11 +195,13 @@ def main() -> None:
             sp.add_argument("--kare", type=int, default=40)
         elif ad == "kos":
             sp.add_argument("--ekran-karti", action="store_true")
+            sp.add_argument("--ek", default="", help="cikti dosyasinin eki; eski olcumun ustune yazmamak icin")
+            sp.add_argument("--hazir", action="store_true", help="harita ozelliklerini ucustan once hesapla")
     a = p.parse_args()
     if a.komut == "hazirla":
         hazirla(a.bolge, a.kare)
     elif a.komut == "kos":
-        kos(a.bolge, a.ekran_karti)
+        kos(a.bolge, a.ekran_karti, a.ek, a.hazir)
     else:
         ozet(a.bolge)
 
