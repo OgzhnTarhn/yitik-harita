@@ -1,0 +1,86 @@
+{
+ "ekran-karti": {
+  "kare": 160,
+  "ikisi_de_cevapli": 126,
+  "biri_cevapli": 13,
+  "medyan_fark_m": 0.1623,
+  "p95_fark_m": 2.7583,
+  "fark_2m_ustu_orani": 0.0714,
+  "pl_medyan_fark_m": 0.1779,
+  "kabul_ayni_orani": 0.9688,
+  "basari_python": 0.7812,
+  "basari_motor": 0.7875,
+  "sure_p50_ms": 739.2562,
+  "sure_p95_ms": 829.189,
+  "bellek_mb": 1791.1484,
+  "bolgeler": {
+   "ke-chokka": {
+    "kare": 40,
+    "ikisi_de_cevapli": 40,
+    "biri_cevapli": 0,
+    "medyan_fark_m": 0.1097,
+    "p95_fark_m": 1.0616,
+    "fark_2m_ustu_orani": 0.025,
+    "pl_medyan_fark_m": 0.0927,
+    "kabul_ayni_orani": 1.0,
+    "basari_python": 1.0,
+    "basari_motor": 1.0,
+    "sure_p50_ms": 740.3883,
+    "sure_p95_ms": 830.4076,
+    "bellek_mb": 1684.543
+   },
+   "gm-ebo": {
+    "kare": 40,
+    "ikisi_de_cevapli": 37,
+    "biri_cevapli": 3,
+    "medyan_fark_m": 0.1079,
+    "p95_fark_m": 1.0331,
+    "fark_2m_ustu_orani": 0.0,
+    "pl_medyan_fark_m": 0.1753,
+    "kabul_ayni_orani": 0.925,
+    "basari_python": 0.925,
+    "basari_motor": 0.95,
+    "sure_p50_ms": 680.7482,
+    "sure_p95_ms": 796.7041,
+    "bellek_mb": 1597.8242
+   },
+   "jm-crawford-a": {
+    "kare": 40,
+    "ikisi_de_cevapli": 22,
+    "biri_cevapli": 6,
+    "medyan_fark_m": 0.1946,
+    "p95_fark_m": 27.9513,
+    "fark_2m_ustu_orani": 0.1364,
+    "pl_medyan_fark_m": 0.1766,
+    "kabul_ayni_orani": 0.95,
+    "basari_python": 0.55,
+    "basari_motor": 0.55,
+    "sure_p50_ms": 747.7706,
+    "sure_p95_ms": 834.4918,
+    "bellek_mb": 1723.4102
+   },
+   "us-asheville-cap": {
+    "kare": 40,
+    "ikisi_de_cevapli": 27,
+    "biri_cevapli": 4,
+    "medyan_fark_m": 0.4905,
+    "p95_fark_m": 2.9782,
+    "fark_2m_ustu_orani": 0.1852,
+    "pl_medyan_fark_m": 0.5164,
+    "kabul_ayni_orani": 1.0,
+    "basari_python": 0.65,
+    "basari_motor": 0.65,
+    "sure_p50_ms": 789.7717,
+    "sure_p95_ms": 826.707,
+    "bellek_mb": 1791.1484
+   }
+  },
+  "kapi": {
+   "medyan_fark": true,
+   "fark_2m_ustu": false,
+   "sure_p95": false,
+   "bellek": true,
+   "gecti": false
+  }
+ }
+}

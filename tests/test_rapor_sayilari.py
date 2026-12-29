@@ -14,6 +14,11 @@ def test_raporlar_sonuc_dosyalariyla_ayni(yol):
     assert r.kaynaksiz(metin) == []
 
 
+@pytest.mark.parametrize("yol", sorted((r.KOK / "docs/adr").glob("*.md")), ids=lambda p: p.name)
+def test_karar_kayitlarindaki_sayilar_guncel(yol):
+    assert r.yeniden_yaz(yol.read_text(encoding="utf8"))[1] == []
+
+
 def test_uyusmayan_sayi_yakalanir_ve_duzeltilir(tmp_path):
     (tmp_path / "results").mkdir()
     (tmp_path / "results/a.json").write_text(json.dumps({"x": [{"oran": 0.8462}], "m": 2.349}))
