@@ -1,0 +1,143 @@
+{
+ "not": "Kesif olcumu; secenekler ayni gelistirme verisinde denendi, kabul olcumu degildir.",
+ "kayip": {
+  "aliked-lightglue": {
+   "degismis": {
+    "grup": 8,
+    "basari": 0.5366,
+    "secim": 0.0008,
+    "esleme": 0.2124,
+    "arama": 0.2502
+   },
+   "kontrol": {
+    "grup": 9,
+    "basari": 0.5593,
+    "secim": 0.0019,
+    "esleme": 0.1493,
+    "arama": 0.2895
+   }
+  },
+  "yer_arasi": {
+   "en_dusuk": 0.0833,
+   "en_yuksek": 0.9083
+  },
+  "loftr": {
+   "degismis": {
+    "grup": 8,
+    "basari": 0.6626,
+    "secim": 0.0218,
+    "esleme": 0.0973,
+    "arama": 0.2184
+   },
+   "kontrol": {
+    "grup": 9,
+    "basari": 0.6399,
+    "secim": 0.0468,
+    "esleme": 0.0602,
+    "arama": 0.2531
+   }
+  },
+  "roma": {
+   "kontrol": {
+    "grup": 9,
+    "basari": 0.7346,
+    "secim": 0.0188,
+    "esleme": 0.0469,
+    "arama": 0.1997
+   }
+  }
+ },
+ "arama": {
+  "kontrol": {
+   "grup": 7,
+   "kare": 125,
+   "k5": 0.6714,
+   "k10": 0.7857,
+   "k20": 0.85,
+   "k5_yakin": 1.0
+  },
+  "degismis": {
+   "grup": 7,
+   "kare": 134,
+   "k5": 0.65,
+   "k10": 0.8,
+   "k20": 0.9286,
+   "k5_yakin": 0.9929
+  }
+ },
+ "filtre": {
+  "tohum": 3,
+  "simdiki": {
+   "kontrol": {
+    "basari": 0.9228,
+    "emin": 0.9249,
+    "emin_ama_yanlis": 0.0419
+   },
+   "degismis": {
+    "basari": 0.8533,
+    "emin": 0.8412,
+    "emin_ama_yanlis": 0.0157
+   },
+   "yanlis_kareler": {
+    "degismis/jm-mobay/2": 35,
+    "kontrol/ke-chokka/2": 7,
+    "kontrol/np-bukacho/1": 20,
+    "kontrol/np-kharipati/0": 5,
+    "kontrol/np-kharipati/2": 79
+   }
+  },
+  "kurtarma_2": {
+   "kontrol": {
+    "basari": 0.8911,
+    "emin": 0.763,
+    "emin_ama_yanlis": 0.0014
+   },
+   "degismis": {
+    "basari": 0.8831,
+    "emin": 0.772,
+    "emin_ama_yanlis": 0.0009
+   },
+   "yanlis_kareler": {
+    "degismis/jm-mobay/2": 2,
+    "kontrol/ke-dandora-3/0": 3,
+    "kontrol/us-hoyt/1": 3
+   }
+  },
+  "kurtarma_5": {
+   "kontrol": {
+    "basari": 0.873,
+    "emin": 0.7589,
+    "emin_ama_yanlis": 0.0022
+   },
+   "degismis": {
+    "basari": 0.8787,
+    "emin": 0.7681,
+    "emin_ama_yanlis": 0.0018
+   },
+   "yanlis_kareler": {
+    "degismis/jm-mobay/2": 4,
+    "kontrol/ke-dandora-3/0": 3,
+    "kontrol/us-hoyt/1": 5
+   }
+  },
+  "yumusatma": {
+   "kontrol": {
+    "basari": 0.8836,
+    "emin": 0.8831,
+    "emin_ama_yanlis": 0.0106
+   },
+   "degismis": {
+    "basari": 0.875,
+    "emin": 0.8553,
+    "emin_ama_yanlis": 0.0081
+   },
+   "yanlis_kareler": {
+    "degismis/jm-mobay/2": 14,
+    "kontrol/ke-chokka/2": 3,
+    "kontrol/np-bukacho/1": 20,
+    "degismis/np-dukuchhap/1": 4,
+    "kontrol/np-kharipati/0": 6
+   }
+  }
+ }
+}
