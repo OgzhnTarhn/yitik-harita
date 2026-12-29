@@ -97,7 +97,21 @@ klavye testiyle yapılır; son sonuçlar bu belgenin sonundadır.
 ## 7. Bilinen boşluklar
 
 - Gerçek operatörle kullanılabilirlik testi yapılmadı.
+- Canlı uçuş ekran kartı istiyor; işlemcide bir kare yaklaşık 40 saniye sürüyor.
 
 ## Kaynakça
 
 Nielsen, J. (1994). *Usability Engineering*. ISO 9241-110:2020. ISO 9241-210:2019. W3C (2018). *WCAG 2.1*.
+
+## Ek: son denetim (29 Aralık 2026)
+
+Docker demosunda, gerçek veriyle (Canoas paketi), beş ekranda yapıldı: 320, 390, 768 ve 1280 px, açık ve koyu tema.
+
+- axe (WCAG 2.2 A ve AA): beş ekranda 0 ihlal. Kontrast, yatay kaydırma, dokunma hedefi, odak ve metin büyütme eşikleri tutuyor.
+- Üç görev baştan sona denendi: canlı uçuşta konum ve güven, emin olunmayan karede neden, onarımı onaylama, geri alma ve onarılmış
+  haritayla uçma. Konsolda hata yok.
+- Denemede bulunup düzeltilenler: onarılmış haritayla uçuş açılmıyordu ve ekran nedenini söylemiyordu; haritasız kayıt "hedefe
+  vardı" diyordu, oysa araç 32 m uzaktaydı; demodaki görüntülerin kaynağı ekranda yazmıyordu.
+- Aracın işaretleyip hata saymadıklarımız: art arda gelen menü bağlantılarını klavye tuzağı sanması, ekranda gizli başlığın
+  "taşması", yan sütundan haritaya geçişi sıra hatası sayması, yüksek kontrastta ana düğmenin kenarlığını sayfayla değil kendi
+  zeminiyle karşılaştırması, metin içindeki bağlantıda kenarlık araması.

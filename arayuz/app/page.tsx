@@ -57,7 +57,7 @@ function Govde({ paket, c }: { paket: Paket; c: Canli }) {
       </div>
     );
   if (c.hal === "ucuyor") return <Yukleniyor ne="İlk konum" />;
-  return <Baslat paket={paket} c={c} />;
+  return <Baslat paket={paket} c={c} basarisiz={c.hal === "bitti"} />;
 }
 
 function Bitis({ kayit }: { kayit: Kayit }) {
@@ -80,7 +80,7 @@ function Bitis({ kayit }: { kayit: Kayit }) {
   );
 }
 
-function Baslat({ paket, c, yeniden }: { paket: Paket; c: Canli; yeniden?: boolean }) {
+function Baslat({ paket, c, yeniden, basarisiz }: { paket: Paket; c: Canli; yeniden?: boolean; basarisiz?: boolean }) {
   const secenek = Object.entries(paket.haritalar).filter(([id]) => id !== "yeni");
   const [sec, setSec] = useState(secenek[0]?.[0] ?? "");
   const [hata, setHata] = useState<string | null>(null);
@@ -94,7 +94,7 @@ function Baslat({ paket, c, yeniden }: { paket: Paket; c: Canli; yeniden?: boole
         void c.baslat(sec).then((h) => { setHata(h); setBekle(false); });
       }}>
       <h2>{yeniden ? "Yeni uçuş" : "Henüz uçuş yok"}</h2>
-      <p>Benzetim, {paket.bolge} üstünde uydu konumu olmadan uçar. Araç yolunu yalnız kameraya ve seçtiğiniz haritaya göre bulur.</p>
+      <p>Bölge: {paket.bolge}. Araç uydu konumu almaz, yolunu yalnız kameraya ve seçtiğiniz haritaya göre bulur.</p>
       <fieldset>
         <legend>Araç hangi haritayı kullansın?</legend>
         {secenek.map(([id, h]) => (
@@ -105,6 +105,9 @@ function Baslat({ paket, c, yeniden }: { paket: Paket; c: Canli; yeniden?: boole
         ))}
       </fieldset>
       {hata && <p className="alan-hata" role="alert">{hata}</p>}
+      {!hata && !bekle && basarisiz && (
+        <p className="alan-hata" role="alert">Son uçuş ilk konumu alamadan bitti. Yeniden başlatın; yine olursa motorun günlüğüne bakın.</p>
+      )}
       <button type="submit" className="dugme ana" disabled={bekle || !sec}>{bekle ? "Başlatılıyor…" : "Uçuşu başlat"}</button>
     </form>
   );

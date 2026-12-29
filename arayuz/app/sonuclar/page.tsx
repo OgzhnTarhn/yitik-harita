@@ -1,6 +1,6 @@
 "use client";
 import { Hata, Yukleniyor } from "@/bilesenler/Haller";
-import { useJson } from "@/lib/veri";
+import { useJson, usePaket } from "@/lib/veri";
 
 interface Olcum { ad: string; deger: number; alt?: number; ust?: number; birim: "oran" | "m" | "ms"; not?: string }
 interface Soru { soru: string; cevap: string; olcumler: Olcum[]; kaynak: string }
@@ -12,6 +12,7 @@ const yaz = (v: number, b: Olcum["birim"]) => (b === "oran" ? yuzde.format(v) : 
 
 export default function Sayfa() {
   const s = useJson<Sonuclar>("/veri/sonuclar.json");
+  const p = usePaket();
   return (
     <>
       <div className="sayfa-basi">
@@ -40,7 +41,10 @@ export default function Sayfa() {
             </div>
           </section>
           <section className="soru"><h2>Sınırlar</h2><ul>{s.veri.sinirlar.map((x) => <li key={x}>{x}</li>)}</ul></section>
-          <section className="soru"><h2>Görüntü kaynakları</h2><ul>{s.veri.atif.map((x) => <li key={x}>{x}</li>)}</ul></section>
+          {p.hal === "hazir" && (
+            <section className="soru"><h2>Bu demodaki görüntüler</h2><p>{p.veri.bolge}</p><ul>{p.veri.atif.map((x) => <li key={x}>{x}</li>)}</ul></section>
+          )}
+          <section className="soru"><h2>Ölçümlerdeki görüntüler</h2><ul>{s.veri.atif.map((x) => <li key={x}>{x}</li>)}</ul></section>
         </div>
       )}
     </>

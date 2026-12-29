@@ -5,6 +5,7 @@ from __future__ import annotations
 import http.client
 import json
 import math
+import os
 import sys
 import threading
 import time
@@ -263,6 +264,9 @@ def test_onarim_hazirla_geri_al_ve_kalicilik(tmp_path: Path):
     eski_jpg = resim.oku(paket / "harita/eski.jpg")
     onar_jpg = resim.oku(motor_harita / "onarilmis.jpg")
     assert onar_jpg is not None and onar_jpg.shape == eski_jpg.shape
+
+    if os.name == "posix":  # motor kapta baska kullaniciyla okur
+        assert hedef.stat().st_mode & 0o055 == 0o055
 
     # Ayni onay kumesi icin ikinci hazirla() atlanmali
     onarimlar.hazirla()

@@ -380,6 +380,7 @@ class Onarimlar:
                 )
                 np.ascontiguousarray(self._merkezler, dtype="<f8").tofile(gecici_klasor / "merkezler.bin")
                 np.ascontiguousarray(tanimlar.reshape(-1, 768), dtype="<f4").tofile(gecici_klasor / "tanimlar.bin")
+                gecici_klasor.chmod(0o755)  # mkdtemp 0700 acar; motor baska kullaniciyla calisir
                 _klasor_degistir(gecici_klasor, hedef_klasor)
             except BaseException:
                 shutil.rmtree(gecici_klasor, ignore_errors=True)

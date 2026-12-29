@@ -39,7 +39,7 @@ main:focus { outline: none; }
 
 /* Sayfa duzeni */
 .sayfa-basi { padding: var(--space-3) var(--space-4); display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-2) var(--space-5); }
-.sayfa-basi p { flex: 1 1 22rem; max-inline-size: 75ch; color: var(--color-text-muted); }
+.sayfa-basi p { flex: 1 1 22rem; min-inline-size: 0; overflow-wrap: anywhere; max-inline-size: 75ch; color: var(--color-text-muted); }
 .dar { padding: 0 var(--space-4) var(--space-7); max-inline-size: 68rem; display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--space-4); }
 .ucus { flex: 1; display: grid; grid-template-columns: minmax(0, 1fr); }
 .ucus-harita { display: flex; flex-direction: column; min-inline-size: 0; }
@@ -168,6 +168,8 @@ thead th { font-size: var(--boy-kucuk); color: var(--color-text-muted); backgrou
 .soru:first-child { border-block-start: 0; padding-block-start: 0; }
 .soru ul { padding-inline-start: var(--space-5); max-inline-size: 75ch; }
 .cevap { max-inline-size: 70ch; }
+.soru { min-inline-size: 0; overflow-wrap: anywhere; }
+.soru table { overflow-wrap: normal; }
 .olcumler { display: grid; gap: var(--space-3); }
 .olcumler > div { display: grid; gap: var(--space-1) var(--space-4); }
 .olcumler dd { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-1) var(--space-3); }
