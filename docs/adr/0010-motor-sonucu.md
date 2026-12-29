@@ -29,3 +29,18 @@ Kapı tutmadı. Tek düzeltme turu bellek için kullanıldı (KARARLAR 20), öl�
 kullanılıyor: kare aralığı 2 saniye olduğu için yetişiyor. Gömülü cihazda ölçüm yapılmadı, hız iddiası yok.
 
 Sonraki iş: harita özelliklerini hazırlık aşamasında hesaplamak ve ölçümü yeni bir ölçütle tekrarlamak.
+
+## Kapalı döngü
+
+Ölçü KARARLAR 19'da önceden yazıldı; eşiği olan bir kapı değildi. Altı çift, dört grup, çift başına beş uçuş.
+
+| | Vardı | Vardığını sandı, varmadı | Rotadan uzaklık (ortanca) |
+|---|---|---|---|
+| Yalnız hareket tahmini | %67,5<!--=faz6_kapali.json#haritalar/odometri/vardi/deger*100--> | %25,0<!--=faz6_kapali.json#haritalar/odometri/yanlis_vardi/deger*100--> | 6,3<!--=faz6_kapali.json#haritalar/odometri/yol_uzakligi_m/deger--> m |
+| Eski harita | %100<!--=faz6_kapali.json#haritalar/eski/vardi/deger*100--> | %0<!--=faz6_kapali.json#haritalar/eski/yanlis_vardi/deger*100--> | 3,2<!--=faz6_kapali.json#haritalar/eski/yol_uzakligi_m/deger--> m |
+| Onarılmış harita | %100<!--=faz6_kapali.json#haritalar/onarilmis/vardi/deger*100--> | %0<!--=faz6_kapali.json#haritalar/onarilmis/yanlis_vardi/deger*100--> | 3,0<!--=faz6_kapali.json#haritalar/onarilmis/yol_uzakligi_m/deger--> m |
+
+Eski ve onarılmış harita bütün uçuşları tamamladı, yani bu deney onarımın yararını **göstermiyor**. Faz 5'teki tek kare kazancı uçuşta
+görünmüyor, çünkü filtre için arada bir gelen doğru kare yetiyor. Sıfır yanlış varış, 30 uçuş ve dört yerle "olmaz" demek değildir.
+Asheville uçuşları kısa (~200 m) olduğu için orada yalnız hareket tahmini de yetti. Koşu sırasında ekran kartı sürücüsü bir kez hata
+verdi; sunucu yeniden açıldı ve yarım kalan uçuş aynı tohumla baştan koşuldu (KARARLAR 22).

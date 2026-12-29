@@ -1,0 +1,216 @@
+{
+ "ciftler": {
+  "asheville": {
+   "eski": {
+    "ucus": 5,
+    "vardi": 1.0,
+    "yanlis_vardi": 0.0,
+    "durdu": 0.0,
+    "yol_uzakligi_m": 3.583
+   },
+   "onarilmis": {
+    "ucus": 5,
+    "vardi": 1.0,
+    "yanlis_vardi": 0.0,
+    "durdu": 0.0,
+    "yol_uzakligi_m": 3.074
+   },
+   "odometri": {
+    "ucus": 5,
+    "vardi": 1.0,
+    "yanlis_vardi": 0.0,
+    "durdu": 0.0,
+    "yol_uzakligi_m": 3.079
+   }
+  },
+  "canoas-25-28": {
+   "eski": {
+    "ucus": 5,
+    "vardi": 1.0,
+    "yanlis_vardi": 0.0,
+    "durdu": 0.0,
+    "yol_uzakligi_m": 2.313
+   },
+   "onarilmis": {
+    "ucus": 5,
+    "vardi": 1.0,
+    "yanlis_vardi": 0.0,
+    "durdu": 0.0,
+    "yol_uzakligi_m": 2.55
+   },
+   "odometri": {
+    "ucus": 5,
+    "vardi": 0.4,
+    "yanlis_vardi": 0.6,
+    "durdu": 0.0,
+    "yol_uzakligi_m": 8.233
+   }
+  },
+  "canoas-dogu-28": {
+   "eski": {
+    "ucus": 5,
+    "vardi": 1.0,
+    "yanlis_vardi": 0.0,
+    "durdu": 0.0,
+    "yol_uzakligi_m": 2.473
+   },
+   "onarilmis": {
+    "ucus": 5,
+    "vardi": 1.0,
+    "yanlis_vardi": 0.0,
+    "durdu": 0.0,
+    "yol_uzakligi_m": 2.547
+   },
+   "odometri": {
+    "ucus": 5,
+    "vardi": 0.0,
+    "yanlis_vardi": 0.4,
+    "durdu": 0.6,
+    "yol_uzakligi_m": 9.337
+   }
+  },
+  "ruai-ward-chokka": {
+   "eski": {
+    "ucus": 5,
+    "vardi": 1.0,
+    "yanlis_vardi": 0.0,
+    "durdu": 0.0,
+    "yol_uzakligi_m": 3.013
+   },
+   "onarilmis": {
+    "ucus": 5,
+    "vardi": 1.0,
+    "yanlis_vardi": 0.0,
+    "durdu": 0.0,
+    "yol_uzakligi_m": 3.084
+   },
+   "odometri": {
+    "ucus": 5,
+    "vardi": 1.0,
+    "yanlis_vardi": 0.0,
+    "durdu": 0.0,
+    "yol_uzakligi_m": 4.033
+   }
+  },
+  "ruai-yeni-dandora3": {
+   "eski": {
+    "ucus": 5,
+    "vardi": 1.0,
+    "yanlis_vardi": 0.0,
+    "durdu": 0.0,
+    "yol_uzakligi_m": 2.313
+   },
+   "onarilmis": {
+    "ucus": 5,
+    "vardi": 1.0,
+    "yanlis_vardi": 0.0,
+    "durdu": 0.0,
+    "yol_uzakligi_m": 2.006
+   },
+   "odometri": {
+    "ucus": 5,
+    "vardi": 0.8,
+    "yanlis_vardi": 0.2,
+    "durdu": 0.0,
+    "yol_uzakligi_m": 7.174
+   }
+  },
+  "dandora": {
+   "eski": {
+    "ucus": 5,
+    "vardi": 1.0,
+    "yanlis_vardi": 0.0,
+    "durdu": 0.0,
+    "yol_uzakligi_m": 4.338
+   },
+   "onarilmis": {
+    "ucus": 5,
+    "vardi": 1.0,
+    "yanlis_vardi": 0.0,
+    "durdu": 0.0,
+    "yol_uzakligi_m": 3.922
+   },
+   "odometri": {
+    "ucus": 5,
+    "vardi": 0.6,
+    "yanlis_vardi": 0.4,
+    "durdu": 0.0,
+    "yol_uzakligi_m": 7.634
+   }
+  }
+ },
+ "haritalar": {
+  "eski": {
+   "ucus": 30,
+   "grup": 4,
+   "vardi": {
+    "deger": 1.0,
+    "alt": 1.0,
+    "ust": 1.0
+   },
+   "yanlis_vardi": {
+    "deger": 0.0,
+    "alt": 0.0,
+    "ust": 0.0
+   },
+   "durdu": {
+    "deger": 0.0,
+    "alt": 0.0,
+    "ust": 0.0
+   },
+   "yol_uzakligi_m": {
+    "deger": 3.2443,
+    "alt": 2.528,
+    "ust": 3.9605
+   }
+  },
+  "onarilmis": {
+   "ucus": 30,
+   "grup": 4,
+   "vardi": {
+    "deger": 1.0,
+    "alt": 1.0,
+    "ust": 1.0
+   },
+   "yanlis_vardi": {
+    "deger": 0.0,
+    "alt": 0.0,
+    "ust": 0.0
+   },
+   "durdu": {
+    "deger": 0.0,
+    "alt": 0.0,
+    "ust": 0.0
+   },
+   "yol_uzakligi_m": {
+    "deger": 3.0224,
+    "alt": 2.5467,
+    "ust": 3.5786
+   }
+  },
+  "odometri": {
+   "ucus": 30,
+   "grup": 4,
+   "vardi": {
+    "deger": 0.675,
+    "alt": 0.375,
+    "ust": 0.95
+   },
+   "yanlis_vardi": {
+    "deger": 0.25,
+    "alt": 0.05,
+    "ust": 0.45
+   },
+   "durdu": {
+    "deger": 0.075,
+    "alt": 0.0,
+    "ust": 0.225
+   },
+   "yol_uzakligi_m": {
+    "deger": 6.2754,
+    "alt": 4.2178,
+    "ust": 8.2095
+   }
+  }
+ }
+}

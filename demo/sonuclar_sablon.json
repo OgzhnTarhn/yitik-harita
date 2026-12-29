@@ -111,6 +111,37 @@
     }
    ],
    "kaynak": "results/faz5_onarim.json"
+  },
+  {
+   "soru": "Sistem uçuşu kendi yönetirse hedefe varıyor mu?",
+   "cevap": "Kendi simülasyonumuzda evet: eski haritayla da onarılmış haritayla da bütün uçuşlar vardı. Yani onarım burada fark yaratmadı; uçuş boyunca birkaç doğru kare yetiyor. Haritasız uçuşların dörtte biri vardığını sandı ama varmadı.",
+   "olcumler": [
+    {
+     "ad": "Yalnız hareket tahminiyle varan uçuş",
+     "kaynak": "faz6_kapali.json#haritalar/odometri/vardi",
+     "aralik": true,
+     "birim": "oran"
+    },
+    {
+     "ad": "Yalnız hareket tahminiyle vardığını sanıp varmayan uçuş",
+     "kaynak": "faz6_kapali.json#haritalar/odometri/yanlis_vardi",
+     "aralik": true,
+     "birim": "oran"
+    },
+    {
+     "ad": "Eski haritayla varan uçuş",
+     "kaynak": "faz6_kapali.json#haritalar/eski/vardi/deger",
+     "birim": "oran",
+     "not": "30 uçuş, 4 yer"
+    },
+    {
+     "ad": "Onarılmış haritayla varan uçuş",
+     "kaynak": "faz6_kapali.json#haritalar/onarilmis/vardi/deger",
+     "birim": "oran",
+     "not": "30 uçuş, 4 yer"
+    }
+   ],
+   "kaynak": "results/faz6_kapali.json"
   }
  ],
  "kapilar": [
