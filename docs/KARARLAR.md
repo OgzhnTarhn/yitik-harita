@@ -60,3 +60,6 @@ Her satır: tarih, karar, bakılan seçenekler, neden.
 24. **İncelemenin kabul edilmeyen bulguları.** Filtre, hata sınırı 25 m'yi aşan ölçümü de olasılığıyla ağırlıklandırarak kullanır; bu
     Python'daki tasarımın aynısıdır. DINO küçültmesi Python ile aynıdır. Harita özelliklerini önceden hesaplamak süreyi belirgin
     düşürebilir, ama Faz 6'nın tek düzeltme turu kullanıldı; sonraki iş olarak kaldı.
+25. **Kapalı döngü rotaları ilk uçuşun alanıyla sınırlandı.** İlk hâlde rota ikinci uçuşun bütün görüntüsünde kuruluyordu; Canoas'ta beş
+    rotanın ikisi haritanın tamamen dışına düşüyordu. Denetim rotaların yerine bakılarak yapıldı; o sırada yalnız Asheville'in uçuşları
+    bitmişti (hepsi varmıştı) ve onlar da baştan koşuldu. Rota boyu alana göre değişir (600-1200 m, Asheville'de yaklaşık 200 m).

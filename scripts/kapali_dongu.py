@@ -31,11 +31,28 @@ RUZGAR_STD_MS, BASLANGIC_STD_M = 0.8, 5.0
 DUR_STD_M = 50.0  # filtre belirsizligi bunu asarsa arac gorevi durdurur
 
 
-def rota_sec(drone, cift: str, no: int) -> tuple[np.ndarray, np.random.Generator, float] | None:
-    """Drone alaninda rastgele yumusak rota, uretec ve uzunluk; yol noktalari 100 m aralikli."""
+def rota_alani(drone, halkalar, ilk_ucus) -> np.ndarray:
+    """Ikinci ucusun goruntusunun, haritayi onaran ilk ucusun alanina dusen bolumu (drone.maske boyutunda)."""
+    boy, en = drone.maske.shape
+    adim = max(1, round(4.0 / drone.gsd))
+    s, c = np.mgrid[0:boy:adim, 0:en:adim]
+    en_d = np.stack([drone.x0 + (c + 0.5) * drone.gsd, drone.y0 - (s + 0.5) * drone.gsd], -1).reshape(-1, 2)
+    p = zinciri_tasi(halkalar, en_d)
+    sut = np.floor((p[:, 0] - ilk_ucus.x0) / ilk_ucus.gsd).astype(int)
+    sat = np.floor((ilk_ucus.y0 - p[:, 1]) / ilk_ucus.gsd).astype(int)
+    ic = (sat >= 0) & (sut >= 0) & (sat < ilk_ucus.maske.shape[0]) & (sut < ilk_ucus.maske.shape[1])
+    ic[ic] = ilk_ucus.maske[sat[ic], sut[ic]]
+    kaba = ic.reshape(s.shape).astype(np.uint8)
+    tam = np.kron(kaba, np.ones((adim, adim), np.uint8))[:boy, :en]
+    return (tam > 0) & drone.maske
+
+
+def rota_sec(drone, cift: str, no: int, alan=None) -> tuple[np.ndarray, np.random.Generator, float] | None:
+    """Alanda (verilmezse butun drone goruntusunde) yumusak rota, uretec ve uzunluk; yol noktalari 100 m aralikli."""
+    maske = drone.maske if alan is None else alan
     for uzunluk in UZUNLUKLAR_M:
         rng = np.random.default_rng(tohum("kapali", cift, no))
-        yol = yorunge.yorunge_uret(drone.maske, drone.x0, drone.y0, drone.gsd, YARICAP_M + 25, uzunluk, 20.0, rng)
+        yol = yorunge.yorunge_uret(maske, drone.x0, drone.y0, drone.gsd, YARICAP_M + 25, uzunluk, 20.0, rng)
         if yol is not None:
             return yol[:: int(NOKTA_ARALIGI_M / 20)], rng, uzunluk
     return None
@@ -83,9 +100,9 @@ class Adim:
     cevap: dict  # motorun yaniti
 
 
-def ucus(motor, drone, halkalar, cift: str, no: int, yalniz_odometri: bool = False) -> Iterator[dict | Adim]:
+def ucus(motor, drone, halkalar, cift: str, no: int, yalniz_odometri: bool = False, alan=None) -> Iterator[dict | Adim]:
     """Once {"rota"}, sonra her karede Adim, en son {"durum", "varis_hatasi_m"} verir."""
-    secim = rota_sec(drone, cift, no)
+    secim = rota_sec(drone, cift, no, alan)
     if secim is None:
         return
     rota_d, rng, uzunluk = secim  # drone cercevesi
@@ -169,6 +186,7 @@ def main():
     a = p.parse_args()
     halkalar = json.loads((KOK / "veri/sonuc/onarim" / a.cift / "referans.json").read_text(encoding="utf8"))["halkalar"]
     drone = izgara.oku(VERI / CIFTLER[a.cift][1] / "drone.tif")
+    alan = rota_alani(drone, halkalar, izgara.oku(VERI / CIFTLER[a.cift][0] / "drone.tif"))
     odometri = a.harita == "odometri"
     motor = Sunucu(f"http://127.0.0.1:{a.port}", None if odometri else a.harita)
     yol = KOK / "veri/sonuc/kapali" / a.cift / f"{a.harita}.json"
@@ -177,7 +195,7 @@ def main():
     for i in range(a.ucus):
         if any(x["no"] == i for x in s):
             continue
-        x = topla(ucus(motor, drone, halkalar, a.cift, i, odometri), i)
+        x = topla(ucus(motor, drone, halkalar, a.cift, i, odometri, alan), i)
         if x:
             s.append(x)
             yol.write_text(json.dumps({"cift": a.cift, "harita": a.harita, "ucuslar": s}), encoding="utf8")
