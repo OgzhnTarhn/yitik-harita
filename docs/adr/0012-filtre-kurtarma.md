@@ -72,5 +72,21 @@ Artık geliştirme verisi sayılan 0-5 numaralı uçuşlarda iki ayrı hata gör
 2. **Yumuşatma 0,5.** En uzun hatalı uçuşta filtre ilk iki karedeki güçlü yanlış eşleşmelerle kilitlendi, sonra 38 kare hiç ölçüm
    gelmedi; kurtaracak kanıt yoktu. Art arda kareler aynı yanlışı birlikte yapabildiği için her karenin kanıtı yarım sayılır.
 
-Eşik 1,5 ile 2, yumuşatma 0,3, 0,5 ve 0,7 denendi. Kapı ve ölçüm biçimi aynıdır; kapalı döngünün 60 uçuşu yeniden koşulur. Bu son turdur:
+Eşik için 1,5, 2 ve 3, yumuşatma için 0,3, 0,5 ve 0,7 denendi. Kapı ve ölçüm biçimi aynıdır; kapalı döngünün 60 uçuşu yeniden koşulur. Bu son turdur:
 tutmazsa filtre önceki ayarına (kurtarma kapalı, yumuşatma 1) döner.
+
+## İkinci tur sonucu: filtre ölçümü
+
+6, 7 ve 8 numaralı uçuşlarda, tasarım kilitlendikten sonra bir kez ölçüldü.
+
+| Ölçüt | Değişmemiş | Değişmiş | Tuttu mu |
+|---|---|---|---|
+| Emin ama yanlış (önceki ayar) | %0,1<!--=faz9_filtre_2.json#roller/kontrol/onceki/emin_ama_yanlis/deger*100--> | %0,0<!--=faz9_filtre_2.json#roller/degismis/onceki/emin_ama_yanlis/deger*100--> |  |
+| Emin ama yanlış (yeni ayar) | %0,0<!--=faz9_filtre_2.json#roller/kontrol/kurtarma/emin_ama_yanlis/deger*100--> | %0,0<!--=faz9_filtre_2.json#roller/degismis/kurtarma/emin_ama_yanlis/deger*100--> | evet |
+| 25 m içindeki karenin farkı, puan | -2,7<!--=faz9_filtre_2.json#roller/kontrol/basari_farki/deger*100--> | -0,2<!--=faz9_filtre_2.json#roller/degismis/basari_farki/deger*100--> | evet |
+| Emin (önceki ayar) | %95,9<!--=faz9_filtre_2.json#roller/kontrol/onceki/emin/deger*100--> | %93,7<!--=faz9_filtre_2.json#roller/degismis/onceki/emin/deger*100--> |  |
+| Emin (yeni ayar) | %88,8<!--=faz9_filtre_2.json#roller/kontrol/kurtarma/emin/deger*100--> | %93,5<!--=faz9_filtre_2.json#roller/degismis/kurtarma/emin/deger*100--> | evet |
+
+**Bu ölçüm kurtarmanın yararını kanıtlamıyor.** Yeni uçuşlarda önceki ayar da sınırın içindeydi. Bedeli ise görülüyor: değişmemiş
+yerlerde "emin" oranı ve 25 m içindeki kare azaldı, ikisi de sınırın içinde. Yararı gösteren kanıt, tasarımda kullanılan 0-5 numaralı
+uçuşlar ile filtrenin yanlış yerden döndüğünü sınayan birim testidir.

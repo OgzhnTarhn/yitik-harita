@@ -1,0 +1,110 @@
+{
+ "tohum": 3,
+ "roller": {
+  "kontrol": {
+   "grup": 9,
+   "ucus": 42,
+   "onceki": {
+    "basari": {
+     "deger": 0.9839,
+     "alt": 0.966,
+     "ust": 0.9965
+    },
+    "emin": {
+     "deger": 0.9586,
+     "alt": 0.8894,
+     "ust": 0.9978
+    },
+    "emin_ama_yanlis": {
+     "deger": 0.0012,
+     "alt": 0.0,
+     "ust": 0.0036
+    }
+   },
+   "kurtarma": {
+    "basari": {
+     "deger": 0.9572,
+     "alt": 0.8885,
+     "ust": 0.9962
+    },
+    "emin": {
+     "deger": 0.8876,
+     "alt": 0.7761,
+     "ust": 0.9733
+    },
+    "emin_ama_yanlis": {
+     "deger": 0.0004,
+     "alt": 0.0,
+     "ust": 0.0012
+    }
+   },
+   "basari_farki": {
+    "deger": -0.0267,
+    "alt": -0.0777,
+    "ust": -0.0002
+   }
+  },
+  "degismis": {
+   "grup": 8,
+   "ucus": 33,
+   "onceki": {
+    "basari": {
+     "deger": 0.9452,
+     "alt": 0.8617,
+     "ust": 0.9954
+    },
+    "emin": {
+     "deger": 0.9367,
+     "alt": 0.8462,
+     "ust": 0.9919
+    },
+    "emin_ama_yanlis": {
+     "deger": 0.0,
+     "alt": 0.0,
+     "ust": 0.0
+    }
+   },
+   "kurtarma": {
+    "basari": {
+     "deger": 0.9431,
+     "alt": 0.8516,
+     "ust": 0.9973
+    },
+    "emin": {
+     "deger": 0.9346,
+     "alt": 0.8405,
+     "ust": 0.9915
+    },
+    "emin_ama_yanlis": {
+     "deger": 0.0,
+     "alt": 0.0,
+     "ust": 0.0
+    }
+   },
+   "basari_farki": {
+    "deger": -0.0021,
+    "alt": -0.0143,
+    "ust": 0.0112
+   }
+  }
+ },
+ "yanlis_kareler": {
+  "onceki": {
+   "kontrol/us-hoyt/6": 3
+  },
+  "kurtarma": {
+   "kontrol/us-hoyt/6": 1
+  }
+ },
+ "en_uzun_yanlis_kare": {
+  "onceki": 3,
+  "kurtarma": 1
+ },
+ "kapi": {
+  "yanlis": true,
+  "dusus": true,
+  "emin": true,
+  "gecti": true,
+  "onceki_de_yanlis_sinirinda": true
+ }
+}
