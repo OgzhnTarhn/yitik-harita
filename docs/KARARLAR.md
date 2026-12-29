@@ -69,3 +69,7 @@ Her satır: tarih, karar, bakılan seçenekler, neden.
     göstersin diye. Oranlar demodan değil 90 uçuşluk ölçümden okunur.
 27. **RoMa yalnız kontrol bölgelerinde ve eski haritada ölçülür.** Bölge başına 8 dakikadan uzun sürüyor. Faz 3 kapısı yalnız bu
     koşula bakıyor; afet bölgelerindeki karşılaştırma ALIKED + LightGlue ile zaten yapıldı.
+28. **Ham kare denemesi (ODM Caliterra) yapılmadı.** Karelerde pusula ve eğim bilgisi yok, oysa boru hattı ikisini de girdi olarak
+    istiyor; yönü tahmin ederek ölçmek başka bir yöntemi sınamak olurdu. Sınırlar bölümünde "gerçek kamera karesiyle denenmedi" yazar.
+29. **Canlı demo ekran kartı istiyor.** Motor işlemcide kare başına ~40 saniye sürüyor. `docker compose up` kayıtlı uçuşlarla
+    işlemcide de çalışır; canlı uçuş için `docker-compose.gpu.yml` eklenir.
