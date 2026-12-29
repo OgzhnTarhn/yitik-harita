@@ -1,6 +1,6 @@
 # Durum
 
-Son güncelleme: 29 Aralık 2026.
+Son güncelleme: 30 Aralık 2026.
 
 | Faz | Durum | Sonuç |
 |---|---|---|
@@ -16,10 +16,7 @@ Son güncelleme: 29 Aralık 2026.
 
 ## Sonraki işler (yapılmadı)
 
-1. Motorda harita özelliklerini önceden hesaplamak, hız ve eşlik ölçümünü yeni ölçütle tekrarlamak.
-2. C++ motorunun yanlış güvenini ayrıca ölçmek; uçuş filtresinin yanlıştan emin olma oranını düşürmek.
-3. Pusula ve eğim kaydı olan gerçek kamera kareleriyle denemek.
-4. Türkiye'de deprem sonrası uydu haritasıyla karşılaştırmak. Bu artık yeni bir saklı test sayılmaz.
+Ölçüme dayalı öncelik sırası ve Faz 9-15 önerisi: [rapor/yol-haritasi.md](rapor/yol-haritasi.md).
 
 ## Bilinmesi gerekenler
 
