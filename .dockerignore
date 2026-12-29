@@ -1,0 +1,14 @@
+*
+!pyproject.toml
+!uv.lock
+!README.md
+!src
+!scripts
+!arayuz
+arayuz/node_modules
+arayuz/.next
+arayuz/out
+arayuz/.feza
+arayuz/public/veri
+!demo
+**/__pycache__

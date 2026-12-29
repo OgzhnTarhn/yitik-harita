@@ -1,0 +1,1464 @@
+{
+  "id": "eski",
+  "ad": "Eski harita",
+  "aciklama": "Eski uydu haritası: uçuş hedefe 15 m kala bitti.",
+  "haritaId": "eski",
+  "durum": "vardi",
+  "rota": [
+    [
+      479711.81,
+      6692520.03
+    ],
+    [
+      479633.67,
+      6692461.93
+    ],
+    [
+      479621.61,
+      6692374.79
+    ],
+    [
+      479694.43,
+      6692307.93
+    ],
+    [
+      479746.47,
+      6692223.36
+    ],
+    [
+      479808.71,
+      6692146.28
+    ],
+    [
+      479901.65,
+      6692162.36
+    ],
+    [
+      479992.41,
+      6692202.68
+    ],
+    [
+      480086.27,
+      6692236.96
+    ],
+    [
+      480179.42,
+      6692272.64
+    ],
+    [
+      480277.33,
+      6692291.3
+    ],
+    [
+      480377.03,
+      6692294.39
+    ],
+    [
+      480466.85,
+      6692256.74
+    ]
+  ],
+  "adimlar": [
+    {
+      "no": 0,
+      "gercek": [
+        479692.03,
+        6692510.91
+      ],
+      "tahmin": [
+        479693.68,
+        6692509.7
+      ],
+      "std": 4.65,
+      "yon": 238.44,
+      "konum": [
+        479693.18,
+        6692509.84
+      ],
+      "sinir": 1.96,
+      "olasilik": 1.0,
+      "eslesme": 361,
+      "neden": null,
+      "nedenler": {},
+      "sureMs": 1106.02,
+      "kare": "/veri/kare/eski/0.jpg"
+    },
+    {
+      "no": 1,
+      "gercek": [
+        479673.37,
+        6692502.12
+      ],
+      "tahmin": [
+        479673.47,
+        6692500.91
+      ],
+      "std": 3.45,
+      "yon": 232.46,
+      "konum": [
+        479672.34,
+        6692500.97
+      ],
+      "sinir": 1.48,
+      "olasilik": 1.0,
+      "eslesme": 366,
+      "neden": null,
+      "nedenler": {},
+      "sureMs": 708.79,
+      "kare": "/veri/kare/eski/1.jpg"
+    },
+    {
+      "no": 2,
+      "gercek": [
+        479656.39,
+        6692491.68
+      ],
+      "tahmin": [
+        479655.27,
+        6692490.33
+      ],
+      "std": 2.89,
+      "yon": 226.2,
+      "konum": [
+        479654.05,
+        6692490.44
+      ],
+      "sinir": 1.61,
+      "olasilik": 1.0,
+      "eslesme": 342,
+      "neden": null,
+      "nedenler": {},
+      "sureMs": 643.62,
+      "kare": "/veri/kare/eski/2.jpg"
+    },
+    {
+      "no": 3,
+      "gercek": [
+        479642.05,
+        6692478.25
+      ],
+      "tahmin": [
+        479641.54,
+        6692477.4
+      ],
+      "std": 2.71,
+      "yon": 218.17,
+      "konum": [
+        479643.76,
+        6692478.38
+      ],
+      "sinir": 1.67,
+      "olasilik": 1.0,
+      "eslesme": 330,
+      "neden": null,
+      "nedenler": {},
+      "sureMs": 590.46,
+      "kare": "/veri/kare/eski/3.jpg"
+    },
+    {
+      "no": 4,
+      "gercek": [
+        479634.29,
+        6692460.87
+      ],
+      "tahmin": [
+        479632.8,
+        6692459.9
+      ],
+      "std": 2.66,
+      "yon": 192.08,
+      "konum": [
+        479631.52,
+        6692460.53
+      ],
+      "sinir": 2.31,
+      "olasilik": 1.0,
+      "eslesme": 361,
+      "neden": null,
+      "nedenler": {},
+      "sureMs": 589.88,
+      "kare": "/veri/kare/eski/4.jpg"
+    },
+    {
+      "no": 5,
+      "gercek": [
+        479630.64,
+        6692441.76
+      ],
+      "tahmin": [
+        479629.52,
+        6692440.9
+      ],
+      "std": 2.62,
+      "yon": 189.42,
+      "konum": [
+        479630.86,
+        6692441.34
+      ],
+      "sinir": 1.79,
+      "olasilik": 1.0,
+      "eslesme": 267,
+      "neden": null,
+      "nedenler": {},
+      "sureMs": 519.46,
+      "kare": "/veri/kare/eski/5.jpg"
+    },
+    {
+      "no": 6,
+      "gercek": [
+        479627.35,
+        6692422.55
+      ],
+      "tahmin": [
+        479626.87,
+        6692421.52
+      ],
+      "std": 2.65,
+      "yon": 187.12,
+      "konum": [
+        479629.11,
+        6692422.09
+      ],
+      "sinir": 1.37,
+      "olasilik": 1.0,
+      "eslesme": 258,
+      "neden": null,
+      "nedenler": {},
+      "sureMs": 644.43,
+      "kare": "/veri/kare/eski/6.jpg"
+    },
+    {
+      "no": 7,
+      "gercek": [
+        479625.03,
+        6692402.76
+      ],
+      "tahmin": [
+        479624.95,
+        6692401.96
+      ],
+      "std": 2.65,
+      "yon": 189.0,
+      "konum": [
+        479624.31,
+        6692403.31
+      ],
+      "sinir": 1.59,
+      "olasilik": 1.0,
+      "eslesme": 260,
+      "neden": null,
+      "nedenler": {},
+      "sureMs": 512.75,
+      "kare": "/veri/kare/eski/7.jpg"
+    },
+    {
+      "no": 8,
+      "gercek": [
+        479622.22,
+        6692382.41
+      ],
+      "tahmin": [
+        479622.09,
+        6692381.43
+      ],
+      "std": 2.72,
+      "yon": 189.07,
+      "konum": [
+        479622.16,
+        6692380.1
+      ],
+      "sinir": 1.5,
+      "olasilik": 1.0,
+      "eslesme": 195,
+      "neden": null,
+      "nedenler": {},
+      "sureMs": 648.33,
+      "kare": "/veri/kare/eski/8.jpg"
+    },
+    {
+      "no": 9,
+      "gercek": [
+        479635.84,
+        6692367.39
+      ],
+      "tahmin": [
+        479635.76,
+        6692366.3
+      ],
+      "std": 2.58,
+      "yon": 136.58,
+      "konum": [
+        479634.96,
+        6692367.41
+      ],
+      "sinir": 1.07,
+      "olasilik": 1.0,
+      "eslesme": 240,
+      "neden": null,
+      "nedenler": {},
+      "sureMs": 593.57,
+      "kare": "/veri/kare/eski/9.jpg"
+    },
+    {
+      "no": 10,
+      "gercek": [
+        479649.36,
+        6692352.55
+      ],
+      "tahmin": [
+        479649.75,
+        6692351.14
+      ],
+      "std": 2.52,
+      "yon": 137.14,
+      "konum": [
+        479651.22,
+        6692350.35
+      ],
+      "sinir": 1.51,
+      "olasilik": 1.0,
+      "eslesme": 354,
+      "neden": null,
+      "nedenler": {},
+      "sureMs": 568.76,
+      "kare": "/veri/kare/eski/10.jpg"
+    },
+    {
+      "no": 11,
+      "gercek": [
+        479662.23,
+        6692339.28
+      ],
+      "tahmin": [
+        479662.72,
+        6692337.77
+      ],
+      "std": 2.52,
+      "yon": 135.98,
+      "konum": [
+        479661.0,
+        6692339.21
+      ],
+      "sinir": 1.15,
+      "olasilik": 0.9999,
+      "eslesme": 164,
+      "neden": null,
+      "nedenler": {},
+      "sureMs": 572.22,
+      "kare": "/veri/kare/eski/11.jpg"
+    },
+    {
+      "no": 12,
+      "gercek": [
+        479675.28,
+        6692326.48
+      ],
+      "tahmin": [
+        479676.08,
+        6692324.95
+      ],
+      "std": 2.89,
+      "yon": 134.93,
+      "konum": [
+        479921.61,
+        6692498.06
+      ],
+      "sinir": 17.73,
+      "olasilik": 0.9918,
+      "eslesme": 25,
+      "neden": null,
+      "nedenler": {},
+      "sureMs": 510.43,
+      "kare": "/veri/kare/eski/12.jpg"
+    },
+    {
+      "no": 13,
+      "gercek": [
+        479689.06,
+        6692314.03
+      ],
+      "tahmin": [
+        479690.16,
+        6692312.68
+      ],
+      "std": 2.79,
+      "yon": 132.67,
+      "konum": [
+        479689.8,
+        6692312.93
+      ],
+      "sinir": 1.02,
+      "olasilik": 1.0,
+      "eslesme": 365,
+      "neden": null,
+      "nedenler": {},
+      "sureMs": 572.25,
+      "kare": "/veri/kare/eski/13.jpg"
+    },
+    {
+      "no": 14,
+      "gercek": [
+        479699.23,
+        6692298.09
+      ],
+      "tahmin": [
+        479700.18,
+        6692297.26
+      ],
+      "std": 2.73,
+      "yon": 149.62,
+      "konum": [
+        479698.65,
+        6692298.95
+      ],
+      "sinir": 1.65,
+      "olasilik": 1.0,
+      "eslesme": 365,
+      "neden": null,
+      "nedenler": {},
+      "sureMs": 586.38,
+      "kare": "/veri/kare/eski/14.jpg"
+    },
+    {
+      "no": 15,
+      "gercek": [
+        479709.31,
+        6692281.8
+      ],
+      "tahmin": [
+        479710.23,
+        6692281.5
+      ],
+      "std": 2.68,
+      "yon": 149.32,
+      "konum": [
+        479709.03,
+        6692281.56
+      ],
+      "sinir": 1.5,
+      "olasilik": 1.0,
+      "eslesme": 374,
+      "neden": null,
+      "nedenler": {},
+      "sureMs": 512.56,
+      "kare": "/veri/kare/eski/15.jpg"
+    },
+    {
+      "no": 16,
+      "gercek": [
+        479719.43,
+        6692265.31
+      ],
+      "tahmin": [
+        479720.21,
+        6692264.54
+      ],
+      "std": 2.62,
+      "yon": 148.21,
+      "konum": [
+        479718.78,
+        6692263.05
+      ],
+      "sinir": 1.27,
+      "olasilik": 1.0,
+      "eslesme": 357,
+      "neden": null,
+      "nedenler": {},
+      "sureMs": 510.15,
+      "kare": "/veri/kare/eski/16.jpg"
+    },
+    {
+      "no": 17,
+      "gercek": [
+        479729.25,
+        6692248.78
+      ],
+      "tahmin": [
+        479730.54,
+        6692248.12
+      ],
+      "std": 2.58,
+      "yon": 150.11,
+      "konum": [
+        479730.16,
+        6692246.61
+      ],
+      "sinir": 1.95,
+      "olasilik": 1.0,
+      "eslesme": 343,
+      "neden": null,
+      "nedenler": {},
+      "sureMs": 634.7,
+      "kare": "/veri/kare/eski/17.jpg"
+    },
+    {
+      "no": 18,
+      "gercek": [
+        479738.89,
+        6692231.66
+      ],
+      "tahmin": [
+        479740.63,
+        6692231.03
+      ],
+      "std": 2.98,
+      "yon": 148.79,
+      "konum": [
+        479616.46,
+        6692166.37
+      ],
+      "sinir": 9.33,
+      "olasilik": 0.7808,
+      "eslesme": 15,
+      "neden": null,
+      "nedenler": {},
+      "sureMs": 512.87,
+      "kare": "/veri/kare/eski/18.jpg"
+    },
+    {
+      "no": 19,
+      "gercek": [
+        479751.58,
+        6692215.23
+      ],
+      "tahmin": [
+        479753.36,
+        6692214.7
+      ],
+      "std": 2.77,
+      "yon": 141.15,
+      "konum": [
+        479752.42,
+        6692213.72
+      ],
+      "sinir": 1.0,
+      "olasilik": 1.0,
+      "eslesme": 254,
+      "neden": null,
+      "nedenler": {},
+      "sureMs": 583.93,
+      "kare": "/veri/kare/eski/19.jpg"
+    },
+    {
+      "no": 20,
+      "gercek": [
+        479764.93,
+        6692199.18
+      ],
+      "tahmin": [
+        479767.49,
+        6692199.38
+      ],
+      "std": 3.17,
+      "yon": 143.21,
+      "konum": [
+        479999.39,
+        6692352.6
+      ],
+      "sinir": 418.99,
+      "olasilik": 0.5372,
+      "eslesme": 9,
+      "neden": "harita_uyusmuyor",
+      "nedenler": {
+        "harita_uyusmuyor": 1.0,
+        "goruntu_bozuk": 0.0
+      },
+      "sureMs": 508.3,
+      "kare": "/veri/kare/eski/20.jpg"
+    },
+    {
+      "no": 21,
+      "gercek": [
+        479777.69,
+        6692184.03
+      ],
+      "tahmin": [
+        479779.57,
+        6692183.96
+      ],
+      "std": 2.81,
+      "yon": 142.59,
+      "konum": [
+        479777.12,
+        6692181.72
+      ],
+      "sinir": 1.41,
+      "olasilik": 0.9986,
+      "eslesme": 75,
+      "neden": null,
+      "nedenler": {},
+      "sureMs": 573.57,
+      "kare": "/veri/kare/eski/21.jpg"
+    },
+    {
+      "no": 22,
+      "gercek": [
+        479790.56,
+        6692168.44
+      ],
+      "tahmin": [
+        479792.5,
+        6692168.69
+      ],
+      "std": 2.7,
+      "yon": 143.91,
+      "konum": [
+        479789.17,
+        6692169.38
+      ],
+      "sinir": 1.42,
+      "olasilik": 0.9999,
+      "eslesme": 173,
+      "neden": null,
+      "nedenler": {},
+      "sureMs": 570.1,
+      "kare": "/veri/kare/eski/22.jpg"
+    },
+    {
+      "no": 23,
+      "gercek": [
+        479802.29,
+        6692153.55
+      ],
+      "tahmin": [
+        479804.53,
+        6692154.14
+      ],
+      "std": 2.64,
+      "yon": 145.36,
+      "konum": [
+        479803.39,
+        6692154.47
+      ],
+      "sinir": 1.51,
+      "olasilik": 1.0,
+      "eslesme": 201,
+      "neden": null,
+      "nedenler": {},
+      "sureMs": 626.95,
+      "kare": "/veri/kare/eski/23.jpg"
+    },
+    {
+      "no": 24,
+      "gercek": [
+        479822.26,
+        6692156.87
+      ],
+      "tahmin": [
+        479824.37,
+        6692158.62
+      ],
+      "std": 2.85,
+      "yon": 87.75,
+      "konum": [
+        479572.04,
+        6692145.14
+      ],
+      "sinir": 64.15,
+      "olasilik": 0.652,
+      "eslesme": 9,
+      "neden": "harita_uyusmuyor",
+      "nedenler": {
+        "harita_uyusmuyor": 1.0,
+        "goruntu_bozuk": 0.0
+      },
+      "sureMs": 702.55,
+      "kare": "/veri/kare/eski/24.jpg"
+    },
+    {
+      "no": 25,
+      "gercek": [
+        479841.63,
+        6692159.57
+      ],
+      "tahmin": [
+        479843.35,
+        6692160.87
+      ],
+      "std": 2.64,
+      "yon": 87.49,
+      "konum": [
+        479841.65,
+        6692157.04
+      ],
+      "sinir": 1.3,
+      "olasilik": 1.0,
+      "eslesme": 435,
+      "neden": null,
+      "nedenler": {},
+      "sureMs": 513.23,
+      "kare": "/veri/kare/eski/25.jpg"
+    },
+    {
+      "no": 26,
+      "gercek": [
+        479860.32,
+        6692161.86
+      ],
+      "tahmin": [
+        479861.12,
+        6692162.77
+      ],
+      "std": 2.55,
+      "yon": 89.83,
+      "konum": [
+        479858.24,
+        6692160.77
+      ],
+      "sinir": 1.57,
+      "olasilik": 1.0,
+      "eslesme": 435,
+      "neden": null,
+      "nedenler": {},
+      "sureMs": 640.34,
+      "kare": "/veri/kare/eski/26.jpg"
+    },
+    {
+      "no": 27,
+      "gercek": [
+        479879.27,
+        6692162.11
+      ],
+      "tahmin": [
+        479879.53,
+        6692163.02
+      ],
+      "std": 2.53,
+      "yon": 92.43,
+      "konum": [
+        479878.38,
+        6692161.74
+      ],
+      "sinir": 1.88,
+      "olasilik": 1.0,
+      "eslesme": 227,
+      "neden": null,
+      "nedenler": {},
+      "sureMs": 630.57,
+      "kare": "/veri/kare/eski/27.jpg"
+    },
+    {
+      "no": 28,
+      "gercek": [
+        479897.08,
+        6692164.69
+      ],
+      "tahmin": [
+        479897.47,
+        6692165.44
+      ],
+      "std": 2.54,
+      "yon": 69.06,
+      "konum": [
+        479899.42,
+        6692163.42
+      ],
+      "sinir": 1.8,
+      "olasilik": 1.0,
+      "eslesme": 452,
+      "neden": null,
+      "nedenler": {},
+      "sureMs": 568.68,
+      "kare": "/veri/kare/eski/28.jpg"
+    },
+    {
+      "no": 29,
+      "gercek": [
+        479914.79,
+        6692171.88
+      ],
+      "tahmin": [
+        479915.17,
+        6692173.16
+      ],
+      "std": 2.89,
+      "yon": 69.74,
+      "konum": null,
+      "sinir": null,
+      "olasilik": 0.0,
+      "eslesme": 0,
+      "neden": "harita_uyusmuyor",
+      "nedenler": {
+        "harita_uyusmuyor": 1.0,
+        "goruntu_bozuk": 0.0
+      },
+      "sureMs": 517.28,
+      "kare": "/veri/kare/eski/29.jpg"
+    },
+    {
+      "no": 30,
+      "gercek": [
+        479932.4,
+        6692178.43
+      ],
+      "tahmin": [
+        479932.15,
+        6692179.61
+      ],
+      "std": 2.82,
+      "yon": 70.01,
+      "konum": [
+        479931.23,
+        6692179.23
+      ],
+      "sinir": 1.81,
+      "olasilik": 1.0,
+      "eslesme": 413,
+      "neden": null,
+      "nedenler": {},
+      "sureMs": 515.3,
+      "kare": "/veri/kare/eski/30.jpg"
+    },
+    {
+      "no": 31,
+      "gercek": [
+        479951.09,
+        6692184.15
+      ],
+      "tahmin": [
+        479949.95,
+        6692185.84
+      ],
+      "std": 3.19,
+      "yon": 68.48,
+      "konum": null,
+      "sinir": null,
+      "olasilik": 0.0,
+      "eslesme": 0,
+      "neden": "harita_uyusmuyor",
+      "nedenler": {
+        "harita_uyusmuyor": 0.994,
+        "goruntu_bozuk": 0.006
+      },
+      "sureMs": 576.64,
+      "kare": "/veri/kare/eski/31.jpg"
+    },
+    {
+      "no": 32,
+      "gercek": [
+        479969.7,
+        6692190.76
+      ],
+      "tahmin": [
+        479968.64,
+        6692192.39
+      ],
+      "std": 2.97,
+      "yon": 69.52,
+      "konum": [
+        479969.7,
+        6692191.31
+      ],
+      "sinir": 1.41,
+      "olasilik": 1.0,
+      "eslesme": 473,
+      "neden": null,
+      "nedenler": {},
+      "sureMs": 571.69,
+      "kare": "/veri/kare/eski/32.jpg"
+    },
+    {
+      "no": 33,
+      "gercek": [
+        479987.48,
+        6692198.18
+      ],
+      "tahmin": [
+        479986.6,
+        6692198.86
+      ],
+      "std": 2.81,
+      "yon": 69.59,
+      "konum": [
+        479987.67,
+        6692196.96
+      ],
+      "sinir": 2.22,
+      "olasilik": 1.0,
+      "eslesme": 455,
+      "neden": null,
+      "nedenler": {},
+      "sureMs": 568.5,
+      "kare": "/veri/kare/eski/33.jpg"
+    },
+    {
+      "no": 34,
+      "gercek": [
+        480005.12,
+        6692204.48
+      ],
+      "tahmin": [
+        480003.85,
+        6692205.03
+      ],
+      "std": 2.67,
+      "yon": 70.25,
+      "konum": [
+        480004.59,
+        6692203.76
+      ],
+      "sinir": 1.69,
+      "olasilik": 1.0,
+      "eslesme": 447,
+      "neden": null,
+      "nedenler": {},
+      "sureMs": 584.7,
+      "kare": "/veri/kare/eski/34.jpg"
+    },
+    {
+      "no": 35,
+      "gercek": [
+        480022.48,
+        6692211.72
+      ],
+      "tahmin": [
+        480021.45,
+        6692212.53
+      ],
+      "std": 2.58,
+      "yon": 68.58,
+      "konum": [
+        480023.63,
+        6692213.33
+      ],
+      "sinir": 1.44,
+      "olasilik": 1.0,
+      "eslesme": 245,
+      "neden": null,
+      "nedenler": {},
+      "sureMs": 572.53,
+      "kare": "/veri/kare/eski/35.jpg"
+    },
+    {
+      "no": 36,
+      "gercek": [
+        480040.65,
+        6692218.37
+      ],
+      "tahmin": [
+        480039.67,
+        6692218.98
+      ],
+      "std": 2.51,
+      "yon": 71.11,
+      "konum": [
+        480038.8,
+        6692218.42
+      ],
+      "sinir": 1.48,
+      "olasilik": 1.0,
+      "eslesme": 373,
+      "neden": null,
+      "nedenler": {},
+      "sureMs": 509.26,
+      "kare": "/veri/kare/eski/36.jpg"
+    },
+    {
+      "no": 37,
+      "gercek": [
+        480058.54,
+        6692224.94
+      ],
+      "tahmin": [
+        480058.23,
+        6692225.46
+      ],
+      "std": 2.52,
+      "yon": 72.17,
+      "konum": [
+        480060.7,
+        6692224.85
+      ],
+      "sinir": 1.89,
+      "olasilik": 1.0,
+      "eslesme": 414,
+      "neden": null,
+      "nedenler": {},
+      "sureMs": 506.63,
+      "kare": "/veri/kare/eski/37.jpg"
+    },
+    {
+      "no": 38,
+      "gercek": [
+        480076.84,
+        6692231.73
+      ],
+      "tahmin": [
+        480076.35,
+        6692231.98
+      ],
+      "std": 2.44,
+      "yon": 69.37,
+      "konum": [
+        480077.1,
+        6692230.79
+      ],
+      "sinir": 2.06,
+      "olasilik": 1.0,
+      "eslesme": 362,
+      "neden": null,
+      "nedenler": {},
+      "sureMs": 509.89,
+      "kare": "/veri/kare/eski/38.jpg"
+    },
+    {
+      "no": 39,
+      "gercek": [
+        480095.35,
+        6692237.92
+      ],
+      "tahmin": [
+        480095.45,
+        6692238.18
+      ],
+      "std": 2.45,
+      "yon": 69.81,
+      "konum": [
+        480098.18,
+        6692237.76
+      ],
+      "sinir": 1.79,
+      "olasilik": 1.0,
+      "eslesme": 346,
+      "neden": null,
+      "nedenler": {},
+      "sureMs": 506.89,
+      "kare": "/veri/kare/eski/39.jpg"
+    },
+    {
+      "no": 40,
+      "gercek": [
+        480114.23,
+        6692245.4
+      ],
+      "tahmin": [
+        480114.43,
+        6692245.53
+      ],
+      "std": 2.45,
+      "yon": 69.91,
+      "konum": [
+        480114.47,
+        6692245.86
+      ],
+      "sinir": 2.2,
+      "olasilik": 1.0,
+      "eslesme": 338,
+      "neden": null,
+      "nedenler": {},
+      "sureMs": 566.48,
+      "kare": "/veri/kare/eski/40.jpg"
+    },
+    {
+      "no": 41,
+      "gercek": [
+        480133.7,
+        6692252.43
+      ],
+      "tahmin": [
+        480134.0,
+        6692252.35
+      ],
+      "std": 2.46,
+      "yon": 68.28,
+      "konum": [
+        480133.76,
+        6692251.76
+      ],
+      "sinir": 1.55,
+      "olasilik": 1.0,
+      "eslesme": 318,
+      "neden": null,
+      "nedenler": {},
+      "sureMs": 570.11,
+      "kare": "/veri/kare/eski/41.jpg"
+    },
+    {
+      "no": 42,
+      "gercek": [
+        480153.2,
+        6692259.95
+      ],
+      "tahmin": [
+        480153.05,
+        6692258.87
+      ],
+      "std": 2.49,
+      "yon": 67.31,
+      "konum": [
+        480152.86,
+        6692256.78
+      ],
+      "sinir": 1.8,
+      "olasilik": 1.0,
+      "eslesme": 254,
+      "neden": null,
+      "nedenler": {},
+      "sureMs": 576.62,
+      "kare": "/veri/kare/eski/42.jpg"
+    },
+    {
+      "no": 43,
+      "gercek": [
+        480172.62,
+        6692267.88
+      ],
+      "tahmin": [
+        480172.88,
+        6692265.75
+      ],
+      "std": 2.49,
+      "yon": 63.47,
+      "konum": [
+        480174.56,
+        6692266.11
+      ],
+      "sinir": 1.45,
+      "olasilik": 1.0,
+      "eslesme": 214,
+      "neden": null,
+      "nedenler": {},
+      "sureMs": 511.79,
+      "kare": "/veri/kare/eski/43.jpg"
+    },
+    {
+      "no": 44,
+      "gercek": [
+        480193.72,
+        6692272.12
+      ],
+      "tahmin": [
+        480194.23,
+        6692269.97
+      ],
+      "std": 2.46,
+      "yon": 77.03,
+      "konum": [
+        480193.9,
+        6692272.02
+      ],
+      "sinir": 1.44,
+      "olasilik": 1.0,
+      "eslesme": 290,
+      "neden": null,
+      "nedenler": {},
+      "sureMs": 571.42,
+      "kare": "/veri/kare/eski/44.jpg"
+    },
+    {
+      "no": 45,
+      "gercek": [
+        480214.23,
+        6692276.73
+      ],
+      "tahmin": [
+        480214.44,
+        6692274.63
+      ],
+      "std": 2.49,
+      "yon": 77.79,
+      "konum": [
+        480214.62,
+        6692275.98
+      ],
+      "sinir": 1.61,
+      "olasilik": 1.0,
+      "eslesme": 305,
+      "neden": null,
+      "nedenler": {},
+      "sureMs": 511.26,
+      "kare": "/veri/kare/eski/45.jpg"
+    },
+    {
+      "no": 46,
+      "gercek": [
+        480235.72,
+        6692281.96
+      ],
+      "tahmin": [
+        480235.63,
+        6692279.93
+      ],
+      "std": 2.55,
+      "yon": 76.19,
+      "konum": [
+        480236.1,
+        6692282.31
+      ],
+      "sinir": 1.58,
+      "olasilik": 1.0,
+      "eslesme": 318,
+      "neden": null,
+      "nedenler": {},
+      "sureMs": 570.83,
+      "kare": "/veri/kare/eski/46.jpg"
+    },
+    {
+      "no": 47,
+      "gercek": [
+        480256.96,
+        6692287.73
+      ],
+      "tahmin": [
+        480257.52,
+        6692284.6
+      ],
+      "std": 2.57,
+      "yon": 75.72,
+      "konum": [
+        480258.99,
+        6692284.93
+      ],
+      "sinir": 1.48,
+      "olasilik": 1.0,
+      "eslesme": 385,
+      "neden": null,
+      "nedenler": {},
+      "sureMs": 691.88,
+      "kare": "/veri/kare/eski/47.jpg"
+    },
+    {
+      "no": 48,
+      "gercek": [
+        480277.91,
+        6692293.3
+      ],
+      "tahmin": [
+        480278.59,
+        6692290.48
+      ],
+      "std": 2.59,
+      "yon": 87.12,
+      "konum": [
+        480277.81,
+        6692292.99
+      ],
+      "sinir": 1.32,
+      "olasilik": 1.0,
+      "eslesme": 383,
+      "neden": null,
+      "nedenler": {},
+      "sureMs": 736.79,
+      "kare": "/veri/kare/eski/48.jpg"
+    },
+    {
+      "no": 49,
+      "gercek": [
+        480299.9,
+        6692295.8
+      ],
+      "tahmin": [
+        480300.21,
+        6692293.47
+      ],
+      "std": 2.63,
+      "yon": 90.4,
+      "konum": [
+        480299.19,
+        6692295.85
+      ],
+      "sinir": 1.51,
+      "olasilik": 1.0,
+      "eslesme": 424,
+      "neden": null,
+      "nedenler": {},
+      "sureMs": 596.33,
+      "kare": "/veri/kare/eski/49.jpg"
+    },
+    {
+      "no": 50,
+      "gercek": [
+        480321.29,
+        6692297.49
+      ],
+      "tahmin": [
+        480321.39,
+        6692295.36
+      ],
+      "std": 2.63,
+      "yon": 91.66,
+      "konum": [
+        480322.6,
+        6692297.17
+      ],
+      "sinir": 1.44,
+      "olasilik": 1.0,
+      "eslesme": 408,
+      "neden": null,
+      "nedenler": {},
+      "sureMs": 701.38,
+      "kare": "/veri/kare/eski/50.jpg"
+    },
+    {
+      "no": 51,
+      "gercek": [
+        480342.56,
+        6692299.0
+      ],
+      "tahmin": [
+        480342.97,
+        6692297.17
+      ],
+      "std": 2.63,
+      "yon": 93.26,
+      "konum": [
+        480340.98,
+        6692299.21
+      ],
+      "sinir": 1.63,
+      "olasilik": 1.0,
+      "eslesme": 442,
+      "neden": null,
+      "nedenler": {},
+      "sureMs": 568.87,
+      "kare": "/veri/kare/eski/51.jpg"
+    },
+    {
+      "no": 52,
+      "gercek": [
+        480363.03,
+        6692299.19
+      ],
+      "tahmin": [
+        480363.33,
+        6692297.62
+      ],
+      "std": 2.64,
+      "yon": 96.11,
+      "konum": [
+        480363.43,
+        6692298.99
+      ],
+      "sinir": 1.08,
+      "olasilik": 1.0,
+      "eslesme": 302,
+      "neden": null,
+      "nedenler": {},
+      "sureMs": 588.47,
+      "kare": "/veri/kare/eski/52.jpg"
+    },
+    {
+      "no": 53,
+      "gercek": [
+        480381.29,
+        6692293.52
+      ],
+      "tahmin": [
+        480381.36,
+        6692292.17
+      ],
+      "std": 2.98,
+      "yon": 113.75,
+      "konum": null,
+      "sinir": null,
+      "olasilik": 0.0,
+      "eslesme": 0,
+      "neden": "harita_uyusmuyor",
+      "nedenler": {
+        "harita_uyusmuyor": 0.998,
+        "goruntu_bozuk": 0.002
+      },
+      "sureMs": 692.72,
+      "kare": "/veri/kare/eski/53.jpg"
+    },
+    {
+      "no": 54,
+      "gercek": [
+        480399.53,
+        6692288.51
+      ],
+      "tahmin": [
+        480399.83,
+        6692286.88
+      ],
+      "std": 3.39,
+      "yon": 114.51,
+      "konum": [
+        480627.34,
+        6692501.62
+      ],
+      "sinir": 167.06,
+      "olasilik": 0.6904,
+      "eslesme": 13,
+      "neden": "harita_uyusmuyor",
+      "nedenler": {
+        "harita_uyusmuyor": 0.997,
+        "goruntu_bozuk": 0.003
+      },
+      "sureMs": 576.2,
+      "kare": "/veri/kare/eski/54.jpg"
+    },
+    {
+      "no": 55,
+      "gercek": [
+        480418.98,
+        6692283.04
+      ],
+      "tahmin": [
+        480419.18,
+        6692281.89
+      ],
+      "std": 3.1,
+      "yon": 115.5,
+      "konum": [
+        480419.72,
+        6692282.15
+      ],
+      "sinir": 1.89,
+      "olasilik": 1.0,
+      "eslesme": 254,
+      "neden": null,
+      "nedenler": {},
+      "sureMs": 689.65,
+      "kare": "/veri/kare/eski/55.jpg"
+    },
+    {
+      "no": 56,
+      "gercek": [
+        480438.48,
+        6692276.73
+      ],
+      "tahmin": [
+        480438.52,
+        6692276.0
+      ],
+      "std": 2.84,
+      "yon": 119.52,
+      "konum": [
+        480436.15,
+        6692276.48
+      ],
+      "sinir": 1.92,
+      "olasilik": 1.0,
+      "eslesme": 294,
+      "neden": null,
+      "nedenler": {},
+      "sureMs": 589.91,
+      "kare": "/veri/kare/eski/56.jpg"
+    },
+    {
+      "no": 57,
+      "gercek": [
+        480456.37,
+        6692267.69
+      ],
+      "tahmin": [
+        480456.12,
+        6692266.23
+      ],
+      "std": 2.69,
+      "yon": 125.46,
+      "konum": [
+        480454.37,
+        6692266.24
+      ],
+      "sinir": 1.44,
+      "olasilik": 1.0,
+      "eslesme": 391,
+      "neden": null,
+      "nedenler": {},
+      "sureMs": 636.15,
+      "kare": "/veri/kare/eski/57.jpg"
+    }
+  ]
+}

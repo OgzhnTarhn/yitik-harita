@@ -1,0 +1,1260 @@
+{
+  "id": "odometri",
+  "ad": "Haritasız, yalnız hareket tahmini",
+  "aciklama": "Yalnız odometri: araç hedefe vardığını sandı, gerçekte 32 m uzaktaydı.",
+  "haritaId": "odometri",
+  "durum": "vardi",
+  "rota": [
+    [
+      479711.81,
+      6692520.03
+    ],
+    [
+      479633.67,
+      6692461.93
+    ],
+    [
+      479621.61,
+      6692374.79
+    ],
+    [
+      479694.43,
+      6692307.93
+    ],
+    [
+      479746.47,
+      6692223.36
+    ],
+    [
+      479808.71,
+      6692146.28
+    ],
+    [
+      479901.65,
+      6692162.36
+    ],
+    [
+      479992.41,
+      6692202.68
+    ],
+    [
+      480086.27,
+      6692236.96
+    ],
+    [
+      480179.42,
+      6692272.64
+    ],
+    [
+      480277.33,
+      6692291.3
+    ],
+    [
+      480377.03,
+      6692294.39
+    ],
+    [
+      480466.85,
+      6692256.74
+    ]
+  ],
+  "adimlar": [
+    {
+      "no": 0,
+      "gercek": [
+        479692.03,
+        6692510.91
+      ],
+      "tahmin": [
+        479694.65,
+        6692508.98
+      ],
+      "std": 10.16,
+      "yon": 238.44,
+      "konum": null,
+      "sinir": null,
+      "olasilik": 0.0,
+      "eslesme": 0,
+      "neden": null,
+      "nedenler": {},
+      "sureMs": 0.0,
+      "kare": "/veri/kare/odometri/0.jpg"
+    },
+    {
+      "no": 1,
+      "gercek": [
+        479673.18,
+        6692502.36
+      ],
+      "tahmin": [
+        479675.33,
+        6692500.39
+      ],
+      "std": 10.24,
+      "yon": 233.32,
+      "konum": null,
+      "sinir": null,
+      "olasilik": 0.0,
+      "eslesme": 0,
+      "neden": null,
+      "nedenler": {},
+      "sureMs": 0.0,
+      "kare": "/veri/kare/odometri/1.jpg"
+    },
+    {
+      "no": 2,
+      "gercek": [
+        479655.8,
+        6692492.34
+      ],
+      "tahmin": [
+        479657.17,
+        6692490.11
+      ],
+      "std": 10.34,
+      "yon": 227.89,
+      "konum": null,
+      "sinir": null,
+      "olasilik": 0.0,
+      "eslesme": 0,
+      "neden": null,
+      "nedenler": {},
+      "sureMs": 0.0,
+      "kare": "/veri/kare/odometri/2.jpg"
+    },
+    {
+      "no": 3,
+      "gercek": [
+        479640.75,
+        6692479.47
+      ],
+      "tahmin": [
+        479641.94,
+        6692477.51
+      ],
+      "std": 10.49,
+      "yon": 220.74,
+      "konum": null,
+      "sinir": null,
+      "olasilik": 0.0,
+      "eslesme": 0,
+      "neden": null,
+      "nedenler": {},
+      "sureMs": 0.0,
+      "kare": "/veri/kare/odometri/3.jpg"
+    },
+    {
+      "no": 4,
+      "gercek": [
+        479632.82,
+        6692462.17
+      ],
+      "tahmin": [
+        479633.46,
+        6692459.84
+      ],
+      "std": 10.7,
+      "yon": 192.21,
+      "konum": null,
+      "sinir": null,
+      "olasilik": 0.0,
+      "eslesme": 0,
+      "neden": null,
+      "nedenler": {},
+      "sureMs": 0.0,
+      "kare": "/veri/kare/odometri/4.jpg"
+    },
+    {
+      "no": 5,
+      "gercek": [
+        479629.01,
+        6692443.09
+      ],
+      "tahmin": [
+        479629.71,
+        6692440.76
+      ],
+      "std": 10.96,
+      "yon": 189.86,
+      "konum": null,
+      "sinir": null,
+      "olasilik": 0.0,
+      "eslesme": 0,
+      "neden": null,
+      "nedenler": {},
+      "sureMs": 0.0,
+      "kare": "/veri/kare/odometri/5.jpg"
+    },
+    {
+      "no": 6,
+      "gercek": [
+        479625.67,
+        6692423.88
+      ],
+      "tahmin": [
+        479626.27,
+        6692421.27
+      ],
+      "std": 11.27,
+      "yon": 187.29,
+      "konum": null,
+      "sinir": null,
+      "olasilik": 0.0,
+      "eslesme": 0,
+      "neden": null,
+      "nedenler": {},
+      "sureMs": 0.0,
+      "kare": "/veri/kare/odometri/6.jpg"
+    },
+    {
+      "no": 7,
+      "gercek": [
+        479623.59,
+        6692404.06
+      ],
+      "tahmin": [
+        479624.85,
+        6692401.2
+      ],
+      "std": 11.65,
+      "yon": 188.3,
+      "konum": null,
+      "sinir": null,
+      "olasilik": 0.0,
+      "eslesme": 0,
+      "neden": null,
+      "nedenler": {},
+      "sureMs": 0.0,
+      "kare": "/veri/kare/odometri/7.jpg"
+    },
+    {
+      "no": 8,
+      "gercek": [
+        479620.79,
+        6692383.71
+      ],
+      "tahmin": [
+        479622.0,
+        6692381.14
+      ],
+      "std": 12.07,
+      "yon": 189.04,
+      "konum": null,
+      "sinir": null,
+      "olasilik": 0.0,
+      "eslesme": 0,
+      "neden": null,
+      "nedenler": {},
+      "sureMs": 0.0,
+      "kare": "/veri/kare/odometri/8.jpg"
+    },
+    {
+      "no": 9,
+      "gercek": [
+        479634.44,
+        6692368.73
+      ],
+      "tahmin": [
+        479636.03,
+        6692365.64
+      ],
+      "std": 12.31,
+      "yon": 136.43,
+      "konum": null,
+      "sinir": null,
+      "olasilik": 0.0,
+      "eslesme": 0,
+      "neden": null,
+      "nedenler": {},
+      "sureMs": 0.0,
+      "kare": "/veri/kare/odometri/9.jpg"
+    },
+    {
+      "no": 10,
+      "gercek": [
+        479648.01,
+        6692353.94
+      ],
+      "tahmin": [
+        479649.59,
+        6692350.6
+      ],
+      "std": 12.58,
+      "yon": 136.94,
+      "konum": null,
+      "sinir": null,
+      "olasilik": 0.0,
+      "eslesme": 0,
+      "neden": null,
+      "nedenler": {},
+      "sureMs": 0.0,
+      "kare": "/veri/kare/odometri/10.jpg"
+    },
+    {
+      "no": 11,
+      "gercek": [
+        479661.0,
+        6692340.79
+      ],
+      "tahmin": [
+        479663.2,
+        6692336.89
+      ],
+      "std": 12.9,
+      "yon": 135.52,
+      "konum": null,
+      "sinir": null,
+      "olasilik": 0.0,
+      "eslesme": 0,
+      "neden": null,
+      "nedenler": {},
+      "sureMs": 0.0,
+      "kare": "/veri/kare/odometri/11.jpg"
+    },
+    {
+      "no": 12,
+      "gercek": [
+        479674.15,
+        6692328.09
+      ],
+      "tahmin": [
+        479676.75,
+        6692324.09
+      ],
+      "std": 13.25,
+      "yon": 134.51,
+      "konum": null,
+      "sinir": null,
+      "olasilik": 0.0,
+      "eslesme": 0,
+      "neden": null,
+      "nedenler": {},
+      "sureMs": 0.0,
+      "kare": "/veri/kare/odometri/12.jpg"
+    },
+    {
+      "no": 13,
+      "gercek": [
+        479686.17,
+        6692314.16
+      ],
+      "tahmin": [
+        479689.35,
+        6692310.16
+      ],
+      "std": 13.65,
+      "yon": 146.26,
+      "konum": null,
+      "sinir": null,
+      "olasilik": 0.0,
+      "eslesme": 0,
+      "neden": null,
+      "nedenler": {},
+      "sureMs": 0.0,
+      "kare": "/veri/kare/odometri/13.jpg"
+    },
+    {
+      "no": 14,
+      "gercek": [
+        479696.67,
+        6692298.44
+      ],
+      "tahmin": [
+        479700.22,
+        6692294.46
+      ],
+      "std": 14.16,
+      "yon": 148.51,
+      "konum": null,
+      "sinir": null,
+      "olasilik": 0.0,
+      "eslesme": 0,
+      "neden": null,
+      "nedenler": {},
+      "sureMs": 0.0,
+      "kare": "/veri/kare/odometri/14.jpg"
+    },
+    {
+      "no": 15,
+      "gercek": [
+        479707.04,
+        6692282.33
+      ],
+      "tahmin": [
+        479711.1,
+        6692278.84
+      ],
+      "std": 14.68,
+      "yon": 148.34,
+      "konum": null,
+      "sinir": null,
+      "olasilik": 0.0,
+      "eslesme": 0,
+      "neden": null,
+      "nedenler": {},
+      "sureMs": 0.0,
+      "kare": "/veri/kare/odometri/15.jpg"
+    },
+    {
+      "no": 16,
+      "gercek": [
+        479717.33,
+        6692265.95
+      ],
+      "tahmin": [
+        479722.04,
+        6692262.4
+      ],
+      "std": 15.28,
+      "yon": 147.63,
+      "konum": null,
+      "sinir": null,
+      "olasilik": 0.0,
+      "eslesme": 0,
+      "neden": null,
+      "nedenler": {},
+      "sureMs": 0.0,
+      "kare": "/veri/kare/odometri/16.jpg"
+    },
+    {
+      "no": 17,
+      "gercek": [
+        479727.0,
+        6692249.33
+      ],
+      "tahmin": [
+        479732.67,
+        6692246.33
+      ],
+      "std": 15.9,
+      "yon": 150.6,
+      "konum": null,
+      "sinir": null,
+      "olasilik": 0.0,
+      "eslesme": 0,
+      "neden": null,
+      "nedenler": {},
+      "sureMs": 0.0,
+      "kare": "/veri/kare/odometri/17.jpg"
+    },
+    {
+      "no": 18,
+      "gercek": [
+        479736.12,
+        6692231.88
+      ],
+      "tahmin": [
+        479742.52,
+        6692228.8
+      ],
+      "std": 16.59,
+      "yon": 150.55,
+      "konum": null,
+      "sinir": null,
+      "olasilik": 0.0,
+      "eslesme": 0,
+      "neden": null,
+      "nedenler": {},
+      "sureMs": 0.0,
+      "kare": "/veri/kare/odometri/18.jpg"
+    },
+    {
+      "no": 19,
+      "gercek": [
+        479748.8,
+        6692215.44
+      ],
+      "tahmin": [
+        479755.99,
+        6692212.92
+      ],
+      "std": 17.28,
+      "yon": 141.19,
+      "konum": null,
+      "sinir": null,
+      "olasilik": 0.0,
+      "eslesme": 0,
+      "neden": null,
+      "nedenler": {},
+      "sureMs": 0.0,
+      "kare": "/veri/kare/odometri/19.jpg"
+    },
+    {
+      "no": 20,
+      "gercek": [
+        479761.97,
+        6692199.25
+      ],
+      "tahmin": [
+        479770.29,
+        6692197.54
+      ],
+      "std": 18.03,
+      "yon": 143.83,
+      "konum": null,
+      "sinir": null,
+      "olasilik": 0.0,
+      "eslesme": 0,
+      "neden": null,
+      "nedenler": {},
+      "sureMs": 0.0,
+      "kare": "/veri/kare/odometri/20.jpg"
+    },
+    {
+      "no": 21,
+      "gercek": [
+        479774.47,
+        6692183.9
+      ],
+      "tahmin": [
+        479783.63,
+        6692183.0
+      ],
+      "std": 18.77,
+      "yon": 143.56,
+      "konum": null,
+      "sinir": null,
+      "olasilik": 0.0,
+      "eslesme": 0,
+      "neden": null,
+      "nedenler": {},
+      "sureMs": 0.0,
+      "kare": "/veri/kare/odometri/21.jpg"
+    },
+    {
+      "no": 22,
+      "gercek": [
+        479786.38,
+        6692167.62
+      ],
+      "tahmin": [
+        479797.15,
+        6692167.19
+      ],
+      "std": 19.59,
+      "yon": 147.29,
+      "konum": null,
+      "sinir": null,
+      "olasilik": 0.0,
+      "eslesme": 0,
+      "neden": null,
+      "nedenler": {},
+      "sureMs": 0.0,
+      "kare": "/veri/kare/odometri/22.jpg"
+    },
+    {
+      "no": 23,
+      "gercek": [
+        479801.22,
+        6692160.56
+      ],
+      "tahmin": [
+        479812.62,
+        6692161.05
+      ],
+      "std": 20.08,
+      "yon": 88.98,
+      "konum": null,
+      "sinir": null,
+      "olasilik": 0.0,
+      "eslesme": 0,
+      "neden": null,
+      "nedenler": {},
+      "sureMs": 0.0,
+      "kare": "/veri/kare/odometri/23.jpg"
+    },
+    {
+      "no": 24,
+      "gercek": [
+        479821.25,
+        6692162.49
+      ],
+      "tahmin": [
+        479832.73,
+        6692164.78
+      ],
+      "std": 20.29,
+      "yon": 91.75,
+      "konum": null,
+      "sinir": null,
+      "olasilik": 0.0,
+      "eslesme": 0,
+      "neden": null,
+      "nedenler": {},
+      "sureMs": 0.0,
+      "kare": "/veri/kare/odometri/24.jpg"
+    },
+    {
+      "no": 25,
+      "gercek": [
+        479840.64,
+        6692163.52
+      ],
+      "tahmin": [
+        479852.63,
+        6692167.49
+      ],
+      "std": 20.59,
+      "yon": 92.28,
+      "konum": null,
+      "sinir": null,
+      "olasilik": 0.0,
+      "eslesme": 0,
+      "neden": null,
+      "nedenler": {},
+      "sureMs": 0.0,
+      "kare": "/veri/kare/odometri/25.jpg"
+    },
+    {
+      "no": 26,
+      "gercek": [
+        479859.23,
+        6692163.22
+      ],
+      "tahmin": [
+        479871.25,
+        6692168.36
+      ],
+      "std": 20.99,
+      "yon": 97.27,
+      "konum": null,
+      "sinir": null,
+      "olasilik": 0.0,
+      "eslesme": 0,
+      "neden": null,
+      "nedenler": {},
+      "sureMs": 0.0,
+      "kare": "/veri/kare/odometri/26.jpg"
+    },
+    {
+      "no": 27,
+      "gercek": [
+        479877.81,
+        6692159.82
+      ],
+      "tahmin": [
+        479889.94,
+        6692166.16
+      ],
+      "std": 21.54,
+      "yon": 103.0,
+      "konum": null,
+      "sinir": null,
+      "olasilik": 0.0,
+      "eslesme": 0,
+      "neden": null,
+      "nedenler": {},
+      "sureMs": 0.0,
+      "kare": "/veri/kare/odometri/27.jpg"
+    },
+    {
+      "no": 28,
+      "gercek": [
+        479895.14,
+        6692165.79
+      ],
+      "tahmin": [
+        479906.82,
+        6692173.48
+      ],
+      "std": 21.73,
+      "yon": 70.67,
+      "konum": null,
+      "sinir": null,
+      "olasilik": 0.0,
+      "eslesme": 0,
+      "neden": null,
+      "nedenler": {},
+      "sureMs": 0.0,
+      "kare": "/veri/kare/odometri/28.jpg"
+    },
+    {
+      "no": 29,
+      "gercek": [
+        479913.16,
+        6692172.13
+      ],
+      "tahmin": [
+        479924.67,
+        6692181.39
+      ],
+      "std": 21.96,
+      "yon": 72.32,
+      "konum": null,
+      "sinir": null,
+      "olasilik": 0.0,
+      "eslesme": 0,
+      "neden": null,
+      "nedenler": {},
+      "sureMs": 0.0,
+      "kare": "/veri/kare/odometri/29.jpg"
+    },
+    {
+      "no": 30,
+      "gercek": [
+        479931.16,
+        6692177.55
+      ],
+      "tahmin": [
+        479942.06,
+        6692187.83
+      ],
+      "std": 22.3,
+      "yon": 73.47,
+      "konum": null,
+      "sinir": null,
+      "olasilik": 0.0,
+      "eslesme": 0,
+      "neden": null,
+      "nedenler": {},
+      "sureMs": 0.0,
+      "kare": "/veri/kare/odometri/30.jpg"
+    },
+    {
+      "no": 31,
+      "gercek": [
+        479950.36,
+        6692181.77
+      ],
+      "tahmin": [
+        479960.32,
+        6692193.57
+      ],
+      "std": 22.72,
+      "yon": 72.99,
+      "konum": null,
+      "sinir": null,
+      "olasilik": 0.0,
+      "eslesme": 0,
+      "neden": null,
+      "nedenler": {},
+      "sureMs": 0.0,
+      "kare": "/veri/kare/odometri/31.jpg"
+    },
+    {
+      "no": 32,
+      "gercek": [
+        479969.62,
+        6692186.48
+      ],
+      "tahmin": [
+        479979.28,
+        6692199.92
+      ],
+      "std": 23.23,
+      "yon": 75.31,
+      "konum": null,
+      "sinir": null,
+      "olasilik": 0.0,
+      "eslesme": 0,
+      "neden": null,
+      "nedenler": {},
+      "sureMs": 0.0,
+      "kare": "/veri/kare/odometri/32.jpg"
+    },
+    {
+      "no": 33,
+      "gercek": [
+        479987.95,
+        6692192.5
+      ],
+      "tahmin": [
+        479997.26,
+        6692207.03
+      ],
+      "std": 23.7,
+      "yon": 73.9,
+      "konum": null,
+      "sinir": null,
+      "olasilik": 0.0,
+      "eslesme": 0,
+      "neden": null,
+      "nedenler": {},
+      "sureMs": 0.0,
+      "kare": "/veri/kare/odometri/33.jpg"
+    },
+    {
+      "no": 34,
+      "gercek": [
+        480005.87,
+        6692198.04
+      ],
+      "tahmin": [
+        480014.29,
+        6692214.12
+      ],
+      "std": 24.21,
+      "yon": 72.58,
+      "konum": null,
+      "sinir": null,
+      "olasilik": 0.0,
+      "eslesme": 0,
+      "neden": null,
+      "nedenler": {},
+      "sureMs": 0.0,
+      "kare": "/veri/kare/odometri/34.jpg"
+    },
+    {
+      "no": 35,
+      "gercek": [
+        480023.64,
+        6692204.11
+      ],
+      "tahmin": [
+        480031.61,
+        6692221.54
+      ],
+      "std": 24.75,
+      "yon": 72.14,
+      "konum": null,
+      "sinir": null,
+      "olasilik": 0.0,
+      "eslesme": 0,
+      "neden": null,
+      "nedenler": {},
+      "sureMs": 0.0,
+      "kare": "/veri/kare/odometri/35.jpg"
+    },
+    {
+      "no": 36,
+      "gercek": [
+        480042.35,
+        6692209.14
+      ],
+      "tahmin": [
+        480050.34,
+        6692227.83
+      ],
+      "std": 25.43,
+      "yon": 76.0,
+      "konum": null,
+      "sinir": null,
+      "olasilik": 0.0,
+      "eslesme": 0,
+      "neden": null,
+      "nedenler": {},
+      "sureMs": 0.0,
+      "kare": "/veri/kare/odometri/36.jpg"
+    },
+    {
+      "no": 37,
+      "gercek": [
+        480060.97,
+        6692213.44
+      ],
+      "tahmin": [
+        480069.27,
+        6692233.37
+      ],
+      "std": 26.21,
+      "yon": 79.01,
+      "konum": null,
+      "sinir": null,
+      "olasilik": 0.0,
+      "eslesme": 0,
+      "neden": null,
+      "nedenler": {},
+      "sureMs": 0.0,
+      "kare": "/veri/kare/odometri/37.jpg"
+    },
+    {
+      "no": 38,
+      "gercek": [
+        480079.92,
+        6692218.19
+      ],
+      "tahmin": [
+        480087.6,
+        6692239.53
+      ],
+      "std": 27.0,
+      "yon": 71.33,
+      "konum": null,
+      "sinir": null,
+      "olasilik": 0.0,
+      "eslesme": 0,
+      "neden": null,
+      "nedenler": {},
+      "sureMs": 0.0,
+      "kare": "/veri/kare/odometri/38.jpg"
+    },
+    {
+      "no": 39,
+      "gercek": [
+        480098.65,
+        6692223.83
+      ],
+      "tahmin": [
+        480106.16,
+        6692246.78
+      ],
+      "std": 27.8,
+      "yon": 71.51,
+      "konum": null,
+      "sinir": null,
+      "olasilik": 0.0,
+      "eslesme": 0,
+      "neden": null,
+      "nedenler": {},
+      "sureMs": 0.0,
+      "kare": "/veri/kare/odometri/39.jpg"
+    },
+    {
+      "no": 40,
+      "gercek": [
+        480117.88,
+        6692230.37
+      ],
+      "tahmin": [
+        480125.08,
+        6692254.64
+      ],
+      "std": 28.66,
+      "yon": 72.78,
+      "konum": null,
+      "sinir": null,
+      "olasilik": 0.0,
+      "eslesme": 0,
+      "neden": null,
+      "nedenler": {},
+      "sureMs": 0.0,
+      "kare": "/veri/kare/odometri/40.jpg"
+    },
+    {
+      "no": 41,
+      "gercek": [
+        480137.88,
+        6692236.0
+      ],
+      "tahmin": [
+        480144.89,
+        6692261.75
+      ],
+      "std": 29.61,
+      "yon": 72.59,
+      "konum": null,
+      "sinir": null,
+      "olasilik": 0.0,
+      "eslesme": 0,
+      "neden": null,
+      "nedenler": {},
+      "sureMs": 0.0,
+      "kare": "/veri/kare/odometri/41.jpg"
+    },
+    {
+      "no": 42,
+      "gercek": [
+        480158.2,
+        6692241.38
+      ],
+      "tahmin": [
+        480164.29,
+        6692268.34
+      ],
+      "std": 30.55,
+      "yon": 73.88,
+      "konum": null,
+      "sinir": null,
+      "olasilik": 0.0,
+      "eslesme": 0,
+      "neden": null,
+      "nedenler": {},
+      "sureMs": 0.0,
+      "kare": "/veri/kare/odometri/42.jpg"
+    },
+    {
+      "no": 43,
+      "gercek": [
+        480179.33,
+        6692244.72
+      ],
+      "tahmin": [
+        480185.38,
+        6692272.26
+      ],
+      "std": 31.67,
+      "yon": 79.99,
+      "konum": null,
+      "sinir": null,
+      "olasilik": 0.0,
+      "eslesme": 0,
+      "neden": null,
+      "nedenler": {},
+      "sureMs": 0.0,
+      "kare": "/veri/kare/odometri/43.jpg"
+    },
+    {
+      "no": 44,
+      "gercek": [
+        480200.59,
+        6692248.27
+      ],
+      "tahmin": [
+        480206.81,
+        6692276.82
+      ],
+      "std": 32.83,
+      "yon": 79.08,
+      "konum": null,
+      "sinir": null,
+      "olasilik": 0.0,
+      "eslesme": 0,
+      "neden": null,
+      "nedenler": {},
+      "sureMs": 0.0,
+      "kare": "/veri/kare/odometri/44.jpg"
+    },
+    {
+      "no": 45,
+      "gercek": [
+        480221.32,
+        6692251.92
+      ],
+      "tahmin": [
+        480227.15,
+        6692281.57
+      ],
+      "std": 33.97,
+      "yon": 80.59,
+      "konum": null,
+      "sinir": null,
+      "olasilik": 0.0,
+      "eslesme": 0,
+      "neden": null,
+      "nedenler": {},
+      "sureMs": 0.0,
+      "kare": "/veri/kare/odometri/45.jpg"
+    },
+    {
+      "no": 46,
+      "gercek": [
+        480243.11,
+        6692255.84
+      ],
+      "tahmin": [
+        480248.6,
+        6692286.24
+      ],
+      "std": 35.17,
+      "yon": 80.07,
+      "konum": null,
+      "sinir": null,
+      "olasilik": 0.0,
+      "eslesme": 0,
+      "neden": null,
+      "nedenler": {},
+      "sureMs": 0.0,
+      "kare": "/veri/kare/odometri/46.jpg"
+    },
+    {
+      "no": 47,
+      "gercek": [
+        480264.76,
+        6692259.83
+      ],
+      "tahmin": [
+        480270.49,
+        6692290.62
+      ],
+      "std": 36.45,
+      "yon": 80.97,
+      "konum": null,
+      "sinir": null,
+      "olasilik": 0.0,
+      "eslesme": 0,
+      "neden": null,
+      "nedenler": {},
+      "sureMs": 0.0,
+      "kare": "/veri/kare/odometri/47.jpg"
+    },
+    {
+      "no": 48,
+      "gercek": [
+        480286.24,
+        6692262.31
+      ],
+      "tahmin": [
+        480292.23,
+        6692293.9
+      ],
+      "std": 37.74,
+      "yon": 88.52,
+      "konum": null,
+      "sinir": null,
+      "olasilik": 0.0,
+      "eslesme": 0,
+      "neden": null,
+      "nedenler": {},
+      "sureMs": 0.0,
+      "kare": "/veri/kare/odometri/48.jpg"
+    },
+    {
+      "no": 49,
+      "gercek": [
+        480308.25,
+        6692264.14
+      ],
+      "tahmin": [
+        480314.14,
+        6692296.54
+      ],
+      "std": 39.08,
+      "yon": 92.35,
+      "konum": null,
+      "sinir": null,
+      "olasilik": 0.0,
+      "eslesme": 0,
+      "neden": null,
+      "nedenler": {},
+      "sureMs": 0.0,
+      "kare": "/veri/kare/odometri/49.jpg"
+    },
+    {
+      "no": 50,
+      "gercek": [
+        480329.63,
+        6692264.91
+      ],
+      "tahmin": [
+        480335.23,
+        6692298.08
+      ],
+      "std": 40.38,
+      "yon": 94.3,
+      "konum": null,
+      "sinir": null,
+      "olasilik": 0.0,
+      "eslesme": 0,
+      "neden": null,
+      "nedenler": {},
+      "sureMs": 0.0,
+      "kare": "/veri/kare/odometri/50.jpg"
+    },
+    {
+      "no": 51,
+      "gercek": [
+        480350.82,
+        6692265.02
+      ],
+      "tahmin": [
+        480357.23,
+        6692298.81
+      ],
+      "std": 41.77,
+      "yon": 97.31,
+      "konum": null,
+      "sinir": null,
+      "olasilik": 0.0,
+      "eslesme": 0,
+      "neden": null,
+      "nedenler": {},
+      "sureMs": 0.0,
+      "kare": "/veri/kare/odometri/51.jpg"
+    },
+    {
+      "no": 52,
+      "gercek": [
+        480370.41,
+        6692260.96
+      ],
+      "tahmin": [
+        480377.01,
+        6692295.37
+      ],
+      "std": 43.06,
+      "yon": 113.23,
+      "konum": null,
+      "sinir": null,
+      "olasilik": 0.0,
+      "eslesme": 0,
+      "neden": null,
+      "nedenler": {},
+      "sureMs": 0.0,
+      "kare": "/veri/kare/odometri/52.jpg"
+    },
+    {
+      "no": 53,
+      "gercek": [
+        480388.45,
+        6692254.73
+      ],
+      "tahmin": [
+        480395.14,
+        6692290.09
+      ],
+      "std": 44.26,
+      "yon": 115.47,
+      "konum": null,
+      "sinir": null,
+      "olasilik": 0.0,
+      "eslesme": 0,
+      "neden": null,
+      "nedenler": {},
+      "sureMs": 0.0,
+      "kare": "/veri/kare/odometri/53.jpg"
+    },
+    {
+      "no": 54,
+      "gercek": [
+        480406.34,
+        6692248.95
+      ],
+      "tahmin": [
+        480413.61,
+        6692284.79
+      ],
+      "std": 45.51,
+      "yon": 116.95,
+      "konum": null,
+      "sinir": null,
+      "olasilik": 0.0,
+      "eslesme": 0,
+      "neden": null,
+      "nedenler": {},
+      "sureMs": 0.0,
+      "kare": "/veri/kare/odometri/54.jpg"
+    },
+    {
+      "no": 55,
+      "gercek": [
+        480425.24,
+        6692242.36
+      ],
+      "tahmin": [
+        480432.71,
+        6692279.31
+      ],
+      "std": 46.81,
+      "yon": 119.07,
+      "konum": null,
+      "sinir": null,
+      "olasilik": 0.0,
+      "eslesme": 0,
+      "neden": null,
+      "nedenler": {},
+      "sureMs": 0.0,
+      "kare": "/veri/kare/odometri/55.jpg"
+    },
+    {
+      "no": 56,
+      "gercek": [
+        480443.75,
+        6692234.36
+      ],
+      "tahmin": [
+        480451.9,
+        6692272.43
+      ],
+      "std": 48.12,
+      "yon": 125.17,
+      "konum": null,
+      "sinir": null,
+      "olasilik": 0.0,
+      "eslesme": 0,
+      "neden": null,
+      "nedenler": {},
+      "sureMs": 0.0,
+      "kare": "/veri/kare/odometri/56.jpg"
+    }
+  ]
+}

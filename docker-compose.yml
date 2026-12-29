@@ -1,0 +1,43 @@
+# Tek komut: docker compose up --build, sonra http://127.0.0.1:8080
+services:
+  # Motorun okuyacagi harita, model ve guven dosyalarini ortak alana koyar, sonra biter
+  hazirla:
+    image: yitik-demo
+    build: { context: ., dockerfile: demo/Dockerfile }
+    user: root
+    entrypoint: ["sh", "-ec"]
+    environment: { PATH: "/uygulama/.venv/bin:/usr/local/bin:/usr/bin:/bin" }
+    command:
+      - |
+        mkdir -p /ortak/harita
+        rm -rf /ortak/harita/eski /ortak/modeller
+        cp -r /paket/motor/eski /ortak/harita/eski
+        python scripts/motor_harita.py /paket/taban.tif - /ortak/harita/eski
+        cp -r /modeller /ortak/modeller
+        cp /paket/guven.json /ortak/guven.json
+        chown -R yitik /ortak
+        chmod -R a+rX /ortak
+    volumes: ["ortak:/ortak"]
+
+  motor:
+    build: { context: motor }
+    command: ["--harita", "/ortak/harita/eski", "--modeller", "/ortak/modeller", "--guven", "/ortak/guven.json",
+              "--adres", "0.0.0.0", "--port", "8090"]
+    volumes: ["ortak:/ortak:ro"]
+    depends_on:
+      hazirla: { condition: service_completed_successfully }
+    healthcheck:
+      test: ["CMD", "curl", "-fsS", "http://127.0.0.1:8090/saglik"]
+      interval: 5s
+      timeout: 5s
+      retries: 24
+
+  sunucu:
+    image: yitik-demo
+    ports: ["127.0.0.1:8080:8080"]
+    volumes: ["ortak:/ortak"]
+    depends_on:
+      motor: { condition: service_healthy }
+
+volumes:
+  ortak:

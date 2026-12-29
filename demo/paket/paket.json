@@ -1,0 +1,257 @@
+{
+  "bolge": "Canoas, Brezilya: 2024 sel",
+  "uyari": "Simülasyon: kareler ikinci uçuşun mozaiğinden üretildi, gerçek uçuş değildir.",
+  "haritalar": {
+    "eski": {
+      "goruntu": "/veri/harita/eski.jpg",
+      "sinir": [
+        479101.5,
+        6691563.0,
+        481005.3,
+        6692961.3
+      ],
+      "tarih": "2024-02-02",
+      "ad": "Eski uydu haritası"
+    },
+    "onarilmis": {
+      "goruntu": "/veri/harita/onarilmis.jpg",
+      "sinir": [
+        479101.5,
+        6691563.0,
+        481005.3,
+        6692961.3
+      ],
+      "tarih": "2024-05-25",
+      "ad": "Onarılmış harita"
+    },
+    "yeni": {
+      "goruntu": "/veri/harita/yeni.jpg",
+      "sinir": [
+        479101.5,
+        6691563.0,
+        481005.3,
+        6692961.3
+      ],
+      "tarih": "2024-05-25",
+      "ad": "Bütün onarımlar"
+    }
+  },
+  "onarimlar": [
+    {
+      "id": "o1",
+      "alanHa": 5.05,
+      "kose": [
+        480200.7,
+        6692403.3,
+        480543.0,
+        6692590.8
+      ],
+      "kareSayisi": 18,
+      "ucusTarihi": "2024-05-25",
+      "enKotuSinir": 5.11,
+      "uyum": 0.372,
+      "durum": "bekliyor",
+      "zaman": null
+    },
+    {
+      "id": "o2",
+      "alanHa": 3.03,
+      "kose": [
+        479858.7,
+        6692403.3,
+        480029.7,
+        6692586.0
+      ],
+      "kareSayisi": 16,
+      "ucusTarihi": "2024-05-25",
+      "enKotuSinir": 5.37,
+      "uyum": 0.375,
+      "durum": "bekliyor",
+      "zaman": null
+    },
+    {
+      "id": "o3",
+      "alanHa": 5.455,
+      "kose": [
+        479527.5,
+        6692403.3,
+        479858.7,
+        6692584.2
+      ],
+      "kareSayisi": 19,
+      "ucusTarihi": "2024-05-25",
+      "enKotuSinir": 11.36,
+      "uyum": 0.364,
+      "durum": "bekliyor",
+      "zaman": null
+    },
+    {
+      "id": "o4",
+      "alanHa": 3.002,
+      "kose": [
+        480029.7,
+        6692403.3,
+        480200.7,
+        6692582.7
+      ],
+      "kareSayisi": 13,
+      "ucusTarihi": "2024-05-25",
+      "enKotuSinir": 5.37,
+      "uyum": 0.374,
+      "durum": "bekliyor",
+      "zaman": null
+    },
+    {
+      "id": "o5",
+      "alanHa": 4.449,
+      "kose": [
+        479516.7,
+        6692095.8,
+        479687.7,
+        6692403.3
+      ],
+      "kareSayisi": 15,
+      "ucusTarihi": "2024-05-25",
+      "enKotuSinir": 5.84,
+      "uyum": 0.399,
+      "durum": "bekliyor",
+      "zaman": null
+    },
+    {
+      "id": "o6",
+      "alanHa": 3.211,
+      "kose": [
+        479687.7,
+        6692215.5,
+        479858.7,
+        6692403.3
+      ],
+      "kareSayisi": 22,
+      "ucusTarihi": "2024-05-25",
+      "enKotuSinir": 4.43,
+      "uyum": 0.371,
+      "durum": "bekliyor",
+      "zaman": null
+    },
+    {
+      "id": "o7",
+      "alanHa": 3.211,
+      "kose": [
+        479858.7,
+        6692215.5,
+        480029.7,
+        6692403.3
+      ],
+      "kareSayisi": 19,
+      "ucusTarihi": "2024-05-25",
+      "enKotuSinir": 4.99,
+      "uyum": 0.351,
+      "durum": "bekliyor",
+      "zaman": null
+    },
+    {
+      "id": "o8",
+      "alanHa": 3.211,
+      "kose": [
+        480029.7,
+        6692215.5,
+        480200.7,
+        6692403.3
+      ],
+      "kareSayisi": 23,
+      "ucusTarihi": "2024-05-25",
+      "enKotuSinir": 4.45,
+      "uyum": 0.379,
+      "durum": "bekliyor",
+      "zaman": null
+    },
+    {
+      "id": "o9",
+      "alanHa": 5.643,
+      "kose": [
+        480200.7,
+        6692215.5,
+        480536.1,
+        6692403.3
+      ],
+      "kareSayisi": 24,
+      "ucusTarihi": "2024-05-25",
+      "enKotuSinir": 5.11,
+      "uyum": 0.391,
+      "durum": "bekliyor",
+      "zaman": null
+    },
+    {
+      "id": "o10",
+      "alanHa": 5.521,
+      "kose": [
+        479687.7,
+        6692027.7,
+        480029.7,
+        6692215.5
+      ],
+      "kareSayisi": 18,
+      "ucusTarihi": "2024-05-25",
+      "enKotuSinir": 5.01,
+      "uyum": 0.373,
+      "durum": "bekliyor",
+      "zaman": null
+    },
+    {
+      "id": "o11",
+      "alanHa": 2.993,
+      "kose": [
+        480029.7,
+        6692031.0,
+        480200.7,
+        6692215.5
+      ],
+      "kareSayisi": 14,
+      "ucusTarihi": "2024-05-25",
+      "enKotuSinir": 10.29,
+      "uyum": 0.325,
+      "durum": "bekliyor",
+      "zaman": null
+    },
+    {
+      "id": "o12",
+      "alanHa": 5.46,
+      "kose": [
+        480200.7,
+        6692032.8,
+        480526.2,
+        6692215.5
+      ],
+      "kareSayisi": 17,
+      "ucusTarihi": "2024-05-25",
+      "enKotuSinir": 10.29,
+      "uyum": 0.353,
+      "durum": "bekliyor",
+      "zaman": null
+    }
+  ],
+  "kayitlar": [
+    {
+      "id": "eski",
+      "ad": "Eski harita",
+      "aciklama": "Eski uydu haritası: uçuş hedefe 15 m kala bitti.",
+      "haritaId": "eski"
+    },
+    {
+      "id": "onarilmis",
+      "ad": "Onarılmış harita",
+      "aciklama": "Bütün onarımlar: uçuş hedefe 15 m kala bitti.",
+      "haritaId": "yeni"
+    },
+    {
+      "id": "odometri",
+      "ad": "Haritasız, yalnız hareket tahmini",
+      "aciklama": "Yalnız odometri: araç hedefe vardığını sandı, gerçekte 32 m uzaktaydı.",
+      "haritaId": "odometri"
+    }
+  ],
+  "atif": [
+    "Drone görüntüsü: CBPMESP - Corpo de Bombeiros do Estado de São Paulo, 25 ve 28 Mayıs 2024, OpenAerialMap, CC BY 4.0",
+    "Uydu haritası: Maxar Open Data, 2 Şubat 2024, CC BY-NC 4.0. Kırpıldı ve hizalandı"
+  ]
+}

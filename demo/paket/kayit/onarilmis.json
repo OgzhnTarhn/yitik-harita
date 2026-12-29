@@ -1,0 +1,1455 @@
+{
+  "id": "onarilmis",
+  "ad": "Onarılmış harita",
+  "aciklama": "Bütün onarımlar: uçuş hedefe 15 m kala bitti.",
+  "haritaId": "yeni",
+  "durum": "vardi",
+  "rota": [
+    [
+      479711.81,
+      6692520.03
+    ],
+    [
+      479633.67,
+      6692461.93
+    ],
+    [
+      479621.61,
+      6692374.79
+    ],
+    [
+      479694.43,
+      6692307.93
+    ],
+    [
+      479746.47,
+      6692223.36
+    ],
+    [
+      479808.71,
+      6692146.28
+    ],
+    [
+      479901.65,
+      6692162.36
+    ],
+    [
+      479992.41,
+      6692202.68
+    ],
+    [
+      480086.27,
+      6692236.96
+    ],
+    [
+      480179.42,
+      6692272.64
+    ],
+    [
+      480277.33,
+      6692291.3
+    ],
+    [
+      480377.03,
+      6692294.39
+    ],
+    [
+      480466.85,
+      6692256.74
+    ]
+  ],
+  "adimlar": [
+    {
+      "no": 0,
+      "gercek": [
+        479692.03,
+        6692510.91
+      ],
+      "tahmin": [
+        479693.64,
+        6692509.91
+      ],
+      "std": 4.65,
+      "yon": 238.44,
+      "konum": [
+        479693.26,
+        6692510.09
+      ],
+      "sinir": 1.17,
+      "olasilik": 1.0,
+      "eslesme": 476,
+      "neden": null,
+      "nedenler": {},
+      "sureMs": 1283.82,
+      "kare": "/veri/kare/onarilmis/0.jpg"
+    },
+    {
+      "no": 1,
+      "gercek": [
+        479673.4,
+        6692502.08
+      ],
+      "tahmin": [
+        479673.44,
+        6692501.06
+      ],
+      "std": 3.47,
+      "yon": 232.32,
+      "konum": [
+        479672.43,
+        6692501.1
+      ],
+      "sinir": 0.83,
+      "olasilik": 1.0,
+      "eslesme": 510,
+      "neden": null,
+      "nedenler": {},
+      "sureMs": 748.95,
+      "kare": "/veri/kare/onarilmis/1.jpg"
+    },
+    {
+      "no": 2,
+      "gercek": [
+        479656.45,
+        6692491.61
+      ],
+      "tahmin": [
+        479655.19,
+        6692490.4
+      ],
+      "std": 2.9,
+      "yon": 226.06,
+      "konum": [
+        479654.26,
+        6692490.51
+      ],
+      "sinir": 0.94,
+      "olasilik": 1.0,
+      "eslesme": 531,
+      "neden": null,
+      "nedenler": {},
+      "sureMs": 627.86,
+      "kare": "/veri/kare/onarilmis/2.jpg"
+    },
+    {
+      "no": 3,
+      "gercek": [
+        479642.16,
+        6692478.14
+      ],
+      "tahmin": [
+        479641.79,
+        6692477.43
+      ],
+      "std": 2.73,
+      "yon": 218.0,
+      "konum": [
+        479644.38,
+        6692478.81
+      ],
+      "sinir": 0.93,
+      "olasilik": 1.0,
+      "eslesme": 533,
+      "neden": null,
+      "nedenler": {},
+      "sureMs": 572.72,
+      "kare": "/veri/kare/onarilmis/3.jpg"
+    },
+    {
+      "no": 4,
+      "gercek": [
+        479634.28,
+        6692460.82
+      ],
+      "tahmin": [
+        479633.16,
+        6692460.05
+      ],
+      "std": 2.62,
+      "yon": 192.16,
+      "konum": [
+        479632.6,
+        6692460.79
+      ],
+      "sinir": 1.07,
+      "olasilik": 1.0,
+      "eslesme": 535,
+      "neden": null,
+      "nedenler": {},
+      "sureMs": 629.08,
+      "kare": "/veri/kare/onarilmis/4.jpg"
+    },
+    {
+      "no": 5,
+      "gercek": [
+        479630.55,
+        6692441.72
+      ],
+      "tahmin": [
+        479630.1,
+        6692441.06
+      ],
+      "std": 2.58,
+      "yon": 189.64,
+      "konum": [
+        479632.19,
+        6692441.39
+      ],
+      "sinir": 1.13,
+      "olasilik": 1.0,
+      "eslesme": 504,
+      "neden": null,
+      "nedenler": {},
+      "sureMs": 516.24,
+      "kare": "/veri/kare/onarilmis/5.jpg"
+    },
+    {
+      "no": 6,
+      "gercek": [
+        479627.1,
+        6692422.53
+      ],
+      "tahmin": [
+        479627.5,
+        6692421.86
+      ],
+      "std": 2.63,
+      "yon": 187.59,
+      "konum": [
+        479630.7,
+        6692422.38
+      ],
+      "sinir": 0.88,
+      "olasilik": 1.0,
+      "eslesme": 452,
+      "neden": null,
+      "nedenler": {},
+      "sureMs": 629.1,
+      "kare": "/veri/kare/onarilmis/6.jpg"
+    },
+    {
+      "no": 7,
+      "gercek": [
+        479624.54,
+        6692402.77
+      ],
+      "tahmin": [
+        479625.7,
+        6692402.31
+      ],
+      "std": 2.65,
+      "yon": 189.7,
+      "konum": [
+        479625.53,
+        6692403.83
+      ],
+      "sinir": 1.17,
+      "olasilik": 1.0,
+      "eslesme": 416,
+      "neden": null,
+      "nedenler": {},
+      "sureMs": 692.94,
+      "kare": "/veri/kare/onarilmis/7.jpg"
+    },
+    {
+      "no": 8,
+      "gercek": [
+        479621.23,
+        6692382.48
+      ],
+      "tahmin": [
+        479622.5,
+        6692382.17
+      ],
+      "std": 2.64,
+      "yon": 190.51,
+      "konum": [
+        479622.47,
+        6692380.76
+      ],
+      "sinir": 1.0,
+      "olasilik": 1.0,
+      "eslesme": 440,
+      "neden": null,
+      "nedenler": {},
+      "sureMs": 624.53,
+      "kare": "/veri/kare/onarilmis/8.jpg"
+    },
+    {
+      "no": 9,
+      "gercek": [
+        479634.74,
+        6692367.35
+      ],
+      "tahmin": [
+        479635.93,
+        6692367.07
+      ],
+      "std": 2.51,
+      "yon": 137.03,
+      "konum": [
+        479635.04,
+        6692368.38
+      ],
+      "sinir": 0.8,
+      "olasilik": 1.0,
+      "eslesme": 381,
+      "neden": null,
+      "nedenler": {},
+      "sureMs": 509.26,
+      "kare": "/veri/kare/onarilmis/9.jpg"
+    },
+    {
+      "no": 10,
+      "gercek": [
+        479648.14,
+        6692352.4
+      ],
+      "tahmin": [
+        479649.49,
+        6692351.99
+      ],
+      "std": 2.49,
+      "yon": 137.6,
+      "konum": [
+        479650.35,
+        6692351.64
+      ],
+      "sinir": 0.8,
+      "olasilik": 1.0,
+      "eslesme": 433,
+      "neden": null,
+      "nedenler": {},
+      "sureMs": 689.74,
+      "kare": "/veri/kare/onarilmis/10.jpg"
+    },
+    {
+      "no": 11,
+      "gercek": [
+        479660.92,
+        6692339.04
+      ],
+      "tahmin": [
+        479662.1,
+        6692338.43
+      ],
+      "std": 2.46,
+      "yon": 136.37,
+      "konum": [
+        479659.71,
+        6692339.57
+      ],
+      "sinir": 0.8,
+      "olasilik": 1.0,
+      "eslesme": 476,
+      "neden": null,
+      "nedenler": {},
+      "sureMs": 630.07,
+      "kare": "/veri/kare/onarilmis/11.jpg"
+    },
+    {
+      "no": 12,
+      "gercek": [
+        479673.95,
+        6692326.21
+      ],
+      "tahmin": [
+        479675.43,
+        6692325.46
+      ],
+      "std": 2.45,
+      "yon": 135.01,
+      "konum": [
+        479674.82,
+        6692325.48
+      ],
+      "sinir": 0.8,
+      "olasilik": 1.0,
+      "eslesme": 443,
+      "neden": null,
+      "nedenler": {},
+      "sureMs": 624.66,
+      "kare": "/veri/kare/onarilmis/12.jpg"
+    },
+    {
+      "no": 13,
+      "gercek": [
+        479687.77,
+        6692313.8
+      ],
+      "tahmin": [
+        479689.09,
+        6692312.97
+      ],
+      "std": 2.46,
+      "yon": 132.51,
+      "konum": [
+        479687.83,
+        6692312.46
+      ],
+      "sinir": 1.0,
+      "olasilik": 1.0,
+      "eslesme": 415,
+      "neden": null,
+      "nedenler": {},
+      "sureMs": 574.73,
+      "kare": "/veri/kare/onarilmis/13.jpg"
+    },
+    {
+      "no": 14,
+      "gercek": [
+        479698.05,
+        6692297.94
+      ],
+      "tahmin": [
+        479698.96,
+        6692297.34
+      ],
+      "std": 2.5,
+      "yon": 149.22,
+      "konum": [
+        479696.74,
+        6692298.38
+      ],
+      "sinir": 1.02,
+      "olasilik": 1.0,
+      "eslesme": 423,
+      "neden": null,
+      "nedenler": {},
+      "sureMs": 510.63,
+      "kare": "/veri/kare/onarilmis/14.jpg"
+    },
+    {
+      "no": 15,
+      "gercek": [
+        479708.32,
+        6692281.77
+      ],
+      "tahmin": [
+        479709.03,
+        6692281.65
+      ],
+      "std": 2.51,
+      "yon": 148.68,
+      "konum": [
+        479707.54,
+        6692280.85
+      ],
+      "sinir": 0.98,
+      "olasilik": 1.0,
+      "eslesme": 379,
+      "neden": null,
+      "nedenler": {},
+      "sureMs": 644.95,
+      "kare": "/veri/kare/onarilmis/15.jpg"
+    },
+    {
+      "no": 16,
+      "gercek": [
+        479718.67,
+        6692265.42
+      ],
+      "tahmin": [
+        479718.99,
+        6692264.79
+      ],
+      "std": 2.59,
+      "yon": 147.44,
+      "konum": [
+        479717.21,
+        6692262.36
+      ],
+      "sinir": 0.8,
+      "olasilik": 1.0,
+      "eslesme": 411,
+      "neden": null,
+      "nedenler": {},
+      "sureMs": 629.55,
+      "kare": "/veri/kare/onarilmis/16.jpg"
+    },
+    {
+      "no": 17,
+      "gercek": [
+        479728.78,
+        6692249.09
+      ],
+      "tahmin": [
+        479729.4,
+        6692248.48
+      ],
+      "std": 2.56,
+      "yon": 149.08,
+      "konum": [
+        479728.77,
+        6692246.3
+      ],
+      "sinir": 1.39,
+      "olasilik": 1.0,
+      "eslesme": 481,
+      "neden": null,
+      "nedenler": {},
+      "sureMs": 624.74,
+      "kare": "/veri/kare/onarilmis/17.jpg"
+    },
+    {
+      "no": 18,
+      "gercek": [
+        479738.85,
+        6692232.25
+      ],
+      "tahmin": [
+        479739.37,
+        6692231.13
+      ],
+      "std": 2.51,
+      "yon": 147.35,
+      "konum": [
+        479738.41,
+        6692229.34
+      ],
+      "sinir": 1.51,
+      "olasilik": 1.0,
+      "eslesme": 471,
+      "neden": null,
+      "nedenler": {},
+      "sureMs": 632.52,
+      "kare": "/veri/kare/onarilmis/18.jpg"
+    },
+    {
+      "no": 19,
+      "gercek": [
+        479751.67,
+        6692215.92
+      ],
+      "tahmin": [
+        479752.51,
+        6692214.91
+      ],
+      "std": 2.51,
+      "yon": 140.67,
+      "konum": [
+        479752.38,
+        6692213.81
+      ],
+      "sinir": 0.96,
+      "olasilik": 1.0,
+      "eslesme": 522,
+      "neden": null,
+      "nedenler": {},
+      "sureMs": 685.58,
+      "kare": "/veri/kare/onarilmis/19.jpg"
+    },
+    {
+      "no": 20,
+      "gercek": [
+        479765.11,
+        6692199.94
+      ],
+      "tahmin": [
+        479766.3,
+        6692199.32
+      ],
+      "std": 2.48,
+      "yon": 142.87,
+      "konum": [
+        479765.75,
+        6692198.93
+      ],
+      "sinir": 1.04,
+      "olasilik": 1.0,
+      "eslesme": 520,
+      "neden": null,
+      "nedenler": {},
+      "sureMs": 510.07,
+      "kare": "/veri/kare/onarilmis/20.jpg"
+    },
+    {
+      "no": 21,
+      "gercek": [
+        479778.1,
+        6692184.98
+      ],
+      "tahmin": [
+        479779.09,
+        6692184.51
+      ],
+      "std": 2.51,
+      "yon": 141.77,
+      "konum": [
+        479777.71,
+        6692182.95
+      ],
+      "sinir": 0.8,
+      "olasilik": 1.0,
+      "eslesme": 556,
+      "neden": null,
+      "nedenler": {},
+      "sureMs": 628.38,
+      "kare": "/veri/kare/onarilmis/21.jpg"
+    },
+    {
+      "no": 22,
+      "gercek": [
+        479790.98,
+        6692169.39
+      ],
+      "tahmin": [
+        479792.42,
+        6692169.18
+      ],
+      "std": 2.51,
+      "yon": 143.86,
+      "konum": [
+        479790.44,
+        6692169.94
+      ],
+      "sinir": 1.2,
+      "olasilik": 1.0,
+      "eslesme": 471,
+      "neden": null,
+      "nedenler": {},
+      "sureMs": 626.61,
+      "kare": "/veri/kare/onarilmis/22.jpg"
+    },
+    {
+      "no": 23,
+      "gercek": [
+        479802.58,
+        6692154.42
+      ],
+      "tahmin": [
+        479804.63,
+        6692154.58
+      ],
+      "std": 2.49,
+      "yon": 145.8,
+      "konum": [
+        479804.34,
+        6692154.9
+      ],
+      "sinir": 1.28,
+      "olasilik": 1.0,
+      "eslesme": 458,
+      "neden": null,
+      "nedenler": {},
+      "sureMs": 570.9,
+      "kare": "/veri/kare/onarilmis/23.jpg"
+    },
+    {
+      "no": 24,
+      "gercek": [
+        479822.56,
+        6692157.65
+      ],
+      "tahmin": [
+        479824.03,
+        6692158.03
+      ],
+      "std": 2.36,
+      "yon": 88.01,
+      "konum": [
+        479822.79,
+        6692154.96
+      ],
+      "sinir": 0.84,
+      "olasilik": 1.0,
+      "eslesme": 438,
+      "neden": null,
+      "nedenler": {},
+      "sureMs": 570.05,
+      "kare": "/veri/kare/onarilmis/24.jpg"
+    },
+    {
+      "no": 25,
+      "gercek": [
+        479841.93,
+        6692160.5
+      ],
+      "tahmin": [
+        479843.39,
+        6692160.96
+      ],
+      "std": 2.3,
+      "yon": 87.07,
+      "konum": [
+        479842.17,
+        6692157.87
+      ],
+      "sinir": 0.8,
+      "olasilik": 1.0,
+      "eslesme": 624,
+      "neden": null,
+      "nedenler": {},
+      "sureMs": 693.7,
+      "kare": "/veri/kare/onarilmis/25.jpg"
+    },
+    {
+      "no": 26,
+      "gercek": [
+        479860.61,
+        6692162.75
+      ],
+      "tahmin": [
+        479861.39,
+        6692163.1
+      ],
+      "std": 2.26,
+      "yon": 89.91,
+      "konum": [
+        479858.59,
+        6692161.51
+      ],
+      "sinir": 0.8,
+      "olasilik": 1.0,
+      "eslesme": 614,
+      "neden": null,
+      "nedenler": {},
+      "sureMs": 504.47,
+      "kare": "/veri/kare/onarilmis/26.jpg"
+    },
+    {
+      "no": 27,
+      "gercek": [
+        479879.57,
+        6692162.85
+      ],
+      "tahmin": [
+        479879.8,
+        6692163.35
+      ],
+      "std": 2.28,
+      "yon": 92.9,
+      "konum": [
+        479878.33,
+        6692162.74
+      ],
+      "sinir": 0.8,
+      "olasilik": 1.0,
+      "eslesme": 516,
+      "neden": null,
+      "nedenler": {},
+      "sureMs": 624.28,
+      "kare": "/veri/kare/onarilmis/27.jpg"
+    },
+    {
+      "no": 28,
+      "gercek": [
+        479897.37,
+        6692165.27
+      ],
+      "tahmin": [
+        479897.6,
+        6692165.72
+      ],
+      "std": 2.29,
+      "yon": 69.09,
+      "konum": [
+        479899.42,
+        6692163.71
+      ],
+      "sinir": 0.82,
+      "olasilik": 1.0,
+      "eslesme": 515,
+      "neden": null,
+      "nedenler": {},
+      "sureMs": 510.15,
+      "kare": "/veri/kare/onarilmis/28.jpg"
+    },
+    {
+      "no": 29,
+      "gercek": [
+        479915.1,
+        6692172.42
+      ],
+      "tahmin": [
+        479915.32,
+        6692173.27
+      ],
+      "std": 2.34,
+      "yon": 69.86,
+      "konum": [
+        479915.04,
+        6692173.13
+      ],
+      "sinir": 0.84,
+      "olasilik": 1.0,
+      "eslesme": 556,
+      "neden": null,
+      "nedenler": {},
+      "sureMs": 623.61,
+      "kare": "/veri/kare/onarilmis/29.jpg"
+    },
+    {
+      "no": 30,
+      "gercek": [
+        479932.71,
+        6692178.96
+      ],
+      "tahmin": [
+        479932.34,
+        6692179.7
+      ],
+      "std": 2.39,
+      "yon": 70.04,
+      "konum": [
+        479931.05,
+        6692179.39
+      ],
+      "sinir": 1.17,
+      "olasilik": 1.0,
+      "eslesme": 392,
+      "neden": null,
+      "nedenler": {},
+      "sureMs": 511.28,
+      "kare": "/veri/kare/onarilmis/30.jpg"
+    },
+    {
+      "no": 31,
+      "gercek": [
+        479951.4,
+        6692184.67
+      ],
+      "tahmin": [
+        479950.56,
+        6692185.95
+      ],
+      "std": 2.44,
+      "yon": 68.49,
+      "konum": [
+        479952.95,
+        6692186.69
+      ],
+      "sinir": 0.8,
+      "olasilik": 1.0,
+      "eslesme": 505,
+      "neden": null,
+      "nedenler": {},
+      "sureMs": 532.88,
+      "kare": "/veri/kare/onarilmis/31.jpg"
+    },
+    {
+      "no": 32,
+      "gercek": [
+        479969.99,
+        6692191.34
+      ],
+      "tahmin": [
+        479969.26,
+        6692192.93
+      ],
+      "std": 2.47,
+      "yon": 69.36,
+      "konum": [
+        479970.15,
+        6692192.31
+      ],
+      "sinir": 0.99,
+      "olasilik": 1.0,
+      "eslesme": 545,
+      "neden": null,
+      "nedenler": {},
+      "sureMs": 629.45,
+      "kare": "/veri/kare/onarilmis/32.jpg"
+    },
+    {
+      "no": 33,
+      "gercek": [
+        479987.85,
+        6692198.57
+      ],
+      "tahmin": [
+        479987.23,
+        6692199.53
+      ],
+      "std": 2.5,
+      "yon": 70.17,
+      "konum": [
+        479988.11,
+        6692197.47
+      ],
+      "sinir": 1.68,
+      "olasilik": 1.0,
+      "eslesme": 503,
+      "neden": null,
+      "nedenler": {},
+      "sureMs": 512.75,
+      "kare": "/veri/kare/onarilmis/33.jpg"
+    },
+    {
+      "no": 34,
+      "gercek": [
+        480005.52,
+        6692204.8
+      ],
+      "tahmin": [
+        480004.44,
+        6692205.82
+      ],
+      "std": 2.49,
+      "yon": 70.47,
+      "konum": [
+        480005.07,
+        6692204.74
+      ],
+      "sinir": 0.89,
+      "olasilik": 1.0,
+      "eslesme": 589,
+      "neden": null,
+      "nedenler": {},
+      "sureMs": 584.03,
+      "kare": "/veri/kare/onarilmis/34.jpg"
+    },
+    {
+      "no": 35,
+      "gercek": [
+        480022.91,
+        6692211.94
+      ],
+      "tahmin": [
+        480022.01,
+        6692213.34
+      ],
+      "std": 2.48,
+      "yon": 68.91,
+      "konum": [
+        480024.16,
+        6692214.05
+      ],
+      "sinir": 0.8,
+      "olasilik": 1.0,
+      "eslesme": 554,
+      "neden": null,
+      "nedenler": {},
+      "sureMs": 513.56,
+      "kare": "/veri/kare/onarilmis/35.jpg"
+    },
+    {
+      "no": 36,
+      "gercek": [
+        480041.14,
+        6692218.43
+      ],
+      "tahmin": [
+        480040.25,
+        6692219.65
+      ],
+      "std": 2.52,
+      "yon": 71.57,
+      "konum": [
+        480038.98,
+        6692218.52
+      ],
+      "sinir": 0.8,
+      "olasilik": 1.0,
+      "eslesme": 562,
+      "neden": null,
+      "nedenler": {},
+      "sureMs": 537.62,
+      "kare": "/veri/kare/onarilmis/36.jpg"
+    },
+    {
+      "no": 37,
+      "gercek": [
+        480059.1,
+        6692224.84
+      ],
+      "tahmin": [
+        480058.94,
+        6692225.7
+      ],
+      "std": 2.52,
+      "yon": 72.65,
+      "konum": [
+        480060.51,
+        6692224.8
+      ],
+      "sinir": 0.8,
+      "olasilik": 1.0,
+      "eslesme": 565,
+      "neden": null,
+      "nedenler": {},
+      "sureMs": 570.22,
+      "kare": "/veri/kare/onarilmis/37.jpg"
+    },
+    {
+      "no": 38,
+      "gercek": [
+        480077.38,
+        6692231.66
+      ],
+      "tahmin": [
+        480076.86,
+        6692232.41
+      ],
+      "std": 2.54,
+      "yon": 69.27,
+      "konum": [
+        480076.64,
+        6692231.09
+      ],
+      "sinir": 1.11,
+      "olasilik": 1.0,
+      "eslesme": 480,
+      "neden": null,
+      "nedenler": {},
+      "sureMs": 684.71,
+      "kare": "/veri/kare/onarilmis/38.jpg"
+    },
+    {
+      "no": 39,
+      "gercek": [
+        480095.91,
+        6692237.82
+      ],
+      "tahmin": [
+        480095.84,
+        6692238.74
+      ],
+      "std": 2.51,
+      "yon": 69.92,
+      "konum": [
+        480097.49,
+        6692238.23
+      ],
+      "sinir": 1.14,
+      "olasilik": 1.0,
+      "eslesme": 432,
+      "neden": null,
+      "nedenler": {},
+      "sureMs": 578.13,
+      "kare": "/veri/kare/onarilmis/39.jpg"
+    },
+    {
+      "no": 40,
+      "gercek": [
+        480114.82,
+        6692245.21
+      ],
+      "tahmin": [
+        480114.73,
+        6692245.57
+      ],
+      "std": 2.52,
+      "yon": 70.14,
+      "konum": [
+        480113.74,
+        6692243.9
+      ],
+      "sinir": 1.45,
+      "olasilik": 0.9958,
+      "eslesme": 76,
+      "neden": null,
+      "nedenler": {},
+      "sureMs": 622.98,
+      "kare": "/veri/kare/onarilmis/40.jpg"
+    },
+    {
+      "no": 41,
+      "gercek": [
+        480134.28,
+        6692252.27
+      ],
+      "tahmin": [
+        480134.18,
+        6692252.51
+      ],
+      "std": 2.53,
+      "yon": 68.21,
+      "konum": [
+        480133.07,
+        6692251.91
+      ],
+      "sinir": 0.88,
+      "olasilik": 1.0,
+      "eslesme": 411,
+      "neden": null,
+      "nedenler": {},
+      "sureMs": 683.38,
+      "kare": "/veri/kare/onarilmis/41.jpg"
+    },
+    {
+      "no": 42,
+      "gercek": [
+        480153.8,
+        6692259.76
+      ],
+      "tahmin": [
+        480153.06,
+        6692259.32
+      ],
+      "std": 2.57,
+      "yon": 67.4,
+      "konum": [
+        480152.47,
+        6692256.72
+      ],
+      "sinir": 1.08,
+      "olasilik": 1.0,
+      "eslesme": 450,
+      "neden": null,
+      "nedenler": {},
+      "sureMs": 573.0,
+      "kare": "/veri/kare/onarilmis/42.jpg"
+    },
+    {
+      "no": 43,
+      "gercek": [
+        480173.33,
+        6692267.46
+      ],
+      "tahmin": [
+        480173.01,
+        6692265.85
+      ],
+      "std": 2.57,
+      "yon": 64.23,
+      "konum": [
+        480174.38,
+        6692265.61
+      ],
+      "sinir": 1.1,
+      "olasilik": 1.0,
+      "eslesme": 469,
+      "neden": null,
+      "nedenler": {},
+      "sureMs": 624.97,
+      "kare": "/veri/kare/onarilmis/43.jpg"
+    },
+    {
+      "no": 44,
+      "gercek": [
+        480194.44,
+        6692271.68
+      ],
+      "tahmin": [
+        480194.46,
+        6692270.03
+      ],
+      "std": 2.6,
+      "yon": 77.07,
+      "konum": [
+        480194.56,
+        6692271.77
+      ],
+      "sinir": 0.8,
+      "olasilik": 1.0,
+      "eslesme": 500,
+      "neden": null,
+      "nedenler": {},
+      "sureMs": 626.79,
+      "kare": "/veri/kare/onarilmis/44.jpg"
+    },
+    {
+      "no": 45,
+      "gercek": [
+        480214.95,
+        6692276.29
+      ],
+      "tahmin": [
+        480214.74,
+        6692274.6
+      ],
+      "std": 2.53,
+      "yon": 77.79,
+      "konum": [
+        480215.26,
+        6692275.98
+      ],
+      "sinir": 0.98,
+      "olasilik": 1.0,
+      "eslesme": 520,
+      "neden": null,
+      "nedenler": {},
+      "sureMs": 573.43,
+      "kare": "/veri/kare/onarilmis/45.jpg"
+    },
+    {
+      "no": 46,
+      "gercek": [
+        480236.43,
+        6692281.55
+      ],
+      "tahmin": [
+        480235.99,
+        6692279.9
+      ],
+      "std": 2.48,
+      "yon": 76.1,
+      "konum": [
+        480236.26,
+        6692282.5
+      ],
+      "sinir": 0.8,
+      "olasilik": 1.0,
+      "eslesme": 468,
+      "neden": null,
+      "nedenler": {},
+      "sureMs": 581.7,
+      "kare": "/veri/kare/onarilmis/46.jpg"
+    },
+    {
+      "no": 47,
+      "gercek": [
+        480257.65,
+        6692287.38
+      ],
+      "tahmin": [
+        480257.84,
+        6692284.51
+      ],
+      "std": 2.5,
+      "yon": 75.55,
+      "konum": [
+        480259.2,
+        6692284.29
+      ],
+      "sinir": 0.9,
+      "olasilik": 1.0,
+      "eslesme": 464,
+      "neden": null,
+      "nedenler": {},
+      "sureMs": 569.72,
+      "kare": "/veri/kare/onarilmis/47.jpg"
+    },
+    {
+      "no": 48,
+      "gercek": [
+        480278.57,
+        6692293.04
+      ],
+      "tahmin": [
+        480278.87,
+        6692290.2
+      ],
+      "std": 2.53,
+      "yon": 87.11,
+      "konum": [
+        480277.61,
+        6692292.25
+      ],
+      "sinir": 0.8,
+      "olasilik": 1.0,
+      "eslesme": 476,
+      "neden": null,
+      "nedenler": {},
+      "sureMs": 635.2,
+      "kare": "/veri/kare/onarilmis/48.jpg"
+    },
+    {
+      "no": 49,
+      "gercek": [
+        480300.57,
+        6692295.6
+      ],
+      "tahmin": [
+        480300.37,
+        6692292.99
+      ],
+      "std": 2.61,
+      "yon": 90.23,
+      "konum": [
+        480298.9,
+        6692294.76
+      ],
+      "sinir": 0.8,
+      "olasilik": 1.0,
+      "eslesme": 488,
+      "neden": null,
+      "nedenler": {},
+      "sureMs": 571.43,
+      "kare": "/veri/kare/onarilmis/49.jpg"
+    },
+    {
+      "no": 50,
+      "gercek": [
+        480321.95,
+        6692297.42
+      ],
+      "tahmin": [
+        480321.54,
+        6692294.78
+      ],
+      "std": 2.6,
+      "yon": 91.3,
+      "konum": [
+        480322.67,
+        6692296.21
+      ],
+      "sinir": 0.8,
+      "olasilik": 1.0,
+      "eslesme": 488,
+      "neden": null,
+      "nedenler": {},
+      "sureMs": 564.08,
+      "kare": "/veri/kare/onarilmis/50.jpg"
+    },
+    {
+      "no": 51,
+      "gercek": [
+        480343.22,
+        6692299.14
+      ],
+      "tahmin": [
+        480343.1,
+        6692296.72
+      ],
+      "std": 2.62,
+      "yon": 92.67,
+      "konum": [
+        480341.22,
+        6692298.74
+      ],
+      "sinir": 0.8,
+      "olasilik": 1.0,
+      "eslesme": 527,
+      "neden": null,
+      "nedenler": {},
+      "sureMs": 531.04,
+      "kare": "/veri/kare/onarilmis/51.jpg"
+    },
+    {
+      "no": 52,
+      "gercek": [
+        480363.71,
+        6692299.58
+      ],
+      "tahmin": [
+        480363.49,
+        6692297.39
+      ],
+      "std": 2.58,
+      "yon": 95.37,
+      "konum": [
+        480364.11,
+        6692299.05
+      ],
+      "sinir": 0.8,
+      "olasilik": 1.0,
+      "eslesme": 515,
+      "neden": null,
+      "nedenler": {},
+      "sureMs": 512.12,
+      "kare": "/veri/kare/onarilmis/52.jpg"
+    },
+    {
+      "no": 53,
+      "gercek": [
+        480381.98,
+        6692293.93
+      ],
+      "tahmin": [
+        480381.3,
+        6692293.08
+      ],
+      "std": 2.54,
+      "yon": 113.67,
+      "konum": [
+        480380.06,
+        6692296.55
+      ],
+      "sinir": 0.89,
+      "olasilik": 1.0,
+      "eslesme": 500,
+      "neden": null,
+      "nedenler": {},
+      "sureMs": 533.61,
+      "kare": "/veri/kare/onarilmis/53.jpg"
+    },
+    {
+      "no": 54,
+      "gercek": [
+        480400.15,
+        6692288.77
+      ],
+      "tahmin": [
+        480399.59,
+        6692287.73
+      ],
+      "std": 2.47,
+      "yon": 115.02,
+      "konum": [
+        480398.97,
+        6692287.8
+      ],
+      "sinir": 0.8,
+      "olasilik": 1.0,
+      "eslesme": 457,
+      "neden": null,
+      "nedenler": {},
+      "sureMs": 573.04,
+      "kare": "/veri/kare/onarilmis/54.jpg"
+    },
+    {
+      "no": 55,
+      "gercek": [
+        480419.52,
+        6692283.13
+      ],
+      "tahmin": [
+        480419.04,
+        6692282.49
+      ],
+      "std": 2.43,
+      "yon": 116.02,
+      "konum": [
+        480421.1,
+        6692282.41
+      ],
+      "sinir": 1.05,
+      "olasilik": 1.0,
+      "eslesme": 453,
+      "neden": null,
+      "nedenler": {},
+      "sureMs": 514.38,
+      "kare": "/veri/kare/onarilmis/55.jpg"
+    },
+    {
+      "no": 56,
+      "gercek": [
+        480438.95,
+        6692276.67
+      ],
+      "tahmin": [
+        480438.56,
+        6692276.44
+      ],
+      "std": 2.39,
+      "yon": 120.01,
+      "konum": [
+        480437.68,
+        6692277.05
+      ],
+      "sinir": 1.24,
+      "olasilik": 1.0,
+      "eslesme": 443,
+      "neden": null,
+      "nedenler": {},
+      "sureMs": 656.51,
+      "kare": "/veri/kare/onarilmis/56.jpg"
+    },
+    {
+      "no": 57,
+      "gercek": [
+        480456.7,
+        6692267.44
+      ],
+      "tahmin": [
+        480456.19,
+        6692266.75
+      ],
+      "std": 2.37,
+      "yon": 126.11,
+      "konum": [
+        480456.08,
+        6692266.42
+      ],
+      "sinir": 1.03,
+      "olasilik": 1.0,
+      "eslesme": 433,
+      "neden": null,
+      "nedenler": {},
+      "sureMs": 646.99,
+      "kare": "/veri/kare/onarilmis/57.jpg"
+    }
+  ]
+}
