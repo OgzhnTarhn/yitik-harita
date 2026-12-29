@@ -70,7 +70,7 @@ README'deki tek tohumluk sayıdan biraz farklı, çünkü burada üç tohumun or
 
 Ölçütler yukarıdaki keşif sonuçları görülerek yazıldı; bu yüzden sınama yeni veride yapılır. Faz başlarken ADR'ye taşınır, sonuç görüldükten sonra gevşetilmez.
 
-**Faz 9: Kendini kurtaran filtre (küçük iş).** Kurtarma payı Python ve C++'ta açılır; seçim yeni tohumlu yörüngelerde sınanır.
+**Faz 9: Kendini kurtaran filtre (küçük iş). Yapıldı, sonuç olumsuz (ADR 0012).** Kurtarma payı Python ve C++'ta açılır; seçim yeni tohumlu yörüngelerde sınanır.
 Ölçüt: emin ama yanlış kare iki rolde de en çok %1, 25 m içindeki kare en çok 4 puan düşer, C++ ile Python aynı sonucu verir.
 Risk: karar az sayıda kötü uçuşa dayanıyor; bu yüzden yeni uçuş şart.
 

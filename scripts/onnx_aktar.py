@@ -1,7 +1,8 @@
 """ALIKED, LightGlue ve DINOv2 modellerini ONNX'e cevirir, PyTorch ciktisiyla karsilastirir.
 
 Bukulebilir evrisim, birebir esdegeri olan ornekleme + 3 adimli evrisime acilir; boylece ek islec gerekmez.
-Cikti: {aliked_kare,aliked_harita,lightglue,dino}.onnx (varsayilan klasor veri/onnx).
+Cikti: {aliked_kare,aliked_harita,lightglue,lightglue_yarim,dino}.onnx (varsayilan klasor veri/onnx).
+lightglue_yarim ekran karti icindir: katmanlar 16 bit, girdi, cikti ve son eslestirme adimi 32 bit.
 Fark sinirlarin disindaysa 1 ile biter.
 """
 
@@ -83,16 +84,19 @@ def konum_kodu(m, kp):
 class LightGlueOnnx(torch.nn.Module):
     """Normlanmis noktalar ve tanimlayicilardan iki yonlu en iyi eslesme (budamasiz, 9 katman)."""
 
-    def __init__(self, model):
+    def __init__(self, model, tip=torch.float32):
         super().__init__()
-        self.m = model
+        self.m, self.tip = model, tip
+        model.transformers.to(tip)
 
     def forward(self, kp0, kp1, d0, d1):
         m = self.m
         d0, d1 = m.input_proj(d0), m.input_proj(d1)
         e0, e1 = konum_kodu(m, kp0), konum_kodu(m, kp1)
+        d0, d1, e0, e1 = (x.to(self.tip) for x in (d0, d1, e0, e1))
         for k in m.transformers:
             d0, d1 = k(d0, d1, e0, e1)
+        d0, d1 = d0.float(), d1.float()
         son = m.log_assignment[-1]
         u0, u1 = son.final_proj(d0), son.final_proj(d1)
         olcek = u0.shape[-1] ** 0.25
@@ -114,6 +118,11 @@ class DinoOnnx(torch.nn.Module):
         oz = self.m.forward_features(x)
         gem = oz["x_norm_patchtokens"].clamp(min=1e-6).pow(3.0).mean(dim=1).pow(1.0 / 3.0)
         return F.normalize(torch.cat([oz["x_norm_clstoken"], gem], dim=1), p=2, dim=1)
+
+
+def kisalt(girdi):
+    """Degisken nokta sayisini sinamak ve hizli izlemek icin ilk 700 ve 900 nokta."""
+    return girdi[0][:, :700], girdi[1][:, :900], girdi[2][:, :700], girdi[3][:, :900]
 
 
 def aktar(klasor, model, girdi, ad, girdiler, ciktilar, eksenler):
@@ -194,8 +203,15 @@ def main():
     print("eslesme torch(budamali)", len(asil["matches"][0]), "torch", int((ts[0] > 0.1).sum()), "onnx", int(var.sum()),
           "guven farki", float(np.abs(og - ts.numpy()).max()),
           "dogru kayma orani", float(np.mean(np.hypot(*(p1 - p0 - [60, 90]).T) < 2)))  # fmt: skip
+    aktar(cikti, LightGlueOnnx(lg, torch.float16), kisalt(girdi), "lightglue_yarim", adlar, ["es", "guven"], eksen)
+    sy = ort.InferenceSession(str(cikti / "lightglue_yarim.onnx"))
+    yi, yg = sy.run(None, dict(zip(adlar, [t.numpy() for t in girdi], strict=True)))
+    yvar = yg[0] > lg.conf.filter_threshold
+    ayni = float(np.mean(oi[0][var & yvar] == yi[0][var & yvar]))
+    yarim_fark = abs(int(yvar.sum()) - int(var.sum())) / max(1, int(var.sum()))
+    print("yarim hassasiyet: eslesme", int(yvar.sum()), "ayni es orani", ayni)
     # degisken nokta sayisi
-    kisa = [girdi[0][:, :700], girdi[1][:, :900], girdi[2][:, :700], girdi[3][:, :900]]
+    kisa = kisalt(girdi)
     print("kisa", sl.run(None, dict(zip(adlar, [t.numpy() for t in kisa], strict=True)))[0].shape)
 
     d = aday.DinoTanimlayici()
@@ -209,6 +225,8 @@ def main():
     print("dino en buyuk fark", dino_fark, "norm", math.hypot(*o[0]))
     if bulunan < 0.99 or float(np.abs(og - ts.numpy()).max()) > 0.01 or dino_fark > 1e-3:
         raise SystemExit("ONNX ciktisi PyTorch ciktisiyla uyusmuyor")
+    if ayni < 0.99 or yarim_fark > 0.02:
+        raise SystemExit("Yarim hassasiyetli LightGlue tam hassasiyetliden ayriliyor")
 
 
 if __name__ == "__main__":

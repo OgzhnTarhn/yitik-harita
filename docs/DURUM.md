@@ -13,8 +13,10 @@ Son güncelleme: 30 Aralık 2026.
 | 6 Motor | Bitti, **kapı tutmadı** | Bellek ve ortanca fark tuttu; hız (p95 829 ms, sınır 500) ve eşlik (%7,1 kare 2 m üstü, sınır %5) tutmadı (ADR 0010). Kapalı döngü: haritayla 60/60 uçuş vardı, haritasız %68; onarım fark yaratmadı |
 | 7 Arayüz | Bitti | Üç görev gerçek veriyle denendi, axe 0 ihlal, konsolda hata yok (DESIGN_RATIONALE eki) |
 | 8 Bitiriş | Bitti | Türkiye testi bir kez koşuldu: 4 yerde %65 bulundu, %64 kabul, 377 karede 1 yanlış güven; beklenti doğrulanmadı (ADR 0011). README iki dilde |
+| 9 Filtre kurtarması | Bitti, **olumsuz sonuç** | İki tur da kapalı döngüde gereksiz duruş yaptı; filtre eski ayarında kaldı (ADR 0012) |
+| 2b Hizalama, ikinci yöntem | Bitti | Kapı tuttu: 58 haritanın 54'ü (%93,1, sınır %90). İki yarının uyuşması da istenince %84,5 (ADR 0013) |
 
-## Sonraki işler (yapılmadı)
+## Sonraki işler
 
 Ölçüme dayalı öncelik sırası ve Faz 9-15 önerisi: [rapor/yol-haritasi.md](rapor/yol-haritasi.md).
 

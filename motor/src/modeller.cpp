@@ -119,7 +119,9 @@ Modeller::Modeller(const std::string& klasor, bool ekran_karti, int is_parcacigi
 
   ic_->aliked_kare = std::make_unique<Ort::Session>(oturum_yukle(ic_->ortam, ayar, kok / "aliked_kare.onnx"));
   ic_->aliked_harita = std::make_unique<Ort::Session>(oturum_yukle(ic_->ortam, ayar, kok / "aliked_harita.onnx"));
-  ic_->lightglue = std::make_unique<Ort::Session>(oturum_yukle(ic_->ortam, ayar, kok / "lightglue.onnx"));
+  // Ekran kartinda 16 bit katmanli surum: eslesme en pahali adim, yari hassasiyet onu hizlandiriyor (ADR 0014)
+  const char* lightglue = ekran_karti ? "lightglue_yarim.onnx" : "lightglue.onnx";
+  ic_->lightglue = std::make_unique<Ort::Session>(oturum_yukle(ic_->ortam, ayar, kok / lightglue));
   ic_->dino = std::make_unique<Ort::Session>(oturum_yukle(ic_->ortam, ayar, kok / "dino.onnx"));
 
   // Isitma: her model icin tek bir bos calistirma

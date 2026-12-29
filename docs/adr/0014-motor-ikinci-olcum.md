@@ -9,6 +9,10 @@ hedeflerin yeniden denenmesini istedi. İlk sonuç silinmiyor.
    tutmuyor ve motor özellikleri eskisi gibi uçuşta hesaplıyor.
 2. **Görüntü hazırlama düzeltildi.** Motor OpenCV 4.6 ile, Python OpenCV 5 ile çalışıyor. Eski sürüm kareyi döndürürken koordinatı 1/32
    piksele yuvarlıyor. Motorun artık kendi örnekleyicisi var; Python çıktısıyla en çok 1 gri düzey ayrıldığı testle denetleniyor.
+3. **Eşleştirici ekran kartında yarım hassasiyetle çalışıyor.** İlk iki değişiklikten sonra br-canoas-25'te süreye bakıldı: harita özellikleri
+   10 ms'ye inmiş, ama beş adayın eşlemesi 713 ms tutuyordu ve kare hâlâ 500 ms'yi aşıyordu. Koşu orada kesildi; yeni bölgelerin
+   Python'la eşliğine **bakılmadı**. LightGlue katmanları 16 bite çevrildi, son eşleme adımı 32 bitte kaldı. Deneme çiftinde iki sürüm
+   aynı 1113 eşleşmeyi verdi. Deneme yalnız eski bölgelerden gm-ebo ve jm-crawford-a'da yapıldı.
 
 ## Python'la fark neden çıkıyordu
 

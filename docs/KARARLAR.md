@@ -86,3 +86,9 @@ Her satır: tarih, karar, bakılan seçenekler, neden.
 33. **README incelemesi (Gemini, 10 bulgu).** Hepsi kaynaktan doğrulandı ve metne işlendi: uçuş filtresindeki yanlış güven (%3,7), ölçüme
     girmeyen ilk 200 m, 200 m'lik başlangıç varsayımı, motor karşılaştırmasının paydası, elenen çiftler ve Türkiye testinin plandan
     saptığı yerler. Türkiye verisi yeniden ölçülmedi, yalnız var olan sonuç dosyası daha açık anlatıldı.
+34. **Filtre kurtarması varsayılan olmadı (ADR 0012).** İki tur denendi. İkisi de filtre ölçümünü geçti, ikisi de kapalı döngüde
+    gereksiz duruş yaptı: birincide 10 uçuşta üç, ikincide 18 uçuşta bir. Birincide tek, ikincide art arda gelen üç yanlış eşleşme belirsizliği
+    50 m'nin üstüne çıkardı. Kullanıcı kısa ölçüm istediği
+    için kapalı döngü 60 yerine 18 uçuşta kesildi. Filtre eski ayarında; kurtarma kodda açılabilir bir ayar olarak duruyor.
+35. **Hizalama kapısı ikinci yöntemle tuttu, ama iki sayı birlikte verilir (ADR 0013).** 58 haritanın 54'ü geçti. Bağımsız iki yarının da
+    uyuşması istenince 49'a iniyor. Yayımlanan konum sonuçları eski referansla hesaplandı ve değiştirilmedi.
