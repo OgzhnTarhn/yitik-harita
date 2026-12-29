@@ -173,6 +173,12 @@
    "gecti": false
   },
   {
+   "ad": "Eşleştirme",
+   "olcut": "Değişmemiş yerlerde en iyi eşleştiriciyle karelerin en az %70'i 25 m içinde",
+   "sonuc": "RoMa ile %73,5; sistemin kullandığı daha hızlı ALIKED ile %55,9",
+   "gecti": true
+  },
+  {
    "ad": "Hata sınırı",
    "olcut": "Gerçek hata sınırı karelerin en çok %20'sinde aşmalı, en kötü yerde %40'ında; kontrol yerlerinde en az %50 cevap",
    "sonuc": "%14,6, en kötü yer %38,6, cevap %52,4",

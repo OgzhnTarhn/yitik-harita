@@ -54,3 +54,20 @@ bulunamıyor" açıklamam yanlıştı, eşleştirici zaten koyu görüntüyle ba
 (5 puan) altında ve süreyi iki katına çıkarıyor.
 
 Ayar değişmediği için ilk ALIKED sonuçları geçerlidir. Kapının son hükmü LoFTR ve RoMa koşulunca verilir.
+
+## Son hüküm (29 Aralık 2026)
+
+Dokuz grup, 16 bölge, 914 kare, eski harita. Ortancanın iki okuması da yazılı; kural RoMa'nın toplu sonucu görülmeden önce yazıldı (KARARLAR 30).
+
+| Eşleştirici | 25 m içinde | Ortanca, bütün kareler | Kare başına p95 (Python) |
+|---|---|---|---|
+| ALIKED + LightGlue | %55,9<!--=faz3_tek_kare.json#eslestiriciler/temiz/aliked-lightglue/kontrol/eski/basari_25/deger*100--> | 2,40<!--=faz3_tek_kare.json#eslestiriciler/temiz/aliked-lightglue/kontrol/eski/medyan_hata_m--> m | 0,9<!--=faz3_tek_kare.json#eslestiriciler/temiz/aliked-lightglue/kontrol/eski/sure_p95_s--> s |
+| LoFTR | %64,0<!--=faz3_tek_kare.json#eslestiriciler/temiz/loftr/kontrol/eski/basari_25/deger*100--> | 3,15<!--=faz3_tek_kare.json#eslestiriciler/temiz/loftr/kontrol/eski/medyan_hata_m--> m | 2,3<!--=faz3_tek_kare.json#eslestiriciler/temiz/loftr/kontrol/eski/sure_p95_s--> s |
+| RoMa | %73,5<!--=faz3_tek_kare.json#eslestiriciler/temiz/roma/kontrol/eski/basari_25/deger*100--> | 2,83<!--=faz3_tek_kare.json#eslestiriciler/temiz/roma/kontrol/eski/medyan_hata_m--> m | 4,8<!--=faz3_tek_kare.json#eslestiriciler/temiz/roma/kontrol/eski/sure_p95_s--> s |
+
+**Kapı RoMa ile tuttu.** Ortanca grup ortalamasında da 7,9<!--=faz3_tek_kare.json#kapi/medyan_grup_m--> m (sınır 15 m). Üç şey bu hükmü zayıflatır:
+
+- Başarının %95 aralığı %61,1<!--=faz3_tek_kare.json#kapi/basari_25/alt*100--> – %86,4<!--=faz3_tek_kare.json#kapi/basari_25/ust*100-->; %70 sınırı aralığın içinde.
+- Dokuz yerin dördünde başarı %60'ın altında (Nepal'de iki yer, Filipinler, Denver).
+- Hata sınırı, onarım, C++ motoru ve demo ALIKED + LightGlue ile yapıldı. O eşleştirici bu kapıyı tek başına **tutmuyor**. RoMa kare başına
+  yaklaşık beş kat yavaş; hedeflenen hızda uçuşta kullanılamaz ve onun için hata sınırı ayarlanmadı.

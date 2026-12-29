@@ -158,6 +158,12 @@
    "gecti": false
   },
   {
+   "ad": "Eşleştirme",
+   "olcut": "Değişmemiş yerlerde en iyi eşleştiriciyle karelerin en az %70'i 25 m içinde",
+   "sonuc": "RoMa ile %73,5<!--=faz3_tek_kare.json#kapi/basari_25/deger*100-->; sistemin kullandığı daha hızlı ALIKED ile %55,9<!--=faz3_tek_kare.json#eslestiriciler/temiz/aliked-lightglue/kontrol/eski/basari_25/deger*100-->",
+   "gecti": true
+  },
+  {
    "ad": "Hata sınırı",
    "olcut": "Gerçek hata sınırı karelerin en çok %20'sinde aşmalı, en kötü yerde %40'ında; kontrol yerlerinde en az %50 cevap",
    "sonuc": "%14,6<!--=faz4_sinir.json#yontemler/bolge_risk_dogrusal/tum/25/asim*100-->, en kötü yer %38,6<!--=faz4_sinir.json#yontemler/bolge_risk_dogrusal/tum/25/en_kotu_asim*100-->, cevap %52,4<!--=faz4_sinir.json#yontemler/bolge_risk_dogrusal/kontrol/25/kullanilabilirlik*100-->",

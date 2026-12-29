@@ -81,3 +81,5 @@ Her satır: tarih, karar, bakılan seçenekler, neden.
 31. **Son inceleme (Gemini, 14 bulgu).** On dördü de kabul edildi. İkisi hesapta düzeltildi (yukarıdaki madde; zehirli karelerin payı
     artık yer içinde birleştiriliyor, kapı sayıları değişmedi). Kalanı anlatımdaydı: koşullu yanlış güven, çift çift onarım sonucu,
     motorun güveninin ayrıca ölçülmediği, elenen harita sayısı ve kapıların bedeli README'ye eklendi.
+32. **Faz 3 kapısı RoMa ile tuttu, sistem ALIKED ile kaldı.** RoMa daha çok kare buluyor ama kare başına yaklaşık beş saniye sürüyor.
+    Eşleştirici değiştirilseydi hata sınırı, onarım ve motor baştan ölçülecekti ve motor hedefinden daha da uzaklaşacaktı. Ayrıntı ADR 0007.

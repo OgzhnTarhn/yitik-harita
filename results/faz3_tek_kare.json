@@ -11,6 +11,7 @@
      "ust": 0.5985
     },
     "medyan_hata_m": 2.15,
+    "medyan_grup_m": 39.6,
     "grup_medyan_hata_m": {
      "br-canoas": 1.95,
      "br-cruzeiro": 216.16,
@@ -59,6 +60,7 @@
      "ust": 0.8771
     },
     "medyan_hata_m": 1.92,
+    "medyan_grup_m": 1.97,
     "grup_medyan_hata_m": {
      "br-canoas": 2.04,
      "fl-fortmyers": 1.79,
@@ -107,6 +109,7 @@
      "ust": 0.6951
     },
     "medyan_hata_m": 2.61,
+    "medyan_grup_m": 3.49,
     "grup_medyan_hata_m": {
      "fl-fortmyers": 3.16,
      "gm-banjul": 1.93,
@@ -159,6 +162,7 @@
      "ust": 0.7397
     },
     "medyan_hata_m": 1.91,
+    "medyan_grup_m": 8.41,
     "grup_medyan_hata_m": {
      "br-canoas": 1.75,
      "br-cruzeiro": 3.63,
@@ -207,6 +211,7 @@
      "ust": 0.9333
     },
     "medyan_hata_m": 1.86,
+    "medyan_grup_m": 2.62,
     "grup_medyan_hata_m": {
      "br-canoas": 1.53,
      "br-cruzeiro": 4.14,
@@ -245,6 +250,7 @@
      "ust": 0.939
     },
     "medyan_hata_m": 1.77,
+    "medyan_grup_m": 1.82,
     "grup_medyan_hata_m": {
      "br-canoas": 1.89,
      "fl-fortmyers": 1.67,
@@ -293,6 +299,7 @@
      "ust": 0.7549
     },
     "medyan_hata_m": 2.4,
+    "medyan_grup_m": 2.78,
     "grup_medyan_hata_m": {
      "fl-fortmyers": 2.89,
      "gm-banjul": 1.48,
@@ -343,6 +350,7 @@
      "ust": 0.9417
     },
     "medyan_hata_m": 2.02,
+    "medyan_grup_m": 24.25,
     "grup_medyan_hata_m": {
      "ke-dandora": 2.12,
      "np-kharipati": 1.63,
@@ -383,6 +391,7 @@
      "ust": 0.9828
     },
     "medyan_hata_m": 2.68,
+    "medyan_grup_m": 27.61,
     "grup_medyan_hata_m": {
      "br-canoas": 2.07,
      "br-cruzeiro": 74.81,
@@ -431,6 +440,7 @@
      "ust": 1.0
     },
     "medyan_hata_m": 2.13,
+    "medyan_grup_m": 2.17,
     "grup_medyan_hata_m": {
      "br-canoas": 2.78,
      "fl-fortmyers": 2.43,
@@ -479,6 +489,7 @@
      "ust": 0.9862
     },
     "medyan_hata_m": 3.15,
+    "medyan_grup_m": 54.91,
     "grup_medyan_hata_m": {
      "fl-fortmyers": 3.77,
      "gm-banjul": 1.51,
@@ -520,6 +531,59 @@
     }
    }
   },
+  "temiz/roma": {
+   "kontrol/eski": {
+    "kare": 914,
+    "bolge": 16,
+    "grup": 9,
+    "cevap_orani": {
+     "deger": 0.9875,
+     "alt": 0.9778,
+     "ust": 0.9963
+    },
+    "medyan_hata_m": 2.83,
+    "medyan_grup_m": 7.93,
+    "grup_medyan_hata_m": {
+     "fl-fortmyers": 3.16,
+     "gm-banjul": 1.61,
+     "ke-dandora": 2.46,
+     "ke-ruai": 2.45,
+     "np-bukacho": 7.89,
+     "np-kharipati": 33.69,
+     "np-lamatar": 10.33,
+     "ph-valenzuela": 4.38,
+     "us-denver": 5.43
+    },
+    "sure_p50_s": 4.363,
+    "sure_p95_s": 4.789,
+    "basari_10": {
+     "deger": 0.6899,
+     "alt": 0.5509,
+     "ust": 0.8324
+    },
+    "basari_25": {
+     "deger": 0.7346,
+     "alt": 0.6112,
+     "ust": 0.864
+    },
+    "basari_50": {
+     "deger": 0.7475,
+     "alt": 0.6333,
+     "ust": 0.8685
+    },
+    "grup_basari_25": {
+     "fl-fortmyers": 0.983,
+     "gm-banjul": 0.892,
+     "ke-dandora": 0.917,
+     "ke-ruai": 0.939,
+     "np-bukacho": 0.7,
+     "np-kharipati": 0.467,
+     "np-lamatar": 0.583,
+     "ph-valenzuela": 0.581,
+     "us-denver": 0.55
+    }
+   }
+  },
   "temiz/sift": {
    "degismis/eski": {
     "kare": 702,
@@ -531,6 +595,7 @@
      "ust": 0.279
     },
     "medyan_hata_m": 1.73,
+    "medyan_grup_m": 1.88,
     "grup_medyan_hata_m": {
      "br-canoas": 1.94,
      "fl-fortmyers": 1.6,
@@ -577,6 +642,7 @@
      "ust": 0.7896
     },
     "medyan_hata_m": 1.91,
+    "medyan_grup_m": 1.96,
     "grup_medyan_hata_m": {
      "br-canoas": 2.03,
      "fl-fortmyers": 1.67,
@@ -625,6 +691,7 @@
      "ust": 0.1599
     },
     "medyan_hata_m": 2.44,
+    "medyan_grup_m": 2.56,
     "grup_medyan_hata_m": {
      "fl-fortmyers": 4.07,
      "gm-banjul": 1.23,
@@ -676,6 +743,7 @@
      "ust": 0.6975
     },
     "medyan_hata_m": 2.09,
+    "medyan_grup_m": 19.02,
     "grup_medyan_hata_m": {
      "br-canoas": 1.95,
      "fl-fortmyers": 2.05,
@@ -718,6 +786,7 @@
      "ust": 0.8367
     },
     "medyan_hata_m": 2.03,
+    "medyan_grup_m": 2.04,
     "grup_medyan_hata_m": {
      "br-canoas": 2.04,
      "fl-fortmyers": 1.79,
@@ -769,6 +838,7 @@
      "ust": 0.828
     },
     "medyan_hata_m": 1.82,
+    "medyan_grup_m": 11.82,
     "grup_medyan_hata_m": {
      "br-canoas": 1.75,
      "fl-fortmyers": 1.84,
@@ -811,6 +881,7 @@
      "ust": 0.9146
     },
     "medyan_hata_m": 1.86,
+    "medyan_grup_m": 1.89,
     "grup_medyan_hata_m": {
      "br-canoas": 1.89,
      "fl-fortmyers": 1.67,
@@ -862,6 +933,7 @@
      "ust": 0.9879
     },
     "medyan_hata_m": 2.59,
+    "medyan_grup_m": 28.21,
     "grup_medyan_hata_m": {
      "br-canoas": 2.07,
      "fl-fortmyers": 3.02,
@@ -904,6 +976,7 @@
      "ust": 1.0
     },
     "medyan_hata_m": 2.4,
+    "medyan_grup_m": 2.42,
     "grup_medyan_hata_m": {
      "br-canoas": 2.78,
      "fl-fortmyers": 2.43,
@@ -955,6 +1028,7 @@
      "ust": 0.3967
     },
     "medyan_hata_m": 1.74,
+    "medyan_grup_m": 1.73,
     "grup_medyan_hata_m": {
      "br-canoas": 1.94,
      "fl-fortmyers": 1.6,
@@ -996,6 +1070,7 @@
      "ust": 0.7719
     },
     "medyan_hata_m": 1.93,
+    "medyan_grup_m": 2.01,
     "grup_medyan_hata_m": {
      "br-canoas": 2.03,
      "fl-fortmyers": 1.67,
@@ -1036,13 +1111,14 @@
   }
  },
  "kapi": {
-  "en_iyi": "temiz/loftr",
-  "medyan_hata_m": 3.15,
+  "en_iyi": "temiz/roma",
+  "medyan_hata_m": 2.83,
+  "medyan_grup_m": 7.93,
   "basari_25": {
-   "deger": 0.6399,
-   "alt": 0.4751,
-   "ust": 0.802
+   "deger": 0.7346,
+   "alt": 0.6112,
+   "ust": 0.864
   },
-  "gecti": false
+  "gecti": true
  }
 }
