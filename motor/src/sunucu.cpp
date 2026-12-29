@@ -23,6 +23,9 @@ namespace {
 using json = nlohmann::json;
 
 constexpr size_t kAzamiGovde = 8 * 1024 * 1024;
+constexpr int kAzamiKenar = 8192;
+constexpr double kAzamiStdM = 10000.0;
+constexpr double kAzamiEgim = 1.0;  // radyan; ufka yakin bakista yer izdusumu bozulur
 constexpr const char* kJsonTipi = "application/json; charset=utf-8";
 
 void kullanim_yaz(std::ostream& os) {
@@ -80,7 +83,6 @@ struct UcusDurumu {
   yitik::GuvenPaketi guven;
   std::unique_ptr<yitik::ParcacikFiltresi> filtre;
   std::unique_ptr<yitik::KareKonumlayici> konumlayici;
-  bool ilk_kare = true;
 
   UcusDurumu(const std::string& harita_dir, const std::string& modeller_dir, const std::string& guven_dosya,
              bool ekran_karti, int is_parcacigi)
@@ -165,8 +167,8 @@ int main(int argc, char** argv) {
         const double e = sonlu_sayi(j, "e");
         const double n = sonlu_sayi(j, "n");
         const double std_m = sonlu_sayi(j, "std_m");
-        if (std_m <= 0.0) {
-          throw std::invalid_argument("std_m pozitif olmalidir");
+        if (std_m <= 0.0 || std_m > kAzamiStdM) {
+          throw std::invalid_argument("std_m 0 ile 10000 m arasinda olmalidir");
         }
         if (!j.contains("kamera") || !j.at("kamera").is_object()) {
           throw std::invalid_argument("kamera nesnesi eksik");
@@ -180,7 +182,8 @@ int main(int argc, char** argv) {
         kamera.genislik = kj.at("genislik").get<int>();
         kamera.yukseklik = kj.at("yukseklik").get<int>();
         kamera.yatay_fov = sonlu_sayi(kj, "yatay_fov");
-        if (kamera.genislik <= 0 || kamera.yukseklik <= 0 || kamera.yatay_fov <= 0.0) {
+        if (kamera.genislik <= 0 || kamera.yukseklik <= 0 || kamera.genislik > kAzamiKenar ||
+            kamera.yukseklik > kAzamiKenar || kamera.yatay_fov < 0.05 || kamera.yatay_fov > 3.0) {
           throw std::invalid_argument("Gecersiz kamera parametreleri");
         }
 
@@ -190,7 +193,6 @@ int main(int argc, char** argv) {
         }
         durum.filtre = std::make_unique<yitik::ParcacikFiltresi>(cv::Point2d(e, n), std_m);
         durum.konumlayici = std::make_unique<yitik::KareKonumlayici>(kamera, durum.modeller, durum.harita);
-        durum.ilk_kare = true;
         const auto k = durum.filtre->kestirim();
         json_yanit(res, 200,
                    {
@@ -225,6 +227,9 @@ int main(int argc, char** argv) {
         h = sonlu_sayi(oj, "h");
         artim_e = sonlu_sayi(oj, "artim_e");
         artim_n = sonlu_sayi(oj, "artim_n");
+        if (h < 1.0 || std::abs(pitch) > kAzamiEgim || std::abs(roll) > kAzamiEgim) {
+          throw std::invalid_argument("h en az 1 m, pitch ve roll en cok 1 radyan olmalidir");
+        }
         if (oj.contains("yalniz_odometri")) {
           if (!oj.at("yalniz_odometri").is_boolean()) {
             throw std::invalid_argument("yalniz_odometri mantiksal deger olmalidir");
@@ -245,6 +250,10 @@ int main(int argc, char** argv) {
           if (bgr.empty()) {
             throw std::invalid_argument("Kare goruntusu cozulemedi");
           }
+          const cv::Size beklenen = durum.konumlayici->kare_boyutu();
+          if (bgr.size() != beklenen) {
+            throw std::invalid_argument("Kare boyutu ucusun kamerasiyla uyusmuyor");
+          }
           cv::cvtColor(bgr, rgb, cv::COLOR_BGR2RGB);
         }
       } catch (const std::exception& e) {
@@ -253,10 +262,8 @@ int main(int argc, char** argv) {
       }
 
       try {
-        if (!durum.ilk_kare) {
-          durum.filtre->ilerle(cv::Point2d(artim_e, artim_n));
-        }
-        durum.ilk_kare = false;
+        // Artim, bir onceki kareden (ilk karede ucusun basindan) bu yana olan harekettir
+        durum.filtre->ilerle(cv::Point2d(artim_e, artim_n));
 
         if (yalniz_odometri) {
           const auto fd = durum.filtre->kestirim();

@@ -77,6 +77,7 @@ class KareKonumlayici {
   KareKonumlayici(Kamera kamera, Modeller& modeller, Harita harita);
   KonumlamaSonucu konumla(const cv::Mat& kare_rgb, const Olcum& olcum);
   const Harita& harita() const { return harita_; }
+  cv::Size kare_boyutu() const { return {kamera_.genislik, kamera_.yukseklik}; }
 
   double gsd = 0.25, parca_m = 220.0, yaricap_m = 300.0, esik_m = 3.0;
   int k = 5, en_az_ic = 8;

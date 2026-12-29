@@ -118,7 +118,7 @@ def ucus(motor, drone, halkalar, cift: str, no: int, yalniz_odometri: bool = Fal
         toplam += olcek * np.array([c * hareket[0] - s * hareket[1], s * hareket[0] + c * hareket[1]])
         toplam += rng.normal(0, 0.2, 2)
         if (adim + 1) % KARE_ADIMI:
-            tahmin = tahmin + hareket  # kareler arasinda komutla ilerle; filtre karede duzeltir
+            tahmin = tahmin + yon_vek * HIZ_MS * DT_S  # ruzgari bilmez; filtre karede duzeltir
             continue
         egim, h = np.radians(np.clip(rng.normal(0, 3, 2), -5, 5)), 100 + rng.normal(0, 1.5)
         t = {"no": adim, "e": float(gercek_d[0]), "n": float(gercek_d[1]), "h": h, "yaw": yaw, "pitch": float(egim[0]),

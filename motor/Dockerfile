@@ -35,6 +35,7 @@ RUN cmake -S /motor -B /derleme -G Ninja -DCMAKE_BUILD_TYPE=Release && cmake --b
 FROM gelistirme-gpu AS ekran-karti
 COPY --from=derleme-gpu /derleme/yitik_motor /derleme/yitik_sunucu /usr/local/bin/
 RUN useradd --system yitik
+ENV OPENCV_IO_MAX_IMAGE_PIXELS=268435456
 USER yitik
 ENTRYPOINT ["yitik_sunucu", "--ekran-karti"]
 
@@ -44,5 +45,6 @@ RUN apt-get update && apt-get install -y --no-install-recommends libopencv-core4
 COPY --from=derleme /opt/ort/lib /opt/ort/lib
 COPY --from=derleme /derleme/yitik_motor /derleme/yitik_sunucu /usr/local/bin/
 RUN useradd --system yitik
+ENV OPENCV_IO_MAX_IMAGE_PIXELS=268435456
 USER yitik
 ENTRYPOINT ["yitik_sunucu"]

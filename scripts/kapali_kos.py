@@ -66,6 +66,8 @@ def sunucu_ac(cift: str) -> None:
             if requests.get(f"http://127.0.0.1:{PORT}/saglik", timeout=2).ok:
                 return
         except requests.RequestException:
+            if not subprocess.run(["docker", "ps", "-q", "-f", f"name={KAP}"], capture_output=True).stdout:
+                break
             time.sleep(1)
     raise SystemExit(f"{cift}: sunucu acilmadi")
 
@@ -102,7 +104,7 @@ def ucus_ozeti(u: dict) -> dict[str, float]:
     uzak = u["varis_hatasi_m"] > AL_M
     return {"vardi": float(sandi and not uzak), "yanlis_vardi": float(sandi and uzak),
             "durdu": float(u["durum"] == "belirsizlikte_durdu"),
-            "yol_uzakligi_m": float(np.median([a["yol_uzakligi"] for a in u["adimlar"]] or [0.0]))}  # fmt: skip
+            "yol_uzakligi_m": float(np.median([a["yol_uzakligi"] for a in u["adimlar"]] or [np.nan]))}  # fmt: skip
 
 
 def ozet() -> dict:

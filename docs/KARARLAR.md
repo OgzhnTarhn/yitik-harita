@@ -53,3 +53,10 @@ Her satır: tarih, karar, bakılan seçenekler, neden.
     rota hiç kurulamadı. Karar, hiçbir uçuşun sonucu görülmeden verildi; oradaki uçuşlar 400 m, ötekiler 1200 m.
 22. **Ekran kartı sürücüsü uçuş ortasında hata verirse** (`CUDA failure 999`, WSL) sunucu yeniden açılır ve o uçuş aynı tohumla
     baştan koşulur. Bitmiş uçuş yeniden koşulmaz; kaç kez olduğu sonuçla birlikte yazılır.
+23. **Kapalı döngüdeki iki yanlılık, sonuçlar toplanmadan düzeltildi.** Bağımsız inceleme buldu: sunucu ilk karedeki hareketi (~20 m)
+    atlıyordu, bu yalnız odometriyle uçuşu olduğundan kötü gösterirdi; ara adımlarda rüzgâr aracın tahminine sızıyordu, bu da
+    hepsini olduğundan iyi gösterirdi. O ana kadar bitmiş beş uçuş silindi ve baştan koşuldu. Aynı incelemeden sunucuya girdi
+    sınırları eklendi (yükseklik, eğim, görüş açısı, kare boyutu).
+24. **İncelemenin kabul edilmeyen bulguları.** Filtre, hata sınırı 25 m'yi aşan ölçümü de olasılığıyla ağırlıklandırarak kullanır; bu
+    Python'daki tasarımın aynısıdır. DINO küçültmesi Python ile aynıdır. Harita özelliklerini önceden hesaplamak süreyi belirgin
+    düşürebilir, ama Faz 6'nın tek düzeltme turu kullanıldı; sonraki iş olarak kaldı.
