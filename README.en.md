@@ -1,0 +1,220 @@
+# Yitik Harita (Lost Map)
+
+When GPS is lost, a drone can find its position by looking at a satellite map. But what if the map no longer shows the real ground?
+
+This project measures three things: how much positioning degrades with an old map after a disaster, whether the system knows when it is
+wrong, and whether a map repaired with images from a first flight helps a second one.
+
+> **No real flight was made.** Frames were cut with a simulated camera from orthomosaics built from real drone flights. The closed-loop
+> flight is a computer simulation. The system was not tested in the field or measured on an embedded device.
+
+[Türkçe](README.md)
+
+![Flight replay screen: position error bound and camera frame on the left, flight path on the satellite map on the right](docs/gorsel/kayit.png)
+
+Imagery: OpenAerialMap (CC BY 4.0) and Maxar Open Data (CC BY-NC 4.0). Canoas, Brazil. The interface is in Turkish.
+
+## Results
+
+The development data covers 19 sites in 7 countries, at least 1 km apart. Each experiment used the sites that fit it, and the number is
+given. Rates are averages over sites; square brackets are 95% intervals (rough ones, with this few sites).
+
+In short:
+
+- With the post-disaster map instead of the pre-disaster one, frames within 25 m along a flight rise from 77.0%<!--=faz3_ucus.json#degismis_eslenik/filtre_guvenli/eski/deger*100--> to 97.8%<!--=faz3_ucus.json#degismis_eslenik/filtre_guvenli/guncel/deger*100-->.
+- As the map changes the system goes quiet; frames it trusts but gets wrong stay below 1% of all frames.
+- A repaired map helps the second flight (62.6%<!--=faz5_onarim.json#onarim/eski/basari/deger*100--> → 83.0%<!--=faz5_onarim.json#onarim/politikalar/uc_kapi/basari/deger*100-->), but this could not be shown to come from repairing change.
+- Three targets set beforehand were missed: the map alignment check, engine speed, and engine agreement with Python.
+
+### 1. How much does an old map hurt?
+
+Same frames, matched against the satellite map from before and after the disaster (9 areas, 5 sites):
+
+| Frames located within 25 m | Old map | New map |
+|---|---|---|
+| Single frame | 58.9%<!--=faz3_tek_kare.json#olgusal_karsit/temiz/aliked-lightglue/eski/basari_25/deger*100--> | 84.5%<!--=faz3_tek_kare.json#olgusal_karsit/temiz/aliked-lightglue/guncel/basari_25/deger*100--> |
+| Along a flight (particle filter) | 77.0%<!--=faz3_ucus.json#degismis_eslenik/filtre_guvenli/eski/deger*100--> | 97.8%<!--=faz3_ucus.json#degismis_eslenik/filtre_guvenli/guncel/deger*100--> |
+
+The gap along a flight is 0.21<!--=faz3_ucus.json#degismis_eslenik/filtre_guvenli/fark_guncel_eksi_eski/deger--> [-0.01<!--=faz3_ucus.json#degismis_eslenik/filtre_guvenli/fark_guncel_eksi_eski/alt-->, 0.44<!--=faz3_ucus.json#degismis_eslenik/filtre_guvenli/fark_guncel_eksi_eski/ust-->]: large, but not certain with five sites. These flights start with about
+110 m of position uncertainty; at disaster sites, dead reckoning alone kept 0.0%<!--=faz3_ucus.json#sonuclar/degismis/eski/yalniz_odometri/basari_25/deger*100--> of frames within 25 m.
+
+### 2. Does the system know when it is wrong?
+
+An answer is accepted only if its error bound is below 25 m. How much of the map still matches the ground?
+
+| Matching part | Frames accepted | Trusted but wrong (of all frames) | Trusted but wrong (of accepted frames) | Sites / frames |
+|---|---|---|---|---|
+| Above 60% | 78.3%<!--=faz3_degisim.json#uyuma_gore/0.60-1.00/kabul/deger*100--> | 0.25%<!--=faz3_degisim.json#uyuma_gore/0.60-1.00/yanlis_guven/deger*100--> | 0.29%<!--=faz3_degisim.json#uyuma_gore/0.60-1.00/kosullu_yanlis_guven/deger*100--> | 11<!--=faz3_degisim.json#uyuma_gore/0.60-1.00/grup--> / 1312<!--=faz3_degisim.json#uyuma_gore/0.60-1.00/kare--> |
+| 25-60% | 64.0%<!--=faz3_degisim.json#uyuma_gore/0.25-0.60/kabul/deger*100--> | 0.68%<!--=faz3_degisim.json#uyuma_gore/0.25-0.60/yanlis_guven/deger*100--> | 1.30%<!--=faz3_degisim.json#uyuma_gore/0.25-0.60/kosullu_yanlis_guven/deger*100--> | 11<!--=faz3_degisim.json#uyuma_gore/0.25-0.60/grup--> / 1080<!--=faz3_degisim.json#uyuma_gore/0.25-0.60/kare--> |
+| Below 25% | 37.2%<!--=faz3_degisim.json#uyuma_gore/0.00-0.25/kabul/deger*100--> | 0.50%<!--=faz3_degisim.json#uyuma_gore/0.00-0.25/yanlis_guven/deger*100--> | 1.90%<!--=faz3_degisim.json#uyuma_gore/0.00-0.25/kosullu_yanlis_guven/deger*100--> | 5<!--=faz3_degisim.json#uyuma_gore/0.00-0.25/grup--> / 360<!--=faz3_degisim.json#uyuma_gore/0.00-0.25/kare--> |
+
+As the map ages the system accepts fewer answers. Wrong answers it trusts stay below 1% of all frames, but their share among accepted
+answers grows. The method was chosen on these same sites, so this is somewhat optimistic. It can only partly say why it is unsure:
+it cannot separate "the map changed" from "matched the wrong place" (AUC 0.54<!--=faz4_neden.json#degisim_ayrimi_auc/deger-->, a coin toss is 0.50). The interface shows them as one
+reason.
+
+### 3. Does a repaired map help the second flight?
+
+Two flights on different dates, 6 pairs, 4 sites. The first flight repairs the map, the second is measured on it.
+
+| | Not repaired | Repaired, three gates |
+|---|---|---|
+| Frames located within 25 m | 62.6%<!--=faz5_onarim.json#onarim/eski/basari/deger*100--> | 83.0%<!--=faz5_onarim.json#onarim/politikalar/uc_kapi/basari/deger*100--> |
+| Trusted but wrong | 1.3%<!--=faz5_onarim.json#onarim/eski/yanlis/deger*100--> | 1.2%<!--=faz5_onarim.json#onarim/politikalar/uc_kapi/yanlis/deger*100--> |
+| Frames accepted | 59.2%<!--=faz5_onarim.json#onarim/eski/kabul/deger*100--> | 83.9%<!--=faz5_onarim.json#onarim/politikalar/uc_kapi/kabul/deger*100--> |
+| Wrong among accepted | 3.4%<!--=faz5_onarim.json#onarim/eski/kosullu_yanlis/deger*100--> | 2.0%<!--=faz5_onarim.json#onarim/politikalar/uc_kapi/kosullu_yanlis/deger*100--> |
+
+Pair by pair, frames located within 25 m:
+
+| Pair | Not repaired | Repaired |
+|---|---|---|
+| Asheville (disaster) | 38.3%<!--=faz5_onarim.json#onarim/ciftler/asheville/eski/basari*100--> | 51.7%<!--=faz5_onarim.json#onarim/ciftler/asheville/politikalar/uc_kapi/basari*100--> |
+| Canoas 1 (disaster) | 89.7%<!--=faz5_onarim.json#onarim/ciftler/canoas-25-28/eski/basari*100--> | 100.0%<!--=faz5_onarim.json#onarim/ciftler/canoas-25-28/politikalar/uc_kapi/basari*100--> |
+| Canoas 2 (disaster) | 86.7%<!--=faz5_onarim.json#onarim/ciftler/canoas-dogu-28/eski/basari*100--> | 98.3%<!--=faz5_onarim.json#onarim/ciftler/canoas-dogu-28/politikalar/uc_kapi/basari*100--> |
+| Dandora (control) | 61.7%<!--=faz5_onarim.json#onarim/ciftler/dandora/eski/basari*100--> | 93.3%<!--=faz5_onarim.json#onarim/ciftler/dandora/politikalar/uc_kapi/basari*100--> |
+| Ruai 1 (control) | 100.0%<!--=faz5_onarim.json#onarim/ciftler/ruai-ward-chokka/eski/basari*100--> | 100.0%<!--=faz5_onarim.json#onarim/ciftler/ruai-ward-chokka/politikalar/uc_kapi/basari*100--> |
+| Ruai 2 (control) | 26.7%<!--=faz5_onarim.json#onarim/ciftler/ruai-yeni-dandora3/eski/basari*100--> | 76.7%<!--=faz5_onarim.json#onarim/ciftler/ruai-yeni-dandora3/politikalar/uc_kapi/basari*100--> |
+
+**The gain may not come from repairing change.** Control sites where nothing changed gained 0.29<!--=faz5_onarim.json#onarim/role_gore/kontrol/uc_kapi/basari_artisi/deger-->, disaster sites 0.12<!--=faz5_onarim.json#onarim/role_gore/degismis/uc_kapi/basari_artisi/deger-->. The patch is the
+same kind of drone imagery, so matching gets easier anyway.
+
+A flight with a wrong position can poison the map. The table gives the share of frames that were not wrongly accepted before the repair but
+were afterwards. The position errors are synthetic and 30 frames per pair were measured; 0.0% does not mean "never". The gates also cost
+something: with no errors, success rises by 0.27<!--=faz5_onarim.json#onarim/politikalar/yalniz_sinir/basari_artisi/deger--> with the error bound alone and by 0.20<!--=faz5_onarim.json#onarim/politikalar/uc_kapi/basari_artisi/deger--> with three gates.
+
+| Wrong position | Error bound only | Three gates |
+|---|---|---|
+| 20% of frames in a row, 25 m | 20.8%<!--=faz5_onarim.json#zehir/9/yalniz_sinir/zarar/deger*100--> | 0.0%<!--=faz5_onarim.json#zehir/9/uc_kapi/zarar/deger*100--> |
+| Whole flight, 25 m | 43.1%<!--=faz5_onarim.json#zehir/12/yalniz_sinir/zarar/deger*100--> | 6.7%<!--=faz5_onarim.json#zehir/12/uc_kapi/zarar/deger*100--> |
+| Whole flight, 50 m | 88.3%<!--=faz5_onarim.json#zehir/13/yalniz_sinir/zarar/deger*100--> | 28.4%<!--=faz5_onarim.json#zehir/13/uc_kapi/zarar/deger*100--> |
+
+### 4. Does it hold over a whole flight?
+
+In our own simulation the C++ engine steered the flight: it sees only its own estimate, not the wind or the drift. 6 pairs, 4 sites,
+30<!--=faz6_kapali.json#haritalar/eski/ucus--> flights per setting, 200-1200 m. "Arrived" means the system thought it had arrived and really was within 25 m of the goal.
+
+| | Arrived | Thought so, but had not | Distance from route (median) |
+|---|---|---|---|
+| Motion estimate only | 67.5%<!--=faz6_kapali.json#haritalar/odometri/vardi/deger*100--> | 25.0%<!--=faz6_kapali.json#haritalar/odometri/yanlis_vardi/deger*100--> | 6.3<!--=faz6_kapali.json#haritalar/odometri/yol_uzakligi_m/deger--> m |
+| Old map | 100%<!--=faz6_kapali.json#haritalar/eski/vardi/deger*100--> | 0%<!--=faz6_kapali.json#haritalar/eski/yanlis_vardi/deger*100--> | 3.2<!--=faz6_kapali.json#haritalar/eski/yol_uzakligi_m/deger--> m |
+| Repaired map | 100%<!--=faz6_kapali.json#haritalar/onarilmis/vardi/deger*100--> | 0%<!--=faz6_kapali.json#haritalar/onarilmis/yanlis_vardi/deger*100--> | 3.0<!--=faz6_kapali.json#haritalar/onarilmis/yol_uzakligi_m/deger--> m |
+
+Flights start from an almost known point and are only about 200 m long at Asheville, which is why motion estimate alone looks better here than
+in section 1. The vehicle is simulated as a point mass and routes stay inside the first flight's area. 0% false arrivals in 30 flights does
+not mean "never".
+
+**Repair made no difference here.** A few correct frames are enough over a whole flight, so the old map also completed every flight.
+
+The C++ engine takes 829<!--=faz6_motor.json#ekran-karti/sure_p95_ms--> ms per frame (p95) on the laptop GPU; the target was 500 ms and was **missed**. Process memory is 1791<!--=faz6_motor.json#ekran-karti/bellek_mb--> MB. The median
+difference from Python is 0.16<!--=faz6_motor.json#ekran-karti/medyan_fark_m--> m, but 7.1%<!--=faz6_motor.json#ekran-karti/fark_2m_ustu_orani*100--> of frames differ by more than 2 m (limit 5%, missed). This was
+measured on 160<!--=faz6_motor.json#ekran-karti/kare--> frames at 4 sites. On a CPU one frame takes about 40 seconds. No embedded device was measured.
+
+### 5. Türkiye test
+
+Measured **once**, after the code was tagged: 7 drone mosaics taken after the 6 February 2023 earthquakes, 4 sites, with the satellite map from
+before the earthquakes. The system never saw this data in training or tuning.
+
+| Site | Frames located within 25 m | Frames accepted | Trusted but wrong | Frames | Within 25 m along a flight |
+|---|---|---|---|---|---|
+| Antakya area | 76.6%<!--=faz8_turkiye.json#tek_kare/eski/gruplar/tr-antakya/basari/deger*100--> | 76.6%<!--=faz8_turkiye.json#tek_kare/eski/gruplar/tr-antakya/kabul/deger*100--> | 0.0%<!--=faz8_turkiye.json#tek_kare/eski/gruplar/tr-antakya/yanlis_guven/deger*100--> | 197<!--=faz8_turkiye.json#tek_kare/eski/gruplar/tr-antakya/kare--> | 100.0%<!--=faz8_turkiye.json#ucus/gruplar/tr-antakya/filtre_guvenli/basari_25/deger*100--> |
+| İslahiye | 75.0%<!--=faz8_turkiye.json#tek_kare/eski/gruplar/tr-islahiye/basari/deger*100--> | 75.0%<!--=faz8_turkiye.json#tek_kare/eski/gruplar/tr-islahiye/kabul/deger*100--> | 0.0%<!--=faz8_turkiye.json#tek_kare/eski/gruplar/tr-islahiye/yanlis_guven/deger*100--> | 60<!--=faz8_turkiye.json#tek_kare/eski/gruplar/tr-islahiye/kare--> | 100.0%<!--=faz8_turkiye.json#ucus/gruplar/tr-islahiye/filtre_guvenli/basari_25/deger*100--> |
+| Kahramanmaraş | 31.7%<!--=faz8_turkiye.json#tek_kare/eski/gruplar/tr-maras/basari/deger*100--> | 25.0%<!--=faz8_turkiye.json#tek_kare/eski/gruplar/tr-maras/kabul/deger*100--> | 0.0%<!--=faz8_turkiye.json#tek_kare/eski/gruplar/tr-maras/yanlis_guven/deger*100--> | 60<!--=faz8_turkiye.json#tek_kare/eski/gruplar/tr-maras/kare--> | 92.5%<!--=faz8_turkiye.json#ucus/gruplar/tr-maras/filtre_guvenli/basari_25/deger*100--> |
+| Osmaniye | 76.7%<!--=faz8_turkiye.json#tek_kare/eski/gruplar/tr-osmaniye/basari/deger*100--> | 78.3%<!--=faz8_turkiye.json#tek_kare/eski/gruplar/tr-osmaniye/kabul/deger*100--> | 1.7%<!--=faz8_turkiye.json#tek_kare/eski/gruplar/tr-osmaniye/yanlis_guven/deger*100--> | 60<!--=faz8_turkiye.json#tek_kare/eski/gruplar/tr-osmaniye/kare--> | 100.0%<!--=faz8_turkiye.json#ucus/gruplar/tr-osmaniye/filtre_guvenli/basari_25/deger*100--> |
+| **Mean of four sites** | 65.0%<!--=faz8_turkiye.json#tek_kare/eski/tum/basari/deger*100--> | 63.7%<!--=faz8_turkiye.json#tek_kare/eski/tum/kabul/deger*100--> | 0.42%<!--=faz8_turkiye.json#tek_kare/eski/tum/yanlis_guven/deger*100--> | 377<!--=faz8_turkiye.json#tek_kare/eski/tum/kare--> | 98.1%<!--=faz8_turkiye.json#ucus/tum/filtre_guvenli/basari_25/deger*100--> |
+
+**The expectation written beforehand was not confirmed.** It was that the system would answer less often, and be wrong more often, than at
+the development sites without a disaster. The accepted share there was 52.4%<!--=faz4_sinir.json#yontemler/bolge_risk_dogrusal/kontrol/25/kullanilabilirlik*100-->, and here it was higher. The wrong answer it trusted is a single
+frame, too few to say "better" or "worse". At Kahramanmaraş the system could not locate most frames, but was not wrong on those it accepted.
+There was no comparison with a post-earthquake satellite map, so this test does not show how much the change itself matters. Four sites are
+too few to generalise.
+
+## Demo
+
+You need Docker.
+
+```sh
+docker compose up --build
+```
+
+Then open <http://127.0.0.1:8080>. The first build downloads the models from their source and converts them to ONNX. The sample area is
+Canoas, Brazil (2024 flood) and the interface is in Turkish. You can do three things in the demo: follow a flight and see how reliable the position is, see why the system is unsure,
+and review where the map changed and approve the repair.
+
+The three recorded flights open on any computer. **A live flight needs an NVIDIA GPU**; on the CPU one frame takes about 40 seconds:
+
+```sh
+docker compose -f docker-compose.yml -f docker-compose.gpu.yml up --build
+```
+
+## How it works
+
+1. The frame is rotated to north using the compass and scaled to the map using the barometer.
+2. DINOv2 finds the five most similar map tiles, and ALIKED + LightGlue matches points in each of them.
+3. Because the tilt is known, the position has four unknowns (east, north, height, heading). Two-point RANSAC solves it.
+4. Every answer gets an error bound in metres. For a single frame and for repair, an answer is not accepted if its bound is above 25 m.
+5. A particle filter combines the motion estimate with the map measurements and gives less weight to measurements with a wide bound.
+6. After the flight, frames that pass three checks are written to the map as patches. The old map is kept, and a patch can be undone.
+
+The research code is in Python, the flight engine in C++ (ONNX Runtime, OpenCV), and the interface in Next.js. CI compares the C++
+engine with golden data produced by Python.
+
+| Folder | Contents |
+|---|---|
+| `src/yitik/` | Geometry, matching, filter, confidence, repair |
+| `scripts/` | Data preparation and experiments |
+| `motor/` | C++ engine and its tests |
+| `arayuz/` | Operator interface |
+| `results/` | Source of every reported number |
+| `docs/adr/` | Acceptance criteria written before measuring (Turkish) |
+| `docs/ogrenme/` | Plain explanations of the maths (Turkish) |
+
+## Development
+
+```sh
+uv sync                     # tests and demo
+uv sync --group model       # experiments and model export
+uv run pytest -q
+docker build --target gelistirme -t yitik-motor-dev motor
+cd arayuz && npm ci && npm test
+```
+
+## Limits
+
+- **No real flight.** Frames were cut from drone orthomosaics. The ground is treated as flat; there is no vibration, motion blur or real
+  lens error. It was not tried on real camera frames.
+- **The most changed maps are missing from the main tables.** 49<!--=faz2_referans.json#kapi/kullanilabilir_harita--> of 58<!--=faz2_referans.json#kapi/harita_sayisi--> maps were used; reference positions could
+  not be measured on the rest, so results are optimistic. On those, 37.8%<!--=faz3_degisim.json#olculemeyen/tum/basari/deger*100--> of frames were located within a 50 m limit.
+- **Few disaster sites.** The old/new comparison rests on five sites, repair on two disaster sites. In five of the six
+  pairs the flights are 1-19 days apart; in one, the repairing flight came a day after the measured one. Only the repaired area was measured.
+- **The error bound is not a guarantee.** It can be exceeded more often at a new site, and it does not cover errors in the reference.
+  The target was 20% exceedance; among answered frames it was 24.9%<!--=faz4_sinir.json#yontemler/bolge_risk_dogrusal/tum/10/cevapli_asim*100-->. At the worst site it was 38.6%<!--=faz4_sinir.json#yontemler/bolge_risk_dogrusal/tum/10/en_kotu_asim*100--> against a limit of 40%, and
+  only this one of four methods met it.
+- **The C++ engine's confidence was not measured separately.** The bound was tuned on Python output. On one frame the engine was 317 m off
+  and accepted its answer, while Python rejected that frame.
+- **Some targets were missed.** Map alignment check: 84.6%<!--=faz2_referans.json#kapi/dort_kaymada_da_gecen_oran_olculebilen*100--> of measurable maps, 75.9%<!--=faz2_referans.json#kapi/dort_kaymada_da_gecen_oran_tum*100--> of all maps (target 90%).
+  Single-frame success at unchanged sites (target 70%) was met only by the slow RoMa matcher: 73.5%<!--=faz3_tek_kare.json#kapi/basari_25/deger*100-->. ALIKED, which the system uses,
+  stayed at 55.9%<!--=faz3_tek_kare.json#eslestiriciler/temiz/aliked-lightglue/kontrol/eski/basari_25/deger*100-->. Engine speed and agreement with Python also missed. The confidence and repair experiments used the matcher as it was.
+- **Causes were tested on artificially degraded images.** There is no real fog, smoke or night imagery.
+- **Settings were chosen on the development sites.** The Türkiye data was measured once, at the very end.
+
+## Data and licences
+
+Raw data is not in the repository.
+
+- [OpenAerialMap](https://openaerialmap.org): drone mosaics. Mostly CC BY 4.0; list of regions [here](docs/arastirma/05-veri-kontrolu.md).
+- [Maxar Open Data](https://registry.opendata.aws/maxar-open-data/): satellite images before and after disasters. CC BY-NC 4.0.
+
+Because of the Maxar images, the results are for non-commercial use. The demo package (`demo/paket`) contains Maxar imagery, so it is shared under CC BY-NC 4.0 as well.
+
+Models: ALIKED (BSD-3), LightGlue (Apache-2.0), DINOv2 (Apache-2.0), LoFTR (Apache-2.0), RoMa (MIT).
+
+## Related work
+
+- [GeoAnchor / Knowing When You Do Not Know](https://arxiv.org/abs/2612.00042): positioning with DINOv2, LoFTR and a particle filter.
+  The overall pipeline here is close to it; its code was not used.
+- [Localization Is Sufficient for GPS-Denied Aerial Navigation](https://arxiv.org/abs/2611.37888): reaching a goal using satellite
+  images from before and after a disaster.
+- [OrthoSLAM](https://arxiv.org/abs/2612.04261): positioning in real flights with orthophotos from different years.
+- [CRASAR-U-DROIDs](https://arxiv.org/abs/2407.17673): dataset of drone images from disasters.
+
+Full list (Turkish): [docs/arastirma/01-yakin-calismalar.md](docs/arastirma/01-yakin-calismalar.md).

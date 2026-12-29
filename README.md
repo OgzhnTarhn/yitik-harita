@@ -1,10 +1,215 @@
 # Yitik Harita
 
-GPS kesildiğinde drone, yerini uydu haritasına bakarak bulabilir. Peki harita artık gerçeği göstermiyorsa?
+GPS kesildiğinde bir drone, yerini uydu haritasına bakarak bulabilir. Peki harita artık gerçeği göstermiyorsa?
 
-Bu proje, 2023 Türkiye depremi gibi büyük bir değişimden sonra görüntüyle konum bulmanın ne kadar bozulduğunu, sistemin
-yanıldığını fark edip edemediğini ve haritayı güvenle onarıp onaramadığını araştırır.
+Bu proje üç şeyi ölçer: afetten sonra eski haritayla konum bulmak ne kadar bozuluyor, sistem yanıldığını biliyor mu, ilk uçuşun
+görüntüsüyle onarılan harita ikinci uçuşa yarıyor mu?
 
-**Durum:** araştırma aşamasında. Henüz sonuç yok, gerçek uçuş yapılmadı.
+> **Gerçek uçuş yapılmadı.** Kareler, gerçek drone uçuşlarından üretilmiş harita mozaiklerinden benzetilmiş bir kamerayla
+> kesildi. Kapalı döngü uçuşu bilgisayar benzetimidir. Sistem sahada denenmedi ve gömülü bir cihazda ölçülmedi.
 
-- [İlk tarama](docs/arastirma/00-ilk-tarama.md)
+[English](README.en.md)
+
+![Kayıt oynatma ekranı: solda konumun hata sınırı ve kamera karesi, sağda uydu haritasında uçuş yolu](docs/gorsel/kayit.png)
+
+Görüntü: OpenAerialMap (CC BY 4.0) ve Maxar Open Data (CC BY-NC 4.0). Canoas, Brezilya.
+
+## Sonuçlar
+
+Geliştirme verisi 7 ülkeden, birbirinden en az 1 km uzak 19 yerdir; her deney bunların uygun olanlarında yapıldı ve yer sayısı yanında
+yazıyor. Oranlar yerlerin ortalamasıdır, köşeli parantez %95 aralığıdır (az yerle bu aralık da kabadır).
+
+Kısaca:
+
+- Afetten önceki harita yerine sonraki kullanılınca, uçuş boyunca 25 m içinde kalan kare %77,0<!--=faz3_ucus.json#degismis_eslenik/filtre_guvenli/eski/deger*100-->'dan %97,8<!--=faz3_ucus.json#degismis_eslenik/filtre_guvenli/guncel/deger*100-->'e çıkıyor.
+- Harita değiştikçe sistem susuyor; güvenip yanıldığı kare bütün karelerin %1'inin altında.
+- Onarılan harita ikinci uçuşta işe yarıyor (%62,6<!--=faz5_onarim.json#onarim/eski/basari/deger*100--> → %83,0<!--=faz5_onarim.json#onarim/politikalar/uc_kapi/basari/deger*100-->), ama bunun değişimi onarmaktan geldiği gösterilemedi.
+- Önceden konan hedeflerden üçü tutmadı: harita hizalama denetimi, motorun hızı, motorun Python'la eşliği.
+
+### 1. Eski harita ne kadar bozuyor?
+
+Aynı kareler, afetten önceki ve sonraki uydu haritasıyla (9 bölge, 5 yer):
+
+| 25 m içinde bulunan kare | Eski harita | Güncel harita |
+|---|---|---|
+| Tek kare | %58,9<!--=faz3_tek_kare.json#olgusal_karsit/temiz/aliked-lightglue/eski/basari_25/deger*100--> | %84,5<!--=faz3_tek_kare.json#olgusal_karsit/temiz/aliked-lightglue/guncel/basari_25/deger*100--> |
+| Uçuş boyunca (parçacık filtresiyle) | %77,0<!--=faz3_ucus.json#degismis_eslenik/filtre_guvenli/eski/deger*100--> | %97,8<!--=faz3_ucus.json#degismis_eslenik/filtre_guvenli/guncel/deger*100--> |
+
+Uçuştaki fark 0,21<!--=faz3_ucus.json#degismis_eslenik/filtre_guvenli/fark_guncel_eksi_eski/deger--> [-0,01<!--=faz3_ucus.json#degismis_eslenik/filtre_guvenli/fark_guncel_eksi_eski/alt-->, 0,44<!--=faz3_ucus.json#degismis_eslenik/filtre_guvenli/fark_guncel_eksi_eski/ust-->]: büyük ama beş yerle kesin değil. Bu uçuşlar
+yaklaşık 110 m'lik başlangıç belirsizliğiyle başlar; afet yerlerinde yalnız hareket tahminiyle karelerin %0,0<!--=faz3_ucus.json#sonuclar/degismis/eski/yalniz_odometri/basari_25/deger*100-->'ı 25 m içinde kaldı.
+
+### 2. Sistem yanıldığını biliyor mu?
+
+Cevap ancak hata sınırı 25 m'nin altındaysa kabul edilir. Haritanın ne kadarı hâlâ gerçeği gösteriyor?
+
+| Uyan kısım | Kabul edilen kare | Güvenip yanıldığı kare (bütün kareler içinde) | Güvenip yanıldığı kare (kabul edilenler içinde) | Yer / kare |
+|---|---|---|---|---|
+| %60'tan çok | %78,3<!--=faz3_degisim.json#uyuma_gore/0.60-1.00/kabul/deger*100--> | %0,25<!--=faz3_degisim.json#uyuma_gore/0.60-1.00/yanlis_guven/deger*100--> | %0,29<!--=faz3_degisim.json#uyuma_gore/0.60-1.00/kosullu_yanlis_guven/deger*100--> | 11<!--=faz3_degisim.json#uyuma_gore/0.60-1.00/grup--> / 1312<!--=faz3_degisim.json#uyuma_gore/0.60-1.00/kare--> |
+| %25-60 | %64,0<!--=faz3_degisim.json#uyuma_gore/0.25-0.60/kabul/deger*100--> | %0,68<!--=faz3_degisim.json#uyuma_gore/0.25-0.60/yanlis_guven/deger*100--> | %1,30<!--=faz3_degisim.json#uyuma_gore/0.25-0.60/kosullu_yanlis_guven/deger*100--> | 11<!--=faz3_degisim.json#uyuma_gore/0.25-0.60/grup--> / 1080<!--=faz3_degisim.json#uyuma_gore/0.25-0.60/kare--> |
+| %25'ten az | %37,2<!--=faz3_degisim.json#uyuma_gore/0.00-0.25/kabul/deger*100--> | %0,50<!--=faz3_degisim.json#uyuma_gore/0.00-0.25/yanlis_guven/deger*100--> | %1,90<!--=faz3_degisim.json#uyuma_gore/0.00-0.25/kosullu_yanlis_guven/deger*100--> | 5<!--=faz3_degisim.json#uyuma_gore/0.00-0.25/grup--> / 360<!--=faz3_degisim.json#uyuma_gore/0.00-0.25/kare--> |
+
+Harita eskidikçe sistem daha az cevabı kabul ediyor. Yanlışına güvendiği kareler bütün karelerin %1'inin altında kalıyor, ama kabul
+ettikleri içindeki payı artıyor. Bu yerler yöntemin seçildiği yerlerdir, yani sonuç biraz iyimserdir. Neden emin olmadığını ise yarım
+söyleyebiliyor: "harita değişmiş" ile "yanlış yere eşleşti"yi ayıramıyor (AUC 0,54<!--=faz4_neden.json#degisim_ayrimi_auc/deger-->, yazı tura 0,50). Arayüz bu yüzden ikisini birleştiriyor.
+
+### 3. Onarılan harita ikinci uçuşa yarıyor mu?
+
+Farklı tarihli iki uçuş, 6 çift, 4 yer. Birinci uçuş haritayı onarır, ikincisi onarılmış haritada ölçülür.
+
+| | Onarımsız | Üç kapılı onarım |
+|---|---|---|
+| 25 m içinde bulunan kare | %62,6<!--=faz5_onarim.json#onarim/eski/basari/deger*100--> | %83,0<!--=faz5_onarim.json#onarim/politikalar/uc_kapi/basari/deger*100--> |
+| Güvenip yanıldığı kare | %1,3<!--=faz5_onarim.json#onarim/eski/yanlis/deger*100--> | %1,2<!--=faz5_onarim.json#onarim/politikalar/uc_kapi/yanlis/deger*100--> |
+| Kabul edilen kare | %59,2<!--=faz5_onarim.json#onarim/eski/kabul/deger*100--> | %83,9<!--=faz5_onarim.json#onarim/politikalar/uc_kapi/kabul/deger*100--> |
+| Kabul edilenler içinde yanılan | %3,4<!--=faz5_onarim.json#onarim/eski/kosullu_yanlis/deger*100--> | %2,0<!--=faz5_onarim.json#onarim/politikalar/uc_kapi/kosullu_yanlis/deger*100--> |
+
+Çift çift, 25 m içinde bulunan kare:
+
+| Çift | Onarımsız | Onarılmış |
+|---|---|---|
+| Asheville (afet) | %38,3<!--=faz5_onarim.json#onarim/ciftler/asheville/eski/basari*100--> | %51,7<!--=faz5_onarim.json#onarim/ciftler/asheville/politikalar/uc_kapi/basari*100--> |
+| Canoas 1 (afet) | %89,7<!--=faz5_onarim.json#onarim/ciftler/canoas-25-28/eski/basari*100--> | %100,0<!--=faz5_onarim.json#onarim/ciftler/canoas-25-28/politikalar/uc_kapi/basari*100--> |
+| Canoas 2 (afet) | %86,7<!--=faz5_onarim.json#onarim/ciftler/canoas-dogu-28/eski/basari*100--> | %98,3<!--=faz5_onarim.json#onarim/ciftler/canoas-dogu-28/politikalar/uc_kapi/basari*100--> |
+| Dandora (kontrol) | %61,7<!--=faz5_onarim.json#onarim/ciftler/dandora/eski/basari*100--> | %93,3<!--=faz5_onarim.json#onarim/ciftler/dandora/politikalar/uc_kapi/basari*100--> |
+| Ruai 1 (kontrol) | %100,0<!--=faz5_onarim.json#onarim/ciftler/ruai-ward-chokka/eski/basari*100--> | %100,0<!--=faz5_onarim.json#onarim/ciftler/ruai-ward-chokka/politikalar/uc_kapi/basari*100--> |
+| Ruai 2 (kontrol) | %26,7<!--=faz5_onarim.json#onarim/ciftler/ruai-yeni-dandora3/eski/basari*100--> | %76,7<!--=faz5_onarim.json#onarim/ciftler/ruai-yeni-dandora3/politikalar/uc_kapi/basari*100--> |
+
+**Bu kazanç değişimi onarmaktan gelmiyor olabilir.** Hiçbir şeyin değişmediği kontrol yerleri 0,29<!--=faz5_onarim.json#onarim/role_gore/kontrol/uc_kapi/basari_artisi/deger-->, afet yerleri 0,12<!--=faz5_onarim.json#onarim/role_gore/degismis/uc_kapi/basari_artisi/deger--> kazandı. Yama aynı tür
+drone görüntüsü olduğu için eşleşmek zaten kolaylaşıyor.
+
+Konumu yanlış bir uçuş haritayı zehirleyebilir. Tablo, onarımdan önce yanlış kabul edilmeyen ama onarımdan sonra güvenip yanılınan karelerin
+oranını verir. Konum hataları yapaydır ve çift başına 30 kare ölçüldü; %0,0 "olmaz" demek değildir. Kapıların bedeli de var: hata yokken
+yalnız hata sınırıyla başarı artışı 0,27<!--=faz5_onarim.json#onarim/politikalar/yalniz_sinir/basari_artisi/deger-->, üç kapıyla 0,20<!--=faz5_onarim.json#onarim/politikalar/uc_kapi/basari_artisi/deger-->.
+
+| Yanlış konum | Yalnız hata sınırı | Üç kapı |
+|---|---|---|
+| Karelerin %20'si, arka arkaya, 25 m | %20,8<!--=faz5_onarim.json#zehir/9/yalniz_sinir/zarar/deger*100--> | %0,0<!--=faz5_onarim.json#zehir/9/uc_kapi/zarar/deger*100--> |
+| Bütün uçuş 25 m | %43,1<!--=faz5_onarim.json#zehir/12/yalniz_sinir/zarar/deger*100--> | %6,7<!--=faz5_onarim.json#zehir/12/uc_kapi/zarar/deger*100--> |
+| Bütün uçuş 50 m | %88,3<!--=faz5_onarim.json#zehir/13/yalniz_sinir/zarar/deger*100--> | %28,4<!--=faz5_onarim.json#zehir/13/uc_kapi/zarar/deger*100--> |
+
+### 4. Uçuş boyunca çalışır mı?
+
+Kendi simülasyonumuzda C++ motoru uçuşu yönetti: sistem yalnız kendi tahminini görür, rüzgârı ve sapmayı bilmez. 6 çift, 4 yer, hâl
+başına 30<!--=faz6_kapali.json#haritalar/eski/ucus--> uçuş, 200-1200 m. "Vardı", sistem vardığını sandığında gerçekten hedefe 25 m içinde olduğu uçuştur.
+
+| | Vardı | Vardığını sandı, varmadı | Rotadan uzaklık (ortanca) |
+|---|---|---|---|
+| Yalnız hareket tahmini | %67,5<!--=faz6_kapali.json#haritalar/odometri/vardi/deger*100--> | %25,0<!--=faz6_kapali.json#haritalar/odometri/yanlis_vardi/deger*100--> | 6,3<!--=faz6_kapali.json#haritalar/odometri/yol_uzakligi_m/deger--> m |
+| Eski harita | %100<!--=faz6_kapali.json#haritalar/eski/vardi/deger*100--> | %0<!--=faz6_kapali.json#haritalar/eski/yanlis_vardi/deger*100--> | 3,2<!--=faz6_kapali.json#haritalar/eski/yol_uzakligi_m/deger--> m |
+| Onarılmış harita | %100<!--=faz6_kapali.json#haritalar/onarilmis/vardi/deger*100--> | %0<!--=faz6_kapali.json#haritalar/onarilmis/yanlis_vardi/deger*100--> | 3,0<!--=faz6_kapali.json#haritalar/onarilmis/yol_uzakligi_m/deger--> m |
+
+Uçuş neredeyse bilinen bir noktadan başlar ve Asheville'de yalnız 200 m kadardır; hareket tahmini tek başına bu yüzden burada 1. bölümdekinden
+iyi görünür. Araç noktasal bir kütle olarak benzetildi ve rotalar ilk uçuşun alanında kaldı. 30 uçuşta %0 yanlış varış, "olmaz" demek değildir.
+
+**Onarım burada fark yaratmadı.** Uçuş boyunca birkaç doğru kare yetiyor, o yüzden eski harita da bütün uçuşları tamamladı.
+
+C++ motoru dizüstü ekran kartında kare başına p95 829<!--=faz6_motor.json#ekran-karti/sure_p95_ms--> ms tutuyor; hedef 500 ms idi, **tutmadı**. İşlem belleği 1791<!--=faz6_motor.json#ekran-karti/bellek_mb--> MB. Python'la fark ortancası
+0,16<!--=faz6_motor.json#ekran-karti/medyan_fark_m--> m, ama karelerin %7,1<!--=faz6_motor.json#ekran-karti/fark_2m_ustu_orani*100-->'i 2 m'den çok ayrılıyor (sınır %5, tutmadı). Bu ölçüm
+4 yerde 160<!--=faz6_motor.json#ekran-karti/kare--> kareyle yapıldı. İşlemcide bir kare yaklaşık 40 saniye sürüyor. Gömülü cihazda ölçülmedi.
+
+### 5. Türkiye testi
+
+Kod etiketlendikten sonra **bir kez** ölçüldü: 6 Şubat 2023 depremlerinden sonraki 7 drone mozaiği, 4 yer, depremden önceki uydu haritası.
+Sistem bu veriyi eğitimde ya da ayar seçiminde görmedi.
+
+| Yer | 25 m içinde bulunan kare | Kabul edilen kare | Güvenip yanıldığı kare | Kare | Uçuş boyunca 25 m içinde |
+|---|---|---|---|---|---|
+| Antakya çevresi | %76,6<!--=faz8_turkiye.json#tek_kare/eski/gruplar/tr-antakya/basari/deger*100--> | %76,6<!--=faz8_turkiye.json#tek_kare/eski/gruplar/tr-antakya/kabul/deger*100--> | %0,0<!--=faz8_turkiye.json#tek_kare/eski/gruplar/tr-antakya/yanlis_guven/deger*100--> | 197<!--=faz8_turkiye.json#tek_kare/eski/gruplar/tr-antakya/kare--> | %100,0<!--=faz8_turkiye.json#ucus/gruplar/tr-antakya/filtre_guvenli/basari_25/deger*100--> |
+| İslahiye | %75,0<!--=faz8_turkiye.json#tek_kare/eski/gruplar/tr-islahiye/basari/deger*100--> | %75,0<!--=faz8_turkiye.json#tek_kare/eski/gruplar/tr-islahiye/kabul/deger*100--> | %0,0<!--=faz8_turkiye.json#tek_kare/eski/gruplar/tr-islahiye/yanlis_guven/deger*100--> | 60<!--=faz8_turkiye.json#tek_kare/eski/gruplar/tr-islahiye/kare--> | %100,0<!--=faz8_turkiye.json#ucus/gruplar/tr-islahiye/filtre_guvenli/basari_25/deger*100--> |
+| Kahramanmaraş | %31,7<!--=faz8_turkiye.json#tek_kare/eski/gruplar/tr-maras/basari/deger*100--> | %25,0<!--=faz8_turkiye.json#tek_kare/eski/gruplar/tr-maras/kabul/deger*100--> | %0,0<!--=faz8_turkiye.json#tek_kare/eski/gruplar/tr-maras/yanlis_guven/deger*100--> | 60<!--=faz8_turkiye.json#tek_kare/eski/gruplar/tr-maras/kare--> | %92,5<!--=faz8_turkiye.json#ucus/gruplar/tr-maras/filtre_guvenli/basari_25/deger*100--> |
+| Osmaniye | %76,7<!--=faz8_turkiye.json#tek_kare/eski/gruplar/tr-osmaniye/basari/deger*100--> | %78,3<!--=faz8_turkiye.json#tek_kare/eski/gruplar/tr-osmaniye/kabul/deger*100--> | %1,7<!--=faz8_turkiye.json#tek_kare/eski/gruplar/tr-osmaniye/yanlis_guven/deger*100--> | 60<!--=faz8_turkiye.json#tek_kare/eski/gruplar/tr-osmaniye/kare--> | %100,0<!--=faz8_turkiye.json#ucus/gruplar/tr-osmaniye/filtre_guvenli/basari_25/deger*100--> |
+| **Dört yerin ortalaması** | %65,0<!--=faz8_turkiye.json#tek_kare/eski/tum/basari/deger*100--> | %63,7<!--=faz8_turkiye.json#tek_kare/eski/tum/kabul/deger*100--> | %0,42<!--=faz8_turkiye.json#tek_kare/eski/tum/yanlis_guven/deger*100--> | 377<!--=faz8_turkiye.json#tek_kare/eski/tum/kare--> | %98,1<!--=faz8_turkiye.json#ucus/tum/filtre_guvenli/basari_25/deger*100--> |
+
+**Önceden yazılan beklenti doğrulanmadı.** Beklenti, sistemin afet yaşamamış geliştirme yerlerine göre daha az cevap vermesi ve daha sık
+yanılmasıydı. Kabul oranı orada %52,4<!--=faz4_sinir.json#yontemler/bolge_risk_dogrusal/kontrol/25/kullanilabilirlik*100--> iken burada daha yüksek çıktı. Yanlış güven tek bir karedir; bu sayıyla "daha iyi" ya da "daha
+kötü" denemez. Kahramanmaraş'ta sistem karelerin çoğunu bulamadı, ama kabul ettiklerinde yanılmadı. Deprem sonrası uydu haritasıyla
+karşılaştırma yapılmadı, yani bu test değişimin payını göstermez. Dört yer genelleme için azdır.
+
+## Demo
+
+Docker kurulu olmalı.
+
+```sh
+docker compose up --build
+```
+
+Sonra <http://127.0.0.1:8080>. İlk derleme modelleri kaynağından indirip ONNX'e çevirir. Örnek bölge Canoas, Brezilya (2024 sel).
+Demoda üç iş yapılır: uçuşu izleyip konumun ne kadar güvenilir olduğunu görmek, sistemin neden emin olmadığına bakmak, haritanın
+değiştiği yerleri inceleyip onarımı onaylamak.
+
+Kayıtlı üç uçuş her bilgisayarda açılır. **Canlı uçuş için NVIDIA ekran kartı gerekir**, işlemcide bir kare yaklaşık 40 saniye sürer:
+
+```sh
+docker compose -f docker-compose.yml -f docker-compose.gpu.yml up --build
+```
+
+## Nasıl çalışıyor
+
+1. Kare, pusula ve barometreyle kuzeye çevrilir ve harita ölçeğine getirilir.
+2. DINOv2 en benzer beş harita parçasını bulur, ALIKED + LightGlue her birinde nokta eşler.
+3. Eğim bilindiği için dört bilinmeyenli (doğu, kuzey, yükseklik, yön) konum iki noktalı RANSAC ile çözülür.
+4. Her cevaba metre cinsinden bir hata sınırı verilir. Tek karede ve onarımda sınır 25 m'yi aşarsa cevap kabul edilmez.
+5. Parçacık filtresi, hareket tahminini harita ölçümleriyle birleştirir; sınırı geniş ölçümlere daha az ağırlık verir.
+6. Uçuştan sonra kareler üç kapıdan geçerse haritaya yama olarak yazılır. Eski harita silinmez, yama geri alınabilir.
+
+Araştırma kodu Python, uçuş motoru C++ (ONNX Runtime, OpenCV), arayüz Next.js. C++ motoru, Python'un ürettiği altın veriyle CI'da
+karşılaştırılır.
+
+| Klasör | İçerik |
+|---|---|
+| `src/yitik/` | Geometri, eşleştirme, filtre, güven, onarım |
+| `scripts/` | Veri hazırlığı ve deneyler |
+| `motor/` | C++ motoru ve testleri |
+| `arayuz/` | Operatör arayüzü |
+| `results/` | Raporlanan bütün sayıların kaynağı |
+| `docs/adr/` | Ölçümden önce yazılan kabul ölçütleri |
+| `docs/ogrenme/` | Yöntemlerin sade matematik anlatımı |
+
+## Geliştirme
+
+```sh
+uv sync                     # testler ve demo için
+uv sync --group model       # deneyler ve model aktarımı için
+uv run pytest -q
+docker build --target gelistirme -t yitik-motor-dev motor
+cd arayuz && npm ci && npm test
+```
+
+## Sınırlar
+
+- **Gerçek uçuş yok.** Kareler drone mozaiklerinden kesildi. Yer düz kabul edildi; titreşim, hareket bulanıklığı ve gerçek lens hatası yok. Gerçek kamera karesiyle denenmedi.
+- **En çok değişen haritalar ana tablolarda yok.** 58<!--=faz2_referans.json#kapi/harita_sayisi--> haritanın 49<!--=faz2_referans.json#kapi/kullanilabilir_harita-->'u kullanıldı; kalanlarda referans konumu ölçülemedi, bu
+  yüzden sonuçlar iyimserdir. Ölçülemeyenlerde 50 m sınırıyla karelerin %37,8<!--=faz3_degisim.json#olculemeyen/tum/basari/deger*100-->'i bulundu.
+- **Afet örneği az.** Eski/güncel karşılaştırması beş yerden, onarım iki afet yerinden geliyor. Altı çiftin beşinde
+  iki uçuşun arası 1-19 gün; birinde onaran uçuş ölçülenden bir gün sonra. Yalnız onarılan alanın içi ölçüldü.
+- **Hata sınırı garanti değildir.** Yeni bir yerde beklenenden sık aşılabilir, referansın kendi hatasını kapsamaz. Hedef %20 aşımdı; cevap
+  verilen karelerde %24,9<!--=faz4_sinir.json#yontemler/bolge_risk_dogrusal/tum/10/cevapli_asim*100--> aşıldı. En kötü yerde aşım %38,6<!--=faz4_sinir.json#yontemler/bolge_risk_dogrusal/tum/10/en_kotu_asim*100-->; sınır %40 idi ve dört yöntemden yalnız bu tuttu.
+- **C++ motorunun güveni ayrıca ölçülmedi.** Hata sınırı Python çıktısıyla ayarlandı. Bir karede motor 317 m yanılıp cevabını kabul etti,
+  Python aynı kareyi reddetmişti.
+- **Hedefi tutmayan ölçütler var.** Harita hizalama denetimi ölçülebilen haritalarda %84,6<!--=faz2_referans.json#kapi/dort_kaymada_da_gecen_oran_olculebilen*100-->, bütün haritalarda %75,9<!--=faz2_referans.json#kapi/dort_kaymada_da_gecen_oran_tum*100--> (hedef %90).
+  Değişmemiş yerde tek kare başarısı (hedef %70) yalnız yavaş RoMa ile tuttu: %73,5<!--=faz3_tek_kare.json#kapi/basari_25/deger*100-->. Sistemin kullandığı ALIKED %55,9<!--=faz3_tek_kare.json#eslestiriciler/temiz/aliked-lightglue/kontrol/eski/basari_25/deger*100-->'da kaldı.
+  Motor hızı ve Python'la eşlik de tutmadı. Güven ve onarım deneyleri bu hâldeki eşleştiriciyle yapıldı.
+- **Neden ayrımı yapay bozulmuş görüntüyle sınandı.** Gerçek sis, duman ya da gece görüntüsü yok.
+- **Ayarlar geliştirme bölgelerinde seçildi.** Türkiye verisi yalnız bir kez, en sonda ölçüldü.
+
+## Veri ve lisanslar
+
+Ham veri depoda yok.
+
+- [OpenAerialMap](https://openaerialmap.org): drone mozaikleri. Çoğu CC BY 4.0; bölge listesi [burada](docs/arastirma/05-veri-kontrolu.md).
+- [Maxar Open Data](https://registry.opendata.aws/maxar-open-data/): afet öncesi ve sonrası uydu görüntüsü. CC BY-NC 4.0.
+
+Maxar görüntüsü yüzünden sonuçlar ticari olmayan kullanım içindir. Demo paketi (`demo/paket`) Maxar görüntüsü içerdiği için o da CC BY-NC 4.0 ile paylaşılır.
+
+Modeller: ALIKED (BSD-3), LightGlue (Apache-2.0), DINOv2 (Apache-2.0), LoFTR (Apache-2.0), RoMa (MIT).
+
+## İlgili çalışmalar
+
+- [GeoAnchor / Knowing When You Do Not Know](https://arxiv.org/abs/2612.00042): DINOv2, LoFTR ve parçacık filtresiyle konum bulma.
+  Bu projedeki akışın genel düzeni ona yakındır; kodu kullanılmadı.
+- [Localization Is Sufficient for GPS-Denied Aerial Navigation](https://arxiv.org/abs/2611.37888): afet öncesi ve sonrası uydu
+  görüntüsüyle hedefe ulaşma.
+- [OrthoSLAM](https://arxiv.org/abs/2612.04261): farklı yılların ortofotolarıyla gerçek uçuşta konum bulma.
+- [CRASAR-U-DROIDs](https://arxiv.org/abs/2407.17673): afet drone görüntüsü veri seti.
+
+Tam liste: [docs/arastirma/01-yakin-calismalar.md](docs/arastirma/01-yakin-calismalar.md).

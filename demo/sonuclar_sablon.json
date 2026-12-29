@@ -148,6 +148,35 @@
     }
    ],
    "kaynak": "results/faz6_kapali.json"
+  },
+  {
+   "soru": "Hiç görmediği Türkiye verisinde ne oldu?",
+   "cevap": "Depremden sonraki yedi drone mozaiği, dört yer, depremden önceki uydu haritası; bir kez ölçüldü. Sistem beklenenden sık cevap verdi ve yalnız bir karede yanlışına güvendi. Kahramanmaraş'ta ise karelerin çoğunu bulamadı. Dört yer genelleme için azdır.",
+   "olcumler": [
+    {
+     "ad": "25 m içinde bulunan kare",
+     "kaynak": "faz8_turkiye.json#tek_kare/eski/tum/basari/deger",
+     "birim": "oran",
+     "not": "Dört yerin ortalaması"
+    },
+    {
+     "ad": "Kabul edilen kare",
+     "kaynak": "faz8_turkiye.json#tek_kare/eski/tum/kabul/deger",
+     "birim": "oran"
+    },
+    {
+     "ad": "Güvenip yanıldığı kare (bütün kareler içinde)",
+     "kaynak": "faz8_turkiye.json#tek_kare/eski/tum/yanlis_guven/deger",
+     "birim": "oran",
+     "not": "Tek kare"
+    },
+    {
+     "ad": "En zayıf yerde (Kahramanmaraş) 25 m içinde bulunan kare",
+     "kaynak": "faz8_turkiye.json#tek_kare/eski/gruplar/tr-maras/basari/deger",
+     "birim": "oran"
+    }
+   ],
+   "kaynak": "results/faz8_turkiye.json"
   }
  ],
  "kapilar": [
