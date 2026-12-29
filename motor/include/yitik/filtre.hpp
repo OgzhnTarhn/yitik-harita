@@ -14,8 +14,8 @@ struct FiltreAyari {
   double yon_yuruyus = 0.008726646259971648;
   double adim_std_m = 0.5;
   double aykiri_yogunluk = 1.0 / (600.0 * 600.0);
-  double yumusatma = 0.5;  // art arda kareler ayni yanlisi birlikte yapabilir (ADR 0012)
-  double rastgele_oran = 0.02;  // yanlis yere toplaninca kurtulma payi (ADR 0012)
+  double yumusatma = 1.0;  // 1: her karenin kaniti tam sayilir; 0.5 denendi, varsayilan olmadi (ADR 0012)
+  double rastgele_oran = 0.0;  // kurtarma payi; 0: kapali, gereksiz durusa yol acti (ADR 0012)
   // filtreyi desteklemeyen art arda olcumlerin toplam olasiligi buna varinca kurtarma baslar
   double kurtarma_kaniti = 2.0;
 };

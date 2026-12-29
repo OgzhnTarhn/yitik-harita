@@ -1,0 +1,95 @@
+{
+ "ciftler": {
+  "asheville": {
+   "eski": {
+    "ucus": 5,
+    "vardi": 1.0,
+    "yanlis_vardi": 0.0,
+    "durdu": 0.0,
+    "yol_uzakligi_m": 4.039
+   },
+   "onarilmis": {
+    "ucus": 5,
+    "vardi": 1.0,
+    "yanlis_vardi": 0.0,
+    "durdu": 0.0,
+    "yol_uzakligi_m": 2.802
+   }
+  },
+  "canoas-25-28": {
+   "eski": {
+    "ucus": 5,
+    "vardi": 1.0,
+    "yanlis_vardi": 0.0,
+    "durdu": 0.0,
+    "yol_uzakligi_m": 2.476
+   },
+   "onarilmis": {
+    "ucus": 2,
+    "vardi": 1.0,
+    "yanlis_vardi": 0.0,
+    "durdu": 0.0,
+    "yol_uzakligi_m": 2.83
+   }
+  },
+  "canoas-dogu-28": {
+   "eski": {
+    "ucus": 1,
+    "vardi": 0.0,
+    "yanlis_vardi": 0.0,
+    "durdu": 1.0,
+    "yol_uzakligi_m": 3.33
+   }
+  }
+ },
+ "haritalar": {
+  "eski": {
+   "ucus": 11,
+   "grup": 2,
+   "vardi": {
+    "deger": 0.9167,
+    "alt": 0.8333,
+    "ust": 1.0
+   },
+   "yanlis_vardi": {
+    "deger": 0.0,
+    "alt": 0.0,
+    "ust": 0.0
+   },
+   "durdu": {
+    "deger": 0.0833,
+    "alt": 0.0,
+    "ust": 0.1667
+   },
+   "yol_uzakligi_m": {
+    "deger": 3.3287,
+    "alt": 2.6183,
+    "ust": 4.039
+   }
+  },
+  "onarilmis": {
+   "ucus": 7,
+   "grup": 2,
+   "vardi": {
+    "deger": 1.0,
+    "alt": 1.0,
+    "ust": 1.0
+   },
+   "yanlis_vardi": {
+    "deger": 0.0,
+    "alt": 0.0,
+    "ust": 0.0
+   },
+   "durdu": {
+    "deger": 0.0,
+    "alt": 0.0,
+    "ust": 0.0
+   },
+   "yol_uzakligi_m": {
+    "deger": 2.816,
+    "alt": 2.802,
+    "ust": 2.83
+   }
+  }
+ }
+}

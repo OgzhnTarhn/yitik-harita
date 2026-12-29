@@ -111,11 +111,12 @@ def ucus_ozeti(u: dict) -> dict[str, float]:
 def ozet(haritalar=HARITALAR, ek: str = "") -> dict:
     s, satirlar = {"ciftler": {}, "haritalar": {}}, []
     for c in hazir_ciftler():
-        if not all(biten(c, h, ek) for h in haritalar):
+        olan = [h for h in haritalar if biten(c, h, ek)]  # yarim kalan cift de sayilir, basarisiz ucus gizlenmez
+        if not olan:
             continue
         grup = json.loads((ONARIM / c / "onar.json").read_text(encoding="utf8"))["grup"]
         s["ciftler"][c] = {}
-        for h in haritalar:
+        for h in olan:
             kayit = json.loads((KOK / f"veri/sonuc/kapali{ek}" / c / f"{h}.json").read_text(encoding="utf8"))
             u = [ucus_ozeti(x) for x in kayit["ucuslar"]]
             satirlar += [{"grup": grup, "harita": h, **x} for x in u]

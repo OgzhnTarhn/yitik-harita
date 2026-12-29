@@ -32,4 +32,6 @@ ayarıyla, yani erken durma ve nokta budamayla çalıştırıyor. ONNX'e çevril
 - **Eşlik, aynı ayardaki Python'a göre ölçülür** (budamasız). Bu, ilk ölçümdekinden farklı bir karşılaştırmadır. Budamalı Python'a göre
   sayı da yanına yazılır.
 - **Süre** kare geldikten konum çıkana kadardır. Harita hazırlığının süresi ve dosya boyutu ayrıca yazılır. İlk üç kare ısınmadır.
+- **Ekran kartı başka işle de meşgul:** ölçüm sırasında bilgisayarda bir oyun açık. Başka yük motoru yalnız yavaşlatır, bu yüzden sınırın
+  içinde çıkan süre geçerlidir. Sınırın dışında çıkarsa oyun kapalıyken **bir kez** daha ölçülür ve iki sayı da yazılır.
 - Tutmazsa sonuç olduğu gibi yazılır.

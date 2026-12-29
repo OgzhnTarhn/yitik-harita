@@ -28,3 +28,17 @@ uyduruluyor (`src/yitik/ortak_kayma.py`). Eğime yumuşak bir ceza var, sabit al
   Ayar değerleri taranmadı, ilk seçilen değerler kaldı.
 - Yayımlanan konum sonuçları eski referansla hesaplandı ve öyle kalır. Yeni alan onları değiştirmez.
 - Türkiye verisi kullanılmaz. Başka tur yapılmaz.
+
+## Sonuç: kapı tuttu, sıkı sayı %90'ın altında kaldı
+
+| | Harita | Oran |
+|---|---|---|
+| Bilinen kaymanın dördü de en çok 1 m hatayla bulundu (kapı, sınır %90) | 54<!--=faz2_hizalama_ortak.json#kapi/gecen_harita--> / 58<!--=faz2_hizalama_ortak.json#kapi/harita_sayisi--> | **%93,1<!--=faz2_hizalama_ortak.json#kapi/gecen_oran*100-->** |
+| Üstüne, bağımsız iki yarı da uyuştu (sıkı sayı) | 49<!--=faz2_hizalama_ortak.json#kapi/gecen_ve_yarilari_uyusan_harita--> / 58<!--=faz2_hizalama_ortak.json#kapi/harita_sayisi--> | %84,5<!--=faz2_hizalama_ortak.json#kapi/gecen_ve_yarilari_uyusan_oran*100--> |
+
+- Eski yöntemin kullanılabilir saydığı haritalarda iki alanın farkı ortanca 0,5<!--=faz2_hizalama_ortak.json#kapi/eskiden_fark_medyan_m--> m, en çok 4,2<!--=faz2_hizalama_ortak.json#kapi/eskiden_fark_en_buyuk_m--> m.
+- **Kapıda kalan dört harita:** br-cruzeiro-a (çok eski), fl-stonebridge, jm-crawford-b (eski), np-bukacho (eski).
+- **Kapıyı geçip sıkı sayıda kalan beş harita:** br-cruzeiro-1'in iki haritasında yalnız 5 blok var, yarılar çözülemiyor. jm-crawford-b
+  (güncel), np-bukacho (çok eski) ve np-lamatar'da yarılar 11-13 m ayrılıyor. Bu haritalarda yöntem tutarlı ama doğruluğu gösterilmiş değil.
+- Bu yüzden sonuç "haritaların %93'ü 1 m doğrulukla hizalandı" diye **anlatılmaz**. Doğru cümle: bilinen kayma, haritaların %93'ünde 1 m
+  içinde geri bulundu.

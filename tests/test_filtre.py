@@ -73,6 +73,9 @@ def test_cok_uzak_olcum_nan_yok() -> None:
     assert all(np.isfinite(v) for v in (k.e, k.n, k.std_m, k.ess, k.mod_e, k.mod_n, k.mod_kutle))
 
 
+KURTARMA = FiltreAyari(yumusatma=0.5, rastgele_oran=0.02)  # ADR 0012, ikinci tur; varsayilan degil
+
+
 def _yanlis_yerden(ayar: FiltreAyari) -> list[float]:
     """Parcaciklar 300 m yanlis yere toplanmis baslar, olcumler dogrudur; adim adim hata."""
     f, g, rng, hatalar = (
@@ -91,12 +94,13 @@ def _yanlis_yerden(ayar: FiltreAyari) -> list[float]:
     return hatalar
 
 
-def test_varsayilan_filtre_yanlis_yerden_kurtulur() -> None:
-    assert max(_yanlis_yerden(FiltreAyari())[-5:]) < 25.0
+def test_kurtarma_acikken_yanlis_yerden_kurtulur() -> None:
+    assert max(_yanlis_yerden(KURTARMA)[-5:]) < 25.0
 
 
-def test_kurtarma_kapaliyken_yanlis_yerde_kalir() -> None:
-    assert min(_yanlis_yerden(FiltreAyari(rastgele_oran=0.0))[-5:]) > 100.0
+def test_varsayilan_ayar_yanlis_yerde_kalir() -> None:
+    """Bilinen eksik: kurtarma varsayilan olarak kapali."""
+    assert min(_yanlis_yerden(FiltreAyari())[-5:]) > 100.0
 
 
 def _oturmus_filtre(ayar: FiltreAyari) -> tuple[ParcacikFiltresi, np.ndarray]:
@@ -110,7 +114,7 @@ def _oturmus_filtre(ayar: FiltreAyari) -> tuple[ParcacikFiltresi, np.ndarray]:
 
 def test_tek_guclu_yanlis_eslesme_belirsizligi_patlatmaz() -> None:
     """Kapali dongude gorulen durum: oturmus filtreye 180 m yanlis, cok guclu tek eslesme geliyor."""
-    f, g = _oturmus_filtre(FiltreAyari())
+    f, g = _oturmus_filtre(KURTARMA)
     for uzak in (180.0, 0.0, 180.0, 0.0):
         g = g + [20.0, 0.0]
         f.ilerle(np.array([20.0, 0.0]))
@@ -120,7 +124,7 @@ def test_tek_guclu_yanlis_eslesme_belirsizligi_patlatmaz() -> None:
 
 
 def test_zayif_yanlis_adaylar_kurtarmayi_baslatmaz() -> None:
-    f, g = _oturmus_filtre(FiltreAyari())
+    f, g = _oturmus_filtre(KURTARMA)
     for i in range(6):
         g = g + [20.0, 0.0]
         f.ilerle(np.array([20.0, 0.0]))

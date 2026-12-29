@@ -93,6 +93,24 @@ uçuşlar ile filtrenin yanlış yerden döndüğünü sınayan birim testidir.
 
 ## Kapalı döngü kısaltıldı
 
-Tasarımdaki 60 uçuş yaklaşık bir saat daha sürecekti. Kullanıcı kısa ölçüm istediği için koşu 15 uçuştan sonra (hepsi vardı) durduruldu.
+Tasarımdaki 60 uçuş yaklaşık bir saat daha sürecekti. Kullanıcı kısa ölçüm istediği için koşu 17 uçuştan sonra (hepsi vardı) durduruldu.
+(İlk yazımda sayı 15 geçiyordu; bitmiş iki uçuş daha olduğu dosyadan görüldü, düzeltildi.)
 Kalan çift ve haritalarda beş yerine birer uçuş yapılacak. Bu sayı, kalan uçuşların sonucu görülmeden yazıldı. Bu yüzden 5. ölçüt (harita
 başına 30 uçuşta en az 29 varış) **tam sınanmış sayılmaz**; sonuç kısa bir denetimdir ve öyle anılır.
+
+## Karar: filtre önceki ayarına döndü
+
+Durdurmadan sonraki ilk uçuş (canoas-dogu-28, eski harita) "belirsizlik büyük" diye yarıda kaldı. Aynı uçuş önceki ayarla hedefe varmıştı.
+
+| Harita | Uçuş | Varan | Yanlış varış |
+|---|---|---|---|
+| Eski | 11<!--=faz6_kapali_faz9_2.json#haritalar/eski/ucus--> | 10 | %0<!--=faz6_kapali_faz9_2.json#haritalar/eski/yanlis_vardi/deger*100--> |
+| Onarılmış | 7<!--=faz6_kapali_faz9_2.json#haritalar/onarilmis/ucus--> | 7 | %0<!--=faz6_kapali_faz9_2.json#haritalar/onarilmis/yanlis_vardi/deger*100--> |
+
+- **Neden:** üç ölçüm art arda aynı yanlış yeri, yaklaşık 310 m öteyi, yüksek olasılıkla gösterdi. Kurtarma bunu kanıt saydı ve parçacıkları
+  oraya dağıttı. Belirsizlik 4 m'den 52 m'ye çıktı, araç durdu. Filtrenin kendisi o sırada 3-7 m hatayla doğru yerdeydi. İkinci tur tek
+  yanlış eşleşmeye karşı tasarlanmıştı, art arda gelene karşı değil.
+- **Koşu burada kesildi.** Kalan yedi uçuş yapılmadı. Ölçüt 30 uçuşta bir duruşa izin veriyordu, yani tam koşuda tutması matematiksel
+  olarak hâlâ mümkündü. Ama ölçüt gösterilemedi, hata türü birinci turdakinin aynısı ve yararı da kanıtlanmamıştı.
+- **Sonuç olumsuz:** varsayılan yine kurtarma kapalı ve yumuşatma 1. Kod duruyor, ayar olarak açılabiliyor ve testleri var. Filtre
+  yanlış yere toplanırsa kendi kendine dönemiyor; bu bilinen bir eksik olarak kalıyor. Başka tur yapılmayacak.

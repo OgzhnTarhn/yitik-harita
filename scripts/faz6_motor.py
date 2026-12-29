@@ -127,7 +127,7 @@ def kos(bolgeler: list[str], ekran_karti: bool, cikti_eki: str = "", hazir: bool
         )
         komut = ["docker", "run", "--rm", "--name", "yitik-olcum"] + (["--gpus", "all"] if ekran_karti else []) + [
             "-v", f"{(KOK / 'veri').as_posix()}:/veri:ro", "-v", f"{(KOK / 'motor').as_posix()}:/motor:ro",
-            "-v", f"{cikti_klasor.as_posix()}:/cikti", imaj, "sh", "-c", kabuk,
+            "-v", f"{cikti_klasor.as_posix()}:/cikti", "-v", f"{imaj}-olcum:/tmp/b", imaj, "sh", "-c", kabuk,
         ]  # fmt: skip
         p = subprocess.run(komut, text=True, capture_output=True, encoding="utf8", errors="replace")
         if p.returncode != 0:

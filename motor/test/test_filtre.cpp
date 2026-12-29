@@ -69,11 +69,20 @@ TEST_CASE("filtre: baslangic, ilerleme ve olcum cekimi") {
                   std::runtime_error);
 }
 
-TEST_CASE("filtre: yanlis yere toplanmisken dogru olcumlerle kurtulur, kurtarma kapaliyken kalir") {
-  FiltreAyari kapali;
-  kapali.rastgele_oran = 0.0;
+namespace {
+
+FiltreAyari kurtarma_ayari() {  // ADR 0012, ikinci tur; varsayilan degil
+  FiltreAyari a;
+  a.yumusatma = 0.5;
+  a.rastgele_oran = 0.02;
+  return a;
+}
+
+}  // namespace
+
+TEST_CASE("filtre: kurtarma acikken yanlis yerden kurtulur, varsayilan ayarda kalir") {
   for (const bool acik : {true, false}) {
-    ParcacikFiltresi f({300.0, 0.0}, 5.0, acik ? FiltreAyari{} : kapali, 11);
+    ParcacikFiltresi f({300.0, 0.0}, 5.0, acik ? kurtarma_ayari() : FiltreAyari{}, 11);
     for (int i = 1; i <= 15; ++i) {
       f.ilerle({20.0, 0.0});
       f.guncelle(std::vector<cv::Point2d>{{20.0 * i, 0.0}}, std::vector<double>{0.6}, std::vector<double>{5.0});
@@ -86,7 +95,7 @@ TEST_CASE("filtre: yanlis yere toplanmisken dogru olcumlerle kurtulur, kurtarma 
 
 TEST_CASE("filtre: tek guclu ya da zayif yanlis eslesmeler oturmus filtrenin belirsizligini patlatmaz") {
   for (const bool guclu : {true, false}) {
-    ParcacikFiltresi f({0.0, 0.0}, 10.0, FiltreAyari{}, 12);
+    ParcacikFiltresi f({0.0, 0.0}, 10.0, kurtarma_ayari(), 12);
     double e = 0.0;
     for (int i = 0; i < 5; ++i) {
       e += 20.0;

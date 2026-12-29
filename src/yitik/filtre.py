@@ -27,8 +27,8 @@ class FiltreAyari:
     yon_yuruyus: float = float(np.deg2rad(0.5))
     adim_std_m: float = 0.5
     aykiri_yogunluk: float = 1.0 / (600.0 * 600.0)
-    yumusatma: float = 0.5  # art arda kareler ayni yanlisi birlikte yapabilir, kanitlari tam sayilmaz (ADR 0012)
-    rastgele_oran: float = 0.02  # yanlis yere toplaninca kurtulma payi (ADR 0012)
+    yumusatma: float = 1.0  # 1: her karenin kaniti tam sayilir; 0.5 denendi, varsayilan olmadi (ADR 0012)
+    rastgele_oran: float = 0.0  # kurtarma payi; 0: kapali, kapali dongude gereksiz durusa yol acti (ADR 0012)
     kurtarma_kaniti: float = 2.0  # filtreyi desteklemeyen art arda olcumlerin toplam olasiligi buna varinca kurtar
 
 
