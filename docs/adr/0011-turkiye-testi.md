@@ -4,7 +4,7 @@ Tarih: 29 Aralık 2026. Ölçümden önce yazıldı.
 
 ## Ne ölçülecek
 
-Sekiz mozaik, dört grup (Antakya çevresi 5, Kahramanmaraş, İslahiye, Osmaniye). Elde yalnız deprem **öncesi** haritalar var; Maxar'ın
+Yedi mozaik, dört grup (Antakya çevresi 4, Kahramanmaraş, İslahiye, Osmaniye). Elde yalnız deprem **öncesi** haritalar var; Maxar'ın
 deprem sonrası görüntüsü indirilmedi. Bu yüzden test yalnız şunu sorar: donmuş sistem, depremden önceki haritayla nasıl davranıyor?
 Onarım ve güncel harita karşılaştırması Türkiye'de ölçülmez.
 
@@ -15,6 +15,9 @@ Onarım ve güncel harita karşılaştırması Türkiye'de ölçülmez.
 - Referansı ölçülemeyen harita ana tabloya girmez, ayrıca 50 m sınırıyla verilir (ADR 0002).
 - Kenarı 2 km'yi aşan mozaiğin kutusunun ortasındaki 2×2 km kullanılır; bu yalnız Osmaniye'yi (31 km²) etkiler. Yer, görüntüye
   bakmadan seçildi.
+
+- Sekizinci mozaik (narlica) hizalama aşamasında elendi: uydu görüntüsü mozaiğin %76'sını kaplıyor, geliştirme bölgelerinde
+  uygulanan kural en az %90 istiyor. Karar konum bulma çalıştırılmadan, geliştirmedeki kuralla verildi.
 
 ## Beklenti
 
@@ -30,6 +33,6 @@ ADR 0001'deki gibi: eski haritada kullanılabilirlik düşer, yanlış güven af
 
 ## Bağımsız inceleme (Gemini), ölçümden önce
 
-On bulgunun hepsi işlendi. Önemlileri: betik artık sekiz bölge hazır değilse, eğitim verisi 16 grup değilse ya da saklı veri içeriyorsa
+On bulgunun hepsi işlendi. Önemlileri: betik artık bütün bölgeler hazır değilse, eğitim verisi 16 grup değilse ya da saklı veri içeriyorsa
 başlamıyor; erişim günlüğü yarıda kalan koşunun sürmesini engellemiyor; uçuş sonucu da grup grup yazılıyor; kabul sayısı oranın yanında
 duruyor (birkaç karelik paydadan çıkan yüzde yanıltmasın diye); ara sonuçlar etikete göre ayrı klasörde.

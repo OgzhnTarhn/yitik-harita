@@ -23,10 +23,9 @@ from yitik import aday, eslestir, kilit, referans
 SONUC = KOK / "results/faz8_turkiye.json"
 SAKLI = kilit.SAKLI / "turkiye"
 ESLESTIRICI, OLAY = "aliked-lightglue", "2023-02-06"
-GRUP = {
+GRUP = {  # narlica yok: uydu goruntusu mozaigin %76sini kapliyor, gelistirmedeki kural en az %90 ister (ADR 0011)
     "defne-elektrik": "tr-antakya",
     "hatay-ucus1": "tr-antakya",
-    "narlica": "tr-antakya",
     "narlica-ortaokul": "tr-antakya",
     "turunclu-armutlu": "tr-antakya",
     "islahiye": "tr-islahiye",
