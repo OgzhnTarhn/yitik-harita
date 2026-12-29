@@ -9,10 +9,11 @@ import numpy as np
 
 from faz3_ozet import aralik
 from guven_ortak import KOK, OLCEK_TURU, oku, paket_egit, tablo
-from yitik.filtre import Olcumler, ParcacikFiltresi
+from yitik.filtre import FiltreAyari, Olcumler, ParcacikFiltresi
 
 ESLESTIRICI = "aliked-lightglue"
 OLCUM_STD_M, ON_STD_M, SAF_P = 5.0, 110.0, 0.9
+FAZ3_AYARI = FiltreAyari(rastgele_oran=0.0)  # yayimlanan olcum kurtarma acilmadan yapildi (ADR 0012)
 FILTRELER = ("filtre_saf", "filtre_cok_aday", "filtre_guvenli")
 YONTEMLER = ("yalniz_odometri", "yalniz_harita", *FILTRELER)
 
@@ -21,7 +22,7 @@ def ucus_kos(kareler, sonuclar, paket, no: int) -> dict:
     """Bir ucusu bes yontemle yurutur; kare basina hata ve filtre std listeleri dondurur."""
     gercek = np.array([s["gercek"] for s in sonuclar])
     on = gercek[0] + [kareler[0]["on_de"], kareler[0]["on_dn"]]
-    f = {ad: ParcacikFiltresi(on, ON_STD_M, tohum=no) for ad in ("yalniz_odometri", *FILTRELER)}
+    f = {ad: ParcacikFiltresi(on, ON_STD_M, FAZ3_AYARI, tohum=no) for ad in ("yalniz_odometri", *FILTRELER)}
     hata = {ad: [] for ad in YONTEMLER} | {f"{ad}_std": [] for ad in FILTRELER}
     for i, (t, s) in enumerate(zip(kareler, sonuclar, strict=True)):
         if i:

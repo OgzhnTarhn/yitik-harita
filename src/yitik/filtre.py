@@ -28,7 +28,7 @@ class FiltreAyari:
     adim_std_m: float = 0.5
     aykiri_yogunluk: float = 1.0 / (600.0 * 600.0)
     yumusatma: float = 1.0
-    rastgele_oran: float = 0.0
+    rastgele_oran: float = 0.02  # yanlis yere toplaninca kurtulma payi (ADR 0012)
 
 
 @dataclass(frozen=True)

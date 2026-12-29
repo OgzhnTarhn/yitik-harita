@@ -68,3 +68,18 @@ TEST_CASE("filtre: baslangic, ilerleme ve olcum cekimi") {
                              std::vector<double>{1.0}),
                   std::runtime_error);
 }
+
+TEST_CASE("filtre: yanlis yere toplanmisken dogru olcumlerle kurtulur, kurtarma kapaliyken kalir") {
+  FiltreAyari kapali;
+  kapali.rastgele_oran = 0.0;
+  for (const bool acik : {true, false}) {
+    ParcacikFiltresi f({300.0, 0.0}, 5.0, acik ? FiltreAyari{} : kapali, 11);
+    for (int i = 1; i <= 15; ++i) {
+      f.ilerle({20.0, 0.0});
+      f.guncelle(std::vector<cv::Point2d>{{20.0 * i, 0.0}}, std::vector<double>{0.6}, std::vector<double>{5.0});
+    }
+    const auto d = f.kestirim();
+    const double hata = std::hypot(d.e - 300.0, d.n);
+    CHECK((acik ? hata < 25.0 : hata > 100.0));
+  }
+}

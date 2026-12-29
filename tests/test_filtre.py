@@ -71,3 +71,29 @@ def test_cok_uzak_olcum_nan_yok() -> None:
     f.guncelle(_olc(np.array([1e6, 1e6]), 0.9, 1.0))
     k = f.kestirim()
     assert all(np.isfinite(v) for v in (k.e, k.n, k.std_m, k.ess, k.mod_e, k.mod_n, k.mod_kutle))
+
+
+def _yanlis_yerden(ayar: FiltreAyari) -> list[float]:
+    """Parcaciklar 300 m yanlis yere toplanmis baslar, olcumler dogrudur; adim adim hata."""
+    f, g, rng, hatalar = (
+        ParcacikFiltresi(np.array([300.0, 0.0]), 5.0, ayar, 11),
+        np.zeros(2),
+        np.random.default_rng(9),
+        [],
+    )
+    for _ in range(15):
+        a = np.array([20.0, 0.0])
+        g = g + a
+        f.ilerle(a)
+        f.guncelle(_olc(g + rng.normal(0, 2, 2), 0.6, 5.0))
+        k = f.kestirim()
+        hatalar.append(float(np.hypot(k.e - g[0], k.n - g[1])))
+    return hatalar
+
+
+def test_varsayilan_filtre_yanlis_yerden_kurtulur() -> None:
+    assert max(_yanlis_yerden(FiltreAyari())[-5:]) < 25.0
+
+
+def test_kurtarma_kapaliyken_yanlis_yerde_kalir() -> None:
+    assert min(_yanlis_yerden(FiltreAyari(rastgele_oran=0.0))[-5:]) > 100.0

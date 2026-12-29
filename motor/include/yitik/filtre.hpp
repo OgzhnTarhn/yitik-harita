@@ -15,7 +15,7 @@ struct FiltreAyari {
   double adim_std_m = 0.5;
   double aykiri_yogunluk = 1.0 / (600.0 * 600.0);
   double yumusatma = 1.0;
-  double rastgele_oran = 0.0;
+  double rastgele_oran = 0.02;  // yanlis yere toplaninca kurtulma payi (ADR 0012)
 };
 
 struct FiltreDurumu {
