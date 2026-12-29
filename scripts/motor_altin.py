@@ -10,8 +10,9 @@ from typing import Any
 
 import numpy as np
 
-from yitik import guven
+from yitik import aday, guven
 from yitik.filtre import FiltreAyari, Olcumler, ParcacikFiltresi
+from yitik.izgara import Raster
 from yitik.kamera import Kamera, Poz, goruntuye_izdusur, yer_homografisi, yere_izdusur
 from yitik.konum import konum_coz
 
@@ -327,6 +328,26 @@ def _filtre_golden(rng: np.random.Generator) -> dict[str, Any]:
     return veri
 
 
+def desen(boy: int, en: int) -> np.ndarray:
+    """Ornekleme farkini belli eden sert desen; C++ testi ayni formulle uretir."""
+    r, c, k = np.mgrid[0:boy, 0:en, 0:3]
+    return ((r * 7 + c * 13 + k * 31 + r * c) % 256).astype(np.uint8)
+
+
+def _goruntu_golden() -> dict[str, Any]:
+    """Kareyi kuzeye cevirme ve haritadan parca kesme: motorun goruntuleri Python'unkiyle ayni olmali."""
+    poz = {"yaw": 0.7, "pitch": 0.05, "roll": -0.03, "h": 120.0, "gsd": 1.5, "kenar_m": 60.0}
+    kuzey, _ = aday.kuzeye_cevir(desen(480, 640), KAMERA, **poz)
+    maske = np.ones((90, 110), bool)
+    maske[30:40, 50:70] = False
+    harita = Raster(desen(90, 110), maske, 1000.0, 2000.0, 0.3, 32636)
+    parcalar = []
+    for merkez, parca_m, gsd in (((1016.13, 1986.57), 10.0, 0.25), ((1002.0, 1998.0), 12.0, 0.4)):  # ikincisi kenarda
+        rgb, x0, y0 = aday.parca_kes(harita, merkez, parca_m, gsd)
+        parcalar.append({"merkez": merkez, "parca_m": parca_m, "gsd": gsd, "x0": x0, "y0": y0, "rgb": rgb.ravel()})
+    return {"kuzey": poz | {"rgb": kuzey.ravel()}, "parcalar": parcalar}
+
+
 def uret() -> dict[str, Any]:
     """Butun altin veriyi bellekte uretir (sabit tohumlu, deterministik)."""
     sys.path.insert(0, str(Path(__file__).resolve().parent))
@@ -338,6 +359,7 @@ def uret() -> dict[str, Any]:
             "b": _konum_golden(rng),
             "c": _guven_golden(rng)[0],
             "d": _filtre_golden(rng),
+            "e": _goruntu_golden(),
         }
     )
 

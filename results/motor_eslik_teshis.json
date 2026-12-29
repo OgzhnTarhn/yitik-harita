@@ -1,0 +1,70 @@
+{
+ "bolgeler": [
+  "ke-chokka",
+  "gm-ebo",
+  "jm-crawford-a",
+  "us-asheville-cap"
+ ],
+ "ciftler": {
+  "budamali_0-motor": {
+   "kare": 160,
+   "ikisi_de_cevapli": 126,
+   "biri_cevapli": 13,
+   "medyan_fark_m": 0.1623,
+   "p95_fark_m": 2.7583,
+   "fark_2m_ustu_orani": 0.0714,
+   "pl_medyan_fark_m": 0.1779,
+   "kabul_ayni_orani": 0.9688,
+   "basari_python": 0.7812,
+   "basari_motor": 0.7875
+  },
+  "budamasiz_0-motor": {
+   "kare": 160,
+   "ikisi_de_cevapli": 135,
+   "biri_cevapli": 3,
+   "medyan_fark_m": 0.0481,
+   "p95_fark_m": 2.8213,
+   "fark_2m_ustu_orani": 0.0593,
+   "pl_medyan_fark_m": 0.0578,
+   "kabul_ayni_orani": 0.9938,
+   "basari_python": 0.7875,
+   "basari_motor": 0.7875
+  },
+  "budamasiz_1-motor": {
+   "kare": 160,
+   "ikisi_de_cevapli": 134,
+   "biri_cevapli": 4,
+   "medyan_fark_m": 0.0476,
+   "p95_fark_m": 1.9494,
+   "fark_2m_ustu_orani": 0.0522,
+   "pl_medyan_fark_m": 0.0571,
+   "kabul_ayni_orani": 0.9875,
+   "basari_python": 0.7875,
+   "basari_motor": 0.7875
+  },
+  "budamasiz_0-budamasiz_1": {
+   "kare": 160,
+   "ikisi_de_cevapli": 137,
+   "biri_cevapli": 1,
+   "medyan_fark_m": 0.0,
+   "p95_fark_m": 0.4475,
+   "fark_2m_ustu_orani": 0.0146,
+   "pl_medyan_fark_m": 0.0,
+   "kabul_ayni_orani": 0.9938,
+   "basari_python": 0.7875,
+   "basari_motor": 0.7875
+  },
+  "budamali_0-budamasiz_0": {
+   "kare": 160,
+   "ikisi_de_cevapli": 127,
+   "biri_cevapli": 14,
+   "medyan_fark_m": 0.1613,
+   "p95_fark_m": 2.6586,
+   "fark_2m_ustu_orani": 0.0787,
+   "pl_medyan_fark_m": 0.152,
+   "kabul_ayni_orani": 0.975,
+   "basari_python": 0.7812,
+   "basari_motor": 0.7875
+  }
+ }
+}

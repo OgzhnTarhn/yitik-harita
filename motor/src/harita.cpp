@@ -12,6 +12,7 @@
 #include <vector>
 
 #include <nlohmann/json.hpp>
+#include <opencv2/core/utility.hpp>
 #include <opencv2/imgcodecs.hpp>
 #include <opencv2/imgproc.hpp>
 
@@ -60,6 +61,39 @@ std::vector<float> vektor_l2_normla(const cv::Mat& tanim, int beklenen_boyut) {
     }
   }
   return sonuc;
+}
+
+// Ters donusumle ikili dogrusal ornekleme; disarisi siyah. OpenCV 4 bu isi 1/32 piksele yuvarlayarak yapar, Python
+// tarafindaki OpenCV 5 yuvarlamaz; ayni karede eslesme sayilari bu yuzden ayriliyordu (ADR 0014).
+cv::Mat ornekle(const cv::Mat& kaynak, const cv::Matx33d& ters, int s) {
+  cv::Mat cikti(s, s, CV_8UC3);
+  const int en = kaynak.cols, boy = kaynak.rows;
+  cv::parallel_for_(cv::Range(0, s), [&](const cv::Range& aralik) {
+    for (int r = aralik.start; r < aralik.end; ++r) {
+      cv::Vec3b* yaz = cikti.ptr<cv::Vec3b>(r);
+      for (int c = 0; c < s; ++c) {
+        const double w = ters(2, 0) * c + ters(2, 1) * r + ters(2, 2);
+        const double x = (ters(0, 0) * c + ters(0, 1) * r + ters(0, 2)) / w;
+        const double y = (ters(1, 0) * c + ters(1, 1) * r + ters(1, 2)) / w;
+        if (!(x > -1.0 && y > -1.0 && x < en && y < boy)) {  // nan da buraya duser
+          yaz[c] = cv::Vec3b(0, 0, 0);
+          continue;
+        }
+        const int x0 = static_cast<int>(std::floor(x)), y0 = static_cast<int>(std::floor(y));
+        const float a = static_cast<float>(x - x0), b = static_cast<float>(y - y0);
+        const float agirlik[4] = {(1 - a) * (1 - b), a * (1 - b), (1 - a) * b, a * b};
+        float t[3] = {0.0f, 0.0f, 0.0f};
+        for (int q = 0; q < 4; ++q) {
+          const int xq = x0 + (q & 1), yq = y0 + (q >> 1);
+          if (xq < 0 || yq < 0 || xq >= en || yq >= boy) continue;
+          const cv::Vec3b& p = kaynak.ptr<cv::Vec3b>(yq)[xq];
+          for (int k = 0; k < 3; ++k) t[k] += agirlik[q] * p[k];
+        }
+        for (int k = 0; k < 3; ++k) yaz[c][k] = cv::saturate_cast<uchar>(t[k]);
+      }
+    }
+  });
+  return cikti;
 }
 
 double json_sayi(const nlohmann::json& j, const char* anahtar, const std::string& yol) {
@@ -207,12 +241,7 @@ Parca parca_kes(const Harita& harita, cv::Point2d merkez, double parca_m, double
   const double sy = gsd_cikti / gsd_y;
   const double tx = (x0 + 0.5 * gsd_cikti - alt_x0) / gsd_x - 0.5;
   const double ty = (alt_y0 - (y0 - 0.5 * gsd_cikti)) / gsd_y - 0.5;
-  const cv::Matx23d m_ters(sx, 0.0, tx, 0.0, sy, ty);
-
-  cv::Mat parca;
-  cv::warpAffine(alt_rgb, parca, m_ters, cv::Size(s, s), cv::INTER_LINEAR | cv::WARP_INVERSE_MAP, cv::BORDER_CONSTANT,
-                 cv::Scalar(0, 0, 0));
-  return Parca{parca, x0, y0};
+  return Parca{ornekle(alt_rgb, cv::Matx33d(sx, 0.0, tx, 0.0, sy, ty, 0.0, 0.0, 1.0), s), x0, y0};
 }
 
 cv::Mat kuzeye_cevir(const cv::Mat& kare_rgb, const Kamera& kamera, double yaw, double pitch, double roll, double h,
@@ -230,9 +259,7 @@ cv::Mat kuzeye_cevir(const cv::Mat& kare_rgb, const Kamera& kamera, double yaw, 
   }
   H = h_mat;
 
-  cv::Mat parca;
-  cv::warpPerspective(kare_rgb, parca, H, cv::Size(s, s), cv::INTER_LINEAR, cv::BORDER_CONSTANT, cv::Scalar(0, 0, 0));
-  return parca;
+  return ornekle(kare_rgb, H.inv(), s);
 }
 
 std::vector<AdayMerkez> ara(const Harita& harita, const cv::Mat& tanim, cv::Point2d on_konum, double yaricap_m, int k) {

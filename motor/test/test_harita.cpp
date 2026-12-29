@@ -1,10 +1,14 @@
 #include <doctest/doctest.h>
 
+#include <algorithm>
 #include <cmath>
+#include <cstdlib>
 #include <filesystem>
+#include <fstream>
 #include <string>
 #include <vector>
 
+#include <nlohmann/json.hpp>
 #include <opencv2/core.hpp>
 
 #include "yitik/geometri.hpp"
@@ -233,4 +237,63 @@ TEST_CASE("ozellik deposu ayni degerleri verir, harita degisince acilmaz") {
   REQUIRE(kesik.has_value());
   CHECK_THROWS(kesik->oku_sira(1).oz.nokta.size() + kesik->oku_sira(2).oz.nokta.size());
   std::filesystem::remove(yol);
+}
+
+namespace {
+
+cv::Mat desen(int boy, int en) {  // scripts/motor_altin.py icindeki desen ile ayni
+  cv::Mat m(boy, en, CV_8UC3);
+  for (int r = 0; r < boy; ++r) {
+    for (int c = 0; c < en; ++c) {
+      for (int k = 0; k < 3; ++k) m.at<cv::Vec3b>(r, c)[k] = static_cast<uchar>((r * 7 + c * 13 + k * 31 + r * c) % 256);
+    }
+  }
+  return m;
+}
+
+void ayni_goruntu(const cv::Mat& m, const nlohmann::json& beklenen) {
+  REQUIRE(beklenen.size() == m.total() * 3);
+  int en_buyuk = 0;
+  size_t i = 0;
+  for (int r = 0; r < m.rows; ++r) {
+    for (int c = 0; c < m.cols; ++c) {
+      for (int k = 0; k < 3; ++k) {
+        en_buyuk = std::max(en_buyuk, std::abs(static_cast<int>(m.at<cv::Vec3b>(r, c)[k]) - beklenen[i++].get<int>()));
+      }
+    }
+  }
+  CHECK(en_buyuk <= 1);
+}
+
+}  // namespace
+
+TEST_CASE("goruntu hazirlama Python ile ayni pikselleri verir") {
+  const char* ortam = std::getenv("YITIK_ALTIN");
+  std::ifstream dosya(ortam ? ortam : YITIK_ALTIN_VARSAYILAN);
+  REQUIRE(dosya);
+  const nlohmann::json altin = nlohmann::json::parse(dosya).at("e");
+
+  const auto& a = altin.at("kuzey");
+  yitik::Kamera kamera;
+  kamera.genislik = 640;
+  kamera.yukseklik = 480;
+  kamera.yatay_fov = 78.0 * CV_PI / 180.0;
+  cv::Matx33d h_mat;
+  ayni_goruntu(yitik::kuzeye_cevir(desen(480, 640), kamera, a.at("yaw"), a.at("pitch"), a.at("roll"), a.at("h"),
+                                   a.at("gsd"), a.at("kenar_m"), h_mat),
+               a.at("rgb"));
+
+  yitik::Harita h;
+  h.rgb = desen(90, 110);
+  h.maske = cv::Mat(90, 110, CV_8UC1, cv::Scalar(255));
+  h.maske(cv::Rect(50, 30, 20, 10)) = 0;
+  h.x0 = 1000.0;
+  h.y0 = 2000.0;
+  h.gsd = 0.3;
+  for (const auto& p : altin.at("parcalar")) {
+    const auto k = yitik::parca_kes(h, {p.at("merkez")[0], p.at("merkez")[1]}, p.at("parca_m"), p.at("gsd"));
+    CHECK(k.x0 == doctest::Approx(p.at("x0").get<double>()));
+    CHECK(k.y0 == doctest::Approx(p.at("y0").get<double>()));
+    ayni_goruntu(k.rgb, p.at("rgb"));
+  }
 }
