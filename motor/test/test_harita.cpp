@@ -1,6 +1,8 @@
 #include <doctest/doctest.h>
 
 #include <cmath>
+#include <filesystem>
+#include <string>
 #include <vector>
 
 #include <opencv2/core.hpp>
@@ -186,4 +188,49 @@ TEST_CASE("ara yaricap, 60 m NMS araligi ve azalan skor sirasini korur") {
       CHECK(std::hypot(sonuc[i].merkez.x - sonuc[j].merkez.x, sonuc[i].merkez.y - sonuc[j].merkez.y) >= 60.0);
     }
   }
+}
+
+TEST_CASE("ozellik deposu ayni degerleri verir, harita degisince acilmaz") {
+  const std::string yol = (std::filesystem::temp_directory_path() / "yitik_depo.bin").string();
+  yitik::Harita h = sentetik_harita(200, 1000.0, 2000.0, 0.5);
+  h.merkezler = {{1010.0, 1990.0}, {1050.0, 1950.0}, {1080.0, 1920.0}};
+  const auto uret = [](cv::Point2d m) {
+    yitik::HaritaOzelligi k;
+    const int n = m.x > 1060.0 ? 0 : static_cast<int>(m.x) - 1000;  // sonuncusu bos parca
+    k.x0 = m.x - 1.25;
+    k.y0 = m.y + 1.25;
+    k.oz.kenar_px = 880;
+    k.oz.tanim = cv::Mat(n, 128, CV_32F);
+    for (int i = 0; i < n; ++i) {
+      k.oz.nokta.emplace_back(static_cast<float>(i) + 0.125f, static_cast<float>(m.y));
+      for (int j = 0; j < 128; ++j) k.oz.tanim.at<float>(i, j) = std::sin(static_cast<float>(i * 128 + j)) * 0.1f;
+    }
+    return k;
+  };
+  yitik::OzellikDeposu::olustur(yol, h, 220.0, 0.25, uret);
+
+  auto d = yitik::OzellikDeposu::ac(yol, h, 220.0, 0.25);
+  REQUIRE(d.has_value());
+  for (const size_t i : {size_t{1}, size_t{0}, size_t{2}}) {  // sirasiz okuma
+    const auto beklenen = uret(h.merkezler[i]);
+    const auto k = d->oku_sira(i);
+    CHECK(k.x0 == beklenen.x0);
+    CHECK(k.y0 == beklenen.y0);
+    CHECK(k.oz.kenar_px == 880);
+    REQUIRE(k.oz.nokta.size() == beklenen.oz.nokta.size());
+    for (size_t t = 0; t < k.oz.nokta.size(); ++t) CHECK(k.oz.nokta[t] == beklenen.oz.nokta[t]);
+    if (!k.oz.nokta.empty()) CHECK(cv::norm(k.oz.tanim, beklenen.oz.tanim, cv::NORM_INF) < 1e-4);
+  }
+
+  CHECK_FALSE(yitik::OzellikDeposu::ac(yol, h, 200.0, 0.25).has_value());
+  CHECK_FALSE(yitik::OzellikDeposu::ac(yol + ".yok", h, 220.0, 0.25).has_value());
+  h.rgb.at<cv::Vec3b>(150, 60)[1] = 7;  // onarilmis harita
+  CHECK_FALSE(yitik::OzellikDeposu::ac(yol, h, 220.0, 0.25).has_value());
+  h.rgb.at<cv::Vec3b>(150, 60)[1] = 0;
+
+  std::filesystem::resize_file(yol, std::filesystem::file_size(yol) - 200);  // yarim kalmis kopya
+  auto kesik = yitik::OzellikDeposu::ac(yol, h, 220.0, 0.25);
+  REQUIRE(kesik.has_value());
+  CHECK_THROWS(kesik->oku_sira(1).oz.nokta.size() + kesik->oku_sira(2).oz.nokta.size());
+  std::filesystem::remove(yol);
 }

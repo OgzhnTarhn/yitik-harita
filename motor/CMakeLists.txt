@@ -32,7 +32,7 @@ target_link_libraries(yitik_cekirdek PUBLIC ${OpenCV_LIBS} nlohmann_json::nlohma
 set_source_files_properties(src/geometri.cpp PROPERTIES COMPILE_OPTIONS "-O3;-march=x86-64-v3")
 
 if(YITIK_MODEL)
-  add_library(yitik_model STATIC src/harita.cpp src/modeller.cpp src/konumla.cpp)
+  add_library(yitik_model STATIC src/harita.cpp src/modeller.cpp src/konumla.cpp src/ozellik_deposu.cpp)
   target_include_directories(yitik_model PUBLIC include ${ORT_DIR}/include)
   target_link_directories(yitik_model PUBLIC ${ORT_DIR}/lib)
   target_link_libraries(yitik_model PUBLIC yitik_cekirdek onnxruntime)

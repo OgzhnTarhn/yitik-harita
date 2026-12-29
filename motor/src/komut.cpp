@@ -21,7 +21,8 @@ using json = nlohmann::json;
 
 void kullanim_yaz(std::ostream& os) {
   os << "Kullanim: yitik_motor --harita KLASOR --modeller KLASOR --guven DOSYA "
-     << "--kareler DOSYA.json --cikti DOSYA.json [--ekran-karti] [--is N]\n";
+     << "--kareler DOSYA.json --cikti DOSYA.json [--ekran-karti] [--is N] [--ozellik-yaz]\n"
+     << "--ozellik-yaz: harita parcalarinin ozelliklerini harita klasorune yazar ve cikar\n";
 }
 
 double tepe_bellek_mb() {
@@ -62,6 +63,7 @@ int main(int argc, char** argv) {
   std::string kareler_dosya;
   std::string cikti_dosya;
   bool ekran_karti = false;
+  bool ozellik_yaz = false;
   int is_parcacigi = 4;
 
   try {
@@ -82,6 +84,8 @@ int main(int argc, char** argv) {
         cikti_dosya = deger_al(i, argc, argv, arg);
       } else if (arg == "--ekran-karti") {
         ekran_karti = true;
+      } else if (arg == "--ozellik-yaz") {
+        ozellik_yaz = true;
       } else if (arg == "--is") {
         is_parcacigi = std::stoi(deger_al(i, argc, argv, arg));
         if (is_parcacigi <= 0) {
@@ -132,6 +136,10 @@ int main(int argc, char** argv) {
     yitik::Modeller modeller(modeller_dir, ekran_karti, is_parcacigi);
     yitik::GuvenPaketi guven = yitik::GuvenPaketi::oku(guven_dosya);
     yitik::KareKonumlayici konumlayici(kamera, modeller, std::move(harita));
+    if (ozellik_yaz) {
+      konumlayici.depo_yaz((fs::path(harita_dir) / "ozellikler.bin").string());
+      return 0;
+    }
 
     const fs::path taban_klasor = fs::path(kareler_dosya).parent_path();
     json kare_ciktilar = json::array();
@@ -158,11 +166,14 @@ int main(int argc, char** argv) {
 
       json satir = yitik::olcum_json(karar, sonuc.adaylar, sonuc.sure_ms);
       satir["dosya"] = dosya_adi;
+      satir["asama_ms"] = {{"kare", sonuc.kare_ms}, {"harita", sonuc.harita_ms}, {"esleme", sonuc.esleme_ms},
+                           {"cozum", sonuc.cozum_ms}};
       kare_ciktilar.push_back(std::move(satir));
     }
 
     const json cikti = {
         {"ekran_karti", modeller.ekran_karti()},
+        {"hazir_ozellik", konumlayici.depo_var()},
         {"bellek_mb", tepe_bellek_mb()},
         {"kareler", kare_ciktilar},
     };

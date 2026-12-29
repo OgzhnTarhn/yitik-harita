@@ -1,8 +1,12 @@
 #pragma once
 // Harita, ONNX modelleri ve tek kare konumlama. Python karsiligi: src/yitik/aday.py, src/yitik/konumla.py
+#include <cstdint>
+#include <fstream>
+#include <functional>
 #include <list>
 #include <map>
 #include <memory>
+#include <optional>
 #include <string>
 #include <vector>
 
@@ -18,7 +22,8 @@ struct Harita {
   cv::Mat maske;  // CV_8UC1
   double x0 = 0, y0 = 0, gsd = 0, parca_m = 130, dizin_gsd = 0.6;
   std::vector<cv::Point2d> merkezler;
-  cv::Mat tanimlar;  // CV_32F, n x 768
+  cv::Mat tanimlar;    // CV_32F, n x 768
+  std::string klasor;  // okundugu yer; bellekte kurulan haritada bos
   static Harita oku(const std::string& klasor);
 };
 
@@ -42,6 +47,26 @@ struct Ozellik {
   cv::Mat tanim;  // CV_32F, n x 128
   int kenar_px = 0;
 };
+struct HaritaOzelligi {
+  Ozellik oz;
+  double x0 = 0, y0 = 0;
+};
+
+// Harita parcalarinin ucustan once hesaplanmis ozellikleri. Diskte durur, istenen parca okunur (bellek siniri 2 GB).
+// Harita degismisse (ornegin onarilmissa) parmak izi tutmaz ve ac() bos doner.
+class OzellikDeposu {
+ public:
+  static std::uint64_t parmak_izi(const Harita&);
+  static void olustur(const std::string& yol, const Harita&, double parca_m, double gsd,
+                      const std::function<HaritaOzelligi(cv::Point2d)>& hesapla);
+  static std::optional<OzellikDeposu> ac(const std::string& yol, const Harita&, double parca_m, double gsd);
+  HaritaOzelligi oku_sira(size_t i);
+
+ private:
+  std::ifstream akis_;
+  std::vector<std::uint64_t> yerler_;
+};
+
 struct Eslesme {
   std::vector<cv::Point2d> a, b;
   std::vector<float> guven;
@@ -70,11 +95,16 @@ struct Olcum {
 struct KonumlamaSonucu {
   std::vector<Aday> adaylar;
   double sure_ms = 0;
+  // kare: cevirme + aday arama + kare ozelligi; harita: parca ozellikleri; esleme: LightGlue; cozum: konum
+  double kare_ms = 0, harita_ms = 0, esleme_ms = 0, cozum_ms = 0;
 };
 
 class KareKonumlayici {
  public:
   KareKonumlayici(Kamera kamera, Modeller& modeller, Harita harita);
+  void depo_yaz(const std::string& yol);  // butun harita parcalarinin ozelligini hesaplar
+  bool depo_ac(const std::string& yol);   // dosya yoksa ya da harita degismisse false; ozellikler ucusta hesaplanir
+  bool depo_var() const { return depo_.has_value(); }
   KonumlamaSonucu konumla(const cv::Mat& kare_rgb, const Olcum& olcum);
   const Harita& harita() const { return harita_; }
   cv::Size kare_boyutu() const { return {kamera_.genislik, kamera_.yukseklik}; }
@@ -87,10 +117,11 @@ class KareKonumlayici {
   Modeller& modeller_;
   Harita harita_;
   using Anahtar = std::pair<long long, long long>;
-  struct Kayit {
-    Ozellik oz;
-    double x0, y0;
-  };
+  using Kayit = HaritaOzelligi;
+  static Anahtar anahtar(cv::Point2d merkez);
+  Kayit hesapla(cv::Point2d merkez);
+  std::optional<OzellikDeposu> depo_;
+  std::map<Anahtar, size_t> depo_sirasi_;
   std::list<std::pair<Anahtar, Kayit>> sira_;
   std::map<Anahtar, std::list<std::pair<Anahtar, Kayit>>::iterator> onbellek_;
   const Kayit& harita_ozelligi(cv::Point2d merkez);

@@ -39,22 +39,44 @@ cv::Mat tanim_parcasi(const cv::Mat& kare_rgb, const cv::Mat& kuzey_parca, const
 }  // namespace
 
 KareKonumlayici::KareKonumlayici(Kamera kamera, Modeller& modeller, Harita harita)
-    : kamera_(kamera), modeller_(modeller), harita_(std::move(harita)) {}
+    : kamera_(kamera), modeller_(modeller), harita_(std::move(harita)) {
+  if (!harita_.klasor.empty()) depo_ac(harita_.klasor + "/ozellikler.bin");
+}
+
+KareKonumlayici::Anahtar KareKonumlayici::anahtar(cv::Point2d merkez) {
+  return {static_cast<long long>(std::nearbyint(merkez.x * 1000.0)),
+          static_cast<long long>(std::nearbyint(merkez.y * 1000.0))};
+}
+
+KareKonumlayici::Kayit KareKonumlayici::hesapla(cv::Point2d merkez) {
+  const Parca p = parca_kes(harita_, merkez, parca_m, gsd);
+  return Kayit{modeller_.ozellik(p.rgb), p.x0, p.y0};
+}
+
+void KareKonumlayici::depo_yaz(const std::string& yol) {
+  OzellikDeposu::olustur(yol, harita_, parca_m, gsd, [this](cv::Point2d m) { return hesapla(m); });
+}
+
+bool KareKonumlayici::depo_ac(const std::string& yol) {
+  depo_ = OzellikDeposu::ac(yol, harita_, parca_m, gsd);
+  depo_sirasi_.clear();
+  if (!depo_) return false;
+  for (size_t i = 0; i < harita_.merkezler.size(); ++i) depo_sirasi_[anahtar(harita_.merkezler[i])] = i;
+  return true;
+}
 
 const KareKonumlayici::Kayit& KareKonumlayici::harita_ozelligi(cv::Point2d merkez) {
-  const Anahtar anahtar{static_cast<long long>(std::nearbyint(merkez.x * 1000.0)),
-                        static_cast<long long>(std::nearbyint(merkez.y * 1000.0))};
-  auto it = onbellek_.find(anahtar);
+  const Anahtar a = anahtar(merkez);
+  auto it = onbellek_.find(a);
   if (it != onbellek_.end()) {
     sira_.splice(sira_.end(), sira_, it->second);
     return it->second->second;
   }
 
-  Parca p = parca_kes(harita_, merkez, parca_m, gsd);
-  Ozellik oz = modeller_.ozellik(p.rgb);
-  sira_.emplace_back(anahtar, Kayit{std::move(oz), p.x0, p.y0});
+  const auto yer = depo_sirasi_.find(a);
+  sira_.emplace_back(a, yer != depo_sirasi_.end() ? depo_->oku_sira(yer->second) : hesapla(merkez));
   auto son = std::prev(sira_.end());
-  onbellek_[anahtar] = son;
+  onbellek_[a] = son;
   if (sira_.size() > kOnbellekKapasite) {
     onbellek_.erase(sira_.front().first);
     sira_.pop_front();
@@ -75,7 +97,16 @@ KonumlamaSonucu KareKonumlayici::konumla(const cv::Mat& kare_rgb, const Olcum& o
   const std::vector<AdayMerkez> aday_listesi = ara(harita_, sorgu_tanim, olcum.on_konum, yaricap_m, k);
 
   const Ozellik oz_kare = modeller_.ozellik(kuzey_parca);
-  std::vector<Aday> sonuclar;
+  KonumlamaSonucu cikti;
+  auto onceki = bas;
+  const auto gecen = [&onceki] {  // son cagridan bu yana, ms
+    const auto simdi = std::chrono::steady_clock::now();
+    const double ms = std::chrono::duration<double, std::milli>(simdi - onceki).count();
+    onceki = simdi;
+    return ms;
+  };
+  cikti.kare_ms = gecen();
+  std::vector<Aday>& sonuclar = cikti.adaylar;
   sonuclar.reserve(aday_listesi.size());
 
   KonumAyari ayar;
@@ -87,7 +118,9 @@ KonumlamaSonucu KareKonumlayici::konumla(const cv::Mat& kare_rgb, const Olcum& o
 
   for (const auto& aday_m : aday_listesi) {
     const Kayit& kayit = harita_ozelligi(aday_m.merkez);
+    cikti.harita_ms += gecen();
     const Eslesme es = modeller_.esle(oz_kare, kayit.oz);
+    cikti.esleme_ms += gecen();
     if (es.a.empty()) {
       sonuclar.push_back(Aday{aday_m.merkez, aday_m.skor, 0, std::nullopt});
       continue;
@@ -120,11 +153,11 @@ KonumlamaSonucu KareKonumlayici::konumla(const cv::Mat& kare_rgb, const Olcum& o
 
     auto konum = konum_coz(kamera_, uv_kare, en_harita, olcum.pitch, olcum.roll, olcum.h, olcum.yaw, ayar);
     sonuclar.push_back(Aday{aday_m.merkez, aday_m.skor, static_cast<int>(uv_kare.size()), std::move(konum)});
+    cikti.cozum_ms += gecen();
   }
 
-  const auto bitis = std::chrono::steady_clock::now();
-  const double sure_ms = std::chrono::duration<double, std::milli>(bitis - bas).count();
-  return KonumlamaSonucu{std::move(sonuclar), sure_ms};
+  cikti.sure_ms = std::chrono::duration<double, std::milli>(std::chrono::steady_clock::now() - bas).count();
+  return cikti;
 }
 
 }  // namespace yitik

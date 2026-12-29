@@ -79,6 +79,7 @@ Harita Harita::oku(const std::string& klasor) {
   }
 
   Harita h;
+  h.klasor = klasor;
 
   const fs::path json_yolu = kok / "harita.json";
   std::ifstream json_akisi(json_yolu);
