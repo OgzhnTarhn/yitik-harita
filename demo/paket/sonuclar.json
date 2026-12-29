@@ -31,24 +31,31 @@
   },
   {
    "soru": "Sistem yanıldığını biliyor mu?",
-   "cevap": "Çoğunlukla evet. Harita değiştikçe daha az cevap veriyor, yanlışına güvenmesi düşük kalıyor. Bedeli, değişmiş yerde sık sık susması.",
+   "cevap": "Çoğunlukla evet. Harita değiştikçe daha az cevabı kabul ediyor ve yanlışına güvendiği kare bütün karelerin %1'inin altında kalıyor. Bedeli, değişmiş yerde sık sık susması. Yöntem aynı yerlerde seçildi, bu yüzden sonuç biraz iyimserdir.",
    "olcumler": [
     {
-     "ad": "Haritanın dörtte birinden azı hâlâ doğruyken cevap verdiği kare",
+     "ad": "Haritanın dörtte birinden azı hâlâ doğruyken kabul edilen kare",
      "birim": "oran",
      "deger": 0.3717,
      "alt": 0.165,
      "ust": 0.615
     },
     {
-     "ad": "Aynı yerlerde güvenip yanıldığı kare",
+     "ad": "Aynı yerlerde güvenip yanıldığı kare (bütün kareler içinde)",
      "birim": "oran",
      "deger": 0.005,
      "alt": 0.0,
      "ust": 0.0117
     },
     {
-     "ad": "Harita büyük ölçüde doğruyken cevap verdiği kare",
+     "ad": "Aynı yerlerde güvenip yanıldığı kare (kabul edilenler içinde)",
+     "birim": "oran",
+     "deger": 0.019,
+     "alt": 0.0,
+     "ust": 0.0381
+    },
+    {
+     "ad": "Harita büyük ölçüde doğruyken kabul edilen kare",
      "birim": "oran",
      "deger": 0.7828,
      "alt": 0.6406,
@@ -199,8 +206,8 @@
  "sinirlar": [
   "Kareler drone mozaiklerinden kesildi. Yer düz kabul edildi; hareket bulanıklığı, titreşim ve gerçek lens hatası yok.",
   "En çok değişen haritaların referansı ölçülemediği için ana tablolara giremedi. Sonuçlar bu yönden iyimserdir.",
-  "Onarım deneyinde yalnız iki afet yeri var. Canoas'taki uçuşların arası iki üç gündür.",
-  "Hata sınırı bir garanti değildir; yeni bir yerde beklenenden sık aşılabilir.",
+  "Onarım deneyinde yalnız iki afet yeri var; altı çiftin beşinde iki uçuşun arası 1-19 gündür. Yalnız onarılan alanın içi ölçüldü.",
+  "Hata sınırı bir garanti değildir; yeni bir yerde beklenenden sık aşılabilir. Python çıktısıyla ayarlandı, C++ motorunun güveni ayrıca ölçülmedi.",
   "Ayarlar geliştirme bölgelerinde seçildi."
  ],
  "atif": [
