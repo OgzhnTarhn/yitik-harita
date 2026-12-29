@@ -1,0 +1,70 @@
+{
+ "ciftler": {
+  "asheville": {
+   "eski": {
+    "ucus": 5,
+    "vardi": 1.0,
+    "yanlis_vardi": 0.0,
+    "durdu": 0.0,
+    "yol_uzakligi_m": 4.743
+   },
+   "onarilmis": {
+    "ucus": 5,
+    "vardi": 0.4,
+    "yanlis_vardi": 0.0,
+    "durdu": 0.6,
+    "yol_uzakligi_m": 3.484
+   }
+  }
+ },
+ "haritalar": {
+  "eski": {
+   "ucus": 5,
+   "grup": 1,
+   "vardi": {
+    "deger": 1.0,
+    "alt": 1.0,
+    "ust": 1.0
+   },
+   "yanlis_vardi": {
+    "deger": 0.0,
+    "alt": 0.0,
+    "ust": 0.0
+   },
+   "durdu": {
+    "deger": 0.0,
+    "alt": 0.0,
+    "ust": 0.0
+   },
+   "yol_uzakligi_m": {
+    "deger": 4.743,
+    "alt": 4.743,
+    "ust": 4.743
+   }
+  },
+  "onarilmis": {
+   "ucus": 5,
+   "grup": 1,
+   "vardi": {
+    "deger": 0.4,
+    "alt": 0.4,
+    "ust": 0.4
+   },
+   "yanlis_vardi": {
+    "deger": 0.0,
+    "alt": 0.0,
+    "ust": 0.0
+   },
+   "durdu": {
+    "deger": 0.6,
+    "alt": 0.6,
+    "ust": 0.6
+   },
+   "yol_uzakligi_m": {
+    "deger": 3.484,
+    "alt": 3.484,
+    "ust": 3.484
+   }
+  }
+ }
+}

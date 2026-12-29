@@ -45,3 +45,32 @@ geçince durduğu için gereksiz duruşa yol açabilir.
 
 Yörüngeler yeni, yerler aynı. Sonuç yeni bir yere genellenmez. Uçuş ölçümünde arama, filtrenin konumuna değil önceden üretilmiş
 gürültülü konuma ortalanıyor; filtrenin aramayı yönlendirdiği durum yalnız kapalı döngüde sınanıyor.
+
+## Birinci tur sonucu: kapı tutmadı
+
+| Ölçüt | Değişmemiş | Değişmiş | Tuttu mu |
+|---|---|---|---|
+| Emin ama yanlış (önceki ayar) | %0,1<!--=faz9_filtre_1.json#roller/kontrol/onceki/emin_ama_yanlis/deger*100--> | %2,2<!--=faz9_filtre_1.json#roller/degismis/onceki/emin_ama_yanlis/deger*100--> | |
+| Emin ama yanlış (kurtarma) | %0,7<!--=faz9_filtre_1.json#roller/kontrol/kurtarma/emin_ama_yanlis/deger*100--> | %0,3<!--=faz9_filtre_1.json#roller/degismis/kurtarma/emin_ama_yanlis/deger*100--> | evet |
+| 25 m içindeki karenin farkı, puan | -2,0<!--=faz9_filtre_1.json#roller/kontrol/basari_farki/deger*100--> | 1,5<!--=faz9_filtre_1.json#roller/degismis/basari_farki/deger*100--> | evet |
+| Emin | %77,5<!--=faz9_filtre_1.json#roller/kontrol/kurtarma/emin/deger*100--> | %75,8<!--=faz9_filtre_1.json#roller/degismis/kurtarma/emin/deger*100--> | evet |
+| Kapalı döngü, onarılmış harita (yalnız Asheville) | | 5 uçuşta 2 varış | **hayır** |
+
+- **Kapalı döngü düştü.** İlk çiftte (Asheville) onarılmış haritalı beş uçuşun üçü "belirsizlik büyük" diye durdu. 30 uçuşta en az 29
+  artık ulaşılamaz olduğu için koşu orada kesildi; kalan 50 uçuş ölçülmedi.
+- **Nedeni:** kurtarma her karede açıktı. Filtre doğru yerdeyken gelen tek bir güçlü yanlış eşleşme parçacıkların bir kısmını oraya çekti,
+  belirsizlik 75 m'ye çıktı ve araç durdu.
+- **Değişmemiş yerlerde kazanç da yoktu.** Önceki ayar yeni uçuşlarda orada zaten sınırın altındaydı; kurtarma yanlışı artırdı. Kazanç
+  yalnız değişmiş yerlerde görüldü ve neredeyse tek uçuştan geldi.
+
+## İkinci tur: tasarım (6, 7, 8 numaralı uçuşlar değerlendirilmeden yazıldı)
+
+Artık geliştirme verisi sayılan 0-5 numaralı uçuşlarda iki ayrı hata görüldü, iki ayrı çare konuyor:
+
+1. **Kanıta bağlı kurtarma.** Parçacıklar her karede değil, yalnız filtreyi desteklemeyen art arda ölçümlerin toplam olasılığı 2'ye varınca
+   dağıtılır. Destekleyen ilk ölçüm sayacı sıfırlar. Destek: ölçümün, filtrenin durduğu yerden açıklanma olasılığı en az 0,5.
+2. **Yumuşatma 0,5.** En uzun hatalı uçuşta filtre ilk iki karedeki güçlü yanlış eşleşmelerle kilitlendi, sonra 38 kare hiç ölçüm
+   gelmedi; kurtaracak kanıt yoktu. Art arda kareler aynı yanlışı birlikte yapabildiği için her karenin kanıtı yarım sayılır.
+
+Eşik 1,5 ile 2, yumuşatma 0,3, 0,5 ve 0,7 denendi. Kapı ve ölçüm biçimi aynıdır; kapalı döngünün 60 uçuşu yeniden koşulur. Bu son turdur:
+tutmazsa filtre önceki ayarına (kurtarma kapalı, yumuşatma 1) döner.
