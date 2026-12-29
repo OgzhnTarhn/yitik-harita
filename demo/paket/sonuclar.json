@@ -243,6 +243,7 @@
   "En çok değişen haritaların referansı ölçülemediği için ana tablolara giremedi. Sonuçlar bu yönden iyimserdir.",
   "Onarım deneyinde yalnız iki afet yeri var; altı çiftin beşinde iki uçuşun arası 1-19 gündür. Yalnız onarılan alanın içi ölçüldü.",
   "Hata sınırı bir garanti değildir; yeni bir yerde beklenenden sık aşılabilir. Python çıktısıyla ayarlandı, C++ motorunun güveni ayrıca ölçülmedi.",
+  "Uçuşta güvene göre ağırlık veren filtre, afet yaşamamış yerlerde karelerin %3,7'sinde yanlış konumdan emin oldu; sade filtrede bu %0,6 idi.",
   "Ayarlar geliştirme bölgelerinde seçildi."
  ],
  "atif": [

@@ -12,12 +12,14 @@ Son güncelleme: 29 Aralık 2026.
 | 5 Onarım | Bitti | Kapı tuttu: başarı +20 puan, zarar %1,3. Kazanç değişime özgü değil; büyük ortak kaymada koruma eksik (ADR 0009) |
 | 6 Motor | Bitti, **kapı tutmadı** | Bellek ve ortanca fark tuttu; hız (p95 829 ms, sınır 500) ve eşlik (%7,1 kare 2 m üstü, sınır %5) tutmadı (ADR 0010). Kapalı döngü: haritayla 60/60 uçuş vardı, haritasız %68; onarım fark yaratmadı |
 | 7 Arayüz | Bitti | Üç görev gerçek veriyle denendi, axe 0 ihlal, konsolda hata yok (DESIGN_RATIONALE eki) |
-| 8 Bitiriş | Sürüyor | Türkiye testi hazır, koşulmadı (ADR 0011); 7 bölge hizalandı |
+| 8 Bitiriş | Bitti | Türkiye testi bir kez koşuldu: 4 yerde %65 bulundu, %64 kabul, 377 karede 1 yanlış güven; beklenti doğrulanmadı (ADR 0011). README iki dilde |
 
-## Sıradaki adımlar
+## Sonraki işler (yapılmadı)
 
-1. Etiket, sonra `scripts/sakli_turkiye.py olc` (bir kez).
-2. Son inceleme, README (`veri/readme_kur.py`), temiz klon denemesi.
+1. Motorda harita özelliklerini önceden hesaplamak, hız ve eşlik ölçümünü yeni ölçütle tekrarlamak.
+2. C++ motorunun yanlış güvenini ayrıca ölçmek; uçuş filtresinin yanlıştan emin olma oranını düşürmek.
+3. Pusula ve eğim kaydı olan gerçek kamera kareleriyle denemek.
+4. Türkiye'de deprem sonrası uydu haritasıyla karşılaştırmak. Bu artık yeni bir saklı test sayılmaz.
 
 ## Bilinmesi gerekenler
 

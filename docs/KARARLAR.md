@@ -83,3 +83,6 @@ Her satır: tarih, karar, bakılan seçenekler, neden.
     motorun güveninin ayrıca ölçülmediği, elenen harita sayısı ve kapıların bedeli README'ye eklendi.
 32. **Faz 3 kapısı RoMa ile tuttu, sistem ALIKED ile kaldı.** RoMa daha çok kare buluyor ama kare başına yaklaşık beş saniye sürüyor.
     Eşleştirici değiştirilseydi hata sınırı, onarım ve motor baştan ölçülecekti ve motor hedefinden daha da uzaklaşacaktı. Ayrıntı ADR 0007.
+33. **README incelemesi (Gemini, 10 bulgu).** Hepsi kaynaktan doğrulandı ve metne işlendi: uçuş filtresindeki yanlış güven (%3,7), ölçüme
+    girmeyen ilk 200 m, 200 m'lik başlangıç varsayımı, motor karşılaştırmasının paydası, elenen çiftler ve Türkiye testinin plandan
+    saptığı yerler. Türkiye verisi yeniden ölçülmedi, yalnız var olan sonuç dosyası daha açık anlatıldı.

@@ -22,9 +22,11 @@ given. Rates are averages over sites; square brackets are 95% intervals (rough o
 In short:
 
 - With the post-disaster map instead of the pre-disaster one, frames within 25 m along a flight rise from 77.0%<!--=faz3_ucus.json#degismis_eslenik/filtre_guvenli/eski/deger*100--> to 97.8%<!--=faz3_ucus.json#degismis_eslenik/filtre_guvenli/guncel/deger*100-->.
-- As the map changes the system goes quiet; frames it trusts but gets wrong stay below 1% of all frames.
+- As the map changes the system goes quiet. On single frames, those it trusts but gets wrong are about 1% of all frames; in the flight
+  filter this reaches 3.7%<!--=faz3_ucus.json#sonuclar/kontrol/eski/filtre_guvenli/emin_ama_yanlis/deger*100-->.
 - A repaired map helps the second flight (62.6%<!--=faz5_onarim.json#onarim/eski/basari/deger*100--> → 83.0%<!--=faz5_onarim.json#onarim/politikalar/uc_kapi/basari/deger*100-->), but this could not be shown to come from repairing change.
-- Three targets set beforehand were missed: the map alignment check, engine speed, and engine agreement with Python.
+- Three targets set beforehand were missed: the map alignment check, engine speed, and engine agreement with Python. The matching target
+  (70%) was met only by the slow RoMa matcher; ALIKED, which the system uses, stayed at 55.9%<!--=faz3_tek_kare.json#eslestiriciler/temiz/aliked-lightglue/kontrol/eski/basari_25/deger*100-->.
 
 ### 1. How much does an old map hurt?
 
@@ -37,6 +39,8 @@ Same frames, matched against the satellite map from before and after the disaste
 
 The gap along a flight is 0.21<!--=faz3_ucus.json#degismis_eslenik/filtre_guvenli/fark_guncel_eksi_eski/deger--> [-0.01<!--=faz3_ucus.json#degismis_eslenik/filtre_guvenli/fark_guncel_eksi_eski/alt-->, 0.44<!--=faz3_ucus.json#degismis_eslenik/filtre_guvenli/fark_guncel_eksi_eski/ust-->]: large, but not certain with five sites. These flights start with about
 110 m of position uncertainty; at disaster sites, dead reckoning alone kept 0.0%<!--=faz3_ucus.json#sonuclar/degismis/eski/yalniz_odometri/basari_25/deger*100--> of frames within 25 m.
+Flights are 800 m long and the first 200 m are left out as time to converge; with them included, success with the old map at all eight disaster sites
+would be 78.5%<!--=faz3_ucus.json#ilk_adimlar_dahil/degismis/eski/filtre_guvenli/basari_25/deger*100--> instead of 83.3%<!--=faz3_ucus.json#sonuclar/degismis/eski/filtre_guvenli/basari_25/deger*100-->.
 
 ### 2. Does the system know when it is wrong?
 
@@ -49,13 +53,15 @@ An answer is accepted only if its error bound is below 25 m. How much of the map
 | Below 25% | 37.2%<!--=faz3_degisim.json#uyuma_gore/0.00-0.25/kabul/deger*100--> | 0.50%<!--=faz3_degisim.json#uyuma_gore/0.00-0.25/yanlis_guven/deger*100--> | 1.90%<!--=faz3_degisim.json#uyuma_gore/0.00-0.25/kosullu_yanlis_guven/deger*100--> | 5<!--=faz3_degisim.json#uyuma_gore/0.00-0.25/grup--> / 360<!--=faz3_degisim.json#uyuma_gore/0.00-0.25/kare--> |
 
 As the map ages the system accepts fewer answers. Wrong answers it trusts stay below 1% of all frames, but their share among accepted
-answers grows. The method was chosen on these same sites, so this is somewhat optimistic. It can only partly say why it is unsure:
+answers grows. The method was chosen on these same sites, so this is somewhat optimistic.
+In flight, the filter that weighs answers by confidence was sure of a wrong position more often at sites without a disaster: 3.7%<!--=faz3_ucus.json#sonuclar/kontrol/eski/filtre_guvenli/emin_ama_yanlis/deger*100-->, against
+0.6%<!--=faz3_ucus.json#sonuclar/kontrol/eski/filtre_saf/emin_ama_yanlis/deger*100--> for the plain filter. It can only partly say why it is unsure:
 it cannot separate "the map changed" from "matched the wrong place" (AUC 0.54<!--=faz4_neden.json#degisim_ayrimi_auc/deger-->, a coin toss is 0.50). The interface shows them as one
 reason.
 
 ### 3. Does a repaired map help the second flight?
 
-Two flights on different dates, 6 pairs, 4 sites. The first flight repairs the map, the second is measured on it.
+Two flights on different dates, 6 pairs, 4 sites (four of ten candidates were dropped for too little overlap). The first flight repairs the map, the second is measured on it.
 
 | | Not repaired | Repaired, three gates |
 |---|---|---|
@@ -100,13 +106,14 @@ In our own simulation the C++ engine steered the flight: it sees only its own es
 | Repaired map | 100%<!--=faz6_kapali.json#haritalar/onarilmis/vardi/deger*100--> | 0%<!--=faz6_kapali.json#haritalar/onarilmis/yanlis_vardi/deger*100--> | 3.0<!--=faz6_kapali.json#haritalar/onarilmis/yol_uzakligi_m/deger--> m |
 
 Flights start from an almost known point and are only about 200 m long at Asheville, which is why motion estimate alone looks better here than
-in section 1. The vehicle is simulated as a point mass and routes stay inside the first flight's area. 0% false arrivals in 30 flights does
+in section 1. Asheville is also the only disaster site where the old map is weak, so no long and hard disaster flight was
+tested. The vehicle is simulated as a point mass and routes stay inside the first flight's area. 0% false arrivals in 30 flights does
 not mean "never".
 
 **Repair made no difference here.** A few correct frames are enough over a whole flight, so the old map also completed every flight.
 
 The C++ engine takes 829<!--=faz6_motor.json#ekran-karti/sure_p95_ms--> ms per frame (p95) on the laptop GPU; the target was 500 ms and was **missed**. Process memory is 1791<!--=faz6_motor.json#ekran-karti/bellek_mb--> MB. The median
-difference from Python is 0.16<!--=faz6_motor.json#ekran-karti/medyan_fark_m--> m, but 7.1%<!--=faz6_motor.json#ekran-karti/fark_2m_ustu_orani*100--> of frames differ by more than 2 m (limit 5%, missed). This was
+difference from Python is 0.16<!--=faz6_motor.json#ekran-karti/medyan_fark_m--> m, but 7.1%<!--=faz6_motor.json#ekran-karti/fark_2m_ustu_orani*100--> of the 126<!--=faz6_motor.json#ekran-karti/ikisi_de_cevapli--> frames both answered differ by more than 2 m, and on 13<!--=faz6_motor.json#ekran-karti/biri_cevapli--> frames only one answered (limit 5%, missed). This was
 measured on 160<!--=faz6_motor.json#ekran-karti/kare--> frames at 4 sites. On a CPU one frame takes about 40 seconds. No embedded device was measured.
 
 ### 5. Türkiye test
@@ -114,16 +121,21 @@ measured on 160<!--=faz6_motor.json#ekran-karti/kare--> frames at 4 sites. On a 
 Measured **once**, after the code was tagged: 7 drone mosaics taken after the 6 February 2023 earthquakes, 4 sites, with the satellite map from
 before the earthquakes. The system never saw this data in training or tuning.
 
-| Site | Frames located within 25 m | Frames accepted | Trusted but wrong | Frames | Within 25 m along a flight |
-|---|---|---|---|---|---|
-| Antakya area | 76.6%<!--=faz8_turkiye.json#tek_kare/eski/gruplar/tr-antakya/basari/deger*100--> | 76.6%<!--=faz8_turkiye.json#tek_kare/eski/gruplar/tr-antakya/kabul/deger*100--> | 0.0%<!--=faz8_turkiye.json#tek_kare/eski/gruplar/tr-antakya/yanlis_guven/deger*100--> | 197<!--=faz8_turkiye.json#tek_kare/eski/gruplar/tr-antakya/kare--> | 100.0%<!--=faz8_turkiye.json#ucus/gruplar/tr-antakya/filtre_guvenli/basari_25/deger*100--> |
-| İslahiye | 75.0%<!--=faz8_turkiye.json#tek_kare/eski/gruplar/tr-islahiye/basari/deger*100--> | 75.0%<!--=faz8_turkiye.json#tek_kare/eski/gruplar/tr-islahiye/kabul/deger*100--> | 0.0%<!--=faz8_turkiye.json#tek_kare/eski/gruplar/tr-islahiye/yanlis_guven/deger*100--> | 60<!--=faz8_turkiye.json#tek_kare/eski/gruplar/tr-islahiye/kare--> | 100.0%<!--=faz8_turkiye.json#ucus/gruplar/tr-islahiye/filtre_guvenli/basari_25/deger*100--> |
-| Kahramanmaraş | 31.7%<!--=faz8_turkiye.json#tek_kare/eski/gruplar/tr-maras/basari/deger*100--> | 25.0%<!--=faz8_turkiye.json#tek_kare/eski/gruplar/tr-maras/kabul/deger*100--> | 0.0%<!--=faz8_turkiye.json#tek_kare/eski/gruplar/tr-maras/yanlis_guven/deger*100--> | 60<!--=faz8_turkiye.json#tek_kare/eski/gruplar/tr-maras/kare--> | 92.5%<!--=faz8_turkiye.json#ucus/gruplar/tr-maras/filtre_guvenli/basari_25/deger*100--> |
-| Osmaniye | 76.7%<!--=faz8_turkiye.json#tek_kare/eski/gruplar/tr-osmaniye/basari/deger*100--> | 78.3%<!--=faz8_turkiye.json#tek_kare/eski/gruplar/tr-osmaniye/kabul/deger*100--> | 1.7%<!--=faz8_turkiye.json#tek_kare/eski/gruplar/tr-osmaniye/yanlis_guven/deger*100--> | 60<!--=faz8_turkiye.json#tek_kare/eski/gruplar/tr-osmaniye/kare--> | 100.0%<!--=faz8_turkiye.json#ucus/gruplar/tr-osmaniye/filtre_guvenli/basari_25/deger*100--> |
-| **Mean of four sites** | 65.0%<!--=faz8_turkiye.json#tek_kare/eski/tum/basari/deger*100--> | 63.7%<!--=faz8_turkiye.json#tek_kare/eski/tum/kabul/deger*100--> | 0.42%<!--=faz8_turkiye.json#tek_kare/eski/tum/yanlis_guven/deger*100--> | 377<!--=faz8_turkiye.json#tek_kare/eski/tum/kare--> | 98.1%<!--=faz8_turkiye.json#ucus/tum/filtre_guvenli/basari_25/deger*100--> |
+| Site | Frames located within 25 m | Frames accepted | Accepted / all frames | Trusted but wrong (of all frames) | Trusted but wrong (of accepted) | Within 25 m along a flight |
+|---|---|---|---|---|---|---|
+| Antakya area | 76.6%<!--=faz8_turkiye.json#tek_kare/eski/gruplar/tr-antakya/basari/deger*100--> | 76.6%<!--=faz8_turkiye.json#tek_kare/eski/gruplar/tr-antakya/kabul/deger*100--> | 151<!--=faz8_turkiye.json#tek_kare/eski/gruplar/tr-antakya/kabul_sayisi--> / 197<!--=faz8_turkiye.json#tek_kare/eski/gruplar/tr-antakya/kare--> | 0.0%<!--=faz8_turkiye.json#tek_kare/eski/gruplar/tr-antakya/yanlis_guven/deger*100--> | 0.0%<!--=faz8_turkiye.json#tek_kare/eski/gruplar/tr-antakya/kosullu_yanlis_guven/deger*100--> | 100.0%<!--=faz8_turkiye.json#ucus/gruplar/tr-antakya/filtre_guvenli/basari_25/deger*100--> |
+| İslahiye | 75.0%<!--=faz8_turkiye.json#tek_kare/eski/gruplar/tr-islahiye/basari/deger*100--> | 75.0%<!--=faz8_turkiye.json#tek_kare/eski/gruplar/tr-islahiye/kabul/deger*100--> | 45<!--=faz8_turkiye.json#tek_kare/eski/gruplar/tr-islahiye/kabul_sayisi--> / 60<!--=faz8_turkiye.json#tek_kare/eski/gruplar/tr-islahiye/kare--> | 0.0%<!--=faz8_turkiye.json#tek_kare/eski/gruplar/tr-islahiye/yanlis_guven/deger*100--> | 0.0%<!--=faz8_turkiye.json#tek_kare/eski/gruplar/tr-islahiye/kosullu_yanlis_guven/deger*100--> | 100.0%<!--=faz8_turkiye.json#ucus/gruplar/tr-islahiye/filtre_guvenli/basari_25/deger*100--> |
+| Kahramanmaraş | 31.7%<!--=faz8_turkiye.json#tek_kare/eski/gruplar/tr-maras/basari/deger*100--> | 25.0%<!--=faz8_turkiye.json#tek_kare/eski/gruplar/tr-maras/kabul/deger*100--> | 15<!--=faz8_turkiye.json#tek_kare/eski/gruplar/tr-maras/kabul_sayisi--> / 60<!--=faz8_turkiye.json#tek_kare/eski/gruplar/tr-maras/kare--> | 0.0%<!--=faz8_turkiye.json#tek_kare/eski/gruplar/tr-maras/yanlis_guven/deger*100--> | 0.0%<!--=faz8_turkiye.json#tek_kare/eski/gruplar/tr-maras/kosullu_yanlis_guven/deger*100--> | 92.5%<!--=faz8_turkiye.json#ucus/gruplar/tr-maras/filtre_guvenli/basari_25/deger*100--> |
+| Osmaniye | 76.7%<!--=faz8_turkiye.json#tek_kare/eski/gruplar/tr-osmaniye/basari/deger*100--> | 78.3%<!--=faz8_turkiye.json#tek_kare/eski/gruplar/tr-osmaniye/kabul/deger*100--> | 47<!--=faz8_turkiye.json#tek_kare/eski/gruplar/tr-osmaniye/kabul_sayisi--> / 60<!--=faz8_turkiye.json#tek_kare/eski/gruplar/tr-osmaniye/kare--> | 1.7%<!--=faz8_turkiye.json#tek_kare/eski/gruplar/tr-osmaniye/yanlis_guven/deger*100--> | 2.1%<!--=faz8_turkiye.json#tek_kare/eski/gruplar/tr-osmaniye/kosullu_yanlis_guven/deger*100--> | 100.0%<!--=faz8_turkiye.json#ucus/gruplar/tr-osmaniye/filtre_guvenli/basari_25/deger*100--> |
+| **Mean of four sites** | 65.0%<!--=faz8_turkiye.json#tek_kare/eski/tum/basari/deger*100--> | 63.7%<!--=faz8_turkiye.json#tek_kare/eski/tum/kabul/deger*100--> | 258<!--=faz8_turkiye.json#tek_kare/eski/tum/kabul_sayisi--> / 377<!--=faz8_turkiye.json#tek_kare/eski/tum/kare--> | 0.42%<!--=faz8_turkiye.json#tek_kare/eski/tum/yanlis_guven/deger*100--> | 0.53%<!--=faz8_turkiye.json#tek_kare/eski/tum/kosullu_yanlis_guven/deger*100--> | 98.1%<!--=faz8_turkiye.json#ucus/tum/filtre_guvenli/basari_25/deger*100--> |
 
-**The expectation written beforehand was not confirmed.** It was that the system would answer less often, and be wrong more often, than at
-the development sites without a disaster. The accepted share there was 52.4%<!--=faz4_sinir.json#yontemler/bolge_risk_dogrusal/kontrol/25/kullanilabilirlik*100-->, and here it was higher. The wrong answer it trusted is a single
+An eighth mosaic was dropped because the satellite image did not cover 90% of it. For Osmaniye the central 2×2 km was used. The Antakya area is
+four mosaics that differ a lot: from 43.3%<!--=faz8_turkiye.json#tek_kare/eski/bolgeler/defne-elektrik/basari/deger*100--> (Defne) to 98.3%<!--=faz8_turkiye.json#tek_kare/eski/bolgeler/turunclu-armutlu/basari/deger*100--> (Turunçlu). The smallest mosaic gave 17<!--=faz8_turkiye.json#tek_kare/eski/bolgeler/narlica-ortaokul/kare--> frames and was too small for a flight.
+
+**The expectation written beforehand was not confirmed.** It was that the system would accept fewer answers, and be wrong more often, than at
+the development sites without a disaster. The accepted share there was 52.4%<!--=faz4_sinir.json#yontemler/bolge_risk_dogrusal/kontrol/25/kullanilabilirlik*100-->, and here it was higher. One reason may be that the maps had aged less than assumed: at five of
+seven mosaics at least two thirds of the map still matched the ground. In flight, weighing answers by confidence did no better than the plain
+filter. The wrong answer it trusted is a single
 frame, too few to say "better" or "worse". At Kahramanmaraş the system could not locate most frames, but was not wrong on those it accepted.
 There was no comparison with a post-earthquake satellite map, so this test does not show how much the change itself matters. Four sites are
 too few to generalise.
@@ -182,6 +194,8 @@ cd arayuz && npm ci && npm test
 
 - **No real flight.** Frames were cut from drone orthomosaics. The ground is treated as flat; there is no vibration, motion blur or real
   lens error. It was not tried on real camera frames.
+- **A rough starting point is assumed.** For a single frame the system searches around a guess at most 200 m from the true place, not
+  everywhere. Compass (±10°), height (±5%) and tilt (0.7°) readings are noisy but assumed available.
 - **The most changed maps are missing from the main tables.** 49<!--=faz2_referans.json#kapi/kullanilabilir_harita--> of 58<!--=faz2_referans.json#kapi/harita_sayisi--> maps were used; reference positions could
   not be measured on the rest, so results are optimistic. On those, 37.8%<!--=faz3_degisim.json#olculemeyen/tum/basari/deger*100--> of frames were located within a 50 m limit.
 - **Few disaster sites.** The old/new comparison rests on five sites, repair on two disaster sites. In five of the six

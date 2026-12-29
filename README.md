@@ -22,9 +22,10 @@ yazıyor. Oranlar yerlerin ortalamasıdır, köşeli parantez %95 aralığıdır
 Kısaca:
 
 - Afetten önceki harita yerine sonraki kullanılınca, uçuş boyunca 25 m içinde kalan kare %77,0<!--=faz3_ucus.json#degismis_eslenik/filtre_guvenli/eski/deger*100-->'dan %97,8<!--=faz3_ucus.json#degismis_eslenik/filtre_guvenli/guncel/deger*100-->'e çıkıyor.
-- Harita değiştikçe sistem susuyor; güvenip yanıldığı kare bütün karelerin %1'inin altında.
+- Harita değiştikçe sistem susuyor. Tek karede güvenip yanıldığı kare bütün karelerin yaklaşık %1'i; uçuş filtresinde %3,7<!--=faz3_ucus.json#sonuclar/kontrol/eski/filtre_guvenli/emin_ama_yanlis/deger*100-->'ye kadar çıkıyor.
 - Onarılan harita ikinci uçuşta işe yarıyor (%62,6<!--=faz5_onarim.json#onarim/eski/basari/deger*100--> → %83,0<!--=faz5_onarim.json#onarim/politikalar/uc_kapi/basari/deger*100-->), ama bunun değişimi onarmaktan geldiği gösterilemedi.
-- Önceden konan hedeflerden üçü tutmadı: harita hizalama denetimi, motorun hızı, motorun Python'la eşliği.
+- Önceden konan hedeflerden üçü tutmadı: harita hizalama denetimi, motorun hızı, motorun Python'la eşliği. Eşleştirme hedefi (%70) de yalnız
+  yavaş RoMa ile tuttu; sistemin kullandığı ALIKED %55,9<!--=faz3_tek_kare.json#eslestiriciler/temiz/aliked-lightglue/kontrol/eski/basari_25/deger*100-->'da kaldı.
 
 ### 1. Eski harita ne kadar bozuyor?
 
@@ -37,6 +38,7 @@ Aynı kareler, afetten önceki ve sonraki uydu haritasıyla (9 bölge, 5 yer):
 
 Uçuştaki fark 0,21<!--=faz3_ucus.json#degismis_eslenik/filtre_guvenli/fark_guncel_eksi_eski/deger--> [-0,01<!--=faz3_ucus.json#degismis_eslenik/filtre_guvenli/fark_guncel_eksi_eski/alt-->, 0,44<!--=faz3_ucus.json#degismis_eslenik/filtre_guvenli/fark_guncel_eksi_eski/ust-->]: büyük ama beş yerle kesin değil. Bu uçuşlar
 yaklaşık 110 m'lik başlangıç belirsizliğiyle başlar; afet yerlerinde yalnız hareket tahminiyle karelerin %0,0<!--=faz3_ucus.json#sonuclar/degismis/eski/yalniz_odometri/basari_25/deger*100-->'ı 25 m içinde kaldı.
+Uçuş 800 m'dir ve ilk 200 m yakınsama payı olarak ölçüme girmez; girseydi sekiz afet yerinin hepsinde eski haritayla başarı %83,3<!--=faz3_ucus.json#sonuclar/degismis/eski/filtre_guvenli/basari_25/deger*100--> yerine %78,5<!--=faz3_ucus.json#ilk_adimlar_dahil/degismis/eski/filtre_guvenli/basari_25/deger*100--> olurdu.
 
 ### 2. Sistem yanıldığını biliyor mu?
 
@@ -49,12 +51,13 @@ Cevap ancak hata sınırı 25 m'nin altındaysa kabul edilir. Haritanın ne kada
 | %25'ten az | %37,2<!--=faz3_degisim.json#uyuma_gore/0.00-0.25/kabul/deger*100--> | %0,50<!--=faz3_degisim.json#uyuma_gore/0.00-0.25/yanlis_guven/deger*100--> | %1,90<!--=faz3_degisim.json#uyuma_gore/0.00-0.25/kosullu_yanlis_guven/deger*100--> | 5<!--=faz3_degisim.json#uyuma_gore/0.00-0.25/grup--> / 360<!--=faz3_degisim.json#uyuma_gore/0.00-0.25/kare--> |
 
 Harita eskidikçe sistem daha az cevabı kabul ediyor. Yanlışına güvendiği kareler bütün karelerin %1'inin altında kalıyor, ama kabul
-ettikleri içindeki payı artıyor. Bu yerler yöntemin seçildiği yerlerdir, yani sonuç biraz iyimserdir. Neden emin olmadığını ise yarım
+ettikleri içindeki payı artıyor. Bu yerler yöntemin seçildiği yerlerdir, yani sonuç biraz iyimserdir.
+Uçuşta güvene göre ağırlık veren filtre, afet yaşamamış yerlerde daha sık yanlışından emin oldu: %3,7<!--=faz3_ucus.json#sonuclar/kontrol/eski/filtre_guvenli/emin_ama_yanlis/deger*100-->, sade filtrede %0,6<!--=faz3_ucus.json#sonuclar/kontrol/eski/filtre_saf/emin_ama_yanlis/deger*100-->. Neden emin olmadığını ise yarım
 söyleyebiliyor: "harita değişmiş" ile "yanlış yere eşleşti"yi ayıramıyor (AUC 0,54<!--=faz4_neden.json#degisim_ayrimi_auc/deger-->, yazı tura 0,50). Arayüz bu yüzden ikisini birleştiriyor.
 
 ### 3. Onarılan harita ikinci uçuşa yarıyor mu?
 
-Farklı tarihli iki uçuş, 6 çift, 4 yer. Birinci uçuş haritayı onarır, ikincisi onarılmış haritada ölçülür.
+Farklı tarihli iki uçuş, 6 çift, 4 yer (on adayın dördü örtüşme az olduğu için elendi). Birinci uçuş haritayı onarır, ikincisi onarılmış haritada ölçülür.
 
 | | Onarımsız | Üç kapılı onarım |
 |---|---|---|
@@ -99,12 +102,12 @@ başına 30<!--=faz6_kapali.json#haritalar/eski/ucus--> uçuş, 200-1200 m. "Var
 | Onarılmış harita | %100<!--=faz6_kapali.json#haritalar/onarilmis/vardi/deger*100--> | %0<!--=faz6_kapali.json#haritalar/onarilmis/yanlis_vardi/deger*100--> | 3,0<!--=faz6_kapali.json#haritalar/onarilmis/yol_uzakligi_m/deger--> m |
 
 Uçuş neredeyse bilinen bir noktadan başlar ve Asheville'de yalnız 200 m kadardır; hareket tahmini tek başına bu yüzden burada 1. bölümdekinden
-iyi görünür. Araç noktasal bir kütle olarak benzetildi ve rotalar ilk uçuşun alanında kaldı. 30 uçuşta %0 yanlış varış, "olmaz" demek değildir.
+iyi görünür. Eski haritanın zayıf olduğu tek afet yeri de Asheville'dir, yani uzun ve zor bir afet uçuşu denenmiş olmadı. Araç noktasal bir kütle olarak benzetildi ve rotalar ilk uçuşun alanında kaldı. 30 uçuşta %0 yanlış varış, "olmaz" demek değildir.
 
 **Onarım burada fark yaratmadı.** Uçuş boyunca birkaç doğru kare yetiyor, o yüzden eski harita da bütün uçuşları tamamladı.
 
 C++ motoru dizüstü ekran kartında kare başına p95 829<!--=faz6_motor.json#ekran-karti/sure_p95_ms--> ms tutuyor; hedef 500 ms idi, **tutmadı**. İşlem belleği 1791<!--=faz6_motor.json#ekran-karti/bellek_mb--> MB. Python'la fark ortancası
-0,16<!--=faz6_motor.json#ekran-karti/medyan_fark_m--> m, ama karelerin %7,1<!--=faz6_motor.json#ekran-karti/fark_2m_ustu_orani*100-->'i 2 m'den çok ayrılıyor (sınır %5, tutmadı). Bu ölçüm
+0,16<!--=faz6_motor.json#ekran-karti/medyan_fark_m--> m, ama ikisinin de cevap verdiği 126<!--=faz6_motor.json#ekran-karti/ikisi_de_cevapli--> karenin %7,1<!--=faz6_motor.json#ekran-karti/fark_2m_ustu_orani*100-->'i 2 m'den çok ayrılıyor; 13<!--=faz6_motor.json#ekran-karti/biri_cevapli--> karede yalnız biri cevap verdi (sınır %5, tutmadı). Bu ölçüm
 4 yerde 160<!--=faz6_motor.json#ekran-karti/kare--> kareyle yapıldı. İşlemcide bir kare yaklaşık 40 saniye sürüyor. Gömülü cihazda ölçülmedi.
 
 ### 5. Türkiye testi
@@ -112,16 +115,21 @@ C++ motoru dizüstü ekran kartında kare başına p95 829<!--=faz6_motor.json#e
 Kod etiketlendikten sonra **bir kez** ölçüldü: 6 Şubat 2023 depremlerinden sonraki 7 drone mozaiği, 4 yer, depremden önceki uydu haritası.
 Sistem bu veriyi eğitimde ya da ayar seçiminde görmedi.
 
-| Yer | 25 m içinde bulunan kare | Kabul edilen kare | Güvenip yanıldığı kare | Kare | Uçuş boyunca 25 m içinde |
-|---|---|---|---|---|---|
-| Antakya çevresi | %76,6<!--=faz8_turkiye.json#tek_kare/eski/gruplar/tr-antakya/basari/deger*100--> | %76,6<!--=faz8_turkiye.json#tek_kare/eski/gruplar/tr-antakya/kabul/deger*100--> | %0,0<!--=faz8_turkiye.json#tek_kare/eski/gruplar/tr-antakya/yanlis_guven/deger*100--> | 197<!--=faz8_turkiye.json#tek_kare/eski/gruplar/tr-antakya/kare--> | %100,0<!--=faz8_turkiye.json#ucus/gruplar/tr-antakya/filtre_guvenli/basari_25/deger*100--> |
-| İslahiye | %75,0<!--=faz8_turkiye.json#tek_kare/eski/gruplar/tr-islahiye/basari/deger*100--> | %75,0<!--=faz8_turkiye.json#tek_kare/eski/gruplar/tr-islahiye/kabul/deger*100--> | %0,0<!--=faz8_turkiye.json#tek_kare/eski/gruplar/tr-islahiye/yanlis_guven/deger*100--> | 60<!--=faz8_turkiye.json#tek_kare/eski/gruplar/tr-islahiye/kare--> | %100,0<!--=faz8_turkiye.json#ucus/gruplar/tr-islahiye/filtre_guvenli/basari_25/deger*100--> |
-| Kahramanmaraş | %31,7<!--=faz8_turkiye.json#tek_kare/eski/gruplar/tr-maras/basari/deger*100--> | %25,0<!--=faz8_turkiye.json#tek_kare/eski/gruplar/tr-maras/kabul/deger*100--> | %0,0<!--=faz8_turkiye.json#tek_kare/eski/gruplar/tr-maras/yanlis_guven/deger*100--> | 60<!--=faz8_turkiye.json#tek_kare/eski/gruplar/tr-maras/kare--> | %92,5<!--=faz8_turkiye.json#ucus/gruplar/tr-maras/filtre_guvenli/basari_25/deger*100--> |
-| Osmaniye | %76,7<!--=faz8_turkiye.json#tek_kare/eski/gruplar/tr-osmaniye/basari/deger*100--> | %78,3<!--=faz8_turkiye.json#tek_kare/eski/gruplar/tr-osmaniye/kabul/deger*100--> | %1,7<!--=faz8_turkiye.json#tek_kare/eski/gruplar/tr-osmaniye/yanlis_guven/deger*100--> | 60<!--=faz8_turkiye.json#tek_kare/eski/gruplar/tr-osmaniye/kare--> | %100,0<!--=faz8_turkiye.json#ucus/gruplar/tr-osmaniye/filtre_guvenli/basari_25/deger*100--> |
-| **Dört yerin ortalaması** | %65,0<!--=faz8_turkiye.json#tek_kare/eski/tum/basari/deger*100--> | %63,7<!--=faz8_turkiye.json#tek_kare/eski/tum/kabul/deger*100--> | %0,42<!--=faz8_turkiye.json#tek_kare/eski/tum/yanlis_guven/deger*100--> | 377<!--=faz8_turkiye.json#tek_kare/eski/tum/kare--> | %98,1<!--=faz8_turkiye.json#ucus/tum/filtre_guvenli/basari_25/deger*100--> |
+| Yer | 25 m içinde bulunan kare | Kabul edilen kare | Kabul edilen / bütün kare | Güvenip yanıldığı (bütün kareler içinde) | Güvenip yanıldığı (kabul edilenler içinde) | Uçuş boyunca 25 m içinde |
+|---|---|---|---|---|---|---|
+| Antakya çevresi | %76,6<!--=faz8_turkiye.json#tek_kare/eski/gruplar/tr-antakya/basari/deger*100--> | %76,6<!--=faz8_turkiye.json#tek_kare/eski/gruplar/tr-antakya/kabul/deger*100--> | 151<!--=faz8_turkiye.json#tek_kare/eski/gruplar/tr-antakya/kabul_sayisi--> / 197<!--=faz8_turkiye.json#tek_kare/eski/gruplar/tr-antakya/kare--> | %0,0<!--=faz8_turkiye.json#tek_kare/eski/gruplar/tr-antakya/yanlis_guven/deger*100--> | %0,0<!--=faz8_turkiye.json#tek_kare/eski/gruplar/tr-antakya/kosullu_yanlis_guven/deger*100--> | %100,0<!--=faz8_turkiye.json#ucus/gruplar/tr-antakya/filtre_guvenli/basari_25/deger*100--> |
+| İslahiye | %75,0<!--=faz8_turkiye.json#tek_kare/eski/gruplar/tr-islahiye/basari/deger*100--> | %75,0<!--=faz8_turkiye.json#tek_kare/eski/gruplar/tr-islahiye/kabul/deger*100--> | 45<!--=faz8_turkiye.json#tek_kare/eski/gruplar/tr-islahiye/kabul_sayisi--> / 60<!--=faz8_turkiye.json#tek_kare/eski/gruplar/tr-islahiye/kare--> | %0,0<!--=faz8_turkiye.json#tek_kare/eski/gruplar/tr-islahiye/yanlis_guven/deger*100--> | %0,0<!--=faz8_turkiye.json#tek_kare/eski/gruplar/tr-islahiye/kosullu_yanlis_guven/deger*100--> | %100,0<!--=faz8_turkiye.json#ucus/gruplar/tr-islahiye/filtre_guvenli/basari_25/deger*100--> |
+| Kahramanmaraş | %31,7<!--=faz8_turkiye.json#tek_kare/eski/gruplar/tr-maras/basari/deger*100--> | %25,0<!--=faz8_turkiye.json#tek_kare/eski/gruplar/tr-maras/kabul/deger*100--> | 15<!--=faz8_turkiye.json#tek_kare/eski/gruplar/tr-maras/kabul_sayisi--> / 60<!--=faz8_turkiye.json#tek_kare/eski/gruplar/tr-maras/kare--> | %0,0<!--=faz8_turkiye.json#tek_kare/eski/gruplar/tr-maras/yanlis_guven/deger*100--> | %0,0<!--=faz8_turkiye.json#tek_kare/eski/gruplar/tr-maras/kosullu_yanlis_guven/deger*100--> | %92,5<!--=faz8_turkiye.json#ucus/gruplar/tr-maras/filtre_guvenli/basari_25/deger*100--> |
+| Osmaniye | %76,7<!--=faz8_turkiye.json#tek_kare/eski/gruplar/tr-osmaniye/basari/deger*100--> | %78,3<!--=faz8_turkiye.json#tek_kare/eski/gruplar/tr-osmaniye/kabul/deger*100--> | 47<!--=faz8_turkiye.json#tek_kare/eski/gruplar/tr-osmaniye/kabul_sayisi--> / 60<!--=faz8_turkiye.json#tek_kare/eski/gruplar/tr-osmaniye/kare--> | %1,7<!--=faz8_turkiye.json#tek_kare/eski/gruplar/tr-osmaniye/yanlis_guven/deger*100--> | %2,1<!--=faz8_turkiye.json#tek_kare/eski/gruplar/tr-osmaniye/kosullu_yanlis_guven/deger*100--> | %100,0<!--=faz8_turkiye.json#ucus/gruplar/tr-osmaniye/filtre_guvenli/basari_25/deger*100--> |
+| **Dört yerin ortalaması** | %65,0<!--=faz8_turkiye.json#tek_kare/eski/tum/basari/deger*100--> | %63,7<!--=faz8_turkiye.json#tek_kare/eski/tum/kabul/deger*100--> | 258<!--=faz8_turkiye.json#tek_kare/eski/tum/kabul_sayisi--> / 377<!--=faz8_turkiye.json#tek_kare/eski/tum/kare--> | %0,42<!--=faz8_turkiye.json#tek_kare/eski/tum/yanlis_guven/deger*100--> | %0,53<!--=faz8_turkiye.json#tek_kare/eski/tum/kosullu_yanlis_guven/deger*100--> | %98,1<!--=faz8_turkiye.json#ucus/tum/filtre_guvenli/basari_25/deger*100--> |
 
-**Önceden yazılan beklenti doğrulanmadı.** Beklenti, sistemin afet yaşamamış geliştirme yerlerine göre daha az cevap vermesi ve daha sık
-yanılmasıydı. Kabul oranı orada %52,4<!--=faz4_sinir.json#yontemler/bolge_risk_dogrusal/kontrol/25/kullanilabilirlik*100--> iken burada daha yüksek çıktı. Yanlış güven tek bir karedir; bu sayıyla "daha iyi" ya da "daha
+Sekizinci mozaik, uydu görüntüsü alanın %90'ını kaplamadığı için elendi. Osmaniye'nin ortasındaki 2×2 km kullanıldı. Antakya çevresi dört
+mozaiktir ve kendi içinde çok değişir: %43,3<!--=faz8_turkiye.json#tek_kare/eski/bolgeler/defne-elektrik/basari/deger*100--> (Defne) ile %98,3<!--=faz8_turkiye.json#tek_kare/eski/bolgeler/turunclu-armutlu/basari/deger*100--> (Turunçlu) arası. En küçük mozaik 17<!--=faz8_turkiye.json#tek_kare/eski/bolgeler/narlica-ortaokul/kare--> kare verdi ve uçuşa sığmadı.
+
+**Önceden yazılan beklenti doğrulanmadı.** Beklenti, sistemin afet yaşamamış geliştirme yerlerine göre daha az cevabı kabul etmesi ve daha sık
+yanılmasıydı. Kabul oranı orada %52,4<!--=faz4_sinir.json#yontemler/bolge_risk_dogrusal/kontrol/25/kullanilabilirlik*100--> iken burada daha yüksek çıktı. Bunun bir nedeni haritaların sanılandan az
+eskimiş olması olabilir: yedi mozaiğin beşinde haritanın en az üçte ikisi hâlâ gerçekle uyuşuyordu. Uçuşta güvene göre ağırlık veren filtre
+sade filtreden daha başarılı olmadı. Yanlış güven tek bir karedir; bu sayıyla "daha iyi" ya da "daha
 kötü" denemez. Kahramanmaraş'ta sistem karelerin çoğunu bulamadı, ama kabul ettiklerinde yanılmadı. Deprem sonrası uydu haritasıyla
 karşılaştırma yapılmadı, yani bu test değişimin payını göstermez. Dört yer genelleme için azdır.
 
@@ -178,6 +186,8 @@ cd arayuz && npm ci && npm test
 ## Sınırlar
 
 - **Gerçek uçuş yok.** Kareler drone mozaiklerinden kesildi. Yer düz kabul edildi; titreşim, hareket bulanıklığı ve gerçek lens hatası yok. Gerçek kamera karesiyle denenmedi.
+- **Başlangıç bilgisi var sayılır.** Tek karede sistem bütün dünyada değil, gerçek yere en çok 200 m uzak bir tahminin çevresinde arar. Pusula
+  (±10°), yükseklik (±%5) ve eğim (0,7°) ölçümleri gürültülü ama var kabul edilir.
 - **En çok değişen haritalar ana tablolarda yok.** 58<!--=faz2_referans.json#kapi/harita_sayisi--> haritanın 49<!--=faz2_referans.json#kapi/kullanilabilir_harita-->'u kullanıldı; kalanlarda referans konumu ölçülemedi, bu
   yüzden sonuçlar iyimserdir. Ölçülemeyenlerde 50 m sınırıyla karelerin %37,8<!--=faz3_degisim.json#olculemeyen/tum/basari/deger*100-->'i bulundu.
 - **Afet örneği az.** Eski/güncel karşılaştırması beş yerden, onarım iki afet yerinden geliyor. Altı çiftin beşinde
