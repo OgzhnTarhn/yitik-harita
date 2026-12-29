@@ -135,17 +135,8 @@ def yeniden_olc(klasor: Path) -> dict:
     return sonuc
 
 
-def main():
-    p = argparse.ArgumentParser()
-    p.add_argument("bolge")
-    p.add_argument("--yalniz-kayma", action="store_true")
-    a = p.parse_args()
-    if a.yalniz_kayma:
-        yaz(VERI / a.bolge, yeniden_olc(VERI / a.bolge))
-        return
-    tanim = {b["ad"]: b for b in json.loads((KOK / "configs/gelistirme_bolgeleri.json").read_text(encoding="utf8"))}
-    b = tanim[a.bolge]
-    klasor = VERI / a.bolge
+def hazirla(b: dict, klasor: Path, drone_yol: Path, gunler: dict[str, list[Path]]) -> dict:
+    """Bir bolgenin mozaigini ve haritalarini ortak izgaraya getirir, kaymayi olcer."""
     k = b["kutu"]
     epsg = izgara.utm_epsg((k[0] + k[2]) / 2, (k[1] + k[3]) / 2)
     from pyproj import Transformer
@@ -155,7 +146,7 @@ def main():
     ic = (min(xs), min(ys), max(xs), max(ys))
     dis = (ic[0] - PAY_M, ic[1] - PAY_M, ic[2] + PAY_M, ic[3] + PAY_M)
 
-    drone = izgara.oku_ortak([klasor / "ham/drone.tif"], epsg, ic, DRONE_GSD)
+    drone = izgara.oku_ortak([drone_yol], epsg, ic, DRONE_GSD)
     # Mozaik kenarindaki yirtik ve seyrek parcalari at
     cekirdek = np.ones((21, 21), np.uint8)
     drone.maske = cv2.erode(cv2.morphologyEx(drone.maske.astype("uint8"), cv2.MORPH_CLOSE, cekirdek), cekirdek) > 0
@@ -166,7 +157,7 @@ def main():
     del drone
 
     # Tarih secimi kaba cozunurlukte yapilir; tam cozunurlukte ayni anda tek harita bellekte durur
-    adaylar, gunler = {}, tarihler(klasor)
+    adaylar = {}
     for gun, dosyalar in gunler.items():
         orta = izgara.oku_ortak(dosyalar, epsg, drone_sinir, 1.0)
         dolu = float(orta.maske.mean())
@@ -176,7 +167,7 @@ def main():
     roller = rolleri_sec(adaylar, b.get("olay_tarihi"))
 
     sonuc = {
-        "bolge": a.bolge,
+        "bolge": b["ad"],
         "grup": b["grup"],
         "rol": b["rol"],
         "epsg": epsg,
@@ -190,7 +181,20 @@ def main():
         h = izgara.oku_ortak(gunler[gun], epsg, dis, HARITA_GSD)
         izgara.yaz(klasor / f"harita_{rol}.tif", h)
         sonuc["haritalar"][rol] = {"tarih": gun, "gri": adaylar[gun][2]} | haritayi_olc(kaba_drone, h)
-    yaz(klasor, sonuc)
+    return sonuc
+
+
+def main():
+    p = argparse.ArgumentParser()
+    p.add_argument("bolge")
+    p.add_argument("--yalniz-kayma", action="store_true")
+    a = p.parse_args()
+    if a.yalniz_kayma:
+        yaz(VERI / a.bolge, yeniden_olc(VERI / a.bolge))
+        return
+    tanim = {b["ad"]: b for b in json.loads((KOK / "configs/gelistirme_bolgeleri.json").read_text(encoding="utf8"))}
+    klasor = VERI / a.bolge
+    yaz(klasor, hazirla(tanim[a.bolge], klasor, klasor / "ham/drone.tif", tarihler(klasor)))
 
 
 if __name__ == "__main__":
