@@ -65,10 +65,10 @@ def kare_tanimlari(bolge: str, drone: izgara.Raster, adet=KARE_SAYISI):
     return liste
 
 
-def ucus_tanimlari(bolge: str, drone: izgara.Raster, adet=UCUS_SAYISI):
+def ucus_tanimlari(bolge: str, drone: izgara.Raster, adet=UCUS_SAYISI, ilk=0):
     """Ardisik kareli ucuslar: pusula ve ilk konum hatasi ucus boyunca sabit, ustune odometri kaymasi biner."""
     liste = []
-    for u in range(adet):
+    for u in range(ilk, ilk + adet):
         rng = np.random.default_rng(tohum("ucus", bolge, u))
         yol = yorunge.yorunge_uret(
             drone.maske, drone.x0, drone.y0, drone.gsd, YARICAP_M, UCUS_UZUNLUK_M, UCUS_ADIM_M, rng
@@ -142,11 +142,11 @@ def konum_sozluk(k):
     }
 
 
-def bolge_kos(bolge, eslestirici, tanimlayici, ortam, roller, adet, tur, olculemeyen=False):
+def bolge_kos(bolge, eslestirici, tanimlayici, ortam, roller, adet, tur, olculemeyen=False, ilk_ucus=0):
     klasor = VERI / bolge
     haz = json.loads((klasor / "hazirlik.json").read_text(encoding="utf8"))
     drone = izgara.oku(klasor / "drone.tif")
-    kareler = ucus_tanimlari(bolge, drone) if tur == "ucus" else kare_tanimlari(bolge, drone, adet)
+    kareler = ucus_tanimlari(bolge, drone, ilk=ilk_ucus) if tur == "ucus" else kare_tanimlari(bolge, drone, adet)
     cikti = {
         "bolge": bolge,
         "grup": haz["grup"],
@@ -224,6 +224,7 @@ def main():
     p.add_argument("--tur", default="nokta", choices=["nokta", "ucus"])
     p.add_argument("--adet", type=int, default=KARE_SAYISI)
     p.add_argument("--ek", default="", help="cikti klasorune ek ad (deneme kosulari icin)")
+    p.add_argument("--ilk-ucus", type=int, default=0, help="ilk ucus numarasi; yeni numara yeni yorunge demek")
     p.add_argument("--olculemeyen", action="store_true", help="yalniz referansi olculemeyen haritalar")
     a = p.parse_args()
     if a.olculemeyen:
@@ -237,7 +238,7 @@ def main():
     e, d = eslestir.eslestirici_yap(a.eslestirici), aday.DinoTanimlayici()
     for b in kalan:
         bas = time.time()
-        s = bolge_kos(b, e, d, a.ortam, a.roller, a.adet, a.tur, a.olculemeyen)
+        s = bolge_kos(b, e, d, a.ortam, a.roller, a.adet, a.tur, a.olculemeyen, a.ilk_ucus)
         (klasor / f"{b}.json").write_text(json.dumps(s), encoding="utf8")
         ozet = {}
         for rol, L in s["sonuclar"].items():
