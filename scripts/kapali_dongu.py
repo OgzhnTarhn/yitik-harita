@@ -47,6 +47,15 @@ def rota_alani(drone, halkalar, ilk_ucus) -> np.ndarray:
     return (tam > 0) & drone.maske
 
 
+def alan_oku(ucus_klasoru: Path) -> np.ndarray | None:
+    """Demo paketindeki rota alani; yoksa rota butun drone goruntusunde kurulur."""
+    yol = Path(ucus_klasoru) / "alan.npz"
+    if not yol.exists():
+        return None
+    with np.load(yol) as d:
+        return d["alan"]
+
+
 def rota_sec(drone, cift: str, no: int, alan=None) -> tuple[np.ndarray, np.random.Generator, float] | None:
     """Alanda (verilmezse butun drone goruntusunde) yumusak rota, uretec ve uzunluk; yol noktalari 100 m aralikli."""
     maske = drone.maske if alan is None else alan

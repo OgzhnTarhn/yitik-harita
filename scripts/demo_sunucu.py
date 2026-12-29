@@ -545,6 +545,7 @@ class UcusYoneticisi:
         self._aboneler: set[queue.Queue[dict[str, Any] | None]] = set()
 
         self._drone: Raster | None = None
+        self._alan: np.ndarray | None = None
         self._bilgi: dict[str, Any] | None = None
         self._taban: Raster | None = None
 
@@ -569,6 +570,7 @@ class UcusYoneticisi:
 
     def _ucus_verisini_yukle(self) -> tuple[Raster, dict[str, Any], Raster]:
         if self._drone is None:
+            self._alan = kapali_dongu.alan_oku(self._paket / "ucus")
             self._drone = izgara.oku(self._paket / "ucus" / "drone.tif")
             self._bilgi = json.loads((self._paket / "ucus" / "bilgi.json").read_text(encoding="utf-8"))
             self._taban = izgara.oku(self._paket / "taban.tif")
@@ -672,7 +674,7 @@ class UcusYoneticisi:
                 taban = self._onarimlar.guncel_harita
             motor = self._motor_fabrikasi(harita_id)
             harita_adi = self._haritalar.get(harita_id, {}).get("ad", harita_id)
-            olaylar = kapali_dongu.ucus(motor, drone, bilgi["halkalar"], bilgi["cift"], 0)
+            olaylar = kapali_dongu.ucus(motor, drone, bilgi["halkalar"], bilgi["cift"], 0, alan=self._alan)
 
             adim_no = 0
             onceki_tahmin: Sequence[float] | None = None

@@ -216,6 +216,7 @@ def test_paket_kur_ve_kayit_ekle_sentetik(tmp_path: Path, monkeypatch: pytest.Mo
     drone_b.maske[:, :] = False
     drone_b.maske[30:170, 30:170] = True
     izgara.yaz(veri_kok / bolge_b / "drone.tif", drone_b)
+    izgara.yaz(veri_kok / bolge_a / "drone.tif", drone_b)
 
     ha = {
         "bolge": bolge_a,
@@ -318,7 +319,7 @@ def test_paket_kur_ve_kayit_ekle_sentetik(tmp_path: Path, monkeypatch: pytest.Mo
     sahte_demo.adim_cevir = sahte_adim_cevir
     monkeypatch.setitem(sys.modules, "demo_sunucu", sahte_demo)
 
-    def sahte_ucus(motor, drone, hlk, cf, no, yalniz_odometri=False):
+    def sahte_ucus(motor, drone, hlk, cf, no, yalniz_odometri=False, alan=None):
         yield {"rota": [[500250.0, 3999750.0], [500300.0, 3999750.0]]}
         kare = np.full((360, 640, 3), 120, dtype=np.uint8)
         kayit = {

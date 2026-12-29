@@ -13,6 +13,7 @@ import math
 import os
 import shutil
 import tempfile
+from dataclasses import replace
 from pathlib import Path
 from typing import Any
 
@@ -32,6 +33,7 @@ SONUC_ONARIM = KOK / "veri" / "sonuc" / "onarim"
 ONNX_KLASOR = KOK / "veri" / "onnx"
 
 PAY_M = 250.0
+UCUS_PAY_M = 150.0  # kare yaricapi ve durma siniri kadar sapma goruntunun icinde kalsin
 KAPAMA_M = 10.0
 BOLME_HA = 6.0
 IZGARA_M = 200.0
@@ -437,7 +439,19 @@ def paket_kur(
         raise ValueError(f"{cift}: ikinci ucusun referans halkalari bos.")
 
     drone_b = izgara.oku(veri_klasor / bolge_b / "drone.tif")
-    b_gecerli = gecerli_sinir(drone_b)
+    # Paket yalniz ilk ucusun cevresini tasir: rota orada kurulur, gerisi kullanilmaz
+    import kapali_dongu
+
+    alan = kapali_dongu.rota_alani(drone_b, halkalar, izgara.oku(veri_klasor / bolge_a / "drone.tif"))
+    if not alan.any():
+        raise ValueError(f"{cift}: iki ucusun ortak alani yok.")
+    b_tam, ortak = gecerli_sinir(drone_b), gecerli_sinir(replace(drone_b, maske=alan))
+    b_gecerli = (
+        max(b_tam[0], ortak[0] - UCUS_PAY_M),
+        max(b_tam[1], ortak[1] - UCUS_PAY_M),
+        min(b_tam[2], ortak[2] + UCUS_PAY_M),
+        min(b_tam[3], ortak[3] + UCUS_PAY_M),
+    )
     koseler = np.array(
         [
             [b_gecerli[0], b_gecerli[1]],
@@ -489,6 +503,8 @@ def paket_kur(
 
     drone_kesik = raster_kes(drone_b, b_gecerli)
     izgara.yaz(cikti / "ucus" / "drone.tif", drone_kesik, PAKET_KALITE)
+    alan_kesik = raster_kes(replace(drone_b, maske=alan), b_gecerli).maske
+    np.savez_compressed(cikti / "ucus" / "alan.npz", alan=alan_kesik)
     json_yaz(cikti / "ucus" / "bilgi.json", {"cift": cift, "halkalar": halkalar, "tarih": ucus2_tarih})
 
     if guven_yol is not None:
@@ -591,6 +607,7 @@ def kayit_ekle(
         bilgi["cift"],
         ucus_no,
         yalniz_odometri=yalniz_odometri,
+        alan=kapali_dongu.alan_oku(paket_klasor / "ucus"),
     ):
         if isinstance(olay, kapali_dongu.Adim):
             no = len(adimlar)
