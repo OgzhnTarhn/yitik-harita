@@ -14,7 +14,7 @@ import numpy as np
 import bolge_hazirla
 import tek_kare
 from faz3_degisim import kabul_et, ozetle
-from faz3_ucus import YONTEMLER, ucus_kos
+from faz3_ucus import FILTRELER, YONTEMLER, ucus_kos
 from faz3_ucus import ozetle as ucus_ozetle
 from faz4_sinir import yuvarla
 from guven_ortak import AL_M, KOK, OLCEK_TURU, oku, paket_egit, tablo
@@ -23,10 +23,18 @@ from yitik import aday, eslestir, kilit, referans
 SONUC = KOK / "results/faz8_turkiye.json"
 SAKLI = kilit.SAKLI / "turkiye"
 ESLESTIRICI, OLAY = "aliked-lightglue", "2023-02-06"
-GRUP = defaultdict(
-    lambda: "tr-antakya",
-    {"kahramanmaras-stadyum": "tr-maras", "islahiye": "tr-islahiye", "osmaniye": "tr-osmaniye"},
-)
+GRUP = {
+    "defne-elektrik": "tr-antakya",
+    "hatay-ucus1": "tr-antakya",
+    "narlica": "tr-antakya",
+    "narlica-ortaokul": "tr-antakya",
+    "turunclu-armutlu": "tr-antakya",
+    "islahiye": "tr-islahiye",
+    "kahramanmaras-stadyum": "tr-maras",
+    "osmaniye": "tr-osmaniye",
+}
+EGITIM_GRUBU = 16  # ADR 0008'deki tablo
+GUNLUK = "results/sakli_erisim_gunlugu.jsonl"
 EN_BUYUK_KENAR_M = 2000.0  # osmaniye 31 km2: bellege sigmasi icin kutusunun ortasindaki kare alinir
 
 
@@ -34,8 +42,8 @@ def tanimlar() -> dict[str, dict]:
     """Bolge kutulari ve tarihleri, olcumden once yazilmis kapsama dosyalarindan ve OAM ust verisinden gelir."""
     oam = {r["_id"]: r for r in json.loads((KOK / "veri/oam_meta.json").read_text(encoding="utf8"))["results"]}
     t = {}
-    for yol in sorted((KOK / "results/faz0_kapsama").glob("*.json")):
-        k = json.loads(yol.read_text(encoding="utf8"))
+    for ad in GRUP:
+        k = json.loads((KOK / f"results/faz0_kapsama/{ad}.json").read_text(encoding="utf8"))
         b = {"ad": k["bolge"], "grup": GRUP[k["bolge"]], "rol": "sakli", "olay_tarihi": OLAY}
         t[k["bolge"]] = b | {"drone_tarihi": k["drone_tarihi"], "kutu": kutu_kirp(oam[k["oam_id"]]["bbox"])}
     return t
@@ -66,6 +74,8 @@ def hazirla(bolgeler: list[str]) -> None:
                 continue
             klasor.mkdir(parents=True, exist_ok=True)
             s = bolge_hazirla.hazirla(t[ad], klasor, kilit.SAKLI / "ham" / f"{ad}.tif", gunler())
+            if "eski" not in s["haritalar"]:
+                raise SystemExit(f"{ad}: deprem oncesi harita secilemedi {s['tarih_adaylari']}")
             bolge_hazirla.yaz(klasor, s)
 
 
@@ -75,7 +85,7 @@ def donmus_surum() -> str:
     def git(*a: str) -> str:
         return subprocess.run(["git", *a], cwd=KOK, capture_output=True, text=True).stdout.strip()
 
-    if git("status", "--porcelain", "--untracked-files=no"):
+    if git("status", "--porcelain", "--untracked-files=no", "--", ".", f":(exclude){GUNLUK}"):
         raise SystemExit("Kod degismis: once commit ve etiket.")
     etiket = git("describe", "--exact-match", "--tags")
     if not etiket:
@@ -85,23 +95,31 @@ def donmus_surum() -> str:
 
 def ucuslar(kayitlar: list[dict], paket) -> dict:
     """Eski haritada bes yontemin ucus sonucu; ilk 200 m filtreye yakinsama payidir (Faz 3 ile ayni)."""
-    d = {ad: [] for ad in (*YONTEMLER, "filtre_guvenli_std", "grup", "adim")}
+    stdler = [f"{ad}_std" for ad in FILTRELER]
+    d = {ad: [] for ad in (*YONTEMLER, *stdler, "grup", "bolge", "adim")}
     for b in kayitlar:
         sonuc = b["sonuclar"].get("eski", [])
         for u in sorted({q["ucus"] for q in b["kareler"]}) if sonuc else []:
             i = [j for j, q in enumerate(b["kareler"]) if q["ucus"] == u]
             h = ucus_kos([b["kareler"][j] for j in i], [sonuc[j] for j in i], paket, u)
-            for ad in (*YONTEMLER, "filtre_guvenli_std"):
+            for ad in (*YONTEMLER, *stdler):
                 d[ad] += h[ad]
             d["grup"] += [b["grup"]] * len(i)
+            d["bolge"] += [b["bolge"]] * len(i)
             d["adim"] += range(len(i))
     v = {ad: np.array(x) for ad, x in d.items()}
+
+    def ozet(m: np.ndarray) -> dict:
+        return {"kare": int(m.sum())} | {
+            y: ucus_ozetle(v[y][m], v["grup"][m], v[f"{y}_std"][m] if y in FILTRELER else None) for y in YONTEMLER
+        }
+
     m = v["adim"] >= 10
     if not m.any():
         return {}
-    return {"kare": int(m.sum())} | {
-        y: ucus_ozetle(v[y][m], v["grup"][m], v["filtre_guvenli_std"][m] if y == "filtre_guvenli" else None)
-        for y in YONTEMLER
+    return {"tum": ozet(m)} | {
+        ad: {str(x): ozet(m & (v[s] == x)) for x in sorted(set(v[s][m]))}
+        for ad, s in (("gruplar", "grup"), ("bolgeler", "bolge"))
     }
 
 
@@ -113,9 +131,13 @@ def kareler(kayitlar: list[dict], paket, sinir: float = AL_M) -> dict:
         if not len(t.hata):
             continue
         k = kabul_et(t, {}, paket)
-        c[rol] = {"tum": ozetle(t.hata, k, t.grup, sinir)} | {
-            ad: {str(v): ozetle(t.hata[s == v], k[s == v], t.grup[s == v], sinir) for v in sorted(set(s))}
-            for ad, s in (("gruplar", t.grup), ("bolgeler", t.bolge))
+
+        def ozet(m, t=t, k=k) -> dict:  # az sayida kabulden cikan oran, sayisi yaninda okunur
+            ek = {"cevap": int(np.isfinite(t.hata[m]).sum()), "kabul_sayisi": int(k[m].sum())}
+            return ozetle(t.hata[m], k[m], t.grup[m], sinir) | ek
+
+        c[rol] = {"tum": ozet(np.ones(len(k), bool))} | {
+            ad: {str(v): ozet(s == v) for v in sorted(set(s))} for ad, s in (("gruplar", t.grup), ("bolgeler", t.bolge))
         }
     return c
 
@@ -124,10 +146,15 @@ def olc() -> None:
     if SONUC.exists():
         raise SystemExit("Sakli test bir kez olculur; sonuc zaten var.")
     etiket = donmus_surum()
-    paket = paket_egit(tablo(oku("tek_kare", "temiz", ESLESTIRICI)), None, OLCEK_TURU)
+    egitim = tablo(oku("tek_kare", "temiz", ESLESTIRICI))
+    if len(set(egitim.grup)) != EGITIM_GRUBU or any(str(g).startswith("tr-") for g in egitim.grup):
+        raise SystemExit("Guven paketinin egitim verisi eksik ya da sakli veri iceriyor.")
+    paket = paket_egit(egitim, None, OLCEK_TURU)
     hazir = {p.parent.name: json.loads(p.read_text(encoding="utf8")) for p in sorted(SAKLI.glob("*/hazirlik.json"))}
-    ara = SAKLI.parent / "sonuc"
-    ara.mkdir(exist_ok=True)
+    if set(hazir) != set(GRUP) or any("eski" not in h["haritalar"] for h in hazir.values()):
+        raise SystemExit(f"Hazir olmayan bolge var: {sorted(set(GRUP) - set(hazir))}")
+    ara = SAKLI.parent / "sonuc" / etiket
+    ara.mkdir(parents=True, exist_ok=True)
     kayit = {"nokta": [], "ucus": [], "olculemeyen": []}
     with kilit.sakli_izin("faz8-tek-kosu"):
         tek_kare.VERI = SAKLI
@@ -141,7 +168,9 @@ def olc() -> None:
                     s = tek_kare.bolge_kos(
                         ad, e, d, "temiz", roller, tek_kare.KARE_SAYISI, "ucus" if ucus else "nokta", dis
                     )
-                    yol.write_text(json.dumps(s), encoding="utf8")
+                    gecici = yol.with_suffix(".yarim")
+                    gecici.write_text(json.dumps(s), encoding="utf8")
+                    gecici.replace(yol)
                 kayit[tur].append(json.loads(yol.read_text(encoding="utf8")))
             print("olculdu", ad, flush=True)
     c = {
@@ -168,7 +197,10 @@ def olc() -> None:
     }
     SONUC.write_text(json.dumps(yuvarla(c), ensure_ascii=False, indent=1) + "\n", encoding="utf8")
     print(
-        json.dumps(yuvarla({"tek_kare": {r: v["tum"] for r, v in c["tek_kare"].items()}, "ucus": c["ucus"]}), indent=1)
+        json.dumps(
+            yuvarla({"tek_kare": {r: v["tum"] for r, v in c["tek_kare"].items()}, "ucus": c["ucus"].get("tum")}),
+            indent=1,
+        )
     )
 
 
