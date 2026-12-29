@@ -97,7 +97,7 @@ def main():
             "medyan_hata_m": v["medyan_hata_m"],
             "medyan_grup_m": v["medyan_grup_m"],  # ADR 0001'in birimi: once grup ici, sonra gruplarin ortalamasi
             "basari_25": v["basari_25"],
-            "gecti": bool(v["medyan_grup_m"] <= 15 and v["basari_25"]["deger"] >= 0.70),
+            "gecti": bool(max(v["medyan_hata_m"], v["medyan_grup_m"]) <= 15 and v["basari_25"]["deger"] >= 0.70),
         }
     (KOK / "results/faz3_tek_kare.json").write_text(json.dumps(cikti, indent=1, ensure_ascii=False), encoding="utf8")
     for k, v in cikti["eslestiriciler"].items():

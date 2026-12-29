@@ -73,3 +73,11 @@ Her satır: tarih, karar, bakılan seçenekler, neden.
     istiyor; yönü tahmin ederek ölçmek başka bir yöntemi sınamak olurdu. Sınırlar bölümünde "gerçek kamera karesiyle denenmedi" yazar.
 29. **Canlı demo ekran kartı istiyor.** Motor işlemcide kare başına ~40 saniye sürüyor. `docker compose up` kayıtlı uçuşlarla
     işlemcide de çalışır; canlı uçuş için `docker-compose.gpu.yml` eklenir.
+30. **Faz 3 kapısında ortanca hata iki türlü okunur, ikisi de tutmalı.** ADR 0001 birimi "önce grup içi" diye tanımlıyor, ADR 0007 ise
+    ortancayı bütün karelerin havuzundan okumuştu. Bağımsız inceleme bunu fark etti. LoFTR'de fark büyük: havuzda 3,2 m, grup
+    ortalamasında 54,9 m, çünkü üç yerde her kareye cevap verip çoğunda yanılıyor. RoMa'nın dokuz grubundan yalnız biri bitmişken
+    yazıldı: kapı ancak iki okuma da 15 m'nin altındaysa ve başarı %70'i geçerse tutar. Kapıya yalnız bütün kontrol bölgelerini
+    ölçen eşleştirici girer.
+31. **Son inceleme (Gemini, 14 bulgu).** On dördü de kabul edildi. İkisi hesapta düzeltildi (yukarıdaki madde; zehirli karelerin payı
+    artık yer içinde birleştiriliyor, kapı sayıları değişmedi). Kalanı anlatımdaydı: koşullu yanlış güven, çift çift onarım sonucu,
+    motorun güveninin ayrıca ölçülmediği, elenen harita sayısı ve kapıların bedeli README'ye eklendi.
