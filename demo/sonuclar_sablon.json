@@ -5,9 +5,24 @@
    "soru": "Harita eskiyince konum bulma ne kadar bozuluyor?",
    "cevap": "Aynı kareler, aynı yerler: afetten önceki haritadan afetten sonrakine geçince uçuş boyunca başarı yükseliyor. Yalnız beş ayrı yer ölçülebildi, bu yüzden farkın büyüklüğü kesin değil.",
    "olcumler": [
-    {"ad": "Eski haritayla 25 m içinde bulunan kare", "kaynak": "faz3_ucus.json#degismis_eslenik/filtre_guvenli/eski", "aralik": true, "birim": "oran"},
-    {"ad": "Güncel haritayla 25 m içinde bulunan kare", "kaynak": "faz3_ucus.json#degismis_eslenik/filtre_guvenli/guncel", "aralik": true, "birim": "oran"},
-    {"ad": "Hiç harita kullanılmazsa", "kaynak": "faz3_ucus.json#sonuclar/degismis/eski/yalniz_odometri/basari_25", "aralik": true, "birim": "oran"}
+    {
+     "ad": "Eski haritayla 25 m içinde bulunan kare",
+     "kaynak": "faz3_ucus.json#degismis_eslenik/filtre_guvenli/eski",
+     "aralik": true,
+     "birim": "oran"
+    },
+    {
+     "ad": "Güncel haritayla 25 m içinde bulunan kare",
+     "kaynak": "faz3_ucus.json#degismis_eslenik/filtre_guvenli/guncel",
+     "aralik": true,
+     "birim": "oran"
+    },
+    {
+     "ad": "Hiç harita kullanılmazsa",
+     "kaynak": "faz3_ucus.json#sonuclar/degismis/eski/yalniz_odometri/basari_25",
+     "aralik": true,
+     "birim": "oran"
+    }
    ],
    "kaynak": "results/faz3_ucus.json"
   },
@@ -15,10 +30,30 @@
    "soru": "Sistem yanıldığını biliyor mu?",
    "cevap": "Çoğunlukla evet. Harita değiştikçe daha az cevap veriyor, yanlışına güvenmesi düşük kalıyor. Bedeli, değişmiş yerde sık sık susması.",
    "olcumler": [
-    {"ad": "Haritanın dörtte birinden azı hâlâ doğruyken cevap verdiği kare", "kaynak": "faz3_degisim.json#uyuma_gore/0.00-0.25/kabul", "aralik": true, "birim": "oran"},
-    {"ad": "Aynı yerlerde güvenip yanıldığı kare", "kaynak": "faz3_degisim.json#uyuma_gore/0.00-0.25/yanlis_guven", "aralik": true, "birim": "oran"},
-    {"ad": "Harita büyük ölçüde doğruyken cevap verdiği kare", "kaynak": "faz3_degisim.json#uyuma_gore/0.60-1.00/kabul", "aralik": true, "birim": "oran"},
-    {"ad": "Aynı yerlerde güvenip yanıldığı kare (harita doğru)", "kaynak": "faz3_degisim.json#uyuma_gore/0.60-1.00/yanlis_guven", "aralik": true, "birim": "oran"}
+    {
+     "ad": "Haritanın dörtte birinden azı hâlâ doğruyken cevap verdiği kare",
+     "kaynak": "faz3_degisim.json#uyuma_gore/0.00-0.25/kabul",
+     "aralik": true,
+     "birim": "oran"
+    },
+    {
+     "ad": "Aynı yerlerde güvenip yanıldığı kare",
+     "kaynak": "faz3_degisim.json#uyuma_gore/0.00-0.25/yanlis_guven",
+     "aralik": true,
+     "birim": "oran"
+    },
+    {
+     "ad": "Harita büyük ölçüde doğruyken cevap verdiği kare",
+     "kaynak": "faz3_degisim.json#uyuma_gore/0.60-1.00/kabul",
+     "aralik": true,
+     "birim": "oran"
+    },
+    {
+     "ad": "Aynı yerlerde güvenip yanıldığı kare (harita doğru)",
+     "kaynak": "faz3_degisim.json#uyuma_gore/0.60-1.00/yanlis_guven",
+     "aralik": true,
+     "birim": "oran"
+    }
    ],
    "kaynak": "results/faz3_degisim.json"
   },
@@ -26,9 +61,23 @@
    "soru": "Neden emin olmadığını söyleyebiliyor mu?",
    "cevap": "Kısmen. Kötü görüntüyü haritayla uyuşmamaktan ayırıyor, ama yalnız yapay bozulmuş görüntüyle sınandı. Haritanın gerçekten değiştiğini yanlış eşleşmeden ayıramıyor; bu yüzden ekranda ikisi tek neden olarak yazılıyor.",
    "olcumler": [
-    {"ad": "Görüntü mü harita mı ayrımı (F1, model)", "kaynak": "faz4_neden.json#birlesik/f1/model", "birim": "oran", "not": "Elle yazılmış kural aşağıda"},
-    {"ad": "Aynı ayrım, elle yazılmış kural", "kaynak": "faz4_neden.json#birlesik/f1/elle_kural", "birim": "oran"},
-    {"ad": "Değişmiş harita ile yanlış eşleşme ayrımı (AUC; yazı tura %50)", "kaynak": "faz4_neden.json#degisim_ayrimi_auc", "aralik": true, "birim": "oran"}
+    {
+     "ad": "Görüntü mü harita mı ayrımı (F1, model)",
+     "kaynak": "faz4_neden.json#birlesik/f1/model",
+     "birim": "oran",
+     "not": "Elle yazılmış kural aşağıda"
+    },
+    {
+     "ad": "Aynı ayrım, elle yazılmış kural",
+     "kaynak": "faz4_neden.json#birlesik/f1/elle_kural",
+     "birim": "oran"
+    },
+    {
+     "ad": "Değişmiş harita ile yanlış eşleşme ayrımı (AUC; yazı tura %50)",
+     "kaynak": "faz4_neden.json#degisim_ayrimi_auc",
+     "aralik": true,
+     "birim": "oran"
+    }
    ],
    "kaynak": "results/faz4_neden.json"
   },
@@ -36,15 +85,72 @@
    "soru": "İlk uçuşla onarılan harita ikinci uçuşa yarıyor mu?",
    "cevap": "Evet, ama kazancın çoğu değişime özgü değil: hiçbir şeyin değişmediği yerler daha çok kazandı. Aynı tür görüntüyle eşleşmek zaten daha kolay. Konumu 50 m kaymış bir uçuş üç kapıya rağmen haritayı bozabiliyor.",
    "olcumler": [
-    {"ad": "Onarımsız haritada başarı", "kaynak": "faz5_onarim.json#onarim/eski/basari", "aralik": true, "birim": "oran"},
-    {"ad": "Üç kapıyla onarılmış haritada başarı", "kaynak": "faz5_onarim.json#onarim/politikalar/uc_kapi/basari", "aralik": true, "birim": "oran"},
-    {"ad": "Onarımın bozduğu kare", "kaynak": "faz5_onarim.json#onarim/politikalar/uc_kapi/zarar", "aralik": true, "birim": "oran"},
-    {"ad": "Bütün uçuş 50 m kaymışsa bozduğu kare", "kaynak": "faz5_onarim.json#zehir/13/uc_kapi/zarar", "aralik": true, "birim": "oran"}
+    {
+     "ad": "Onarımsız haritada başarı",
+     "kaynak": "faz5_onarim.json#onarim/eski/basari",
+     "aralik": true,
+     "birim": "oran"
+    },
+    {
+     "ad": "Üç kapıyla onarılmış haritada başarı",
+     "kaynak": "faz5_onarim.json#onarim/politikalar/uc_kapi/basari",
+     "aralik": true,
+     "birim": "oran"
+    },
+    {
+     "ad": "Onarımın bozduğu kare",
+     "kaynak": "faz5_onarim.json#onarim/politikalar/uc_kapi/zarar",
+     "aralik": true,
+     "birim": "oran"
+    },
+    {
+     "ad": "Bütün uçuş 50 m kaymışsa bozduğu kare",
+     "kaynak": "faz5_onarim.json#zehir/13/uc_kapi/zarar",
+     "aralik": true,
+     "birim": "oran"
+    }
    ],
    "kaynak": "results/faz5_onarim.json"
   }
  ],
- "kapilar": [],
+ "kapilar": [
+  {
+   "ad": "Veri",
+   "olcut": "Bilinen kayma, haritaların en az %90'ında geri bulunmalı",
+   "sonuc": "%84,6<!--=faz2_referans.json#kapi/dort_kaymada_da_gecen_oran_olculebilen*100-->",
+   "gecti": false
+  },
+  {
+   "ad": "Hata sınırı",
+   "olcut": "Gerçek hata sınırı karelerin en çok %20'sinde aşmalı, en kötü yerde %40'ında; kontrol yerlerinde en az %50 cevap",
+   "sonuc": "%14,6<!--=faz4_sinir.json#yontemler/bolge_risk_dogrusal/tum/25/asim*100-->, en kötü yer %38,6<!--=faz4_sinir.json#yontemler/bolge_risk_dogrusal/tum/25/en_kotu_asim*100-->, cevap %52,4<!--=faz4_sinir.json#yontemler/bolge_risk_dogrusal/kontrol/25/kullanilabilirlik*100-->",
+   "gecti": true
+  },
+  {
+   "ad": "Onarım",
+   "olcut": "Başarı artmalı, yanlış güven en çok 2 puan artmalı, bozulan kare en çok %5",
+   "sonuc": "Başarı 20,4<!--=faz5_onarim.json#onarim/politikalar/uc_kapi/basari_artisi/deger*100--> puan arttı, bozulan kare %1,2<!--=faz5_onarim.json#onarim/politikalar/uc_kapi/zarar/deger*100-->",
+   "gecti": true
+  },
+  {
+   "ad": "Motor hızı (ekran kartı)",
+   "olcut": "Karelerin %95'i en çok 500 ms",
+   "sonuc": "829<!--=faz6_motor.json#ekran-karti/sure_p95_ms--> ms",
+   "gecti": false
+  },
+  {
+   "ad": "Motor belleği (ekran kartı)",
+   "olcut": "En çok 2 GB",
+   "sonuc": "1791<!--=faz6_motor.json#ekran-karti/bellek_mb--> MB",
+   "gecti": true
+  },
+  {
+   "ad": "Motor, Python ile aynı mı",
+   "olcut": "Fark ortancası en çok 0,5 m; karelerin en çok %5'inde 2 m üstü",
+   "sonuc": "Ortanca 0,16<!--=faz6_motor.json#ekran-karti/medyan_fark_m--> m; %7,1<!--=faz6_motor.json#ekran-karti/fark_2m_ustu_orani*100--> kare 2 m üstü",
+   "gecti": false
+  }
+ ],
  "sinirlar": [
   "Kareler drone mozaiklerinden kesildi. Yer düz kabul edildi; hareket bulanıklığı, titreşim ve gerçek lens hatası yok.",
   "En çok değişen haritaların referansı ölçülemediği için ana tablolara giremedi. Sonuçlar bu yönden iyimserdir.",
