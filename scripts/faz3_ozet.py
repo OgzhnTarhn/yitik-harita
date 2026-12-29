@@ -44,6 +44,9 @@ def ozet(d: dict) -> dict:
         "grup": len(set(g)),
         "cevap_orani": aralik(cevap.astype(float), g),
         "medyan_hata_m": round(float(np.median(h[cevap])), 2) if cevap.any() else None,
+        "medyan_grup_m": round(float(np.mean([np.median(h[cevap & (g == k)]) for k in set(g[cevap])])), 2)
+        if cevap.any()
+        else None,
         "grup_medyan_hata_m": {k: round(float(np.median(h[cevap & (g == k)])), 2) for k in sorted(set(g[cevap]))},
         "sure_p50_s": round(float(np.percentile(d["sure"], 50)), 3),
         "sure_p95_s": round(float(np.percentile(d["sure"], 95)), 3),
@@ -83,14 +86,18 @@ def main():
                 }
     temiz = {k: v for k, v in cikti["eslestiriciler"].items() if k.startswith("temiz/")}
     aday = {k: v["kontrol/eski"] for k, v in temiz.items() if "kontrol/eski" in v}
+    # Yarim kalmis bir kosu kapiya giremez: butun kontrol bolgelerini olcen eslestiriciler karsilastirilir
+    tam = max((v["bolge"] for v in aday.values()), default=0)
+    aday = {k: v for k, v in aday.items() if v["bolge"] == tam}
     if aday:
         en_iyi = max(aday, key=lambda k: aday[k]["basari_25"]["deger"])
         v = aday[en_iyi]
         cikti["kapi"] = {
             "en_iyi": en_iyi,
             "medyan_hata_m": v["medyan_hata_m"],
+            "medyan_grup_m": v["medyan_grup_m"],  # ADR 0001'in birimi: once grup ici, sonra gruplarin ortalamasi
             "basari_25": v["basari_25"],
-            "gecti": bool(v["medyan_hata_m"] <= 15 and v["basari_25"]["deger"] >= 0.70),
+            "gecti": bool(v["medyan_grup_m"] <= 15 and v["basari_25"]["deger"] >= 0.70),
         }
     (KOK / "results/faz3_tek_kare.json").write_text(json.dumps(cikti, indent=1, ensure_ascii=False), encoding="utf8")
     for k, v in cikti["eslestiriciler"].items():
