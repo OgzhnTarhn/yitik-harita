@@ -36,3 +36,23 @@ ADR 0001'deki gibi: eski haritada kullanılabilirlik düşer, yanlış güven af
 On bulgunun hepsi işlendi. Önemlileri: betik artık bütün bölgeler hazır değilse, eğitim verisi 16 grup değilse ya da saklı veri içeriyorsa
 başlamıyor; erişim günlüğü yarıda kalan koşunun sürmesini engellemiyor; uçuş sonucu da grup grup yazılıyor; kabul sayısı oranın yanında
 duruyor (birkaç karelik paydadan çıkan yüzde yanıltmasın diye); ara sonuçlar etikete göre ayrı klasörde.
+
+## Sonuç (29 Aralık 2026)
+
+Etiket `turkiye-testi-oncesi`, kaynak `results/faz8_turkiye.json`. Bir kez koşuldu, yarıda kalmadı. Sonrasında yöntem ve eşik değişmedi.
+
+| Yer | 25 m içinde bulunan kare | Kabul edilen kare | Güvenip yanıldığı kare | Kare | Uçuş boyunca 25 m içinde |
+|---|---|---|---|---|---|
+| Antakya çevresi | %76,6<!--=faz8_turkiye.json#tek_kare/eski/gruplar/tr-antakya/basari/deger*100--> | %76,6<!--=faz8_turkiye.json#tek_kare/eski/gruplar/tr-antakya/kabul/deger*100--> | %0,0<!--=faz8_turkiye.json#tek_kare/eski/gruplar/tr-antakya/yanlis_guven/deger*100--> | 197<!--=faz8_turkiye.json#tek_kare/eski/gruplar/tr-antakya/kare--> | %100,0<!--=faz8_turkiye.json#ucus/gruplar/tr-antakya/filtre_guvenli/basari_25/deger*100--> |
+| İslahiye | %75,0<!--=faz8_turkiye.json#tek_kare/eski/gruplar/tr-islahiye/basari/deger*100--> | %75,0<!--=faz8_turkiye.json#tek_kare/eski/gruplar/tr-islahiye/kabul/deger*100--> | %0,0<!--=faz8_turkiye.json#tek_kare/eski/gruplar/tr-islahiye/yanlis_guven/deger*100--> | 60<!--=faz8_turkiye.json#tek_kare/eski/gruplar/tr-islahiye/kare--> | %100,0<!--=faz8_turkiye.json#ucus/gruplar/tr-islahiye/filtre_guvenli/basari_25/deger*100--> |
+| Kahramanmaraş | %31,7<!--=faz8_turkiye.json#tek_kare/eski/gruplar/tr-maras/basari/deger*100--> | %25,0<!--=faz8_turkiye.json#tek_kare/eski/gruplar/tr-maras/kabul/deger*100--> | %0,0<!--=faz8_turkiye.json#tek_kare/eski/gruplar/tr-maras/yanlis_guven/deger*100--> | 60<!--=faz8_turkiye.json#tek_kare/eski/gruplar/tr-maras/kare--> | %92,5<!--=faz8_turkiye.json#ucus/gruplar/tr-maras/filtre_guvenli/basari_25/deger*100--> |
+| Osmaniye | %76,7<!--=faz8_turkiye.json#tek_kare/eski/gruplar/tr-osmaniye/basari/deger*100--> | %78,3<!--=faz8_turkiye.json#tek_kare/eski/gruplar/tr-osmaniye/kabul/deger*100--> | %1,7<!--=faz8_turkiye.json#tek_kare/eski/gruplar/tr-osmaniye/yanlis_guven/deger*100--> | 60<!--=faz8_turkiye.json#tek_kare/eski/gruplar/tr-osmaniye/kare--> | %100,0<!--=faz8_turkiye.json#ucus/gruplar/tr-osmaniye/filtre_guvenli/basari_25/deger*100--> |
+| **Dört yerin ortalaması** | %65,0<!--=faz8_turkiye.json#tek_kare/eski/tum/basari/deger*100--> | %63,7<!--=faz8_turkiye.json#tek_kare/eski/tum/kabul/deger*100--> | %0,42<!--=faz8_turkiye.json#tek_kare/eski/tum/yanlis_guven/deger*100--> | 377<!--=faz8_turkiye.json#tek_kare/eski/tum/kare--> | %98,1<!--=faz8_turkiye.json#ucus/tum/filtre_guvenli/basari_25/deger*100--> |
+
+- **Beklenti doğrulanmadı.** Kabul %63,7<!--=faz8_turkiye.json#tek_kare/eski/tum/kabul/deger*100--> (beklenen: %52,4'ün altı). Yanlış güven %0,42<!--=faz8_turkiye.json#tek_kare/eski/tum/yanlis_guven/deger*100-->, yani Osmaniye'de tek kare; %0,3'ün üstünde
+  görünse de bir kareyle hüküm verilemez.
+- **Zayıf yer Kahramanmaraş.** Karelerin yalnız %31,7<!--=faz8_turkiye.json#tek_kare/eski/gruplar/tr-maras/basari/deger*100-->'i bulundu, uçuşta karelerin %6,5<!--=faz8_turkiye.json#ucus/gruplar/tr-maras/filtre_guvenli/hata_50_ustu/deger*100-->'i 50 m'den çok yanıldı. Neden olduğu
+  araştırılmadı: test bir kez içindi, sonuca bakıp ayar aramak onu geliştirme verisine çevirirdi.
+- Bir önceki harita (Eylül 2021) iki yerde ölçülebildi: 25 m içinde %70,1<!--=faz8_turkiye.json#tek_kare/cok_eski/tum/basari/deger*100-->, kabul %68,3<!--=faz8_turkiye.json#tek_kare/cok_eski/tum/kabul/deger*100-->. Yerler farklı olduğu için üstteki tabloyla
+  karşılaştırılmaz.
+- Referansı ölçülemeyen tek harita (Turunçlu, 2021) 50 m sınırıyla: %73,3<!--=faz8_turkiye.json#olculemeyen/cok_eski/tum/basari/deger*100-->.
