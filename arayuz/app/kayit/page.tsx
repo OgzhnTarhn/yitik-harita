@@ -53,10 +53,11 @@ function Oynatici({ kayit, paket }: { kayit: Kayit; paket: Paket }) {
   }, [oynuyor, hiz, son]);
   useEffect(() => { if (i >= son) setOynuyor(false); }, [i, son]);
   const git = useCallback((x: number) => { setOynuyor(false); setI(Math.max(0, Math.min(son, x))); }, [son]);
-  const harita = paket.haritalar[kayit.haritaId];
+  const haritasiz = kayit.haritaId === "odometri";
+  const harita = paket.haritalar[haritasiz ? "eski" : kayit.haritaId];
   if (!harita || son < 0) return <Hata baslik="Bu uçuş boş">Kayıtta hiç kare yok. Listeden başka bir uçuş seçin.</Hata>;
   return (
-    <UcusEkrani harita={harita} rota={kayit.rota} adimlar={kayit.adimlar} secili={i} baslik="Kayıt haritası" gercekGoster={gercek}
+    <UcusEkrani harita={harita} rota={kayit.rota} adimlar={kayit.adimlar} secili={i} baslik="Kayıt haritası" gercekGoster={gercek} haritasiz={haritasiz}
       alt={
         <>
           <Serit adimlar={kayit.adimlar} secili={i} sec={git} />

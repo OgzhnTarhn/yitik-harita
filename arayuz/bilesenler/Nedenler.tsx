@@ -3,7 +3,14 @@ import { baskinNeden, NEDENLER, yuzde } from "@/lib/hukum";
 import type { Adim, Neden } from "@/lib/turler";
 
 /** Sistem neden emin degil: tek baskin neden, oneri ve istenirse butun olasiliklar. */
-export function Nedenler({ adim, guvenli }: { adim: Adim; guvenli: boolean }) {
+export function Nedenler({ adim, guvenli, haritasiz }: { adim: Adim; guvenli: boolean; haritasiz?: boolean }) {
+  if (haritasiz)
+    return (
+      <section className="blok" aria-labelledby="neden-baslik">
+        <h3 id="neden-baslik">Neden emin değil</h3>
+        <p>Bu uçuşta harita kullanılmıyor. Konum yalnız hareketten hesaplanıyor, bu yüzden hata uçuş boyunca birikiyor.</p>
+      </section>
+    );
   if (guvenli)
     return (
       <section className="blok" aria-labelledby="neden-baslik">

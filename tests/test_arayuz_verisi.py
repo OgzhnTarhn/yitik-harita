@@ -360,3 +360,8 @@ def test_paket_kur_ve_kayit_ekle_sentetik(tmp_path: Path, monkeypatch: pytest.Mo
     av.kayit_ekle(cikti, "eski", "http://127.0.0.1:8090", ucus_no=0, kayit_id="eski-0")
     paket3 = json.loads((cikti / "paket.json").read_text(encoding="utf-8"))
     assert len(paket3["kayitlar"]) == 1
+
+
+@pytest.mark.parametrize(("hata", "metin"), [(4.2, "hedefe 4 m kala bitti"), (32.5, "vardığını sandı, gerçekte 32 m")])
+def test_kayit_aciklamasi_gercek_uzakligi_soyler(hata, metin):
+    assert metin in av._kayit_aciklama("Yalnız odometri", "vardi", hata)

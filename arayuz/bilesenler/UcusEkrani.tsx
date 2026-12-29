@@ -15,11 +15,13 @@ interface Props {
   baslik: string;
   eskiSaniye?: number;
   gercekGoster?: boolean;
+  /** Konum yalniz hareketten hesaplaniyorsa; harita arka plan olarak durur */
+  haritasiz?: boolean;
   alt?: ReactNode;
   yan?: ReactNode;
 }
 
-export function UcusEkrani({ harita, rota, adimlar, secili, baslik, eskiSaniye, gercekGoster, alt, yan }: Props) {
+export function UcusEkrani({ harita, rota, adimlar, secili, baslik, eskiSaniye, gercekGoster, haritasiz, alt, yan }: Props) {
   const a = adimlar[secili];
   if (!a) return null;
   const d = durumHesapla(a);
@@ -28,7 +30,7 @@ export function UcusEkrani({ harita, rota, adimlar, secili, baslik, eskiSaniye, 
     <div className="ucus">
       <aside className="ucus-yan" aria-label="Konum durumu" tabIndex={0}>
         <Hukum durum={d} eskiSaniye={eskiSaniye} />
-        <Nedenler adim={a} guvenli={a.sinir !== null && a.sinir <= GUVEN_SINIRI_M} />
+        <Nedenler adim={a} guvenli={a.sinir !== null && a.sinir <= GUVEN_SINIRI_M} haritasiz={haritasiz} />
         {a.kare && (
           <figure className="kamera">
             {/* Kare canli veridir; Next goruntu iyilestirmesi statik ciktida kullanilmaz */}

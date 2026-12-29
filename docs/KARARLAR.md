@@ -63,3 +63,9 @@ Her satır: tarih, karar, bakılan seçenekler, neden.
 25. **Kapalı döngü rotaları ilk uçuşun alanıyla sınırlandı.** İlk hâlde rota ikinci uçuşun bütün görüntüsünde kuruluyordu; Canoas'ta beş
     rotanın ikisi haritanın tamamen dışına düşüyordu. Denetim rotaların yerine bakılarak yapıldı; o sırada yalnız Asheville'in uçuşları
     bitmişti (hepsi varmıştı) ve onlar da baştan koşuldu. Rota boyu alana göre değişir (600-1200 m, Asheville'de yaklaşık 200 m).
+26. **Demo bölgesi Canoas (Brezilya, 2024 sel).** İki uçuşun mozaiği de CC BY 4.0 ve rota 1200 m sürüyor; Asheville'de rota ~200 m
+    kalıyordu. Uydu haritası Maxar Open Data, CC BY-NC 4.0; paket bu yüzden bütün olarak CC BY-NC 4.0 sayılır ve öyle etiketlenir.
+    Üç kayıtta da aynı uçuş (1 numaralı) kullanıldı; seçim kapalı döngü sonucu bilinerek yapıldı, haritasız uçuşun nasıl yanıldığını
+    göstersin diye. Oranlar demodan değil 90 uçuşluk ölçümden okunur.
+27. **RoMa yalnız kontrol bölgelerinde ve eski haritada ölçülür.** Bölge başına 8 dakikadan uzun sürüyor. Faz 3 kapısı yalnız bu
+    koşula bakıyor; afet bölgelerindeki karşılaştırma ALIKED + LightGlue ile zaten yapıldı.

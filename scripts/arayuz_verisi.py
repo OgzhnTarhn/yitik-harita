@@ -545,8 +545,13 @@ def paket_kur(
     return cikti
 
 
-def _kayit_aciklama(harita_adi: str, durum: str) -> str:
-    """Harita ve ucus sonucunu yargisiz, sade bir Turkce cumleyle ozetler."""
+def _kayit_aciklama(harita_adi: str, durum: str, varis_hatasi_m: float | None = None) -> str:
+    """Ucus sonucunu sade bir cumleyle ozetler; "vardi" aracin kendi tahminidir, gercek uzaklik ayrica yazilir."""
+    if durum == "vardi" and varis_hatasi_m is not None:
+        uzak = f"{varis_hatasi_m:.0f} m"
+        if varis_hatasi_m > 25.0:
+            return f"{harita_adi}: araç hedefe vardığını sandı, gerçekte {uzak} uzaktaydı."
+        return f"{harita_adi}: uçuş hedefe {uzak} kala bitti."
     sonuc_metni = {
         "vardi": "hedefe vardı.",
         "sure_bitti": "süre dolduğu için sona erdi.",
@@ -586,7 +591,8 @@ def kayit_ekle(
     taban = izgara.oku(paket_klasor / "taban.tif")
 
     neden_yol = paket_klasor / "neden.json"
-    neden_modeli = NedenModeli.oku(neden_yol) if neden_yol.exists() else None
+    # Haritasiz ucusta eslesme hic denenmez; "goruntu haritayla uyusmuyor" demek yanlis olur
+    neden_modeli = NedenModeli.oku(neden_yol) if neden_yol.exists() and harita_id != "odometri" else None
 
     cid = kayit_id if kayit_id else (harita_id if ucus_no == 0 else f"{harita_id}-{ucus_no}")
     yalniz_odometri = harita_id == "odometri"
@@ -598,7 +604,7 @@ def kayit_ekle(
     rota: list[list[float]] = []
     adimlar: list[dict[str, Any]] = []
     onceki_tahmin: list[float] | None = None
-    durum = "sure_bitti"
+    durum, varis_hatasi_m = "sure_bitti", None
 
     for olay in kapali_dongu.ucus(
         motor,
@@ -620,7 +626,7 @@ def kayit_ekle(
             if "rota" in olay:
                 rota = olay["rota"]
             if "durum" in olay:
-                durum = str(olay["durum"])
+                durum, varis_hatasi_m = str(olay["durum"]), olay.get("varis_hatasi_m")
 
     if harita_id in paket.get("haritalar", {}):
         harita_adi = str(paket["haritalar"][harita_id]["ad"])
@@ -630,7 +636,7 @@ def kayit_ekle(
         harita_adi = harita_id
 
     ad_metni = kayit_ad if kayit_ad else harita_adi
-    aciklama = _kayit_aciklama(harita_adi, durum)
+    aciklama = _kayit_aciklama(harita_adi, durum, varis_hatasi_m)
     kayit_veri = {
         "id": cid,
         "ad": ad_metni,

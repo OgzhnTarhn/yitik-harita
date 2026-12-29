@@ -1,6 +1,6 @@
 # Durum
 
-Son güncelleme: 28 Aralık 2026.
+Son güncelleme: 29 Aralık 2026.
 
 | Faz | Durum | Sonuç |
 |---|---|---|
@@ -10,15 +10,16 @@ Son güncelleme: 28 Aralık 2026.
 | 3 Temel yöntemler | Sürüyor | Kapıyı ne ALIKED (%56) ne LoFTR (%64) geçebildi, sınır %70. Son hüküm RoMa ile (KARARLAR 18) |
 | 4 Güven | Bitti | Sınır yöntemi ölçütü kıl payı geçti (ADR 0008). Neden modeli F1 ölçütünü geçti ama "harita değişmiş" ile "yanlış eşleşme"yi ayıramıyor (AUC 0,54); arayüz ikisini birleştiriyor (ADR 0005 eki) |
 | 5 Onarım | Bitti | Kapı tuttu: başarı +20 puan, zarar %1,3. Kazanç değişime özgü değil; büyük ortak kaymada koruma eksik (ADR 0009) |
-| 6 Motor | Ölçülüyor | `scripts/faz6_motor.py kos`, `kos --ekran-karti`, `ozet`. Süreler makine boşken yeniden ölçülmeli |
-| 7 Arayüz | Kod hazır | Gerçek veri paketi ve son denetim eksik |
+| 6 Motor | Bitti, **kapı tutmadı** | Bellek ve ortanca fark tuttu; hız (p95 829 ms, sınır 500) ve eşlik (%7,1 kare 2 m üstü, sınır %5) tutmadı (ADR 0010). Kapalı döngü: haritayla 60/60 uçuş vardı, haritasız %68; onarım fark yaratmadı |
+| 7 Arayüz | Kod hazır | Canoas paketi kuruldu, gerçek veriyle denetim sürüyor |
+| 8 Bitiriş | Sürüyor | Türkiye testi hazır, koşulmadı (ADR 0011); 7 bölge hizalandı |
 
 ## Sıradaki adımlar
 
-1. RoMa: `sh veri/kuyruk5.sh` (biten bölgeyi atlar), sonra `faz3_ozet.py` ve ADR 0007 hükmü.
-2. Faz 6 ölçümü ve kapalı döngü; ardından bağımsız inceleme.
-3. Demo paketi, `demo/sonuclar_sablon.json`, compose denemesi, arayüzün gerçek veriyle denetimi.
-4. Etiket, Türkiye testi (bir kez), son inceleme, README, temiz klon denemesi.
+1. RoMa yalnız kontrol bölgelerinde ve eski haritada (KARARLAR 27), sonra `faz3_ozet.py` ve ADR 0007 hükmü.
+2. Demo: `docker compose up --build` denemesi; arayüzün gerçek veriyle denetimi.
+3. Etiket, sonra `scripts/sakli_turkiye.py olc` (bir kez).
+4. Son inceleme, README (`veri/readme_kur.py`), temiz klon denemesi.
 
 ## Bilinmesi gerekenler
 

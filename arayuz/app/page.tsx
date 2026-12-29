@@ -4,7 +4,7 @@ import { useState } from "react";
 import { Hata, Yukleniyor } from "@/bilesenler/Haller";
 import { Serit } from "@/bilesenler/Serit";
 import { UcusEkrani } from "@/bilesenler/UcusEkrani";
-import { metre, tarih } from "@/lib/hukum";
+import { GUVEN_SINIRI_M, metre, tarih } from "@/lib/hukum";
 import type { Kayit, Paket } from "@/lib/turler";
 import { type Canli, useCanli, usePaket } from "@/lib/veri";
 
@@ -65,7 +65,7 @@ function Bitis({ kayit }: { kayit: Kayit }) {
   if (!son) return null;
   const fark = Math.hypot(son.gercek[0] - son.tahmin[0], son.gercek[1] - son.tahmin[1]);
   const ne = {
-    vardi: "Uçuş rotanın sonuna ulaştı.",
+    vardi: fark > GUVEN_SINIRI_M ? "Araç rotanın sonuna vardığını sandı ama varmadı." : "Uçuş rotanın sonuna ulaştı.",
     sure_bitti: "Uçuş süresi doldu, rota tamamlanmadı.",
     belirsizlikte_durdu: "Belirsizlik 50 metreyi aştığı için araç durdu.",
     goruntu_alanindan_cikti: "Araç görüntüsü olan alanın dışına çıktı.",
