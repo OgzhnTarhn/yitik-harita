@@ -19,7 +19,7 @@ RUN curl -fsSL https://developer.download.nvidia.com/compute/cuda/repos/ubuntu24
     && echo "deb [signed-by=/usr/share/keyrings/cuda.asc] https://developer.download.nvidia.com/compute/cuda/repos/ubuntu2404/x86_64/ /" \
        > /etc/apt/sources.list.d/cuda.list \
     && apt-get update && apt-get install -y --no-install-recommends \
-       cuda-toolkit-12-8-config-common libcublas-12-8 libcufft-12-8 cuda-cudart-12-8 libcudnn9-cuda-12 \
+       cuda-toolkit-12-8-config-common libcublas-12-8 libcufft-12-8 libcurand-12-8 cuda-cudart-12-8 libcudnn9-cuda-12 \
     && rm -rf /var/lib/apt/lists/*
 WORKDIR /motor
 
