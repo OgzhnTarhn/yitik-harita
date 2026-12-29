@@ -1,0 +1,67 @@
+"""Kurtarmali ucus filtresi, daha once uretilmemis yorungelerde -> results/faz9_filtre.json (olcutler: ADR 0012).
+
+Kullanim: python scripts/faz9_filtre.py [--ek _yeni]
+"""
+
+import argparse
+import json
+
+import numpy as np
+
+from faz3_ozet import aralik
+from guven_ortak import KOK
+from yitik.filtre import FiltreAyari
+from yol_haritasi_teshis import ROLLER, TOHUM, kararlar, ucus_filtrele
+
+AYARLAR = {"onceki": FiltreAyari(rastgele_oran=0.0), "kurtarma": FiltreAyari()}
+OLCULER = ("basari", "emin", "emin_ama_yanlis")
+YANLIS_SINIRI, DUSUS_SINIRI, EMIN_SINIRI = 0.01, 0.04, 0.70
+
+
+def kapi(roller: dict) -> dict[str, bool]:
+    """ADR 0012'nin ilk uc olcutu; her biri iki rolde ayri ayri tutmali."""
+    k = {
+        "yanlis": all(r["kurtarma"]["emin_ama_yanlis"]["deger"] <= YANLIS_SINIRI for r in roller.values()),
+        "dusus": all(r["basari_farki"]["deger"] >= -DUSUS_SINIRI for r in roller.values()),
+        "emin": all(r["kurtarma"]["emin"]["deger"] >= EMIN_SINIRI for r in roller.values()),
+    }
+    return k | {
+        "gecti": all(k.values()),
+        "onceki_de_yanlis_sinirinda": all(
+            r["onceki"]["emin_ama_yanlis"]["deger"] <= YANLIS_SINIRI for r in roller.values()
+        ),
+    }
+
+
+def main() -> None:
+    p = argparse.ArgumentParser(description=__doc__)
+    p.add_argument("--ek", default="_yeni")
+    ucuslar = kararlar(p.parse_args().ek)
+    satir = {a: [] for a in AYARLAR}
+    kunye, yanlis = [], {a: {} for a in AYARLAR}
+    for x in ucuslar:
+        for t in range(TOHUM):
+            for ad, ayar in AYARLAR.items():
+                s = ucus_filtrele(x, ayar, t)
+                satir[ad] += s
+                if n := sum(q[2] for q in s):
+                    anahtar = f"{x['rol']}/{x['bolge']}/{x['u']}"
+                    yanlis[ad][anahtar] = yanlis[ad].get(anahtar, 0) + n
+            kunye += [(x["rol"], x["grup"])] * len(s)
+    rol, grup = (np.array(v) for v in zip(*kunye, strict=True))
+    d = {ad: np.array(v, dtype=float) for ad, v in satir.items()}
+    roller = {}
+    for r in ROLLER:
+        m = rol == r
+        roller[r] = {"grup": len(set(grup[m])), "ucus": sum(x["rol"] == r for x in ucuslar)}
+        roller[r] |= {a: {o: aralik(d[a][m, i], grup[m]) for i, o in enumerate(OLCULER)} for a in AYARLAR}
+        roller[r]["basari_farki"] = aralik(d["kurtarma"][m, 0], grup[m], d["onceki"][m, 0])
+    cikti = {"tohum": TOHUM, "roller": roller, "yanlis_kareler": yanlis, "kapi": kapi(roller)}
+    (KOK / "results/faz9_filtre.json").write_text(
+        json.dumps(cikti, indent=1, ensure_ascii=False) + "\n", encoding="utf8"
+    )
+    print(json.dumps(cikti, indent=1, ensure_ascii=False))
+
+
+if __name__ == "__main__":
+    main()

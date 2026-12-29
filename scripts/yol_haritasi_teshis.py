@@ -21,10 +21,10 @@ ROLLER = ("kontrol", "degismis")
 NEDENLER = ("basari", "secim", "esleme", "arama")
 ARAMALAR = {"k5": (5, 1.0), "k10": (10, 1.0), "k20": (20, 1.0), "k5_yakin": (5, 0.25)}  # aday sayisi, on hata carpani
 SECENEKLER = {
-    "simdiki": FiltreAyari(),
+    "simdiki": FiltreAyari(rastgele_oran=0.0),
     "kurtarma_2": FiltreAyari(rastgele_oran=0.02),
     "kurtarma_5": FiltreAyari(rastgele_oran=0.05),
-    "yumusatma": FiltreAyari(yumusatma=0.5),
+    "yumusatma": FiltreAyari(rastgele_oran=0.0, yumusatma=0.5),
 }
 TOHUM, ISINMA, YAKIN_M, DOGRU_M = 3, 10, 60.0, 25.0
 
@@ -107,15 +107,15 @@ def arama_ozet() -> dict:
     return sonuc
 
 
-def kararlar() -> None:
+def kararlar(ek: str = "") -> list[dict]:
     """Ucus karelerinin guven kararlarini bir kez hesaplar; filtre secenekleri bunun ustunde kosar."""
     t, paketler, ucuslar = tablo(oku("tek_kare", "temiz", "aliked-lightglue")), {}, []
-    for b in oku("ucus", "temiz", "aliked-lightglue"):
+    for b in oku("ucus", "temiz", "aliked-lightglue" + ek):
         if "eski" not in b["sonuclar"]:
             continue
         g = b["grup"]
-        paketler.setdefault(g, None)
-        paketler[g] = paketler[g] or paket_egit(t, g, OLCEK_TURU)
+        if g not in paketler:
+            paketler[g] = paket_egit(t, g, OLCEK_TURU)
         for u in sorted({q["ucus"] for q in b["kareler"]}):
             ikili = [(q, s) for q, s in zip(b["kareler"], b["sonuclar"]["eski"], strict=True) if q["ucus"] == u]
             k = [paketler[g].karar(s, q["olc_yaw"], q["olc_h"]) for q, s in ikili]
@@ -126,7 +126,26 @@ def kararlar() -> None:
                 "artim": np.array([q["artim"] for q, _ in ikili]),
                 "aday": [np.array(x["adaylar"]) for x in k], "p": [np.array(x["olasiliklar"]) for x in k],
             })  # fmt: skip
-    (ARA / "kararlar.pkl").write_bytes(pickle.dumps(ucuslar))
+    ARA.mkdir(parents=True, exist_ok=True)
+    (ARA / f"kararlar{ek}.pkl").write_bytes(pickle.dumps(ucuslar))
+    return ucuslar
+
+
+def ucus_filtrele(x: dict, ayar: FiltreAyari, tohum: int) -> list[tuple[bool, bool, bool]]:
+    """Isinmadan sonraki her kare icin (dogru, emin, emin ama yanlis)."""
+    f, satirlar = ParcacikFiltresi(x["on"], 110.0, ayar, x["u"] + 100 * tohum), []
+    for i, (a, p) in enumerate(zip(x["aday"], x["p"], strict=True)):
+        if i:
+            f.ilerle(x["artim"][i])
+        if len(p):
+            f.guncelle(Olcumler(a, p / max(1.0, p.sum() / 0.98), np.full(len(p), 5.0)))
+        if i < ISINMA:
+            continue
+        d = f.kestirim()
+        dogru = bool(np.hypot(*(np.array([d.e, d.n]) - x["gercek"][i])) <= DOGRU_M)
+        emin = bool(2 * d.std_m <= DOGRU_M)
+        satirlar.append((dogru, emin, emin and not dogru))
+    return satirlar
 
 
 def filtre(secenek: str) -> None:
@@ -134,20 +153,11 @@ def filtre(secenek: str) -> None:
     gruplar, yanlis_ucus = {}, {}
     for x in pickle.loads((ARA / "kararlar.pkl").read_bytes()):
         for t in range(TOHUM):
-            f = ParcacikFiltresi(x["on"], 110.0, SECENEKLER[secenek], x["u"] + 100 * t)
-            for i, (a, p) in enumerate(zip(x["aday"], x["p"], strict=True)):
-                if i:
-                    f.ilerle(x["artim"][i])
-                if len(p):
-                    f.guncelle(Olcumler(a, p / max(1.0, p.sum() / 0.98), np.full(len(p), 5.0)))
-                if i < ISINMA:
-                    continue
-                d = f.kestirim()
-                dogru, emin = np.hypot(*(np.array([d.e, d.n]) - x["gercek"][i])) <= DOGRU_M, 2 * d.std_m <= DOGRU_M
-                gruplar.setdefault((x["rol"], x["grup"]), []).append((dogru, emin, emin and not dogru))
-                if emin and not dogru:
-                    anahtar = f"{x['rol']}/{x['bolge']}/{x['u']}"
-                    yanlis_ucus[anahtar] = yanlis_ucus.get(anahtar, 0) + 1
+            satirlar = ucus_filtrele(x, SECENEKLER[secenek], t)
+            gruplar.setdefault((x["rol"], x["grup"]), []).extend(satirlar)
+            if yanlis := sum(s[2] for s in satirlar):
+                anahtar = f"{x['rol']}/{x['bolge']}/{x['u']}"
+                yanlis_ucus[anahtar] = yanlis_ucus.get(anahtar, 0) + yanlis
     o = {r: dict(zip(("basari", "emin", "emin_ama_yanlis"), grup_ortalamasi(gruplar, r), strict=True)) for r in ROLLER}
     o["yanlis_kareler"] = yanlis_ucus
     (ARA / f"filtre_{secenek}.json").write_text(json.dumps(o), encoding="utf8")
