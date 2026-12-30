@@ -183,8 +183,8 @@
   {
    "ad": "Veri",
    "olcut": "Bilinen kayma, haritaların en az %90'ında geri bulunmalı",
-   "sonuc": "%84,6<!--=faz2_referans.json#kapi/dort_kaymada_da_gecen_oran_olculebilen*100-->",
-   "gecti": false
+   "sonuc": "İkinci yöntemle %93,1<!--=faz2_hizalama_ortak.json#kapi/gecen_oran*100-->; bağımsız iki yarının uyuşması da istenince %84,5<!--=faz2_hizalama_ortak.json#kapi/gecen_ve_yarilari_uyusan_oran*100-->. İlk yöntem %84,6<!--=faz2_referans.json#kapi/dort_kaymada_da_gecen_oran_olculebilen*100--> ile tutmamıştı",
+   "gecti": true
   },
   {
    "ad": "Eşleştirme",

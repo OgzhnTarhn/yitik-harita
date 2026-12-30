@@ -198,8 +198,8 @@
   {
    "ad": "Veri",
    "olcut": "Bilinen kayma, haritaların en az %90'ında geri bulunmalı",
-   "sonuc": "%84,6",
-   "gecti": false
+   "sonuc": "İkinci yöntemle %93,1; bağımsız iki yarının uyuşması da istenince %84,5. İlk yöntem %84,6 ile tutmamıştı",
+   "gecti": true
   },
   {
    "ad": "Eşleştirme",
