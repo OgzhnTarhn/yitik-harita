@@ -1,58 +1,75 @@
 "use client";
 import { useCallback, useEffect, useState } from "react";
 import { Hata, Yukleniyor } from "@/bilesenler/Haller";
+import { HukumSimge } from "@/bilesenler/Hukum";
 import { Serit } from "@/bilesenler/Serit";
 import { UcusEkrani } from "@/bilesenler/UcusEkrani";
+import { durumHesapla, metre } from "@/lib/hukum";
 import type { Kayit, Paket } from "@/lib/turler";
-import { useKayit, usePaket } from "@/lib/veri";
+import { useKayitlar, usePaket } from "@/lib/veri";
 
 const HIZLAR = [1, 2, 4];
+const BOS: Paket["kayitlar"] = [];
 
 export default function Kayitlar() {
   const p = usePaket();
   const [id, setId] = useState<string | null>(null);
-  const kayitlar = p.hal === "hazir" ? p.veri.kayitlar : [];
-  const secili = id ?? kayitlar[0]?.id ?? null;
-  const k = useKayit(secili);
+  const [i, setI] = useState(0); // kare no ortaktir: ucus degisince ayni anda kalinir
+  const liste = p.hal === "hazir" ? p.veri.kayitlar : BOS;
+  const secili = id ?? liste[0]?.id ?? null;
+  const { kayitlar, yenile } = useKayitlar(liste);
+  const k = secili ? kayitlar[secili] : undefined;
   return (
     <>
       <div className="sayfa-basi">
         <h1>Kayıtlar</h1>
-        {kayitlar.length > 0 && (
-          <label className="secici">
-            <span>Uçuş</span>
-            <select value={secili ?? ""} onChange={(o) => setId(o.target.value)}>
-              {kayitlar.map((q) => <option key={q.id} value={q.id}>{q.ad}</option>)}
-            </select>
-          </label>
+        {liste.length > 0 && (
+          <fieldset className="secim">
+            <legend className="gizli">Aynı rota, farklı harita. Yanında o andaki hata çemberi yazar.</legend>
+            {liste.map((q) => (
+              <label key={q.id}>
+                <input type="radio" name="ucus" value={q.id} checked={q.id === secili} onChange={() => setId(q.id)} />
+                <span>{q.ad}</span>
+                <OAnki kayit={kayitlar[q.id]} i={i} />
+              </label>
+            ))}
+          </fieldset>
         )}
-        {kayitlar.length > 0 && <p>{kayitlar.find((q) => q.id === secili)?.aciklama}</p>}
+        {liste.length > 0 && <p>{liste.find((q) => q.id === secili)?.aciklama}</p>}
       </div>
       {p.hal === "yukleniyor" && <Yukleniyor ne="Kayıt listesi" />}
       {p.hal === "hata" && <Hata baslik="Kayıt listesi yüklenemedi" yenile={p.yenile}>Liste dosyasına ulaşılamadı. Yeniden yükleyin.</Hata>}
-      {p.hal === "hazir" && kayitlar.length === 0 && (
-        <div className="hal"><h2>Kayıtlı uçuş yok</h2><p>Görev ekranından bir uçuş başlatın; bitince burada görünür.</p></div>
+      {p.hal === "hazir" && liste.length === 0 && (
+        <div className="hal"><h2>Kayıtlı uçuş yok</h2><p>Bu bölge için kaydedilmiş uçuş bulunmuyor. Görev ekranından canlı uçuş başlatabilirsiniz.</p></div>
       )}
-      {p.hal === "hazir" && secili && k.hal === "yukleniyor" && <Yukleniyor ne="Uçuş" />}
-      {k.hal === "hata" && <Hata baslik="Bu uçuş açılamadı" yenile={k.yenile}>Kayıt dosyası okunamadı. Yeniden yükleyin ya da listeden başka bir uçuş seçin.</Hata>}
-      {p.hal === "hazir" && k.hal === "hazir" && <Oynatici key={k.veri.id} kayit={k.veri} paket={p.veri} />}
+      {secili && !k && <Yukleniyor ne="Uçuş" />}
+      {secili && k === "hata" && <Hata baslik="Bu uçuş açılamadı" yenile={() => yenile(secili)}>Kayıt dosyası okunamadı. Yeniden yükleyin ya da başka bir uçuş seçin.</Hata>}
+      {p.hal === "hazir" && k && k !== "hata" && <Oynatici kayit={k} paket={p.veri} i={i} setI={setI} />}
     </>
   );
 }
 
-function Oynatici({ kayit, paket }: { kayit: Kayit; paket: Paket }) {
-  const [i, setI] = useState(0);
+/** Secenegin yaninda ayni andaki cember: haritalar arasindaki fark tiklamadan gorunur. */
+function OAnki({ kayit, i }: { kayit?: Kayit | "hata"; i: number }) {
+  const a = kayit && kayit !== "hata" ? kayit.adimlar[Math.min(i, kayit.adimlar.length - 1)] : undefined;
+  if (!a) return null;
+  const d = durumHesapla(a);
+  return <span className="o-anki"><HukumSimge hukum={d.hukum} boy={18} />{metre(Math.ceil(d.yaricap))}</span>;
+}
+
+function Oynatici({ kayit, paket, i: istenen, setI }: { kayit: Kayit; paket: Paket; i: number; setI: (f: (x: number) => number) => void }) {
   const [oynuyor, setOynuyor] = useState(false);
   const [hiz, setHiz] = useState(2);
   const [gercek, setGercek] = useState(false);
   const son = kayit.adimlar.length - 1;
+  const i = Math.max(0, Math.min(son, istenen));
   useEffect(() => {
     if (!oynuyor) return;
     const z = setInterval(() => setI((x) => Math.min(son, x + 1)), 1000 / hiz);
     return () => clearInterval(z);
-  }, [oynuyor, hiz, son]);
+  }, [oynuyor, hiz, son, setI]);
   useEffect(() => { if (i >= son) setOynuyor(false); }, [i, son]);
-  const git = useCallback((x: number) => { setOynuyor(false); setI(Math.max(0, Math.min(son, x))); }, [son]);
+  const git = useCallback((x: number) => { setOynuyor(false); setI(() => Math.max(0, Math.min(son, x))); }, [son, setI]);
   const haritasiz = kayit.haritaId === "odometri";
   const harita = paket.haritalar[haritasiz ? "eski" : kayit.haritaId];
   if (!harita || son < 0) return <Hata baslik="Bu uçuş boş">Kayıtta hiç kare yok. Listeden başka bir uçuş seçin.</Hata>;
@@ -62,7 +79,7 @@ function Oynatici({ kayit, paket }: { kayit: Kayit; paket: Paket }) {
         <>
           <Serit adimlar={kayit.adimlar} secili={i} sec={git} />
           <div className="oynatma" role="group" aria-label="Oynatma">
-            <button type="button" className="dugme ana" onClick={() => { if (i >= son) setI(0); setOynuyor(!oynuyor); }}>
+            <button type="button" className="dugme ana" onClick={() => { if (i >= son) setI(() => 0); setOynuyor(!oynuyor); }}>
               {oynuyor ? "Duraklat" : i >= son ? "Baştan oynat" : "Oynat"}
             </button>
             <button type="button" className="dugme" onClick={() => git(i - 1)} disabled={i === 0}>Önceki kare</button>
@@ -71,7 +88,6 @@ function Oynatici({ kayit, paket }: { kayit: Kayit; paket: Paket }) {
               <select value={hiz} onChange={(o) => setHiz(Number(o.target.value))}>{HIZLAR.map((h) => <option key={h} value={h}>{h} kat</option>)}</select>
             </label>
             <label className="kutucuk"><input type="checkbox" checked={gercek} onChange={(o) => setGercek(o.target.checked)} />Gerçek yolu göster</label>
-            <p className="sayac">Kare {i + 1} / {son + 1}</p>
           </div>
         </>
       } />

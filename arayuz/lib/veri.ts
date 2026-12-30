@@ -31,6 +31,43 @@ export function useJson<T>(adres: string | null): Yuk<T> {
 export const usePaket = () => useJson<Paket>("/veri/paket.json");
 export const useKayit = (id: string | null) => useJson<Kayit>(id ? `/veri/kayit/${id}.json` : null);
 
+/** Karsilastirilan kayitlarin hepsi birden okunur; ucus degisince ekran bosalmaz. */
+export function useKayitlar(liste: Paket["kayitlar"]): { kayitlar: Record<string, Kayit | "hata">; yenile: (id: string) => void } {
+  const [kayitlar, setK] = useState<Record<string, Kayit | "hata">>({});
+  const yukle = useCallback(async (id: string, sinyal?: AbortSignal) => {
+    const sonuc = await al<Kayit>(`/veri/kayit/${id}.json`, sinyal).catch(() => "hata" as const);
+    if (!sinyal?.aborted) setK((e) => ({ ...e, [id]: sonuc }));
+  }, []);
+  useEffect(() => {
+    const k = new AbortController();
+    for (const q of liste) void yukle(q.id, k.signal);
+    return () => k.abort();
+  }, [liste, yukle]);
+  const yenile = useCallback((id: string) => {
+    setK((e) => Object.fromEntries(Object.entries(e).filter(([a]) => a !== id)));
+    void yukle(id);
+  }, [yukle]);
+  return { kayitlar, yenile };
+}
+
+/** Konum motoru ayakta mi? Ucus baslatilmadan once sorulur ki calismayacak dugme gosterilmesin. */
+export type MotorHali = "soruluyor" | "hazir" | "kapali";
+export function useMotor(sor: boolean): { motor: MotorHali; yenile: () => void } {
+  const [no, setNo] = useState(0);
+  const [motor, setMotor] = useState<MotorHali>("soruluyor");
+  useEffect(() => {
+    if (!sor) return;
+    const k = new AbortController();
+    setMotor("soruluyor");
+    al<{ motor: boolean }>("/api/saglik", k.signal).then(
+      (v) => setMotor(v.motor ? "hazir" : "kapali"),
+      () => !k.signal.aborted && setMotor("kapali"),
+    );
+    return () => k.abort();
+  }, [sor, no]);
+  return { motor, yenile: useCallback(() => setNo((n) => n + 1), []) };
+}
+
 /* ---- Onarim kararlari ---- */
 
 export interface Kararlar {

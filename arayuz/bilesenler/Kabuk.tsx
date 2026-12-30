@@ -6,7 +6,7 @@ import { type ReactNode, useEffect, useState } from "react";
 const SAYFALAR = [
   ["/", "Görev"],
   ["/degisim/", "Değişim"],
-  ["/onarim/", "Onarım geçmişi"],
+  ["/onarim/", "Onarımlar"],
   ["/kayit/", "Kayıtlar"],
   ["/sonuclar/", "Sonuçlar"],
 ] as const;

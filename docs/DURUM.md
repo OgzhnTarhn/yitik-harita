@@ -1,6 +1,6 @@
 # Durum
 
-Son güncelleme: 30 Aralık 2026.
+Son güncelleme: 31 Aralık 2026.
 
 | Faz | Durum | Sonuç |
 |---|---|---|
@@ -11,7 +11,7 @@ Son güncelleme: 30 Aralık 2026.
 | 4 Güven | Bitti | Sınır yöntemi ölçütü kıl payı geçti (ADR 0008). Neden modeli F1 ölçütünü geçti ama "harita değişmiş" ile "yanlış eşleşme"yi ayıramıyor (AUC 0,54); arayüz ikisini birleştiriyor (ADR 0005 eki) |
 | 5 Onarım | Bitti | Kapı tuttu: başarı +20 puan, zarar %1,3. Kazanç değişime özgü değil; büyük ortak kaymada koruma eksik (ADR 0009) |
 | 6 Motor | Bitti, **kapı tutmadı** | Bellek ve ortanca fark tuttu; hız (p95 829 ms, sınır 500) ve eşlik (%7,1 kare 2 m üstü, sınır %5) tutmadı (ADR 0010). Kapalı döngü: haritayla 60/60 uçuş vardı, haritasız %68; onarım fark yaratmadı |
-| 7 Arayüz | Bitti | Üç görev gerçek veriyle denendi, axe 0 ihlal, konsolda hata yok (DESIGN_RATIONALE eki) |
+| 7 Arayüz | Bitti, 31 Aralık'ta düzeltildi | Hata çemberi gerçek konumu içerecek biçimde yeniden hesaplanıyor, kamera ile harita yan yana, axe 0 ihlal. Bu sürümde canlı uçuş henüz denenmedi (DESIGN_RATIONALE eki) |
 | 8 Bitiriş | Bitti | Türkiye testi bir kez koşuldu: 4 yerde %65 bulundu, %64 kabul, 377 karede 1 yanlış güven; beklenti doğrulanmadı (ADR 0011). README iki dilde |
 | 9 Filtre kurtarması | Bitti, **olumsuz sonuç** | İki tur da kapalı döngüde gereksiz duruş yaptı; filtre eski ayarında kaldı (ADR 0012) |
 | 2b Hizalama, ikinci yöntem | Bitti | Kapı tuttu: 58 haritanın 54'ü (%93,1, sınır %90). İki yarının uyuşması da istenince %84,5 (ADR 0013) |

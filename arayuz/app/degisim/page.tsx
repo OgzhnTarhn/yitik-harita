@@ -1,8 +1,9 @@
 "use client";
+import Link from "next/link";
 import { useMemo, useState } from "react";
 import { Hata, Yukleniyor } from "@/bilesenler/Haller";
 import { Harita } from "@/bilesenler/Harita";
-import { DURUM_ADI, OnarimSimge } from "@/bilesenler/OnarimDurumu";
+import { alanAdi, DURUM_ADI, OnarimSimge } from "@/bilesenler/OnarimDurumu";
 import { metre, tarih, yuzde } from "@/lib/hukum";
 import type { Nokta, OnarimDurumu, Paket } from "@/lib/turler";
 import { useKararlar, usePaket } from "@/lib/veri";
@@ -42,42 +43,50 @@ function Govde({ paket }: { paket: Paket }) {
   if (!eski || !yeni) return <Hata baslik="Karşılaştırılacak görüntü yok">Bu bölgenin yeni görüntüsü pakette bulunmuyor.</Hata>;
   if (!secili) return <div className="hal"><h2>Değişen alan bulunmadı</h2><p>Önceki uçuşun gördüğü her yer haritayla uyuştu. Yapmanız gereken bir şey yok.</p></div>;
 
+  const bekleyen = onarimlar.filter((o) => o.durum === "bekliyor");
+  const siradaki = bekleyen.find((o) => o.id !== secili.id);
   const uygula = async (id: string, durum: OnarimDurumu, once: OnarimDurumu) => {
+    setSecili(id); // karardan sonra ayni alanda kalinir: ikinci tik baska bir alani onaylamaz
     const oldu = await kararVer(id, durum);
     if (!oldu) return setMesaj({ metin: "Karar motora iletilemedi, hiçbir şey değişmedi. Bağlantıyı denetleyip yeniden deneyin." });
     const ne = { onaylandi: "onaylandı", reddedildi: "reddedildi", bekliyor: "yeniden karar bekliyor", geri_alindi: "geri alındı" }[durum];
-    setMesaj({ metin: `${id} alanı ${ne}.`, geri: () => void uygula(id, once, durum) });
+    setMesaj({ metin: `${alanAdi(id)} ${ne}.`, geri: durum === "reddedildi" ? () => void uygula(id, once, durum) : undefined });
   };
   return (
     <div className="ucus">
       <aside className="ucus-yan" aria-label="Değişen alanlar" tabIndex={0}>
         <section className="blok karar" aria-labelledby="secili-ad">
-          <h2 id="secili-ad">{secili.id} alanı</h2>
+          <h2 id="secili-ad">{alanAdi(secili.id)}</h2>
           <p className="durum-satiri"><OnarimSimge durum={secili.durum} />{DURUM_ADI[secili.durum]}</p>
           <dl className="olasiliklar">
             <div><dt>Büyüklük</dt><dd>{hektar.format(secili.alanHa)} hektar</dd></div>
             <div><dt>Eski haritayla uyum</dt><dd>{yuzde(secili.uyum)}</dd></div>
-            <div><dt>Gören kare</dt><dd>{secili.kareSayisi}</dd></div>
+            <div><dt>Alanı gören kare</dt><dd>{secili.kareSayisi}</dd></div>
             <div><dt>En büyük konum hatası sınırı</dt><dd>{metre(secili.enKotuSinir)}</dd></div>
           </dl>
           {secili.kareSayisi < 3 && <p className="not-uyari"><strong>Az kare:</strong> Bu alanı yalnız {secili.kareSayisi} kare gördü. Emin değilseniz reddedin.</p>}
           <div className="dugmeler">
-            {secili.durum !== "onaylandi" && <button type="button" className="dugme ana" onClick={() => void uygula(secili.id, "onaylandi", secili.durum)}>Onarımı onayla</button>}
+            {secili.durum !== "bekliyor" && siradaki && <button type="button" className="dugme ana" onClick={() => { setSecili(siradaki.id); setMesaj(null); }}>Sıradaki: {alanAdi(siradaki.id)}</button>}
+            {secili.durum !== "onaylandi" && <button type="button" className={secili.durum === "bekliyor" ? "dugme ana" : "dugme"} onClick={() => void uygula(secili.id, "onaylandi", secili.durum)}>Onarımı onayla</button>}
             {secili.durum === "bekliyor" && <button type="button" className="dugme" onClick={() => void uygula(secili.id, "reddedildi", secili.durum)}>Onarımı reddet</button>}
             {secili.durum === "onaylandi" && <button type="button" className="dugme" onClick={() => void uygula(secili.id, "geri_alindi", secili.durum)}>Onarımı geri al</button>}
           </div>
           <div role="status" className="bildirim">
-            {mesaj && <p>{mesaj.metin} {mesaj.geri && <button type="button" className="dugme sade" onClick={mesaj.geri}>Son kararı geri al</button>}</p>}
+            {mesaj && <p>{mesaj.metin} {mesaj.geri && <button type="button" className="dugme sade" onClick={mesaj.geri}>Reddi geri al</button>}</p>}
           </div>
           {!bagli && <p className="kucuk">Motor bağlı değil. Kararlarınız yalnız bu tarayıcıda saklanır.</p>}
         </section>
         <section aria-labelledby="alanlar-ad">
           <h2 id="alanlar-ad">Bütün alanlar</h2>
+          <p className="kucuk">
+            {bekleyen.length > 0 ? `${onarimlar.length} alanın ${bekleyen.length} tanesi karar bekliyor.` : "Bütün alanlara karar verildi."}{" "}
+            {onarimlar.some((o) => o.durum === "onaylandi") && <Link href="/">Onarılmış haritayla uçun</Link>}
+          </p>
           <ul className="alanlar">
             {onarimlar.map((o) => (
               <li key={o.id}>
                 <button type="button" aria-pressed={o.id === secili.id} onClick={() => { setSecili(o.id); setMesaj(null); }}>
-                  <strong>{o.id}</strong><span>{hektar.format(o.alanHa)} hektar</span>
+                  <strong>{alanAdi(o.id)}</strong><span>{hektar.format(o.alanHa)} hektar</span>
                   <span className="durum-satiri"><OnarimSimge durum={o.durum} />{DURUM_ADI[o.durum]}</span>
                 </button>
               </li>
@@ -88,12 +97,11 @@ function Govde({ paket }: { paket: Paket }) {
       <div className="ucus-harita">
         <Harita harita={eski} baslik="Eski ve yeni görüntü" ustGoruntu={{ goruntu: yeni.goruntu, kesim }} onarimlar={onarimlar}
           seciliOnarim={secili.id} baslangicOdak={odak} />
-        <label className="karsilastir">
-          <span>Yeni: {tarih(yeni.tarih)}</span>
+        <div className="karsilastir">
           <input type="range" min={0} max={100} step={5} value={kesim} onChange={(o) => setKesim(Number(o.target.value))}
             aria-label="Yeni görüntünün kapladığı pay" aria-valuetext={`Soldan yüzde ${kesim} yeni görüntü`} />
-          <span>Eski: {tarih(eski.tarih)}</span>
-        </label>
+          <p><span>Solda yeni: {tarih(yeni.tarih)}</span><span>Sağda eski: {tarih(eski.tarih)}</span></p>
+        </div>
       </div>
     </div>
   );

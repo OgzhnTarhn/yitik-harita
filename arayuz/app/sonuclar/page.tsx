@@ -1,5 +1,6 @@
 "use client";
 import { Hata, Yukleniyor } from "@/bilesenler/Haller";
+import { OnarimSimge } from "@/bilesenler/OnarimDurumu";
 import { useJson, usePaket } from "@/lib/veri";
 
 interface Olcum { ad: string; deger: number; alt?: number; ust?: number; birim: "oran" | "m" | "ms"; not?: string }
@@ -36,7 +37,7 @@ export default function Sayfa() {
             <div className="tablo-kabi" tabIndex={0} role="region" aria-label="Ölçütler">
               <table>
                 <thead><tr><th scope="col">Bölüm</th><th scope="col">Ölçüt</th><th scope="col">Ölçülen</th><th scope="col">Sonuç</th></tr></thead>
-                <tbody>{s.veri.kapilar.map((k) => <tr key={k.ad}><th scope="row">{k.ad}</th><td>{k.olcut}</td><td>{k.sonuc}</td><td><strong>{k.gecti ? "Tuttu" : "Tutmadı"}</strong></td></tr>)}</tbody>
+                <tbody>{s.veri.kapilar.map((k) => <tr key={k.ad}><th scope="row">{k.ad}</th><td>{k.olcut}</td><td>{k.sonuc}</td><td><span className="durum-satiri"><OnarimSimge durum={k.gecti ? "onaylandi" : "reddedildi"} /><strong>{k.gecti ? "Tuttu" : "Tutmadı"}</strong></span></td></tr>)}</tbody>
               </table>
             </div>
           </section>

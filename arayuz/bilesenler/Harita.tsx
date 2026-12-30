@@ -1,10 +1,11 @@
 "use client";
 // Harita: uydu goruntusu ustunde rota, iz, konum ve gercek olcekli hata cemberi.
 import { useCallback, useEffect, useId, useRef, useState } from "react";
-import { gorunenAlan, type Gorunum, olcekUzunlugu, sinirla, svgNokta } from "@/lib/harita";
+import { gorunenAlan, type Gorunum, olcekUzunlugu, rotaGorunumu, sinirla, svgNokta } from "@/lib/harita";
 import type { Durum } from "@/lib/hukum";
-import { metre } from "@/lib/hukum";
+import { metre, tarih } from "@/lib/hukum";
 import type { HaritaBilgisi, Nokta, Onarim } from "@/lib/turler";
+import { alanNo } from "./OnarimDurumu";
 
 interface Props {
   harita: HaritaBilgisi;
@@ -20,6 +21,7 @@ interface Props {
   seciliOnarim?: string | null;
   ustGoruntu?: { goruntu: string; kesim: number } | null; // karsilastirma: solun yuzdesi
   baslangicOdak?: { merkez: Nokta; olcek: number } | null;
+  haritasiz?: boolean; // goruntu yalniz arka plan
 }
 
 const yol = (s: HaritaBilgisi["sinir"], n: Nokta[]) => n.map((p) => svgNokta(s, p).map((v) => v.toFixed(1)).join(",")).join(" ");
@@ -30,8 +32,9 @@ export function Harita(p: Props) {
   const s = p.harita.sinir;
   const [piksel, setPiksel] = useState<Nokta>([800, 600]);
   const oran = piksel[0] / piksel[1];
-  const [g, setG] = useState<Gorunum>({ x: (s[2] - s[0]) / 2, y: (s[3] - s[1]) / 2, olcek: 1 });
-  const [izle, setIzle] = useState(true);
+  const [secilen, setG] = useState<Gorunum | null>(null); // null: rotaya sigdirilir, kutu boyu degisince de
+  const g = secilen ?? rotaGorunumu(s, p.rota, oran);
+  const [izle, setIzle] = useState(false);
   const surukle = useRef<{ x: number; y: number; g: Gorunum } | null>(null);
 
   useEffect(() => {
@@ -131,7 +134,7 @@ export function Harita(p: Props) {
                 <rect x={x} y={y} width={o.kose[2] - o.kose[0]} height={o.kose[3] - o.kose[1]} fill="none"
                   stroke="var(--color-duzeltme-harita)" strokeWidth={(secili ? 4 : 2) * mpp}
                   strokeDasharray={o.durum === "onaylandi" ? undefined : `${8 * mpp} ${5 * mpp}`} />
-                <text x={x + 8 * mpp} y={y + 22 * mpp} fontSize={18 * mpp} className="harita-yazi">{o.id}</text>
+                <text x={x + 8 * mpp} y={y + 22 * mpp} fontSize={18 * mpp} className="harita-yazi">{alanNo(o.id)}</text>
               </g>
             );
           })}
@@ -139,6 +142,8 @@ export function Harita(p: Props) {
             <>
               <polyline points={yol(s, p.rota)} className="hale" strokeWidth={5 * mpp} />
               <polyline points={yol(s, p.rota)} className="rota" strokeWidth={2 * mpp} strokeDasharray={`${2 * mpp} ${6 * mpp}`} />
+              {!p.konum && <Uc s={s} n={p.rota[0]} mpp={mpp} ad="Başlangıç" bas />}
+              <Uc s={s} n={p.rota[p.rota.length - 1]} mpp={mpp} ad="Hedef" />
             </>
           )}
           {p.gercekIz && p.gercekIz.length > 1 && (
@@ -163,6 +168,9 @@ export function Harita(p: Props) {
               )}
             </g>
           )}
+          {p.ustGoruntu && p.ustGoruntu.kesim > 0 && p.ustGoruntu.kesim < 100 && (
+            <Ayrac x={a.x - en / 2 + en * (p.ustGoruntu.kesim / 100)} ust={a.y - boy / 2} alt={a.y + boy / 2} mpp={mpp} kesim={p.ustGoruntu.kesim} />
+          )}
         </svg>
       </div>
       <div className="harita-dugmeler" role="group" aria-label="Harita görünümü">
@@ -174,14 +182,45 @@ export function Harita(p: Props) {
             Aracı izle
           </button>
         )}
-        <button type="button" className="genis" onClick={() => { setIzle(false); setG({ ...a, olcek: 1 }); }}>Tümünü göster</button>
+        <button type="button" className="genis" onClick={() => { setIzle(false); setG(p.rota ? null : { ...a, olcek: 1 }); }}>{p.rota ? "Rotayı göster" : "Tümünü göster"}</button>
       </div>
       <div className="harita-kunye">
         <span className="olcek" style={{ width: cubuk / mpp }} aria-hidden="true" />
         <span>{metre(cubuk)}</span>
-        <span className="kunye-ad">{p.harita.ad}</span>
+        {!p.ustGoruntu && <span>{p.haritasiz ? "Görüntü yalnız arka plan" : `${p.harita.ad}, ${tarih(p.harita.tarih)}`}</span>}
+        {p.gercekIz && (
+          <>
+            <span className="anahtar anahtar-iz">Bulunan yol</span>
+            <span className="anahtar anahtar-gercek">Gerçek yol</span>
+          </>
+        )}
       </div>
     </div>
+  );
+}
+
+/** Rotanin ucu: baslangic ici bos halka, hedef dolu kare. */
+function Uc({ s, n, mpp, ad, bas }: { s: HaritaBilgisi["sinir"]; n?: Nokta; mpp: number; ad: string; bas?: boolean }) {
+  if (!n) return null;
+  const [x, y] = svgNokta(s, n);
+  return (
+    <g transform={`translate(${x} ${y}) scale(${mpp})`} className="uc">
+      {bas ? <circle r="6" /> : <rect x="-6" y="-6" width="12" height="12" />}
+      <text y="-14" fontSize="16" textAnchor="middle" className="harita-yazi">{ad}</text>
+    </g>
+  );
+}
+
+/** Eski ve yeni goruntunun sinir cizgisi; hangi tarafin ne oldugu cizginin yaninda yazar. */
+function Ayrac({ x, ust, alt, mpp, kesim }: { x: number; ust: number; alt: number; mpp: number; kesim: number }) {
+  const y = alt - 52 * mpp;
+  return (
+    <g className="ayrac">
+      <line x1={x} x2={x} y1={ust} y2={alt} className="hale" strokeWidth={6 * mpp} />
+      <line x1={x} x2={x} y1={ust} y2={alt} strokeWidth={2.5 * mpp} />
+      {kesim >= 10 && <text x={x - 12 * mpp} y={y} fontSize={18 * mpp} textAnchor="end" className="harita-yazi">Yeni</text>}
+      {kesim <= 90 && <text x={x + 12 * mpp} y={y} fontSize={18 * mpp} className="harita-yazi">Eski</text>}
+    </g>
   );
 }
 

@@ -14,7 +14,10 @@ export function Serit({ adimlar, secili, sec }: { adimlar: Adim[]; secili: numbe
   const s = d[secili];
   return (
     <div className="serit">
-      <p className="serit-baslik" id="serit-ad">Uçuş boyunca hata çemberi</p>
+      <div className="serit-baslik">
+        <p id="serit-ad">Uçuş boyunca hata çemberi</p>
+        <p className="sayac">Kare {secili + 1} / {adimlar.length}</p>
+      </div>
       <div className="serit-govde">
         <svg viewBox={`0 0 ${EN} ${BOY}`} preserveAspectRatio="none" aria-hidden="true">
           <line x1="0" x2={EN} y1={y(GUVEN_SINIRI_M)} y2={y(GUVEN_SINIRI_M)} className="serit-sinir" />
@@ -25,8 +28,8 @@ export function Serit({ adimlar, secili, sec }: { adimlar: Adim[]; secili: numbe
           ))}
           <line x1={(secili / n) * (EN - 8) + 2} x2={(secili / n) * (EN - 8) + 2} y1="0" y2={BOY} className="serit-imlec" />
         </svg>
-        <span className="serit-etiket" style={{ insetBlockStart: `${(y(GUVEN_SINIRI_M) / BOY) * 100}%` }}>25 m</span>
-        <span className="serit-etiket" style={{ insetBlockStart: `${(y(DUR_SINIRI_M) / BOY) * 100}%` }}>50 m</span>
+        <span className="serit-etiket" style={{ insetBlockStart: `${(y(GUVEN_SINIRI_M) / BOY) * 100}%` }}>25 m<span className="serit-soz"> dikkat</span></span>
+        <span className="serit-etiket" style={{ insetBlockStart: `${(y(DUR_SINIRI_M) / BOY) * 100}%` }}>50 m<span className="serit-soz"> dur</span></span>
       </div>
       {sec && (
         <input type="range" min={0} max={adimlar.length - 1} value={secili} onChange={(o) => sec(Number(o.target.value))}

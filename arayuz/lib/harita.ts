@@ -29,6 +29,17 @@ export function gorunenAlan(s: Sinir, olcek: number, oran: number): Nokta {
   return [en, en / oran];
 }
 
+/** Rotayi kenar payiyla kutuya sigdiran gorunum; rota yoksa butun harita. */
+export function rotaGorunumu(s: Sinir, rota: Nokta[] | undefined, oran: number): Gorunum {
+  const [W, H] = boyut(s);
+  if (!rota || rota.length < 2) return { x: W / 2, y: H / 2, olcek: EN_AZ_OLCEK };
+  const n = rota.map((p) => svgNokta(s, p));
+  const [x0, x1] = [Math.min(...n.map((p) => p[0])), Math.max(...n.map((p) => p[0]))];
+  const [y0, y1] = [Math.min(...n.map((p) => p[1])), Math.max(...n.map((p) => p[1]))];
+  const en = Math.max(x1 - x0, (y1 - y0) * oran) * 1.4;
+  return sinirla({ x: (x0 + x1) / 2, y: (y0 + y1) / 2, olcek: gorunenAlan(s, 1, oran)[0] / en }, s, oran);
+}
+
 /** Olcek cubugu icin okunakli uzunluk: 1, 2 ya da 5'in 10'lu kati. */
 export function olcekUzunlugu(metre: number): number {
   const taban = 10 ** Math.floor(Math.log10(metre));

@@ -1,6 +1,6 @@
 # Yitik Harita arayüzü: tasarım gerekçesi
 
-Kapsam: `arayuz/` klasöründeki beş ekran (Next.js, TypeScript, durgun dışa aktarım). Hazırlanma: 28 Aralık 2026.
+Kapsam: `arayuz/` klasöründeki beş ekran (Next.js, TypeScript, durgun dışa aktarım). Hazırlanma: 28 Aralık 2026, son düzeltme: 31 Aralık 2026.
 
 **Özet.** Arayüz, afet bölgesinde ya da uydu konumu kesilmişken drone uçuran bir operatör içindir. Operatör dizüstü bilgisayarla,
 dışarıda ve stres altında çalışır. Ekrandaki en büyük öğe harita değil bir cümledir: "Konum 28 m kadar yanılabilir." Harita bu
@@ -23,22 +23,22 @@ Kullanıcı modeli varsayımdır, gerçek operatörle görüşülmedi. Tek kişi
 
 | Ekran | Adres | Amaç |
 |---|---|---|
-| Görev | `/` | Canlı uçuş, hüküm, neden, harita, zaman şeridi |
+| Görev | `/` | Uçuş öncesi harita seçimi ve rota; canlı uçuşta hüküm, neden, harita, zaman şeridi |
 | Değişim | `/degisim/` | Onarım önerilerini eski ve yeni görüntüyle karşılaştırıp karar vermek |
-| Onarım geçmişi | `/onarim/` | Neyin ne zaman onaylandığı, geri alma |
-| Kayıt oynatma | `/kayit/` | Aynı uçuşu farklı haritalarla yeniden izlemek |
+| Onarımlar | `/onarim/` | Neyin ne zaman onaylandığı, geri alma |
+| Kayıtlar | `/kayit/` | Aynı rotayı üç haritayla, aynı anda kalarak karşılaştırmak |
 | Sonuçlar | `/sonuclar/` | Ölçümler, tutmayan ölçütler ve sınırlar |
 
 ```text
 +----------------------------------------------------------------+
-| Yitik Harita   Görev  Değişim  Onarım  Kayıt  Sonuçlar   [tema] |
+| Yitik Harita  Görev Değişim Onarımlar Kayıtlar Sonuçlar  [tema] |
 | Simülasyon. Kareler drone mozaiğinden üretildi ...              |
 +----------------------+-----------------------------------------+
 | Konum 28 m kadar     |                                         |
 | yanılabilir.         |        harita, yol, çember              |
 | Yavaşlayın. ...      |                                         |
 | Neden emin değil     |                                         |
-| [kamera karesi]      |                                         |
+| [kamera] [haritada]  |                                         |
 +----------------------+-----------------------------------------+
 | zaman şeridi: güvenilir | dikkat | konum yok                    |
 +----------------------------------------------------------------+
@@ -82,6 +82,9 @@ Boşluk 4 px katlarıdır, gövde yazısı 17 px'tir. Tek hareket 160 ms'lik dur
 | Onarım kendiliğinden uygulanmaz, geri alınabilir | Yanlış yama sonraki uçuşu yanıltır | Nielsen 3, 5 | `app/degisim/page.tsx`, `app/onarim/page.tsx` |
 | Bağlantı kopunca son veri kalır, üstüne kaç saniyelik olduğu yazar | Boş ekran, eski bilgiden kötüdür; eski bilgi de yeni sanılmamalıdır | Nielsen 1 | `lib/veri.ts` |
 | "Simülasyon" yazısı her ekranda durur | Gerçek uçuş sanılmasın | Dürüstlük kuralı | `bilesenler/Kabuk.tsx` |
+| Çember, tek karenin sınırı ile filtrenin belirsizliğinden büyük olanıdır | Yalnız son karenin sınırı çizilince kayıtlı uçuşlarda eşleşen karelerin %42'sinde ve %67'sinde gerçek konum dışarıda kalıyordu | Nielsen 1 | `lib/hukum.ts`, `testler/paket.test.ts` |
+| Kamera karesinin yanında haritadaki aynı yer, aynı yön ve ölçekte durur | Operatör sayıya inanmak zorunda kalmaz, yolları kendi gözüyle karşılaştırır | Nielsen 1, 6 | `bilesenler/KareCifti.tsx` |
+| Motor kapalıysa "Uçuşu başlat" yerine kayıtlı uçuş önerilir | Çalışmayacak düğme gösterilmez | Nielsen 5, 9 | `app/page.tsx`, `lib/veri.ts` |
 | Radar, neon, sürekli canlandırma yok | Dikkat dağıtır | Nielsen 8 | `app/arayuz.css` |
 
 ## 5. Erişilebilirlik
@@ -103,15 +106,32 @@ klavye testiyle yapılır; son sonuçlar bu belgenin sonundadır.
 
 Nielsen, J. (1994). *Usability Engineering*. ISO 9241-110:2020. ISO 9241-210:2019. W3C (2018). *WCAG 2.1*.
 
-## Ek: son denetim (29 Aralık 2026)
+## Ek A: bulgu ve değişiklik (31 Aralık 2026)
 
-Docker demosunda, gerçek veriyle (Canoas paketi), beş ekranda yapıldı: 320, 390, 768 ve 1280 px, açık ve koyu tema.
+| Bulgu | Önem (0-4) | Değişiklik |
+|---|---|---|
+| Çember olduğundan kesin görünüyordu | 4 | İki belirsizlikten büyüğü çizilir; kayıtlı uçuşlarda en az 10 karenin 8'inde gerçek konumun içeride kaldığını test denetler |
+| "Güvenilir" altında "Neden emin değil" yazıyordu | 3 | Başlık hükme göre seçilir: "Kare haritayla uyuşuyor", "Konum henüz oturmadı", "Son kare neden eşleşmedi", "Neden emin değil" |
+| Motor kapalıyken Görev ekranı çıkmaz sokaktı | 3 | Motor uçuştan önce sorulur; ana düğme kayıtlı uçuşa gider, "Motoru yeniden denetle" ikinci düğmedir |
+| Eski ve yeni görüntünün sınırı belli değildi | 3 | Sınır çizgisi, iki yanında "Yeni" ve "Eski" yazısı; kaydırıcı haritayla aynı ende |
+| Karardan sonra ekran başka alana geçiyordu | 3 | Aynı alanda kalınır, "Sıradaki" düğmesiyle ilerlenir |
+| Uçuş seçimi açılır menüde gizliydi | 2 | Üç seçenek yan yana, yanında o andaki çember |
+| Uçuş öncesi ekranın yarısı boştu | 2 | Seçilen harita ve rota görünür |
+| Telefonda başlık 230 px tutuyordu | 2 | 109 px |
+| Sayfa ön yüklemeleri 404 veriyordu (Windows derlemesi) | 1 | `araclar/duzlestir.mjs` dosyaları beklenen ada taşır |
 
-- axe (WCAG 2.2 A ve AA): beş ekranda 0 ihlal. Kontrast, yatay kaydırma, dokunma hedefi, odak ve metin büyütme eşikleri tutuyor.
-- Üç görev baştan sona denendi: canlı uçuşta konum ve güven, emin olunmayan karede neden, onarımı onaylama, geri alma ve onarılmış
-  haritayla uçma. Konsolda hata yok.
-- Denemede bulunup düzeltilenler: onarılmış haritayla uçuş açılmıyordu ve ekran nedenini söylemiyordu; haritasız kayıt "hedefe
-  vardı" diyordu, oysa araç 32 m uzaktaydı; demodaki görüntülerin kaynağı ekranda yazmıyordu.
+Terimler: **alan** (değişmiş yer), **onarım** (alana konan yeni görüntü), **çember** (konumun içinde olduğu düşünülen yer),
+**kare** (kamera görüntüsü), **eşleşmek** (karenin haritada bulunması).
+
+## Ek B: son denetim (31 Aralık 2026)
+
+Yerel demo sunucusunda, Canoas paketiyle, beş ekranda yapıldı: 320, 390, 768 ve 1280 px, açık ve koyu tema.
+
+- axe (WCAG 2.2 A ve AA): beş ekranda 0 ihlal. Kontrast (28 çift, iki tema), yatay kaydırma, dokunma hedefi ve metin büyütme
+  eşikleri tutuyor.
+- Denenen akışlar: kayıtlı uçuşu oynatma ve haritalar arasında geçme, onarımı onaylama, geri alma, reddetme ve reddi geri alma.
+- **Bu sürümde denenmedi:** motorla canlı uçuş. Uçuş formu, motorun "hazır" yanıtı taklit edilerek açıldı. 29 Aralık'taki sürümde
+  canlı uçuş baştan sona denenmişti.
 - Aracın işaretleyip hata saymadıklarımız: art arda gelen menü bağlantılarını klavye tuzağı sanması, ekranda gizli başlığın
   "taşması", yan sütundan haritaya geçişi sıra hatası sayması, yüksek kontrastta ana düğmenin kenarlığını sayfayla değil kendi
   zeminiyle karşılaştırması, metin içindeki bağlantıda kenarlık araması.

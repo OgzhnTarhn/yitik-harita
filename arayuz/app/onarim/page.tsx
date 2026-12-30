@@ -2,7 +2,7 @@
 import Link from "next/link";
 import { useState } from "react";
 import { Hata, Yukleniyor } from "@/bilesenler/Haller";
-import { DURUM_ADI, OnarimSimge } from "@/bilesenler/OnarimDurumu";
+import { alanAdi, alanNo, DURUM_ADI, OnarimSimge } from "@/bilesenler/OnarimDurumu";
 import { metre, tarih } from "@/lib/hukum";
 import type { Paket } from "@/lib/turler";
 import { useKararlar, usePaket } from "@/lib/veri";
@@ -15,7 +15,7 @@ export default function OnarimGecmisi() {
   return (
     <>
       <div className="sayfa-basi">
-        <h1>Onarım geçmişi</h1>
+        <h1>Onarımlar</h1>
         <p>Her onarım eski haritanın üstüne ayrı bir katman olarak konur. Geri aldığınızda o yerde eski harita yeniden görünür.</p>
       </div>
       {p.hal === "yukleniyor" && <Yukleniyor ne="Onarımlar" />}
@@ -32,7 +32,7 @@ function Tablo({ paket }: { paket: Paket }) {
   const bekleyen = onarimlar.length - gecmis.length;
   const degistir = async (id: string, durum: "onaylandi" | "geri_alindi") => {
     const oldu = await kararVer(id, durum);
-    setMesaj(oldu ? `${id} alanı ${durum === "onaylandi" ? "onaylandı" : "geri alındı"}.` : "Karar motora iletilemedi, hiçbir şey değişmedi. Yeniden deneyin.");
+    setMesaj(oldu ? `${alanAdi(id)} ${durum === "onaylandi" ? "onaylandı" : "geri alındı"}.` : "Karar motora iletilemedi, hiçbir şey değişmedi. Yeniden deneyin.");
   };
   return (
     <div className="dar">
@@ -49,15 +49,15 @@ function Tablo({ paket }: { paket: Paket }) {
             <tbody>
               {gecmis.map((o) => (
                 <tr key={o.id}>
-                  <th scope="row">{o.id}</th>
+                  <th scope="row">{alanNo(o.id)}</th>
                   <td><span className="durum-satiri"><OnarimSimge durum={o.durum} />{DURUM_ADI[o.durum]}</span></td>
                   <td>{o.zaman ? zaman.format(new Date(o.zaman)) : "Bilinmiyor"}</td>
                   <td>{tarih(o.ucusTarihi)}</td>
                   <td className="sayi">{hektar.format(o.alanHa)} ha</td><td className="sayi">{o.kareSayisi}</td><td className="sayi">{metre(o.enKotuSinir)}</td>
                   <td>
                     <button type="button" className="dugme" onClick={() => void degistir(o.id, o.durum === "onaylandi" ? "geri_alindi" : "onaylandi")}
-                      aria-label={`${o.id} alanı: ${o.durum === "onaylandi" ? "onarımı geri al" : "onarımı onayla"}`}>
-                      {o.durum === "onaylandi" ? "Geri al" : "Onayla"}
+                      aria-label={`${alanAdi(o.id)}: ${o.durum === "onaylandi" ? "Onarımı geri al" : "Onarımı onayla"}`}>
+                      {o.durum === "onaylandi" ? "Onarımı geri al" : "Onarımı onayla"}
                     </button>
                   </td>
                 </tr>
