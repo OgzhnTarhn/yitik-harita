@@ -131,8 +131,8 @@ def kararlar(ek: str = "") -> list[dict]:
     return ucuslar
 
 
-def ucus_filtrele(x: dict, ayar: FiltreAyari, tohum: int) -> list[tuple[bool, bool, bool]]:
-    """Isinmadan sonraki her kare icin (dogru, emin, emin ama yanlis)."""
+def ucus_izi(x: dict, ayar: FiltreAyari, tohum: int) -> list[tuple[float, float]]:
+    """Isinmadan sonraki her kare icin filtrenin (hatasi, bildirdigi std)."""
     f, satirlar = ParcacikFiltresi(x["on"], 110.0, ayar, x["u"] + 100 * tohum), []
     for i, (a, p) in enumerate(zip(x["aday"], x["p"], strict=True)):
         if i:
@@ -142,10 +142,13 @@ def ucus_filtrele(x: dict, ayar: FiltreAyari, tohum: int) -> list[tuple[bool, bo
         if i < ISINMA:
             continue
         d = f.kestirim()
-        dogru = bool(np.hypot(*(np.array([d.e, d.n]) - x["gercek"][i])) <= DOGRU_M)
-        emin = bool(2 * d.std_m <= DOGRU_M)
-        satirlar.append((dogru, emin, emin and not dogru))
+        satirlar.append((float(np.hypot(*(np.array([d.e, d.n]) - x["gercek"][i]))), float(d.std_m)))
     return satirlar
+
+
+def ucus_filtrele(x: dict, ayar: FiltreAyari, tohum: int) -> list[tuple[bool, bool, bool]]:
+    """Isinmadan sonraki her kare icin (dogru, emin, emin ama yanlis)."""
+    return [(h <= DOGRU_M, 2 * s <= DOGRU_M, 2 * s <= DOGRU_M < h) for h, s in ucus_izi(x, ayar, tohum)]
 
 
 def filtre(secenek: str) -> None:

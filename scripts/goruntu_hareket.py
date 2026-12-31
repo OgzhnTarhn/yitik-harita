@@ -1,0 +1,317 @@
+"""Hareketi goruntuden olcer ve filtreyi bilmedigi gurultuyle sinar -> results/faz13_hareket.json (olcutler: ADR 0016)
+
+python scripts/goruntu_hareket.py esle [--ek _yeni] [--dilim 0/2] | vpair | ozet
+"""
+
+import argparse
+import json
+import math
+import time
+
+import numpy as np
+
+import gercek_kare
+from faz3_ozet import aralik
+from guven_ortak import KOK, oku
+from tek_kare import KAMERA, VERI, kare_yap, tohum
+from yitik import aday, eslestir, izgara, yorunge
+from yitik.filtre import FiltreAyari
+from yitik.hareket import Adim, GoruntuHareketi
+from yitik.kamera import Kamera, Poz
+from yol_haritasi_teshis import DOGRU_M, ISINMA, ROLLER, TOHUM, kararlar, ucus_izi
+
+ARA = KOK / "veri/sonuc/hareket"
+SONUC = KOK / "results/faz13_hareket.json"
+KAYIP_KARE, KARE_S = 3, 2.0  # 10 m/s hizla 20 metrede bir kare
+RUZGAR_MS, RUZGAR_KARE = 6.0, 5
+SAPMA_SINIRI, DUSUS_SINIRI, YANLIS_SINIRI = 0.03, 0.10, 0.05
+GORUNTULU = ("G1", "G2", "G3", "G4")
+PARCA_M = 800.0
+OLCULER = ("basari", "emin", "emin_ama_yanlis", "arama_disi")
+ARAMA_DISI_M = 200.0  # filtre bundan cok saparsa gercekte harita aramasi da kacirabilirdi
+OKUMALAR = {"hatasiz": None, "goruntu_payi": 0.0, "tam": 1.0}  # sapma hangi algilayici hatasiyla olculur
+
+
+def olculen(t: dict, kat: float | None = 1.0) -> Poz:
+    """Algilayici olcumu; kat hatayi buyutur, 0 iken yalniz egim hatasi kalir, None iken hic hata yoktur."""
+    if kat is None:
+        return Poz(0.0, 0.0, *(t[a] for a in ("h", "yaw", "pitch", "roll")))
+    return Poz(0.0, 0.0, t["h"] + kat * (t["olc_h"] - t["h"]), t["yaw"] + kat * (t["olc_yaw"] - t["yaw"]),
+               *(t[a] + max(kat, 1.0) * (t[f"olc_{a}"] - t[a]) for a in ("pitch", "roll")))  # fmt: skip
+
+
+def kayip_bas(bolge: str, u: int, n: int) -> int:
+    """Kayiptan onceki son saglam kare; kayip isinmadan sonra baslar ve ucus bitmeden biter."""
+    return int(np.random.default_rng(tohum("kayip", bolge, u)).integers(ISINMA, n - KAYIP_KARE - 1))
+
+
+def ozellik_cikar(e, kamera: Kamera, kare: np.ndarray, p: Poz):
+    """Konum bulmanin kullandigi kuzeye cevrilmis parcadan ozellik ve pikselleri kareye geri tasiyan donusum."""
+    parca, h = aday.kuzeye_cevir(kare, kamera, p.yaw, p.pitch, p.roll, p.h, 0.25, 160.0)
+    return e.ozellik(parca), np.linalg.inv(h)
+
+
+def cift_esle(e, kamera: Kamera, a, b) -> np.ndarray:
+    """Iki karenin eslesen pikselleri (m, 4): ua, va, ub, vb."""
+    es = e.esle(a[0], b[0])
+    uv, ic = [], np.ones(len(es.uv_a), bool)
+    for p, h in ((es.uv_a, a[1]), (es.uv_b, b[1])):
+        q = np.column_stack([p, np.ones(len(p))]).astype(float) @ h.T
+        q = q[:, :2] / q[:, 2:]
+        ic &= (q >= 0).all(1) & (q[:, 0] < kamera.genislik) & (q[:, 1] < kamera.yukseklik)
+        uv.append(q)
+    return np.hstack(uv)[ic].astype(np.float32)
+
+
+def ciftler(kareler: list[dict], bolge: str) -> list[tuple[int, int]]:
+    """Art arda kareler ve her ucusta kaybin iki yanindaki kareler."""
+    c = []
+    for u in sorted({t["ucus"] for t in kareler}):
+        i = [j for j, t in enumerate(kareler) if t["ucus"] == u]
+        c += list(zip(i[:-1], i[1:], strict=True))
+        k = kayip_bas(bolge, u, len(i))
+        c.append((i[k], i[k + KAYIP_KARE + 1]))
+    return c
+
+
+def esle_ve_yaz(hedef, e, kamera: Kamera, kareler: list[dict], goruntu, cift) -> None:
+    """Ciftlerin eslesmelerini bir kez hesaplayip saklar; olcum bunun ustunde kosar."""
+    oz = [ozellik_cikar(e, kamera, goruntu(t), olculen(t)) for t in kareler]
+    bas = time.perf_counter()
+    cikti = {f"{i}_{j}": cift_esle(e, kamera, oz[i], oz[j]) for i, j in cift}
+    ms = 1000 * (time.perf_counter() - bas) / len(cift)
+    hedef.parent.mkdir(parents=True, exist_ok=True)
+    np.savez(hedef, ms=ms, **cikti)
+    print(hedef.stem, len(kareler), "kare", len(cift), "cift", f"{ms:.0f} ms", flush=True)
+
+
+def esle(ek: str, dilim: str) -> None:
+    i, n = map(int, dilim.split("/"))
+    e = eslestir.AlikedLightGlue()
+    kayitlar = [b for b in oku("ucus", "temiz", "aliked-lightglue" + ek) if "eski" in b["sonuclar"]]
+    for b in kayitlar[i::n]:
+        hedef = ARA / ("ucus" + ek) / f"{b['bolge']}.npz"
+        if hedef.exists():
+            continue
+        drone = izgara.oku(VERI / b["bolge"] / "drone.tif")
+        c = ciftler(b["kareler"], b["bolge"])
+        esle_ve_yaz(hedef, e, KAMERA, b["kareler"], lambda t, d=drone: kare_yap(t, d, "temiz")[0], c)
+
+
+def parcala(yol: np.ndarray, uzunluk: float) -> list[tuple[int, int]]:
+    """Yolu en az `uzunluk` metrelik ardisik parcalara boler; sondaki kisa artik atilir."""
+    parca, bas, git = [], 0, 0.0
+    for i, d in enumerate(np.hypot(*np.diff(yol, axis=0).T), 1):
+        git += d
+        if git >= uzunluk:
+            parca.append((bas, i))
+            bas, git = i, 0.0
+    return parca
+
+
+def vpair_kareleri() -> list[dict]:
+    """Gercek kareler; pusula ve yukseklik hatasi ucus benzetimindeki gibi her parcada bir kez cekilir."""
+    bicim = json.loads((gercek_kare.CALISMA / "dogrulama.json").read_text(encoding="utf8"))["secilen"]
+    p = gercek_kare.pozlar()
+    parca = parcala(np.array([[q["e"], q["n"]] for q in p]), PARCA_M)
+    kareler = []
+    for no, (a, b) in enumerate(parca):
+        rng = np.random.default_rng(tohum("vpair-hareket", no))
+        pusula, olcek = np.clip(rng.normal(0, 4), -8, 8), 1 + float(np.clip(rng.normal(0, 0.03), -0.05, 0.05))
+        for q in p[a : b + 1]:
+            pitch, roll = gercek_kare.egim_bicimleri(q["pitch"], q["roll"])[bicim]
+            kareler.append({
+                "dosya": q["dosya"], "ucus": no, "e": q["e"], "n": q["n"], "h": q["h"], "yaw": q["yaw"],
+                "pitch": pitch, "roll": roll, "olc_h": q["h"] * olcek,
+                "olc_yaw": q["yaw"] + math.radians(pusula + rng.normal(0, 1)),
+                "olc_pitch": pitch + math.radians(rng.normal(0, 0.7)),
+                "olc_roll": roll + math.radians(rng.normal(0, 0.7)),
+            })  # fmt: skip
+    return kareler
+
+
+def vpair() -> None:
+    kareler = vpair_kareleri()
+    c = [(i, i + 1) for i in range(len(kareler) - 1) if kareler[i]["ucus"] == kareler[i + 1]["ucus"]]
+    esle_ve_yaz(ARA / "vpair.npz", eslestir.AlikedLightGlue(), gercek_kare.KAMERA, kareler, gercek_kare.kare_oku, c)
+
+
+def hareketler(kamera: Kamera, kareler: list[dict], ilk: int, kayit, kat=1.0, kayip=None, ruzgar=None) -> list[Adim]:
+    """Kayitli eslesmelerle bir ucusun hareket adimlari; kayip: goruntusuz adimlar, ruzgar: o sirada gorulmeyen adim."""
+
+    def eslesme(i, j):
+        m = kayit[f"{ilk + i}_{ilk + j}"]
+        return m[:, :2].astype(float), m[:, 2:].astype(float)
+
+    g, adimlar = GoruntuHareketi(kamera, eslesme), []
+    kayip = kayip or range(0)
+    for i, t in enumerate(kareler):
+        if ruzgar is not None and len(kayip) and i == kayip[0]:
+            g._hiz = g._hiz - ruzgar  # yol sabit: arac itildiyse kendi bildigi hiz gercekten bu kadar eksiktir
+        adimlar.append(g.ilerle(None if i in kayip else i, olculen(t, kat)))
+    return adimlar
+
+
+def sapma(artim: np.ndarray, yol: np.ndarray) -> float:
+    """Yolun sonundaki hatanin gidilen yola orani."""
+    return float(np.hypot(*(artim.sum(0) - (yol[-1] - yol[0]))) / np.hypot(*np.diff(yol, axis=0).T).sum())
+
+
+def sapma_ozeti(s: list[float]) -> dict:
+    return {
+        "ucus": len(s),
+        "ortanca": float(np.median(s)),
+        "p90": float(np.percentile(s, 90)),
+        "en_buyuk": max(s),
+        "sinirda": float(np.mean(np.array(s) <= SAPMA_SINIRI)),
+    }
+
+
+def olcut1(d: dict) -> dict[str, bool]:
+    return {"1a": d["goruntu_payi"]["p90"] <= SAPMA_SINIRI, "1b": d["tam"]["ortanca"] <= SAPMA_SINIRI}
+
+
+def olcut2(roller: dict) -> bool:
+    """Iki rolde de dusus en cok 10 puan, emin ama yanlis en cok %5."""
+    return all(
+        r["basari_farki"]["deger"] >= -DUSUS_SINIRI and r["emin_ama_yanlis"]["deger"] <= YANLIS_SINIRI
+        for r in roller.values()
+    )
+
+
+def adim_ozeti(adimlar: list[Adim], yol: np.ndarray) -> list[tuple[bool, float, float]]:
+    """Ilk kareden sonraki her adim: olculdu mu, eksen basina hata, bildirilen std."""
+    f = np.array([a.artim for a in adimlar[1:]]) - np.diff(yol, axis=0)
+    return [(a.kaynak == "goruntu", float(np.hypot(*d) / math.sqrt(2)), a.std_m)
+            for a, d in zip(adimlar[1:], f, strict=True)]  # fmt: skip
+
+
+def hareket_olcumu(ucuslar) -> dict:
+    """Sapma, adim hatasi ve bildirilen belirsizlik. ucuslar: (kamera, kareler, ilk kare no, eslesme kaydi)."""
+    s, adim = {ad: [] for ad in OKUMALAR}, []
+    for kamera, kareler, ilk, kayit in ucuslar:
+        yol = np.array([[t["e"], t["n"]] for t in kareler])
+        for ad, kat in OKUMALAR.items():
+            a = hareketler(kamera, kareler, ilk, kayit, kat)
+            s[ad].append(sapma(np.array([x.artim for x in a]), yol))
+            if ad == "goruntu_payi":
+                adim += adim_ozeti(a, yol)
+    olculdu, hata, std = (np.array(x) for x in zip(*adim, strict=True))
+    c = {ad: sapma_ozeti(v) for ad, v in s.items()}
+    return c | {
+        "adim": len(adim), "olculen_adim": float(olculdu.mean()),
+        "adim_hatasi_rms_m": float(np.sqrt(np.mean(hata[olculdu] ** 2))),
+        "bildirilen_std_rms_m": float(np.sqrt(np.mean(std[olculdu] ** 2))),
+        "olcut": olcut1(c),
+    }  # fmt: skip
+
+
+def yon(*anahtar) -> np.ndarray:
+    aci = np.random.default_rng(tohum(*anahtar)).uniform(0, 2 * math.pi)
+    return RUZGAR_MS * KARE_S * np.array([math.sin(aci), math.cos(aci)])
+
+
+def durumlar(x: dict, kareler: list[dict], ilk: int, kayit) -> dict[str, dict]:
+    """ADR 0016'daki durumlar: ayni ucusun hareketi ve harita olcumleri degistirilmis kopyalari."""
+    k, n = (x["bolge"], x["u"]), len(kareler)
+    b = kayip_bas(*k, n)
+    kayip = range(b + 1, b + 1 + KAYIP_KARE)
+    yol = np.array([[t["e"], t["n"]] for t in kareler])
+
+    def artim(**s):
+        return np.array([a.artim for a in hareketler(KAMERA, kareler, ilk, kayit, **s)])
+
+    rng = np.random.default_rng(tohum("egim", *k))
+    bagimsiz = [t | {f"olc_{a}": t[a] + math.radians(rng.normal(0, 0.7)) for a in ("pitch", "roll")} for t in kareler]
+    kor = {"p": [np.empty(0) if i in kayip else p for i, p in enumerate(x["p"])]}
+    kotu = yorunge.odometri_uret(
+        yol, yorunge.OdometriModeli(0.04, math.radians(1.0), 0.6), np.random.default_rng(tohum("iki-kat", *k))
+    )
+    esinti = x["artim"].copy()
+    r = int(np.random.default_rng(tohum("ruzgar-ani", *k)).integers(ISINMA, n - RUZGAR_KARE))
+    esinti[r : r + RUZGAR_KARE] -= yon("ruzgar", *k)
+    return {
+        "G1": x | {"artim": artim()},
+        "G1k": x | {"artim": np.array([a.artim for a in hareketler(KAMERA, bagimsiz, ilk, kayit)])},
+        "G2": x | {"artim": artim(kat=2.0)},
+        "G3": x | {"artim": artim(kayip=kayip)} | kor,
+        "G4": x | {"artim": artim(kayip=kayip, ruzgar=yon("ruzgar", *k))} | kor,
+        "E1": x | {"artim": np.vstack([np.zeros(2), kotu])},
+        "E2": x | {"artim": esinti},
+    }
+
+
+def filtre_olcumu(ek: str, ayar: FiltreAyari) -> tuple[dict, list]:
+    """Her durumu uc tohumla kosar; taban ayni ucusun yapay hareketli bugunku hali."""
+    kayitlar = {b["bolge"]: b["kareler"] for b in oku("ucus", "temiz", "aliked-lightglue" + ek)}
+    satir, kunye, ucuslar, donus = {}, [], [], []
+    for x in kararlar(ek):
+        i = [j for j, t in enumerate(kayitlar[x["bolge"]]) if t["ucus"] == x["u"]]
+        kareler = [kayitlar[x["bolge"]][j] for j in i]
+        with np.load(ARA / ("ucus" + ek) / f"{x['bolge']}.npz") as z:
+            kayit = {a: z[a] for a in z.files if a != "ms" and i[0] <= int(a.split("_")[0]) <= i[-1]}
+        ucuslar.append((KAMERA, kareler, i[0], kayit))
+        b = kayip_bas(x["bolge"], x["u"], len(i))
+        kayip = range(b + 1, b + 1 + KAYIP_KARE)
+        donus.append(hareketler(KAMERA, kareler, i[0], kayit, kayip=kayip)[kayip[-1] + 1].kaynak == "goruntu")
+        for ad, y in ({"taban": x} | durumlar(x, kareler, i[0], kayit)).items():
+            for t in range(TOHUM):
+                s = [(h <= DOGRU_M, 2 * q <= DOGRU_M, 2 * q <= DOGRU_M < h, h > ARAMA_DISI_M)
+                     for h, q in ucus_izi(y, ayar, t)]  # fmt: skip
+                satir.setdefault(ad, []).extend(s)
+                if ad == "taban":
+                    kunye += [(x["rol"], x["grup"], t)] * len(s)
+    rol, grup, no = (np.array(v) for v in zip(*kunye, strict=True))
+    d = {ad: np.array(v, float) for ad, v in satir.items()}
+    c = {}
+    for ad, v in d.items():
+        c[ad] = {"roller": {}}
+        for r in ROLLER:
+            m = rol == r
+            c[ad]["roller"][r] = {o: aralik(v[m, j], grup[m]) for j, o in enumerate(OLCULER)}
+            c[ad]["roller"][r]["basari_farki"] = aralik(v[m, 0], grup[m], d["taban"][m, 0])
+        if ad != "taban":
+            c[ad]["tuttu"] = olcut2(c[ad]["roller"])
+    ilk = {r: aralik(d["taban"][(rol == r) & (no == 0), 0], grup[(rol == r) & (no == 0)])["deger"] for r in ROLLER}
+    ek_bilgi = {"kayiptan_sonra_eslesen": float(np.mean(donus)), "is_tuttu": all(c[g]["tuttu"] for g in GORUNTULU)}
+    return c | {"taban_tek_tohum": ilk} | ek_bilgi, ucuslar
+
+
+def yuvarla(x):
+    if isinstance(x, dict):
+        return {k: yuvarla(v) for k, v in x.items()}
+    return round(x, 4) if isinstance(x, float) else x
+
+
+def ozet() -> None:
+    f, ucuslar = filtre_olcumu("", FiltreAyari())
+    kareler = vpair_kareleri()
+    with np.load(ARA / "vpair.npz") as z:
+        kayit = {a: z[a] for a in z.files}
+    gercek = []
+    for no in sorted({t["ucus"] for t in kareler}):
+        i = [j for j, t in enumerate(kareler) if t["ucus"] == no]
+        gercek.append((gercek_kare.KAMERA, [kareler[j] for j in i], i[0], kayit))
+    yapay = [
+        sapma(np.array([t["artim"] for t in k]), np.array([[t["e"], t["n"]] for t in k])) for _, k, _, _ in ucuslar
+    ]
+    ms = [float(np.load(p)["ms"]) for p in sorted((ARA / "ucus").glob("*.npz"))]
+    c = {
+        "benzetim": hareket_olcumu(ucuslar) | {"yapay_hareket": sapma_ozeti(yapay), "esleme_ms": float(np.median(ms))},
+        "gercek_kare": hareket_olcumu(gercek),
+        "filtre": f,
+    }
+    SONUC.write_text(json.dumps(yuvarla(c), ensure_ascii=False, indent=1) + "\n", encoding="utf8")
+    print(json.dumps({a: yuvarla(c[a]) for a in ("benzetim", "gercek_kare")}, ensure_ascii=False, indent=1))
+    for ad, v in f.items():
+        print(ad, v if not isinstance(v, dict) or "roller" not in v else
+              (v.get("tuttu"), {r: {o: q["deger"] for o, q in w.items()} for r, w in v["roller"].items()}))  # fmt: skip
+
+
+if __name__ == "__main__":
+    a = argparse.ArgumentParser(description=__doc__)
+    a.add_argument("is_", choices=("esle", "vpair", "ozet"))
+    a.add_argument("--ek", default="")
+    a.add_argument("--dilim", default="0/1")
+    s = a.parse_args()
+    {"esle": lambda: esle(s.ek, s.dilim), "vpair": vpair, "ozet": ozet}[s.is_]()
