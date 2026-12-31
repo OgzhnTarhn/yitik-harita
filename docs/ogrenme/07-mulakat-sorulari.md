@@ -70,8 +70,9 @@ Eşleşme sayısı tek başına güçlü ve basit bir güven ölçüsüdür. Kur
 aralığı sıfırı içermiyorsa kullanılır (`docs/adr/0001-kabul-olcutleri.md`).
 
 **15. Kapı tutmayınca ne yaptın?**
-Ölçütü gevşetmedim. Nedenini ölçtüm, bir düzeltme turu yaptım, yine tutmadıysa sonucu olumsuz diye yazdım. Örnek: referans kayması
-kapısı (Faz 2) tutmadı ve raporda öyle duruyor.
+Ölçütü gevşetmedim. Nedenini ölçtüm, bir düzeltme turu yaptım, yine tutmadıysa sonucu olumsuz diye yazdım. Örnek: filtrenin
+kendini kurtarması (Faz 9) iki denemede de gereksiz duruş yaptı, ayar açılmadı ve sonuç olumsuz diye yazıldı. Referans kayması kapısı (Faz 2)
+ise ilk yöntemle tutmadı; ölçüt değişmeden ikinci bir yöntemle tuttu ve daha sıkı sayı da yanında veriliyor.
 
 ## Filtre ve onarım
 

@@ -6,7 +6,7 @@ Son güncelleme: 31 Aralık 2026.
 |---|---|---|
 | 0 Araştırma | Bitti | 8/8 Türkiye bölgesi kullanılabilir; 39 geliştirme mozaiği (19 grup, 7 ülke) bulundu |
 | 1 Kapsam | Bitti | A seçildi: onarım yarar mı zarar mı (80 puan). Ölçütler ADR 0001'de, ölçümden önce |
-| 2 Veri hattı | Bitti, **kapı tutmadı** | Bilinen kayma ölçülebilen haritaların %84,6'sında geri bulundu (sınır %90). 58 haritanın 49'u kullanılabilir (19 grup) |
+| 2 Veri hattı | Bitti; ilk yöntemle **kapı tutmadı**, ikinciyle tuttu (2b) | İlk yöntem: bilinen kayma ölçülebilen haritaların %84,6'sında geri bulundu (sınır %90). 58 haritanın 49'u kullanılabilir (19 grup) |
 | 3 Temel yöntemler | Bitti | Kapı RoMa ile tuttu (%73,5, sınır %70); sistemin kullandığı ALIKED %56'da kaldı, RoMa kare başına ~5 s (ADR 0007) |
 | 4 Güven | Bitti | Sınır yöntemi ölçütü kıl payı geçti (ADR 0008). Neden modeli F1 ölçütünü geçti ama "harita değişmiş" ile "yanlış eşleşme"yi ayıramıyor (AUC 0,54); arayüz ikisini birleştiriyor (ADR 0005 eki) |
 | 5 Onarım | Bitti | Kapı tuttu: başarı +20 puan, zarar %1,3. Kazanç değişime özgü değil; büyük ortak kaymada koruma eksik (ADR 0009) |
@@ -14,7 +14,7 @@ Son güncelleme: 31 Aralık 2026.
 | 7 Arayüz | Bitti, 31 Aralık'ta düzeltildi | Hata çemberi gerçek konumu içerecek biçimde yeniden hesaplanıyor, kamera ile harita yan yana, axe 0 ihlal. Bu sürümde canlı uçuş henüz denenmedi (DESIGN_RATIONALE eki) |
 | 8 Bitiriş | Bitti | Türkiye testi bir kez koşuldu: 4 yerde %65 bulundu, %64 kabul, 377 karede 1 yanlış güven; beklenti doğrulanmadı (ADR 0011). README iki dilde |
 | 9 Filtre kurtarması | Bitti, **olumsuz sonuç** | İki tur da kapalı döngüde gereksiz duruş yaptı; filtre eski ayarında kaldı (ADR 0012) |
-| 2b Hizalama, ikinci yöntem | Bitti | Kapı tuttu: 58 haritanın 54'ü (%93,1, sınır %90). İki yarının uyuşması da istenince %84,5 (ADR 0013) |
+| 2b Hizalama, ikinci yöntem | Bitti | Kapı tuttu: 58 haritanın 54'ü (%93,1, sınır %90). İki yarının uyuşması da istenince %84,5; iki sayı hep birlikte verilir (ADR 0013) |
 
 ## Sonraki işler
 

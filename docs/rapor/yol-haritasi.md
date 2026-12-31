@@ -3,6 +3,9 @@
 30 Aralık 2026. Önce kaybın nerede olduğu ölçüldü, fazlar ona göre sıralandı. Ölçümler yalnız geliştirme verisinde yapıldı; Türkiye
 verisi kullanılmadı.
 
+> **31 Aralık 2026 güncellemesi.** Faz 9 olumsuz bitti: filtre yanlış yere toplanırsa hâlâ kendi kendine dönemiyor. Bu yüzden sıra değişti (bölüm 6)
+> ve Faz 10 artık Faz 9'un başarısına dayanmıyor.
+
 > **Bunlar keşif ölçümü, kabul ölçümü değil.** Seçenekler aynı veride denendi. Seçilen her ayar, ölçütü önceden yazılıp yeni
 > uçuşlarda yeniden sınanmalı. Kaynak: `scripts/yol_haritasi_teshis.py`, `results/yol_haritasi.json`.
 
@@ -55,7 +58,7 @@ README'deki tek tohumluk sayıdan biraz farklı, çünkü burada üç tohumun or
 
 | # | Eksik | Neden önemli | Faz |
 |---|---|---|---|
-| 1 | Filtre yanlış yerden kendini kurtaramıyor | Projenin ana iddiası "yanıldığını bilmek" | 9 |
+| 1 | Filtre yanlış yerden kendini kurtaramıyor | Projenin ana iddiası "yanıldığını bilmek" | 9 denendi, çözülmedi |
 | 2 | Arama alanı ve aday sayısı, filtrenin ne kadar emin olduğuna göre değişmiyor | En büyük kayıp ve boşa harcanan süre | 10 |
 | 3 | Motor hız ve eşlik kapısını geçmedi; kendi yanlış güveni ölçülmedi | C++ parçası tek başına savunulamıyor | 11 |
 | 4 | Gerçek kamera karesiyle hiç denenmedi | Mülakatta ilk gelecek soru | 12 |
@@ -76,7 +79,8 @@ Risk: karar az sayıda kötü uçuşa dayanıyor; bu yüzden yeni uçuş şart.
 
 **Faz 10: Belirsizliğe göre arama (orta iş).** Filtre dağınıkken geniş alan ve 20 aday, toplanınca dar alan ve az aday. Haritadan destek
 kesilirse alan yeniden genişler. Ölçüt: uçuşta doğru yerin adaylarda olma oranı en az %95, kare başına eşleştirme sayısı artmaz,
-Faz 9 ölçütü bozulmaz. Risk: yanlış yere toplanan filtre dar alanda kendini doğrulayabilir; Faz 9 bu yüzden önce gelir.
+emin ama yanlış kare artmaz. Risk: yanlış yere toplanan filtre dar alanda kendini doğrulayabilir. Faz 9 bunu çözemediği için alan daraltılmaz;
+yalnız aday sayısı artırılır ve filtre dağınıkken alan genişletilir.
 
 **Faz 11: Motor kapısını yeniden dene (orta iş).** Harita özellikleri uçuştan önce hesaplanır, süre parça parça ölçülür, 2 m'den çok
 ayrılan karelerin nedeni bulunur, motorun kendi yanlış güveni ölçülür. Ölçüt aynı kalır: p95 en çok 500 ms, 2 m üstü ayrılan kare en
@@ -104,5 +108,10 @@ indirme, tarayıcı testleri ve demo imajının CI'da kurulması. Ölçüt: yeni
 
 ## 6. Sıra
 
-9 → 10 → 11 birbirine bağlı ve eldeki veriyle yapılabilir. Mülakat için en çok değeri 12 katar. 13 yeni ve özgün bir özellik, ama
-ölçütü tutmazsa bırakılır. 14 ve 15 bunlardan sonra gelir. Zaman azsa 9, 10 ve 12 yeter.
+1. **Faz 11, motor ölçümü.** Kod hızlandırıldı, sekiz bölgede tek ölçüm kaldı.
+2. **Faz 12, gerçek kamera karesi** ve ardından hareketin görüntüden ölçülmesi. En çok değeri bu katar, çünkü en büyük iki varsayımı sınar.
+3. **Afetin etkisini haritanın yaşından ayırmak.** Şu an kazancın çoğu, eski haritası kasırgadan üç yıl önce çekilmiş Jamaika'dan geliyor.
+4. **Faz 10, arama.** En büyük kayıp burada; alan daraltılmadan yapılır.
+5. **Uzun ve zor uçuşlar**, sonra Faz 14.
+
+13 ve 15 bunlardan sonra gelir; 13 ölçütü tutmazsa bırakılır. Zaman azsa ilk üçü yeter.
