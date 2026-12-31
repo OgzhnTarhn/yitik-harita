@@ -216,6 +216,8 @@ The three recorded flights open on any computer. **A live flight needs an NVIDIA
 docker compose -f docker-compose.yml -f docker-compose.gpu.yml up --build
 ```
 
+The first start computes the map features, which takes 1-2 minutes and about 500 MB. Later starts reuse the stored file.
+
 ## How it works
 
 1. The frame is rotated to north using the compass and scaled to the map using the barometer.

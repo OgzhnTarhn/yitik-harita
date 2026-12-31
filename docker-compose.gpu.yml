@@ -1,5 +1,33 @@
 # Canli ucus icin NVIDIA ekran karti: docker compose -f docker-compose.yml -f docker-compose.gpu.yml up --build
 services:
+  # Harita ozelliklerini ucustan once hesaplar. Ilk acilista birkac dakika surer; harita, model ve motor
+  # ayni kaldikca ortak alandaki dosya yeniden kullanilir.
+  ozellik:
+    build: { context: motor, target: ekran-karti }
+    gpus: all
+    user: root
+    entrypoint: ["sh", "-ec"]
+    command:
+      - |
+        cd /ortak/harita/eski
+        if [ -e ozellikler.bin ]; then exit 0; fi
+        anahtar=$$(cat * /ortak/modeller/aliked_harita.onnx /usr/local/bin/yitik_motor | sha256sum | cut -c1-32)
+        depo=/ortak/ozellik-$$anahtar.bin
+        if [ ! -s "$$depo" ]; then
+          echo '{"kamera":{"genislik":640,"yukseklik":480,"yatay_fov":1.0},"kareler":[]}' > /tmp/bos.json
+          yitik_motor --harita . --modeller /ortak/modeller --guven /ortak/guven.json --kareler /tmp/bos.json \
+            --cikti /tmp/cikti.json --ekran-karti --ozellik-yaz
+          chmod a+r ozellikler.bin
+          ln ozellikler.bin "$$depo"
+        else
+          ln "$$depo" ozellikler.bin
+        fi
+    volumes: ["ortak:/ortak"]
+    depends_on:
+      hazirla: { condition: service_completed_successfully }
+
   motor:
     build: { context: motor, target: ekran-karti }
     gpus: all
+    depends_on:
+      ozellik: { condition: service_completed_successfully }

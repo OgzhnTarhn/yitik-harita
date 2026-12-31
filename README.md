@@ -205,6 +205,8 @@ Kayıtlı üç uçuş her bilgisayarda açılır. **Canlı uçuş için NVIDIA e
 docker compose -f docker-compose.yml -f docker-compose.gpu.yml up --build
 ```
 
+İlk açılışta harita özellikleri hesaplanır; bu 1-2 dakika sürer ve yaklaşık 500 MB yer tutar. Sonraki açılışlarda saklanan dosya kullanılır.
+
 ## Nasıl çalışıyor
 
 1. Kare, pusula ve barometreyle kuzeye çevrilir ve harita ölçeğine getirilir.
