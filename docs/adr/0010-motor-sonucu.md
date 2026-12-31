@@ -1,5 +1,7 @@
 # 0010 Motor sonucu: bellek tuttu, hız ve eşlik tutmadı
 
+Bu ilk ölçümdür. Motor değiştikten sonraki ikinci ölçüm: [ADR 0014](0014-motor-ikinci-olcum.md).
+
 Tarih: 29 Aralık 2026. Ölçütler ADR 0001'de, ölçümden önce yazıldı.
 
 ## Ölçüm

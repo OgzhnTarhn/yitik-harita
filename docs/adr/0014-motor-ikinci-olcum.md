@@ -39,3 +39,22 @@ ayarıyla, yani erken durma ve nokta budamayla çalıştırıyor. ONNX'e çevril
 - **Ekran kartı başka işle de meşgul:** ölçüm sırasında bilgisayarda bir oyun açık. Başka yük motoru yalnız yavaşlatır, bu yüzden sınırın
   içinde çıkan süre geçerlidir. Sınırın dışında çıkarsa oyun kapalıyken **bir kez** daha ölçülür ve iki sayı da yazılır.
 - Tutmazsa sonuç olduğu gibi yazılır.
+
+## Sonuç (31 Aralık 2026): kapı tuttu
+
+Tek koşu, oyun kapalı, `results/faz6_motor_2.json`.
+
+| Ölçü | Sınır | Yeni dört bölge | Sekiz bölge |
+|---|---|---|---|
+| Süre p95 | 500 ms | 361<!--=faz6_motor_2.json#yeni_dort/sure_p95_ms--> ms | 366<!--=faz6_motor_2.json#sekiz/sure_p95_ms--> ms |
+| İşlem belleği | 2048 MB | 2014<!--=faz6_motor_2.json#yeni_dort/bellek_mb--> MB | 2033<!--=faz6_motor_2.json#sekiz/bellek_mb--> MB |
+| Python'la fark ortancası | 0,5 m | 0,02<!--=faz6_motor_2.json#yeni_dort/medyan_fark_m--> m | 0,02<!--=faz6_motor_2.json#sekiz/medyan_fark_m--> m |
+| 2 m'den çok ayrılan kare | %5 | %2,5<!--=faz6_motor_2.json#yeni_dort/fark_2m_ustu_orani*100--> | %3,1<!--=faz6_motor_2.json#sekiz/fark_2m_ustu_orani*100--> |
+| Yalnız biri cevap verdi | - | 3<!--=faz6_motor_2.json#yeni_dort/biri_cevapli--> kare | 4<!--=faz6_motor_2.json#sekiz/biri_cevapli--> kare |
+| Budamalı Python'a göre 2 m'den çok ayrılan | ölçüt değil | %8,3<!--=faz6_motor_2.json#yeni_dort/budamali_pythona_gore/fark_2m_ustu_orani*100--> | %7,2<!--=faz6_motor_2.json#sekiz/budamali_pythona_gore/fark_2m_ustu_orani*100--> |
+
+- **Bellek kıl payı.** 2048 MB sınırı ilk ölçümden önce konmuştu; en yüksek değer onun yalnız 15 MB altında.
+- **Tek tek bakınca üç bölge %5'i aşıyor:** br-cruzeiro-b %8,3<!--=faz6_motor_2.json#bolge_bazinda/br-cruzeiro-b/fark_2m_ustu_orani*100-->, jm-crawford-a %10,7<!--=faz6_motor_2.json#bolge_bazinda/jm-crawford-a/fark_2m_ustu_orani*100-->, us-asheville-cap %6,7<!--=faz6_motor_2.json#bolge_bazinda/us-asheville-cap/fark_2m_ustu_orani*100-->. Ölçüt toplam üzerindeydi; bölge başına kare az.
+- **Motorun güveni:** 227<!--=faz6_motor_2.json#sekiz/guven/motor/kabul--> karede cevabını kabul etti, 1<!--=faz6_motor_2.json#sekiz/guven/motor/yanlis-->'i yanlıştı (37<!--=faz6_motor_2.json#sekiz/guven/motor/en_buyuk_yanlis_m--> m). Aynı kareler, aynı ayardaki Python'da 231<!--=faz6_motor_2.json#sekiz/guven/python/kabul--> kabul ve 2<!--=faz6_motor_2.json#sekiz/guven/python/yanlis--> yanlış.
+- **Hazırlık:** bölge başına 56<!--=faz6_motor_2.json#hazirlik/fl-winkler/sure_s-->-205<!--=faz6_motor_2.json#hazirlik/us-asheville-cap/sure_s--> saniye ve 320<!--=faz6_motor_2.json#hazirlik/fl-winkler/boyut_mb-->-1337<!--=faz6_motor_2.json#hazirlik/us-asheville-cap/boyut_mb--> MB dosya.
+- Süre kablosuz görüntü aktarımını ve kare çözmeyi kapsamaz; gömülü cihazda ölçülmedi.
