@@ -130,8 +130,9 @@ Yerel demo sunucusunda, Canoas paketiyle, beş ekranda yapıldı: 320, 390, 768 
 - axe (WCAG 2.2 A ve AA): beş ekranda 0 ihlal. Kontrast (28 çift, iki tema), yatay kaydırma, dokunma hedefi ve metin büyütme
   eşikleri tutuyor.
 - Denenen akışlar: kayıtlı uçuşu oynatma ve haritalar arasında geçme, onarımı onaylama, geri alma, reddetme ve reddi geri alma.
-- **Bu sürümde denenmedi:** motorla canlı uçuş. Uçuş formu, motorun "hazır" yanıtı taklit edilerek açıldı. 29 Aralık'taki sürümde
-  canlı uçuş baştan sona denenmişti.
+- **Canlı uçuş denendi (31 Aralık, ekran kartı, Canoas, eski harita):** 56 kare, hedefe vardı, son tahmin gerçek konumdan 0,9 m uzakta. Tek uçuştur, ölçüm değildir.
+  Denemede bir kusur çıktı ve düzeltildi: "Uçuşu başlat"a basınca harita yüklenene kadar (5-10 saniye) ekran tepki vermiyordu. Sunucu artık uçuşun başladığını hemen duyuruyor,
+  ekran "İlk konum" bekleme durumuna geçiyor.
 - Aracın işaretleyip hata saymadıklarımız: art arda gelen menü bağlantılarını klavye tuzağı sanması, ekranda gizli başlığın
   "taşması", yan sütundan haritaya geçişi sıra hatası sayması, yüksek kontrastta ana düğmenin kenarlığını sayfayla değil kendi
   zeminiyle karşılaştırması, metin içindeki bağlantıda kenarlık araması.
