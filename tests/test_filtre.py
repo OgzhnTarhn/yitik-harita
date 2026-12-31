@@ -130,3 +130,13 @@ def test_zayif_yanlis_adaylar_kurtarmayi_baslatmaz() -> None:
         f.ilerle(np.array([20.0, 0.0]))
         f.guncelle(_olc(g + [150.0 * (-1) ** i, 150.0], 0.1, 5.0))
         assert f.kestirim().std_m < 12.5
+
+
+def test_ilerle_bildirilen_belirsizlik_kadar_dagitir_kucukse_ayari_kullanir() -> None:
+    def yayilim(std_m: float) -> float:
+        f = ParcacikFiltresi(np.zeros(2), 0.0, FiltreAyari(parcacik=20000, olcek_std=0.0, yon_std=0.0, yon_yuruyus=0.0))
+        f.ilerle(np.array([20.0, 0.0]), std_m)
+        return float(f.x.std(axis=0).mean())
+
+    assert abs(yayilim(0.0) - 0.5) < 0.02 and abs(yayilim(0.1) - 0.5) < 0.02
+    assert abs(yayilim(8.0) - 8.0) < 0.2

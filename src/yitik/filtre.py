@@ -60,15 +60,18 @@ class ParcacikFiltresi:
         self.logw = np.full(k, -np.log(k))
         self._karsi_kanit = 0.0
 
-    def ilerle(self, artim_en: np.ndarray) -> None:
-        """Odometri artimini (E,N) her parcacik icin kendi olcek ve yon yanlisiyla uygular."""
+    def ilerle(self, artim_en: np.ndarray, std_m: float = 0.0) -> None:
+        """Odometri artimini (E,N) her parcacik icin kendi olcek ve yon yanlisiyla uygular.
+
+        std_m: hareket kaynaginin bu adim icin bildirdigi belirsizlik; ayardaki adim gurultusunden buyukse o kullanilir.
+        """
         a = np.asarray(artim_en, dtype=np.float64).reshape(2)
         k = self.x.shape[0]
         self.yon = self.yon + self._rng.normal(0.0, self.ayar.yon_yuruyus, size=k)
         c, s = np.cos(self.yon), np.sin(self.yon)
         de = self.olcek * (c * a[0] - s * a[1])
         dn = self.olcek * (s * a[0] + c * a[1])
-        gurultu = self._rng.normal(0.0, self.ayar.adim_std_m, size=(k, 2))
+        gurultu = self._rng.normal(0.0, max(self.ayar.adim_std_m, std_m), size=(k, 2))
         self.x = self.x + np.stack([de, dn], axis=1) + gurultu
 
     def _agirlik(self) -> np.ndarray:

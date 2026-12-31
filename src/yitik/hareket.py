@@ -14,6 +14,7 @@ from yitik.konum import konum_coz
 
 EGIM_STD = math.radians(0.7)
 ESIK_M, EN_AZ_IC = 2.0, 12
+TEKRAR = 200  # ardisik karede eslesmelerin cogu dogru; 2000 deneme ayni sonucu yedi kat yavas veriyor
 HIZ_DEGISIM_STD_M = 4.0  # goruntu yokken adim basina: donus ve hizlanma, son hizdan bu kadar saptirabilir
 
 
@@ -41,7 +42,7 @@ def hareket_olc(kamera: Kamera, uv_a: np.ndarray, uv_b: np.ndarray, a: Poz, b: P
     if len(uv_a) < EN_AZ_IC:
         return None
     yer = yere_izdusur(kamera, Poz(0.0, 0.0, a.h, a.yaw, a.pitch, a.roll), uv_a)
-    k = konum_coz(kamera, uv_b, yer, b.pitch, b.roll, b.h, b.yaw, esik_m=ESIK_M, en_az_ic=EN_AZ_IC)
+    k = konum_coz(kamera, uv_b, yer, b.pitch, b.roll, b.h, b.yaw, esik_m=ESIK_M, tekrar=TEKRAR, en_az_ic=EN_AZ_IC)
     if k is None:
         return None
     # iki karenin egim hatasi bagimsiz; her biri kamerayi yukseklik x aci kadar kaydirir
