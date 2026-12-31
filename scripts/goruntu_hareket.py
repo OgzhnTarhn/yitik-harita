@@ -1,11 +1,12 @@
 """Hareketi goruntuden olcer ve filtreyi bilmedigi gurultuyle sinar -> results/faz13_hareket.json (olcutler: ADR 0016)
 
-python scripts/goruntu_hareket.py esle [--ek _yeni] [--dilim 0/2] | vpair | ozet
+python scripts/goruntu_hareket.py esle [--ek _yeni] [--dilim 0/2] | vpair | hazirla [--ek _yeni] | sec | ozet --tur 1|2
 """
 
 import argparse
 import json
 import math
+import pickle
 import time
 from concurrent.futures import ProcessPoolExecutor
 
@@ -22,7 +23,6 @@ from yitik.kamera import Kamera, Poz
 from yol_haritasi_teshis import DOGRU_M, ISINMA, ROLLER, TOHUM, kararlar, ucus_izi
 
 ARA = KOK / "veri/sonuc/hareket"
-SONUC = KOK / "results/faz13_hareket.json"
 KAYIP_KARE, KARE_S = 3, 2.0  # 10 m/s hizla 20 metrede bir kare
 RUZGAR_MS, RUZGAR_KARE = 6.0, 5
 SAPMA_SINIRI, DUSUS_SINIRI, YANLIS_SINIRI = 0.03, 0.10, 0.05
@@ -31,6 +31,17 @@ PARCA_M = 800.0
 SUREC = 8
 OLCULER = ("basari", "emin", "emin_ama_yanlis", "arama_disi")
 ARAMA_DISI_M = 200.0  # filtre bundan cok saparsa gercekte harita aramasi da kacirabilirdi
+# Duzeltme adaylari: (filtre ayari, hareketin bildirdigi belirsizlik filtreye verilsin mi)
+ADAYLAR = {
+    "bugunku": (FiltreAyari(), False),
+    "belirsizlik": (FiltreAyari(), True),
+    "belirsizlik_onsel": (FiltreAyari(yon_std=math.radians(4), olcek_std=0.03), True),
+    "belirsizlik_genis": (FiltreAyari(yon_std=math.radians(8), olcek_std=0.06), True),
+    "belirsizlik_genis_yuruyus": (
+        FiltreAyari(yon_std=math.radians(8), olcek_std=0.06, yon_yuruyus=math.radians(1)), True
+    ),
+}  # fmt: skip
+TURLAR = {1: (("",), *ADAYLAR["bugunku"]), 2: (("_yeni", "_yeni2"), *ADAYLAR["belirsizlik_onsel"])}
 OKUMALAR = {"hatasiz": None, "goruntu_payi": 0.0, "tam": 1.0}  # sapma hangi algilayici hatasiyla olculur
 
 
@@ -199,9 +210,8 @@ def yol_olc(ucus) -> tuple[dict[str, float], list]:
     return s, adim
 
 
-def hareket_olcumu(havuz, ucuslar) -> dict:
+def hareket_olcumu(sonuc: list[tuple[dict[str, float], list]]) -> dict:
     """Butun ucuslarda sapma, adim hatasi ve bildirilen belirsizlik."""
-    sonuc = list(havuz.map(yol_olc, ucuslar))
     s, adim = {ad: [q[ad] for q, _ in sonuc] for ad in OKUMALAR}, [x for _, a in sonuc for x in a]
     olculdu, hata, std = (np.array(x) for x in zip(*adim, strict=True))
     c = {ad: sapma_ozeti(v) for ad, v in s.items()}
@@ -225,8 +235,9 @@ def durumlar(x: dict, kareler: list[dict], ilk: int, kayit) -> dict[str, dict]:
     kayip = range(b + 1, b + 1 + KAYIP_KARE)
     yol = np.array([[t["e"], t["n"]] for t in kareler])
 
-    def artim(**s):
-        return np.array([a.artim for a in hareketler(KAMERA, kareler, ilk, kayit, **s)])
+    def goruntu(kareler=kareler, **s):
+        a = hareketler(KAMERA, kareler, ilk, kayit, **s)
+        return {"artim": np.array([q.artim for q in a]), "adim_std": np.array([q.std_m for q in a])}
 
     rng = np.random.default_rng(tohum("egim", *k))
     bagimsiz = [t | {f"olc_{a}": t[a] + math.radians(rng.normal(0, 0.7)) for a in ("pitch", "roll")} for t in kareler]
@@ -238,47 +249,66 @@ def durumlar(x: dict, kareler: list[dict], ilk: int, kayit) -> dict[str, dict]:
     r = int(np.random.default_rng(tohum("ruzgar-ani", *k)).integers(ISINMA, n - RUZGAR_KARE))
     esinti[r : r + RUZGAR_KARE] -= yon("ruzgar", *k)
     return {
-        "G1": x | {"artim": artim()},
-        "G1k": x | {"artim": np.array([a.artim for a in hareketler(KAMERA, bagimsiz, ilk, kayit)])},
-        "G2": x | {"artim": artim(kat=2.0)},
-        "G3": x | {"artim": artim(kayip=kayip)} | kor,
-        "G4": x | {"artim": artim(kayip=kayip, ruzgar=yon("ruzgar", *k))} | kor,
+        "G1": x | goruntu(),
+        "G1k": x | goruntu(bagimsiz),
+        "G2": x | goruntu(kat=2.0),
+        "G3": x | goruntu(kayip=kayip) | kor,
+        "G4": x | goruntu(kayip=kayip, ruzgar=yon("ruzgar", *k)) | kor,
         "E1": x | {"artim": np.vstack([np.zeros(2), kotu])},
         "E2": x | {"artim": esinti},
     }
 
 
-def ucus_kos(veri) -> tuple[dict[str, list], bool]:
-    """Bir ucusu butun durumlarda uc tohumla kosar; kayiptan sonra goruntunun yeniden eslesip eslesmedigini de verir."""
-    x, (_, kareler, ilk, kayit), ayar = veri
+def ucus_hazirla(veri) -> dict:
+    """Bir ucusun hareketle ilgili her seyi: sapma, bozulma durumlari, kayiptan sonra goruntu yeniden eslesti mi."""
+    x, ucus = veri
+    _, kareler, ilk, kayit = ucus
     b = kayip_bas(x["bolge"], x["u"], len(kareler))
     kayip = range(b + 1, b + 1 + KAYIP_KARE)
-    donus = hareketler(KAMERA, kareler, ilk, kayit, kayip=kayip)[kayip[-1] + 1].kaynak == "goruntu"
-    satir = {
-        ad: [
-            [(h <= DOGRU_M, 2 * q <= DOGRU_M, 2 * q <= DOGRU_M < h, h > ARAMA_DISI_M) for h, q in ucus_izi(y, ayar, t)]
-            for t in range(TOHUM)
-        ]
-        for ad, y in ({"taban": x} | durumlar(x, kareler, ilk, kayit)).items()
-    }
-    return satir, donus
+    donus = hareketler(*ucus, kayip=kayip)[kayip[-1] + 1].kaynak == "goruntu"
+    yol = np.array([[t["e"], t["n"]] for t in kareler])
+    durum = {"taban": x} | durumlar(x, kareler, ilk, kayit)
+    return {"durum": durum, "donus": donus, "olcum": yol_olc(ucus), "yapay": sapma(x["artim"], yol)}
 
 
-def filtre_olcumu(havuz, ek: str, ayar: FiltreAyari) -> tuple[dict, list]:
-    """Her durumu uc tohumla kosar; taban ayni ucusun yapay hareketli bugunku hali."""
-    kayitlar = {b["bolge"]: b["kareler"] for b in oku("ucus", "temiz", "aliked-lightglue" + ek)}
-    satir, kunye, donus, isler = {}, [], [], []
+def hazirla(ek: str) -> None:
+    """Hareketi bir kez hesaplayip saklar; filtre ayarlari bunun ustunde sinanir."""
+    kayitlar, isler = {b["bolge"]: b["kareler"] for b in oku("ucus", "temiz", "aliked-lightglue" + ek)}, []
     for x in kararlar(ek):
         i = [j for j, t in enumerate(kayitlar[x["bolge"]]) if t["ucus"] == x["u"]]
-        kareler = [kayitlar[x["bolge"]][j] for j in i]
         with np.load(ARA / ("ucus" + ek) / f"{x['bolge']}.npz") as z:
             kayit = {a: z[a] for a in z.files if a != "ms" and i[0] <= int(a.split("_")[0]) <= i[-1]}
-        isler.append((x, (KAMERA, kareler, i[0], kayit), ayar))
-    for (x, *_), (sonuc, d) in zip(isler, havuz.map(ucus_kos, isler), strict=True):
-        donus.append(d)
-        for ad, tohumlar in sonuc.items():
-            satir.setdefault(ad, []).extend(q for s in tohumlar for q in s)
-        kunye += [(x["rol"], x["grup"], t) for t, s in enumerate(sonuc["taban"]) for _ in s]
+        isler.append((x, (KAMERA, [kayitlar[x["bolge"]][j] for j in i], i[0], kayit)))
+    with ProcessPoolExecutor(SUREC) as havuz:
+        sonuc = list(havuz.map(ucus_hazirla, isler))
+    (ARA / f"durum{ek}.pkl").write_bytes(pickle.dumps(sonuc))
+    print("hazir", ek or "ilk", len(sonuc), "ucus")
+
+
+def filtre_kos(veri) -> dict[str, list]:
+    """Bir ucusu butun durumlarda uc tohumla kosar. std_ver: hareketin bildirdigi belirsizlik filtreye verilir."""
+    durum, ayar, taban_ayari, std_ver = veri
+    satir = {}
+    for ad, y in durum.items():
+        if not std_ver:
+            y = {a: v for a, v in y.items() if a != "adim_std"}
+        satir[ad] = [
+            [(h <= DOGRU_M, 2 * q <= DOGRU_M, 2 * q <= DOGRU_M < h, h > ARAMA_DISI_M)
+             for h, q in ucus_izi(y, taban_ayari if ad == "taban" else ayar, t)]
+            for t in range(TOHUM)
+        ]  # fmt: skip
+    return satir
+
+
+def filtre_olcumu(havuz, hazir: list[dict], ayar: FiltreAyari, std_ver: bool) -> dict:
+    """Her durumu verilen ayarla kosar; taban her zaman bugunku ayar ve yapay harekettir."""
+    satir, kunye = {}, []
+    sonuc = havuz.map(filtre_kos, [(q["durum"], ayar, FiltreAyari(), std_ver) for q in hazir])
+    for q, tablo in zip(hazir, sonuc, strict=True):
+        x = q["durum"]["taban"]
+        for ad, tohumlar in tablo.items():
+            satir.setdefault(ad, []).extend(a for s in tohumlar for a in s)
+        kunye += [(x["rol"], x["grup"], t) for t, s in enumerate(tablo["taban"]) for _ in s]
     rol, grup, no = (np.array(v) for v in zip(*kunye, strict=True))
     d = {ad: np.array(v, float) for ad, v in satir.items()}
     c = {}
@@ -291,8 +321,7 @@ def filtre_olcumu(havuz, ek: str, ayar: FiltreAyari) -> tuple[dict, list]:
         if ad != "taban":
             c[ad]["tuttu"] = olcut2(c[ad]["roller"])
     ilk = {r: aralik(d["taban"][(rol == r) & (no == 0), 0], grup[(rol == r) & (no == 0)])["deger"] for r in ROLLER}
-    ek_bilgi = {"kayiptan_sonra_eslesen": float(np.mean(donus)), "is_tuttu": all(c[g]["tuttu"] for g in GORUNTULU)}
-    return c | {"taban_tek_tohum": ilk} | ek_bilgi, [q[1] for q in isler]
+    return c | {"taban_tek_tohum": ilk, "is_tuttu": all(c[g]["tuttu"] for g in GORUNTULU)}
 
 
 def yuvarla(x):
@@ -301,37 +330,76 @@ def yuvarla(x):
     return round(x, 4) if isinstance(x, float) else x
 
 
-def ozet() -> None:
-    kareler = vpair_kareleri()
+def oku_hazir(ekler: tuple[str, ...]) -> list[dict]:
+    return [q for ek in ekler for q in pickle.loads((ARA / f"durum{ek}.pkl").read_bytes())]
+
+
+def gercek_kare_olcumu() -> dict:
+    kareler, gercek = vpair_kareleri(), []
     with np.load(ARA / "vpair.npz") as z:
         kayit = {a: z[a] for a in z.files}
-    gercek = []
     for no in sorted({t["ucus"] for t in kareler}):
         i = [j for j, t in enumerate(kareler) if t["ucus"] == no]
         gercek.append((gercek_kare.KAMERA, [kareler[j] for j in i], i[0], kayit))
-    with ProcessPoolExecutor(SUREC) as havuz:
-        f, ucuslar = filtre_olcumu(havuz, "", FiltreAyari())
-        benzetim, gercek_kareler = hareket_olcumu(havuz, ucuslar), hareket_olcumu(havuz, gercek)
-    yapay = [
-        sapma(np.array([t["artim"] for t in k]), np.array([[t["e"], t["n"]] for t in k])) for _, k, _, _ in ucuslar
-    ]
-    ms = [float(np.load(p)["ms"]) for p in sorted((ARA / "ucus").glob("*.npz"))]
-    c = {
-        "benzetim": benzetim | {"yapay_hareket": sapma_ozeti(yapay), "esleme_ms": float(np.median(ms))},
-        "gercek_kare": gercek_kareler,
-        "filtre": f,
-    }
-    SONUC.write_text(json.dumps(yuvarla(c), ensure_ascii=False, indent=1) + "\n", encoding="utf8")
-    print(json.dumps({a: yuvarla(c[a]) for a in ("benzetim", "gercek_kare")}, ensure_ascii=False, indent=1))
-    for ad, v in f.items():
+    return hareket_olcumu([yol_olc(u) for u in gercek])
+
+
+def yaz(ad: str, c: dict) -> None:
+    c = yuvarla(c)
+    (KOK / "results" / ad).write_text(json.dumps(c, ensure_ascii=False, indent=1) + "\n", encoding="utf8")
+    for a in ("benzetim", "gercek_kare"):
+        if a in c:
+            print(a, {k: v for k, v in c[a].items() if k in (*OKUMALAR, "yapay_hareket", "olcut")})
+    for ad, v in c["filtre"].items():
         print(ad, v if not isinstance(v, dict) or "roller" not in v else
               (v.get("tuttu"), {r: {o: q["deger"] for o, q in w.items()} for r, w in v["roller"].items()}))  # fmt: skip
 
 
+def ozet(tur: int) -> None:
+    ekler, ayar, std_ver = TURLAR[tur]
+    hazir = oku_hazir(ekler)
+    with ProcessPoolExecutor(SUREC) as havuz:
+        f = filtre_olcumu(havuz, hazir, ayar, std_ver)
+    ms = [float(np.load(p)["ms"]) for ek in ekler for p in sorted((ARA / f"ucus{ek}").glob("*.npz"))]
+    ek_bilgi = {"yapay_hareket": sapma_ozeti([q["yapay"] for q in hazir]), "esleme_ms": float(np.median(ms))}
+    ek_bilgi["kayiptan_sonra_eslesen"] = float(np.mean([q["donus"] for q in hazir]))
+    c = {"benzetim": hareket_olcumu([q["olcum"] for q in hazir]) | ek_bilgi, "filtre": f}
+    if tur == 1:
+        c["gercek_kare"] = gercek_kare_olcumu()
+    yaz(f"faz13_hareket{'' if tur == 1 else f'_{tur}'}.json", c)
+
+
+def sec() -> None:
+    """Duzeltme adaylarini, gorulmus 0-2 numarali ucuslarda yan yana koyar."""
+    hazir, c = oku_hazir(("",)), {}
+    with ProcessPoolExecutor(SUREC) as havuz:
+        for ad, (ayar, std_ver) in ADAYLAR.items():
+            f = filtre_olcumu(havuz, hazir, ayar, std_ver)
+            c[ad] = {"is_tuttu": f["is_tuttu"], "tutan": [g for g in GORUNTULU if f[g]["tuttu"]]}
+            for g in GORUNTULU:
+                w = f[g]["roller"].values()
+                c[ad][g] = {
+                    "en_kotu_fark": min(r["basari_farki"]["deger"] for r in w),
+                    "en_kotu_yanlis": max(r["emin_ama_yanlis"]["deger"] for r in w),
+                }
+            c[ad]["en_kotu_fark"] = min(c[ad][g]["en_kotu_fark"] for g in GORUNTULU)
+            c[ad]["en_kotu_yanlis"] = max(c[ad][g]["en_kotu_yanlis"] for g in GORUNTULU)
+            c[ad]["tutan_sayisi"] = len(c[ad]["tutan"])
+            print(ad, c[ad], flush=True)
+    (KOK / "results/faz13_hareket_secim.json").write_text(json.dumps(yuvarla(c), indent=1) + "\n", encoding="utf8")
+
+
 if __name__ == "__main__":
     a = argparse.ArgumentParser(description=__doc__)
-    a.add_argument("is_", choices=("esle", "vpair", "ozet"))
+    a.add_argument("is_", choices=("esle", "vpair", "hazirla", "sec", "ozet"))
     a.add_argument("--ek", default="")
     a.add_argument("--dilim", default="0/1")
+    a.add_argument("--tur", type=int, choices=TURLAR, default=1)
     s = a.parse_args()
-    {"esle": lambda: esle(s.ek, s.dilim), "vpair": vpair, "ozet": ozet}[s.is_]()
+    {
+        "esle": lambda: esle(s.ek, s.dilim),
+        "vpair": vpair,
+        "hazirla": lambda: hazirla(s.ek),
+        "sec": sec,
+        "ozet": lambda: ozet(s.tur),
+    }[s.is_]()

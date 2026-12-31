@@ -136,7 +136,7 @@ def ucus_izi(x: dict, ayar: FiltreAyari, tohum: int) -> list[tuple[float, float]
     f, satirlar = ParcacikFiltresi(x["on"], 110.0, ayar, x["u"] + 100 * tohum), []
     for i, (a, p) in enumerate(zip(x["aday"], x["p"], strict=True)):
         if i:
-            f.ilerle(x["artim"][i])
+            f.ilerle(x["artim"][i], x["adim_std"][i] if "adim_std" in x else 0.0)
         if len(p):
             f.guncelle(Olcumler(a, p / max(1.0, p.sum() / 0.98), np.full(len(p), 5.0)))
         if i < ISINMA:

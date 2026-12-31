@@ -1,0 +1,137 @@
+{
+ "bugunku": {
+  "is_tuttu": false,
+  "tutan": [
+   "G1"
+  ],
+  "G1": {
+   "en_kotu_fark": -0.0419,
+   "en_kotu_yanlis": 0.0358
+  },
+  "G2": {
+   "en_kotu_fark": -0.2131,
+   "en_kotu_yanlis": 0.2052
+  },
+  "G3": {
+   "en_kotu_fark": -0.1028,
+   "en_kotu_yanlis": 0.0911
+  },
+  "G4": {
+   "en_kotu_fark": -0.1767,
+   "en_kotu_yanlis": 0.1544
+  },
+  "en_kotu_fark": -0.2131,
+  "en_kotu_yanlis": 0.2052,
+  "tutan_sayisi": 1
+ },
+ "belirsizlik": {
+  "is_tuttu": false,
+  "tutan": [
+   "G1",
+   "G3",
+   "G4"
+  ],
+  "G1": {
+   "en_kotu_fark": -0.0204,
+   "en_kotu_yanlis": 0.0251
+  },
+  "G2": {
+   "en_kotu_fark": -0.1022,
+   "en_kotu_yanlis": 0.0579
+  },
+  "G3": {
+   "en_kotu_fark": -0.053,
+   "en_kotu_yanlis": 0.0157
+  },
+  "G4": {
+   "en_kotu_fark": -0.0921,
+   "en_kotu_yanlis": 0.0336
+  },
+  "en_kotu_fark": -0.1022,
+  "en_kotu_yanlis": 0.0579,
+  "tutan_sayisi": 3
+ },
+ "belirsizlik_onsel": {
+  "is_tuttu": true,
+  "tutan": [
+   "G1",
+   "G2",
+   "G3",
+   "G4"
+  ],
+  "G1": {
+   "en_kotu_fark": -0.0119,
+   "en_kotu_yanlis": 0.0254
+  },
+  "G2": {
+   "en_kotu_fark": -0.0786,
+   "en_kotu_yanlis": 0.0379
+  },
+  "G3": {
+   "en_kotu_fark": -0.0447,
+   "en_kotu_yanlis": 0.0162
+  },
+  "G4": {
+   "en_kotu_fark": -0.0856,
+   "en_kotu_yanlis": 0.0308
+  },
+  "en_kotu_fark": -0.0856,
+  "en_kotu_yanlis": 0.0379,
+  "tutan_sayisi": 4
+ },
+ "belirsizlik_genis": {
+  "is_tuttu": false,
+  "tutan": [
+   "G1",
+   "G2",
+   "G3"
+  ],
+  "G1": {
+   "en_kotu_fark": -0.0526,
+   "en_kotu_yanlis": 0.0199
+  },
+  "G2": {
+   "en_kotu_fark": -0.0691,
+   "en_kotu_yanlis": 0.045
+  },
+  "G3": {
+   "en_kotu_fark": -0.0874,
+   "en_kotu_yanlis": 0.0149
+  },
+  "G4": {
+   "en_kotu_fark": -0.1181,
+   "en_kotu_yanlis": 0.0271
+  },
+  "en_kotu_fark": -0.1181,
+  "en_kotu_yanlis": 0.045,
+  "tutan_sayisi": 3
+ },
+ "belirsizlik_genis_yuruyus": {
+  "is_tuttu": true,
+  "tutan": [
+   "G1",
+   "G2",
+   "G3",
+   "G4"
+  ],
+  "G1": {
+   "en_kotu_fark": -0.028,
+   "en_kotu_yanlis": 0.0108
+  },
+  "G2": {
+   "en_kotu_fark": -0.047,
+   "en_kotu_yanlis": 0.0155
+  },
+  "G3": {
+   "en_kotu_fark": -0.0664,
+   "en_kotu_yanlis": 0.0091
+  },
+  "G4": {
+   "en_kotu_fark": -0.097,
+   "en_kotu_yanlis": 0.0196
+  },
+  "en_kotu_fark": -0.097,
+  "en_kotu_yanlis": 0.0196,
+  "tutan_sayisi": 4
+ }
+}

@@ -36,38 +36,8 @@
    "en_buyuk": 0.073,
    "sinirda": 0.7403
   },
-  "esleme_ms": 26.0782
- },
- "gercek_kare": {
-  "hatasiz": {
-   "ucus": 11,
-   "ortanca": 0.0165,
-   "p90": 0.0207,
-   "en_buyuk": 0.0217,
-   "sinirda": 1.0
-  },
-  "goruntu_payi": {
-   "ucus": 11,
-   "ortanca": 0.0186,
-   "p90": 0.0263,
-   "en_buyuk": 0.0305,
-   "sinirda": 0.9091
-  },
-  "tam": {
-   "ucus": 11,
-   "ortanca": 0.0471,
-   "p90": 0.107,
-   "en_buyuk": 0.1345,
-   "sinirda": 0.2727
-  },
-  "adim": 198,
-  "olculen_adim": 0.9798,
-  "adim_hatasi_rms_m": 5.6619,
-  "bildirilen_std_rms_m": 5.4546,
-  "olcut": {
-   "1a": true,
-   "1b": false
-  }
+  "esleme_ms": 26.0782,
+  "kayiptan_sonra_eslesen": 0.8701
  },
  "filtre": {
   "taban": {
@@ -250,19 +220,19 @@
    "roller": {
     "kontrol": {
      "basari": {
-      "deger": 0.7337,
-      "alt": 0.6139,
-      "ust": 0.852
+      "deger": 0.733,
+      "alt": 0.6117,
+      "ust": 0.8519
      },
      "emin": {
-      "deger": 0.9019,
-      "alt": 0.8165,
+      "deger": 0.9015,
+      "alt": 0.8159,
       "ust": 0.9778
      },
      "emin_ama_yanlis": {
-      "deger": 0.2048,
-      "alt": 0.094,
-      "ust": 0.316
+      "deger": 0.2052,
+      "alt": 0.0942,
+      "ust": 0.3167
      },
      "arama_disi": {
       "deger": 0.037,
@@ -270,26 +240,26 @@
       "ust": 0.1111
      },
      "basari_farki": {
-      "deger": -0.1891,
-      "alt": -0.3226,
+      "deger": -0.1898,
+      "alt": -0.3252,
       "ust": -0.0781
      }
     },
     "degismis": {
      "basari": {
       "deger": 0.6402,
-      "alt": 0.4406,
-      "ust": 0.8218
+      "alt": 0.4401,
+      "ust": 0.8216
      },
      "emin": {
-      "deger": 0.7823,
+      "deger": 0.7827,
       "alt": 0.6133,
-      "ust": 0.9203
+      "ust": 0.9212
      },
      "emin_ama_yanlis": {
-      "deger": 0.1484,
-      "alt": 0.081,
-      "ust": 0.2198
+      "deger": 0.1488,
+      "alt": 0.0814,
+      "ust": 0.2204
      },
      "arama_disi": {
       "deger": 0.0,
@@ -298,8 +268,8 @@
      },
      "basari_farki": {
       "deger": -0.2131,
-      "alt": -0.3065,
-      "ust": -0.1253
+      "alt": -0.3068,
+      "ust": -0.1248
      }
     }
    },
@@ -545,7 +515,37 @@
    "kontrol": 0.9275,
    "degismis": 0.8333
   },
-  "kayiptan_sonra_eslesen": 0.8701,
   "is_tuttu": false
+ },
+ "gercek_kare": {
+  "hatasiz": {
+   "ucus": 11,
+   "ortanca": 0.0165,
+   "p90": 0.0206,
+   "en_buyuk": 0.0216,
+   "sinirda": 1.0
+  },
+  "goruntu_payi": {
+   "ucus": 11,
+   "ortanca": 0.0186,
+   "p90": 0.0263,
+   "en_buyuk": 0.0305,
+   "sinirda": 0.9091
+  },
+  "tam": {
+   "ucus": 11,
+   "ortanca": 0.0471,
+   "p90": 0.107,
+   "en_buyuk": 0.1347,
+   "sinirda": 0.2727
+  },
+  "adim": 198,
+  "olculen_adim": 0.9798,
+  "adim_hatasi_rms_m": 5.6619,
+  "bildirilen_std_rms_m": 5.4546,
+  "olcut": {
+   "1a": true,
+   "1b": false
+  }
  }
 }
