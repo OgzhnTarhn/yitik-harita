@@ -33,6 +33,8 @@ In short:
 - Three targets set beforehand were missed at first: the map alignment check, engine speed, and engine agreement with Python. After the methods were
   fixed and measured again, all three were met; the first numbers are kept on this page. The matching target (70%) was met only by the slow RoMa matcher;
   ALIKED, which the system uses, stayed at 55.9%<!--=faz3_tek_kare.json#eslestiriciler/temiz/aliked-lightglue/kontrol/eski/basari_25/deger*100-->.
+- One target was never met: the flight filter recovering by itself from a wrong place. Both attempts made the vehicle stop when it should not have, so the feature stays off
+  ([ADR 0012](docs/adr/0012-filtre-kurtarma.md), in Turkish).
 
 ### 1. How much does an old map hurt?
 

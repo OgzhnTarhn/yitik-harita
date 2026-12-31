@@ -1,5 +1,5 @@
 {
- "giris": "Bütün sayılar gerçek drone mozaiklerinden kesilmiş karelerle, benzetimle ölçüldü. Gerçek uçuş yapılmadı. Oranlar önce her yerde, sonra yerlerin ortalaması alınarak hesaplandı.",
+ "giris": "Sayılar gerçek drone mozaiklerinden kesilmiş karelerle, benzetimle ölçüldü. Tek istisna, sınırlar bölümündeki gerçek kare denemesidir. Gerçek uçuş yapılmadı. Oranlar önce her yerde, sonra yerlerin ortalaması alınarak hesaplandı.",
  "sorular": [
   {
    "soru": "Harita eskiyince konum bulma ne kadar bozuluyor?",
@@ -221,6 +221,12 @@
    "olcut": "Fark ortancası en çok 0,5 m; karelerin en çok %5'inde 2 m üstü",
    "sonuc": "Aynı ayardaki Python'a göre ortanca 0,02<!--=faz6_motor_2.json#sekiz/medyan_fark_m--> m; %3,1<!--=faz6_motor_2.json#sekiz/fark_2m_ustu_orani*100--> kare 2 m üstü (ilk ölçümde %7,1<!--=faz6_motor.json#ekran-karti/fark_2m_ustu_orani*100--> ile tutmamıştı)",
    "gecti": true
+  },
+  {
+   "ad": "Filtrenin kendini kurtarması",
+   "olcut": "30 uçuşun en az 29'u hedefe varmalı",
+   "sonuc": "İki denemede de araç gereksiz yere durdu; özellik kapalı bırakıldı",
+   "gecti": false
   }
  ],
  "sinirlar": [
@@ -234,6 +240,7 @@
  ],
  "atif": [
   "Drone mozaikleri: OpenAerialMap katkıcıları (çoğu CC BY 4.0, bölge listesi depodadır) ve US Civil Air Patrol",
-  "Uydu görüntüleri: Maxar Technologies, Maxar Open Data Program (CC BY-NC 4.0)"
+  "Uydu görüntüleri: Maxar Technologies, Maxar Open Data Program (CC BY-NC 4.0)",
+  "Gerçek uçak kareleri: VPAIR örnek paketi (Schleiss, Rouatbi, Cremers; CC BY 4.0). Görüntüleri burada gösterilmiyor"
  ]
 }

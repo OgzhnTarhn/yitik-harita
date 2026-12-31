@@ -28,6 +28,8 @@ Kısaca:
 - Gerçek bir uçaktan çekilmiş 199<!--=faz12_vpair.json#kareler/kare--> karenin %95,5<!--=faz12_vpair.json#kareler/basari/deger*100-->'i, hiçbir ayar değiştirilmeden, güncel bir haritada 25 m içinde bulundu. Gerçek kare eski haritayla denenmedi.
 - Önceden konan hedeflerden üçü ilk ölçümde tutmadı: harita hizalama denetimi, motorun hızı, motorun Python'la eşliği. Yöntem düzeltilip yeniden ölçülünce
   üçü de tuttu; ilk sayılar da bu sayfada duruyor. Eşleştirme hedefi (%70) yalnız yavaş RoMa ile tuttu; sistemin kullandığı ALIKED %55,9<!--=faz3_tek_kare.json#eslestiriciler/temiz/aliked-lightglue/kontrol/eski/basari_25/deger*100-->'da kaldı.
+- Bir hedef hiç tutmadı: uçuş filtresinin yanlış yerden kendini kurtarması. İki deneme de aracı gereksiz yere durdurdu, özellik kapalı bırakıldı
+  ([ADR 0012](docs/adr/0012-filtre-kurtarma.md)).
 
 ### 1. Eski harita ne kadar bozuyor?
 
