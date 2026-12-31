@@ -27,6 +27,7 @@ SONUC = KOK / "results/faz12_vpair.json"
 EPSG = 25832
 ODAK_PX = 758.0  # ardisik referans goruntulerinin kaymasindan (ADR 0015)
 KAMERA = Kamera(800, 600, 2 * math.atan(400 / ODAK_PX))
+ORTU = {"1": "yerlesim", "2": "tarla", "3": "orman", "5": "su"}  # paketin kodlari; anlamlari karelere bakilarak yazildi
 DILIM = 25  # aralik icin: ardisik 25 kare, yaklasik 1,1 km
 
 
@@ -174,6 +175,7 @@ def ozet() -> None:
     t = tablo([kayit])
     kabul = kabul_et(t, {}, paket)
     dilim = np.array([f"{q['no'] // DILIM}" for q in kayit["kareler"]])
+    ortu = np.array([q["ortu"] for q in kayit["kareler"]])
     neden = [kayip_nedeni(s) for s in kayit["sonuclar"]["eski"]]
     hata = np.nan_to_num(t.hata, nan=1e9)
     c = {
@@ -182,6 +184,10 @@ def ozet() -> None:
         "neden": {n: neden.count(n) / len(neden) for n in NEDENLER},
         "dilimler": {d: {"basari": float((hata[dilim == d] <= AL_M).mean()), "kabul": float(kabul[dilim == d].mean())}
                      for d in dict.fromkeys(dilim)},
+        "bulunan": int((hata <= AL_M).sum()),
+        "ortu": {ad: {"kare": int((ortu == k).sum()), "bulunan": int((hata[ortu == k] <= AL_M).sum())}
+                 for k, ad in ORTU.items()},
+        "yalniz_baslangic_tahmini": (AL_M / 200) ** 2,  # hicbir sey olcmeden 25 m icinde kalma olasiligi
         "aday_havuzu_ortanca": float(np.median([q["aday_havuzu"] for q in kayit["kareler"]])),
         "yukseklik_m": [min(q["h"] for q in kayit["kareler"]), max(q["h"] for q in kayit["kareler"])],
         "en_buyuk_yatis_derece": math.degrees(max(abs(q["roll"]) for q in kayit["kareler"])),

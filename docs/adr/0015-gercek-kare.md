@@ -27,7 +27,7 @@ konumlardan üretilmiş referans görüntüleri (Bonn'un güneyi, yaklaşık 9 k
 
 **Doğrulama sonucu (ölçümden önce).** En çok yatan, en çok öne eğilen, ilk, orta ve son kare gerçek konumlarında haritayla karşılaştırıldı. Paketin
 eğim tanımı bizimkinden yalnız yatış açısının işaretinde ayrılıyor. O düzeltilince beş karenin hepsi 3,3 m'den yakına oturdu; diğer yedi biçim en az
-bir karede 37 m'den çok kaydı.
+bir karede 42 m'den çok kaydı.
 
 ## Yazılacaklar ve beklenti
 
@@ -48,3 +48,23 @@ Beklentinin nedeni: mevsim farkı, kare içinde yaklaşık 80 m yükseklik fark�
 - Tek uçuş, tek yer. Kareler birbirine komşu, yani 199 bağımsız kanıt değil.
 - **Harita yalnız uçuş yolunun çevresinde yaklaşık 300 m genişliğinde bir şerit.** Yanlış aday sayısı normalden az, bu yüzden arama gerçekte
   olacağından kolaydır.
+
+## Sonuç (31 Aralık 2026): beklenti doğrulanmadı
+
+Tek koşu, `results/faz12_vpair.json`.
+
+| Ölçü | Beklenti | Sonuç |
+|---|---|---|
+| 25 m içinde bulunan kare | %30 ile %50 arası | %95,5<!--=faz12_vpair.json#kareler/basari/deger*100--> (190<!--=faz12_vpair.json#bulunan--> / 199<!--=faz12_vpair.json#kareler/kare-->) |
+| Kabul edilen kare | %20 ile %45 arası | %93,5<!--=faz12_vpair.json#kareler/kabul/deger*100--> (186<!--=faz12_vpair.json#kabul_sayisi-->) |
+| Güvenip yanıldığı kare | %3'ten az | 0<!--=faz12_vpair.json#yanlis_guven_sayisi--> |
+
+- Hata ortancası 4,9<!--=faz12_vpair.json#kareler/medyan_m--> m. Kaybın nedeni: eşleştirme %4,0<!--=faz12_vpair.json#neden/esleme*100-->, arama %0,5<!--=faz12_vpair.json#neden/arama*100-->, seçim %0,0<!--=faz12_vpair.json#neden/secim*100-->.
+- Bulunamayan dokuz kare: su 12<!--=faz12_vpair.json#ortu/su/kare--> karede 5, tarla 19<!--=faz12_vpair.json#ortu/tarla/kare--> karede 4. Yerleşim ve ormanda kayıp yok.
+- **Sonuç fazla iyi göründüğü için sızıntı arandı, bulunmadı.** Harita başka bir çekimden: ağaçlar yazın yeşil, uçuşta sararmış. Haritanın yer bilgisi hava
+  fotoğrafından geliyor. Hiçbir şey ölçmeden, yalnız başlangıç tahminiyle 25 m içinde kalma olasılığı %1,6<!--=faz12_vpair.json#yalniz_baslangic_tahmini*100-->.
+- **Neden bu kadar kolay?** Üç aday var, payları ölçülmedi. Birincisi harita: makaleye göre 2019-2021 arasında çekilmiş hava fotoğrafı; bizim haritalarımız ise uydu
+  görüntüsü. İkincisi yükseklik: uçak 300 m'de, benzetimde 80-120 m; kare haritayla karşılaştırılan 160 m'lik alanı neredeyse tamamen dolduruyor. Üçüncüsü dar şerit: arama
+  alanında ortanca 69<!--=faz12_vpair.json#aday_havuzu_ortanca--> aday var, dolu bir alanda yaklaşık 113 olurdu.
+- **Bu yüzden ölçüm asıl soruyu yanıtlamadı.** Benzetimin ne kadar iyimser olduğu hâlâ bilinmiyor. Bunun için aynı yerde uydu haritası ve alçak uçuş gerekir.
+  Bilinen şu: gerçek lens, arazi yüksekliği ve 16<!--=faz12_vpair.json#en_buyuk_yatis_derece--> dereceye varan yatış yöntemi bozmadı.

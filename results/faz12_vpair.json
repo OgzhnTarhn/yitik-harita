@@ -1,0 +1,120 @@
+{
+ "kareler": {
+  "kare": 199,
+  "grup": 8,
+  "medyan_m": 4.87,
+  "medyan_grup_m": 4.99,
+  "p95_m": 11.5,
+  "basari": {
+   "deger": 0.955,
+   "alt": 0.9,
+   "ust": 1.0
+  },
+  "kabul": {
+   "deger": 0.935,
+   "alt": 0.855,
+   "ust": 1.0
+  },
+  "yanlis_guven": {
+   "deger": 0.0,
+   "alt": 0.0,
+   "ust": 0.0
+  },
+  "kosullu_yanlis_guven": {
+   "deger": 0.0,
+   "alt": 0.0,
+   "ust": 0.0
+  }
+ },
+ "kabul_sayisi": 186,
+ "yanlis_guven_sayisi": 0,
+ "neden": {
+  "basari": 0.9548,
+  "secim": 0.0,
+  "esleme": 0.0402,
+  "arama": 0.005
+ },
+ "dilimler": {
+  "0": {
+   "basari": 1.0,
+   "kabul": 1.0
+  },
+  "1": {
+   "basari": 1.0,
+   "kabul": 1.0
+  },
+  "2": {
+   "basari": 1.0,
+   "kabul": 1.0
+  },
+  "3": {
+   "basari": 0.8,
+   "kabul": 0.68
+  },
+  "4": {
+   "basari": 0.84,
+   "kabul": 0.8
+  },
+  "5": {
+   "basari": 1.0,
+   "kabul": 1.0
+  },
+  "6": {
+   "basari": 1.0,
+   "kabul": 1.0
+  },
+  "7": {
+   "basari": 1.0,
+   "kabul": 1.0
+  }
+ },
+ "bulunan": 190,
+ "ortu": {
+  "yerlesim": {
+   "kare": 160,
+   "bulunan": 160
+  },
+  "tarla": {
+   "kare": 19,
+   "bulunan": 15
+  },
+  "orman": {
+   "kare": 8,
+   "bulunan": 8
+  },
+  "su": {
+   "kare": 12,
+   "bulunan": 7
+  }
+ },
+ "yalniz_baslangic_tahmini": 0.0156,
+ "aday_havuzu_ortanca": 69.0,
+ "yukseklik_m": [
+  281.5885925292969,
+  333.1911315917969
+ ],
+ "en_buyuk_yatis_derece": 16.335,
+ "dogrulama": {
+  "secilen": "pitch,-roll",
+  "ortanca_kayma_m": {
+   "pitch,roll": 9.5464,
+   "pitch,-roll": 2.5758,
+   "-pitch,roll": 9.8413,
+   "-pitch,-roll": 3.4018,
+   "roll,pitch": 5.6218,
+   "roll,-pitch": 5.7986,
+   "-roll,pitch": 8.8735,
+   "-roll,-pitch": 8.2936
+  },
+  "en_buyuk_kayma_m": {
+   "pitch,roll": 101.8991,
+   "pitch,-roll": 3.2765,
+   "-pitch,roll": 110.02,
+   "-pitch,-roll": 42.9398,
+   "roll,pitch": 122.1951,
+   "roll,-pitch": 122.1994,
+   "-roll,pitch": 124.1993,
+   "-roll,-pitch": 124.2141
+  }
+ }
+}
