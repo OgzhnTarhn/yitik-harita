@@ -10,7 +10,7 @@ görüntüsüyle onarılan harita ikinci uçuşa yarıyor mu?
 
 [English](README.en.md)
 
-![Kayıt oynatma ekranı: solda konumun hata sınırı ve kamera karesi, sağda uydu haritasında uçuş yolu](docs/gorsel/kayit.png)
+![Kayıt oynatma ekranı: solda konumun hata sınırı ve kamera karesiyle haritadaki aynı yer, sağda uydu haritasında uçuş yolu](docs/gorsel/kayit.png)
 
 Görüntü: OpenAerialMap (CC BY 4.0) ve Maxar Open Data (CC BY-NC 4.0). Canoas, Brezilya.
 
@@ -21,9 +21,10 @@ yazıyor. Oranlar yerlerin ortalamasıdır, köşeli parantez %95 aralığıdır
 
 Kısaca:
 
-- Afetten önceki harita yerine sonraki kullanılınca, uçuş boyunca 25 m içinde kalan kare %77,0<!--=faz3_ucus.json#degismis_eslenik/filtre_guvenli/eski/deger*100-->'dan %97,8<!--=faz3_ucus.json#degismis_eslenik/filtre_guvenli/guncel/deger*100-->'e çıkıyor.
-- Harita değiştikçe sistem susuyor. Tek karede güvenip yanıldığı kare bütün karelerin yaklaşık %1'i; uçuş filtresinde %3,7<!--=faz3_ucus.json#sonuclar/kontrol/eski/filtre_guvenli/emin_ama_yanlis/deger*100-->'ye kadar çıkıyor.
-- Onarılan harita ikinci uçuşta işe yarıyor (%62,6<!--=faz5_onarim.json#onarim/eski/basari/deger*100--> → %83,0<!--=faz5_onarim.json#onarim/politikalar/uc_kapi/basari/deger*100-->), ama bunun değişimi onarmaktan geldiği gösterilemedi.
+- Eski haritanın zararı yerden yere çok değişiyor. Jamaika'da bir yerde tek karede bulunan kare %78,3<!--=faz3_tek_kare.json#olgusal_karsit/temiz/aliked-lightglue/guncel/grup_basari_25/jm-bn40*100-->'ten %8,3<!--=faz3_tek_kare.json#olgusal_karsit/temiz/aliked-lightglue/eski/grup_basari_25/jm-bn40*100-->'e düştü; Florida'da neredeyse fark çıkmadı, Brezilya'da eski harita daha iyiydi.
+  Beş yerin ortalamasında, uçuş boyunca 25 m içinde kalan kare eski haritayla %77,0<!--=faz3_ucus.json#degismis_eslenik/filtre_guvenli/eski/deger*100-->, sonraki haritayla %97,8<!--=faz3_ucus.json#degismis_eslenik/filtre_guvenli/guncel/deger*100-->; bu fark beş yerle kesin değil.
+- Harita değiştikçe sistem susuyor. Tek karede güvenip yanıldığı kare bütün karelerin %1'inden az. Uçuş filtresinde ise afet yaşamamış yerlerde bile %3,7<!--=faz3_ucus.json#sonuclar/kontrol/eski/filtre_guvenli/emin_ama_yanlis/deger*100-->.
+- Onarılan harita ikinci uçuşun tek tek karelerinde işe yarıyor (%62,6<!--=faz5_onarim.json#onarim/eski/basari/deger*100--> → %83,0<!--=faz5_onarim.json#onarim/politikalar/uc_kapi/basari/deger*100-->), ama bunun değişimi onarmaktan geldiği gösterilemedi.
 - Önceden konan hedeflerden üçü tutmadı: harita hizalama denetimi, motorun hızı, motorun Python'la eşliği. Eşleştirme hedefi (%70) de yalnız
   yavaş RoMa ile tuttu; sistemin kullandığı ALIKED %55,9<!--=faz3_tek_kare.json#eslestiriciler/temiz/aliked-lightglue/kontrol/eski/basari_25/deger*100-->'da kaldı.
 
@@ -36,9 +37,25 @@ Aynı kareler, afetten önceki ve sonraki uydu haritasıyla (9 bölge, 5 yer):
 | Tek kare | %58,9<!--=faz3_tek_kare.json#olgusal_karsit/temiz/aliked-lightglue/eski/basari_25/deger*100--> | %84,5<!--=faz3_tek_kare.json#olgusal_karsit/temiz/aliked-lightglue/guncel/basari_25/deger*100--> |
 | Uçuş boyunca (parçacık filtresiyle) | %77,0<!--=faz3_ucus.json#degismis_eslenik/filtre_guvenli/eski/deger*100--> | %97,8<!--=faz3_ucus.json#degismis_eslenik/filtre_guvenli/guncel/deger*100--> |
 
-Uçuştaki fark 0,21<!--=faz3_ucus.json#degismis_eslenik/filtre_guvenli/fark_guncel_eksi_eski/deger--> [-0,01<!--=faz3_ucus.json#degismis_eslenik/filtre_guvenli/fark_guncel_eksi_eski/alt-->, 0,44<!--=faz3_ucus.json#degismis_eslenik/filtre_guvenli/fark_guncel_eksi_eski/ust-->]: büyük ama beş yerle kesin değil. Bu uçuşlar
+Ortalama, birbirinden çok farklı beş yeri gizliyor. Tek karede, yer yer:
+
+| Yer | Eski haritanın tarihi | Güncel haritanın tarihi | Eski haritayla | Güncel haritayla |
+|---|---|---|---|---|
+| Jamaika, Crawford'un 14 km kuzeyi | Ekim 2022 | Kasım 2025 | %8,3<!--=faz3_tek_kare.json#olgusal_karsit/temiz/aliked-lightglue/eski/grup_basari_25/jm-bn40*100--> | %78,3<!--=faz3_tek_kare.json#olgusal_karsit/temiz/aliked-lightglue/guncel/grup_basari_25/jm-bn40*100--> |
+| Jamaika, Montego Bay | Ekim 2022 | Kasım 2025 | %53,3<!--=faz3_tek_kare.json#olgusal_karsit/temiz/aliked-lightglue/eski/grup_basari_25/jm-mobay*100--> | %91,7<!--=faz3_tek_kare.json#olgusal_karsit/temiz/aliked-lightglue/guncel/grup_basari_25/jm-mobay*100--> |
+| Jamaika, Crawford | Ekim 2022 | Kasım 2025 | %61,7<!--=faz3_tek_kare.json#olgusal_karsit/temiz/aliked-lightglue/eski/grup_basari_25/jm-crawford*100--> | %95,0<!--=faz3_tek_kare.json#olgusal_karsit/temiz/aliked-lightglue/guncel/grup_basari_25/jm-crawford*100--> |
+| Florida, Fort Myers | Ocak 2022 | Ekim 2022 | %81,5<!--=faz3_tek_kare.json#olgusal_karsit/temiz/aliked-lightglue/eski/grup_basari_25/fl-fortmyers*100--> | %82,7<!--=faz3_tek_kare.json#olgusal_karsit/temiz/aliked-lightglue/guncel/grup_basari_25/fl-fortmyers*100--> |
+| Brezilya, Canoas | Şubat 2024 | Mayıs 2024 | %89,4<!--=faz3_tek_kare.json#olgusal_karsit/temiz/aliked-lightglue/eski/grup_basari_25/br-canoas*100--> | %75,0<!--=faz3_tek_kare.json#olgusal_karsit/temiz/aliked-lightglue/guncel/grup_basari_25/br-canoas*100--> |
+
+Tek karedeki fark ortalama 26<!--=faz3_tek_kare.json#olgusal_karsit/temiz/aliked-lightglue/basari_25_farki_guncel_eksi_eski/deger*100--> puan, %95 aralığı 1<!--=faz3_tek_kare.json#olgusal_karsit/temiz/aliked-lightglue/basari_25_farki_guncel_eksi_eski/alt*100--> ile 50<!--=faz3_tek_kare.json#olgusal_karsit/temiz/aliked-lightglue/basari_25_farki_guncel_eksi_eski/ust*100--> puan arası. Zararın büyüğü Jamaika'da; oradaki eski harita kasırgadan
+üç yıl önce çekilmişti, yani haritanın yaşı ile afetin etkisi burada birbirinden ayrılamıyor. Canoas'ta "güncel" harita selin ortasında, 7 Mayıs'ta
+çekildi ve sokakları su altında gösteriyor; uçuşlar ise su büyük ölçüde çekildikten sonra, 25-26 Mayıs'ta yapıldı. Eski haritanın orada daha iyi çıkmasının olası nedeni bu.
+
+Uçuştaki fark ortalama 21<!--=faz3_ucus.json#degismis_eslenik/filtre_guvenli/fark_guncel_eksi_eski/deger*100--> puan, aralığı -1<!--=faz3_ucus.json#degismis_eslenik/filtre_guvenli/fark_guncel_eksi_eski/alt*100--> ile 44<!--=faz3_ucus.json#degismis_eslenik/filtre_guvenli/fark_guncel_eksi_eski/ust*100--> puan arası: büyük ama beş yerle kesin değil. Bu uçuşlar
 yaklaşık 110 m'lik başlangıç belirsizliğiyle başlar; afet yerlerinde yalnız hareket tahminiyle karelerin %0,0<!--=faz3_ucus.json#sonuclar/degismis/eski/yalniz_odometri/basari_25/deger*100-->'ı 25 m içinde kaldı.
-Uçuş 800 m'dir ve ilk 200 m yakınsama payı olarak ölçüme girmez; girseydi sekiz afet yerinin hepsinde eski haritayla başarı %83,3<!--=faz3_ucus.json#sonuclar/degismis/eski/filtre_guvenli/basari_25/deger*100--> yerine %78,5<!--=faz3_ucus.json#ilk_adimlar_dahil/degismis/eski/filtre_guvenli/basari_25/deger*100--> olurdu.
+Uçuş 800 m'dir ve filtre konumu buluncaya kadar geçen ilk 200 m ölçüme girmez; girseydi sekiz afet yerinin hepsinde eski haritayla başarı %83,3<!--=faz3_ucus.json#sonuclar/degismis/eski/filtre_guvenli/basari_25/deger*100--> yerine %78,5<!--=faz3_ucus.json#ilk_adimlar_dahil/degismis/eski/filtre_guvenli/basari_25/deger*100--> olurdu.
+**Bu uçuşlar gerçeğinden kolay.** Filtre, hareket gürültüsünün ölçek sapmasını (%2) ve yön kaymasını (adım başına 0,5°) benzetimi üreten modelle aynı
+varsayıyor. Gerçek uçuşta gürültü önceden bilinmez, o yüzden başarı daha düşük olabilir.
 
 ### 2. Sistem yanıldığını biliyor mu?
 
@@ -52,8 +69,10 @@ Cevap ancak hata sınırı 25 m'nin altındaysa kabul edilir. Haritanın ne kada
 
 Harita eskidikçe sistem daha az cevabı kabul ediyor. Yanlışına güvendiği kareler bütün karelerin %1'inin altında kalıyor, ama kabul
 ettikleri içindeki payı artıyor. Bu yerler yöntemin seçildiği yerlerdir, yani sonuç biraz iyimserdir.
-Uçuşta güvene göre ağırlık veren filtre, afet yaşamamış yerlerde daha sık yanlışından emin oldu: %3,7<!--=faz3_ucus.json#sonuclar/kontrol/eski/filtre_guvenli/emin_ama_yanlis/deger*100-->, sade filtrede %0,6<!--=faz3_ucus.json#sonuclar/kontrol/eski/filtre_saf/emin_ama_yanlis/deger*100-->. Neden emin olmadığını ise yarım
-söyleyebiliyor: "harita değişmiş" ile "yanlış yere eşleşti"yi ayıramıyor (AUC 0,54<!--=faz4_neden.json#degisim_ayrimi_auc/deger-->, yazı tura 0,50). Arayüz bu yüzden ikisini birleştiriyor.
+**Uçuşta güvene göre ağırlık veren filtre sade filtreden üstün çıkmadı.** Eski haritayla 25 m içinde kalan kare afet yaşamamış yerlerde %92,8<!--=faz3_ucus.json#sonuclar/kontrol/eski/filtre_guvenli/basari_25/deger*100--> (sade filtre %92,7<!--=faz3_ucus.json#sonuclar/kontrol/eski/filtre_saf/basari_25/deger*100-->),
+afet yerlerinde %83,3<!--=faz3_ucus.json#sonuclar/degismis/eski/filtre_guvenli/basari_25/deger*100--> (sade %79,9<!--=faz3_ucus.json#sonuclar/degismis/eski/filtre_saf/basari_25/deger*100-->); aralıklar örtüşüyor. Yanlışından emin olduğu kare afet yaşamamış yerlerde %3,7<!--=faz3_ucus.json#sonuclar/kontrol/eski/filtre_guvenli/emin_ama_yanlis/deger*100-->
+(sade %0,6<!--=faz3_ucus.json#sonuclar/kontrol/eski/filtre_saf/emin_ama_yanlis/deger*100-->), afet yerlerinde %1,8<!--=faz3_ucus.json#sonuclar/degismis/eski/filtre_guvenli/emin_ama_yanlis/deger*100--> (sade %2,1<!--=faz3_ucus.json#sonuclar/degismis/eski/filtre_saf/emin_ama_yanlis/deger*100-->); bu aralıklar da örtüşüyor. Neden emin olmadığını ise yarım
+söyleyebiliyor: "harita değişmiş" ile "yanlış yere eşleşti"yi ayıramıyor (ayırma puanı AUC 0,54<!--=faz4_neden.json#degisim_ayrimi_auc/deger-->; kusursuz ayrım 1, yazı tura 0,50). Arayüz bu yüzden ikisini birleştiriyor.
 
 ### 3. Onarılan harita ikinci uçuşa yarıyor mu?
 
@@ -188,17 +207,21 @@ cd arayuz && npm ci && npm test
 - **Gerçek uçuş yok.** Kareler drone mozaiklerinden kesildi. Yer düz kabul edildi; titreşim, hareket bulanıklığı ve gerçek lens hatası yok. Gerçek kamera karesiyle denenmedi.
 - **Başlangıç bilgisi var sayılır.** Tek karede sistem bütün dünyada değil, gerçek yere en çok 200 m uzak bir tahminin çevresinde arar. Pusula
   (±10°), yükseklik (±%5) ve eğim (0,7°) ölçümleri gürültülü ama var kabul edilir.
-- **En çok değişen haritalar ana tablolarda yok.** 58<!--=faz2_referans.json#kapi/harita_sayisi--> haritanın 49<!--=faz2_referans.json#kapi/kullanilabilir_harita-->'u kullanıldı; kalanlarda referans konumu ölçülemedi, bu
-  yüzden sonuçlar iyimserdir. Ölçülemeyenlerde 50 m sınırıyla karelerin %37,8<!--=faz3_degisim.json#olculemeyen/tum/basari/deger*100-->'i bulundu.
+- **En zor haritaların bir kısmı ana tablolarda yok.** 58<!--=faz2_referans.json#kapi/harita_sayisi--> haritanın 49<!--=faz2_referans.json#kapi/kullanilabilir_harita-->'u kullanıldı. Elenen dokuzdan altısında doğru konum güvenilir
+  biçimde ölçülemedi, üçü de doğruluk sınamasını geçemedi. Dokuzun yedisi afet yerlerindendir, yani sonuçlar iyimserdir. Ölçülemeyenlerde 50 m sınırıyla karelerin %37,8<!--=faz3_degisim.json#olculemeyen/tum/basari/deger*100-->'i bulundu.
 - **Afet örneği az.** Eski/güncel karşılaştırması beş yerden, onarım iki afet yerinden geliyor. Altı çiftin beşinde
   iki uçuşun arası 1-19 gün; birinde onaran uçuş ölçülenden bir gün sonra. Yalnız onarılan alanın içi ölçüldü.
-- **Hata sınırı garanti değildir.** Yeni bir yerde beklenenden sık aşılabilir, referansın kendi hatasını kapsamaz. Hedef %20 aşımdı; cevap
-  verilen karelerde %24,9<!--=faz4_sinir.json#yontemler/bolge_risk_dogrusal/tum/10/cevapli_asim*100--> aşıldı. En kötü yerde aşım %38,6<!--=faz4_sinir.json#yontemler/bolge_risk_dogrusal/tum/10/en_kotu_asim*100-->; sınır %40 idi ve dört yöntemden yalnız bu tuttu.
+- **Hata sınırı garanti değildir.** Yeni bir yerde beklenenden sık aşılabilir, referansın kendi hatasını kapsamaz. Hedef, bütün karelerin en çok
+  %20'sinde aşılmasıydı ve tuttu (%14,6<!--=faz4_sinir.json#yontemler/bolge_risk_dogrusal/tum/10/asim*100-->). Yalnız cevap verilen karelerde ise %24,9<!--=faz4_sinir.json#yontemler/bolge_risk_dogrusal/tum/10/cevapli_asim*100--> aşıldı. En kötü yerde aşım %38,6<!--=faz4_sinir.json#yontemler/bolge_risk_dogrusal/tum/10/en_kotu_asim*100-->; sınır %40 idi ve denenen dört hesaplama yönteminden yalnız bu tuttu.
 - **C++ motorunun güveni ayrıca ölçülmedi.** Hata sınırı Python çıktısıyla ayarlandı. Bir karede motor 317 m yanılıp cevabını kabul etti,
   Python aynı kareyi reddetmişti.
-- **Hedefi tutmayan ölçütler var.** Harita hizalama denetimi ölçülebilen haritalarda %84,6<!--=faz2_referans.json#kapi/dort_kaymada_da_gecen_oran_olculebilen*100-->, bütün haritalarda %75,9<!--=faz2_referans.json#kapi/dort_kaymada_da_gecen_oran_tum*100--> (hedef %90).
-  Değişmemiş yerde tek kare başarısı (hedef %70) yalnız yavaş RoMa ile tuttu: %73,5<!--=faz3_tek_kare.json#kapi/basari_25/deger*100-->. Sistemin kullandığı ALIKED %55,9<!--=faz3_tek_kare.json#eslestiriciler/temiz/aliked-lightglue/kontrol/eski/basari_25/deger*100-->'da kaldı.
+- **Hizalama denetimi ancak ikinci yöntemle tuttu.** Uydu haritası ile drone mozaiği arasında birkaç metrelik kayma var; doğru konumu bilmek için önce bu
+  ölçülüyor. Denetim, haritayı bilerek kaydırıp kaymanın geri bulunup bulunmadığına bakıyor. İkinci yöntemde haritaların %93,1<!--=faz2_hizalama_ortak.json#kapi/gecen_oran*100-->'i geçti (hedef %90); aynı haritanın iki ayrı yarısından hesaplanan kaymaların uyuşması da
+  istenince %84,5<!--=faz2_hizalama_ortak.json#kapi/gecen_ve_yarilari_uyusan_oran*100-->. İlk yöntem ölçülebilen haritalarda %84,6<!--=faz2_referans.json#kapi/dort_kaymada_da_gecen_oran_olculebilen*100-->, bütün haritalarda %75,9<!--=faz2_referans.json#kapi/dort_kaymada_da_gecen_oran_tum*100--> ile tutmamıştı. Bu sayfadaki konum
+  sonuçları ilk yöntemin referansıyla hesaplandı ve değiştirilmedi.
+- **Hedefi tutmayan ölçütler var.** Değişmemiş yerde tek kare başarısı (hedef %70) yalnız yavaş RoMa ile tuttu: %73,5<!--=faz3_tek_kare.json#kapi/basari_25/deger*100-->. Sistemin kullandığı ALIKED %55,9<!--=faz3_tek_kare.json#eslestiriciler/temiz/aliked-lightglue/kontrol/eski/basari_25/deger*100-->'da kaldı.
   Motor hızı ve Python'la eşlik de tutmadı. Güven ve onarım deneyleri bu hâldeki eşleştiriciyle yapıldı.
+- **Hareket tahmini görüntüden gelmiyor.** Gerçek yola gürültü eklenerek üretiliyor ve filtre bu gürültünün türünü önceden biliyor.
 - **Neden ayrımı yapay bozulmuş görüntüyle sınandı.** Gerçek sis, duman ya da gece görüntüsü yok.
 - **Ayarlar geliştirme bölgelerinde seçildi.** Türkiye verisi yalnız bir kez, en sonda ölçüldü.
 

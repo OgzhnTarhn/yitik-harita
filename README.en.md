@@ -10,7 +10,7 @@ wrong, and whether a map repaired with images from a first flight helps a second
 
 [Türkçe](README.md)
 
-![Flight replay screen: position error bound and camera frame on the left, flight path on the satellite map on the right](docs/gorsel/kayit.png)
+![Flight replay screen: position error bound and the camera frame beside the same place on the map on the left, flight path on the satellite map on the right](docs/gorsel/kayit.png)
 
 Imagery: OpenAerialMap (CC BY 4.0) and Maxar Open Data (CC BY-NC 4.0). Canoas, Brazil. The interface is in Turkish.
 
@@ -21,10 +21,12 @@ given. Rates are averages over sites; square brackets are 95% intervals (rough o
 
 In short:
 
-- With the post-disaster map instead of the pre-disaster one, frames within 25 m along a flight rise from 77.0%<!--=faz3_ucus.json#degismis_eslenik/filtre_guvenli/eski/deger*100--> to 97.8%<!--=faz3_ucus.json#degismis_eslenik/filtre_guvenli/guncel/deger*100-->.
-- As the map changes the system goes quiet. On single frames, those it trusts but gets wrong are about 1% of all frames; in the flight
-  filter this reaches 3.7%<!--=faz3_ucus.json#sonuclar/kontrol/eski/filtre_guvenli/emin_ama_yanlis/deger*100-->.
-- A repaired map helps the second flight (62.6%<!--=faz5_onarim.json#onarim/eski/basari/deger*100--> → 83.0%<!--=faz5_onarim.json#onarim/politikalar/uc_kapi/basari/deger*100-->), but this could not be shown to come from repairing change.
+- The harm done by an old map varies a lot between sites. At one site in Jamaica, single frames located fell from 78.3%<!--=faz3_tek_kare.json#olgusal_karsit/temiz/aliked-lightglue/guncel/grup_basari_25/jm-bn40*100--> to 8.3%<!--=faz3_tek_kare.json#olgusal_karsit/temiz/aliked-lightglue/eski/grup_basari_25/jm-bn40*100-->;
+  in Florida there was almost no difference, and in Brazil the old map did better. Averaged over five sites, frames within 25 m along a flight were 77.0%<!--=faz3_ucus.json#degismis_eslenik/filtre_guvenli/eski/deger*100--> with the old map and
+  97.8%<!--=faz3_ucus.json#degismis_eslenik/filtre_guvenli/guncel/deger*100--> with the later one; with five sites this gap is not certain.
+- As the map changes the system goes quiet. On single frames, those it trusts but gets wrong are below 1% of all frames. In the flight
+  filter it is 3.7%<!--=faz3_ucus.json#sonuclar/kontrol/eski/filtre_guvenli/emin_ama_yanlis/deger*100-->, even at sites without a disaster.
+- A repaired map helps on single frames of the second flight (62.6%<!--=faz5_onarim.json#onarim/eski/basari/deger*100--> → 83.0%<!--=faz5_onarim.json#onarim/politikalar/uc_kapi/basari/deger*100-->), but this could not be shown to come from repairing change.
 - Three targets set beforehand were missed: the map alignment check, engine speed, and engine agreement with Python. The matching target
   (70%) was met only by the slow RoMa matcher; ALIKED, which the system uses, stayed at 55.9%<!--=faz3_tek_kare.json#eslestiriciler/temiz/aliked-lightglue/kontrol/eski/basari_25/deger*100-->.
 
@@ -37,10 +39,27 @@ Same frames, matched against the satellite map from before and after the disaste
 | Single frame | 58.9%<!--=faz3_tek_kare.json#olgusal_karsit/temiz/aliked-lightglue/eski/basari_25/deger*100--> | 84.5%<!--=faz3_tek_kare.json#olgusal_karsit/temiz/aliked-lightglue/guncel/basari_25/deger*100--> |
 | Along a flight (particle filter) | 77.0%<!--=faz3_ucus.json#degismis_eslenik/filtre_guvenli/eski/deger*100--> | 97.8%<!--=faz3_ucus.json#degismis_eslenik/filtre_guvenli/guncel/deger*100--> |
 
-The gap along a flight is 0.21<!--=faz3_ucus.json#degismis_eslenik/filtre_guvenli/fark_guncel_eksi_eski/deger--> [-0.01<!--=faz3_ucus.json#degismis_eslenik/filtre_guvenli/fark_guncel_eksi_eski/alt-->, 0.44<!--=faz3_ucus.json#degismis_eslenik/filtre_guvenli/fark_guncel_eksi_eski/ust-->]: large, but not certain with five sites. These flights start with about
-110 m of position uncertainty; at disaster sites, dead reckoning alone kept 0.0%<!--=faz3_ucus.json#sonuclar/degismis/eski/yalniz_odometri/basari_25/deger*100--> of frames within 25 m.
-Flights are 800 m long and the first 200 m are left out as time to converge; with them included, success with the old map at all eight disaster sites
+The average hides five very different sites. Single frames, site by site:
+
+| Site | Old map from | New map from | With the old map | With the new map |
+|---|---|---|---|---|
+| 14 km north of Crawford, Jamaica | October 2022 | November 2025 | 8.3%<!--=faz3_tek_kare.json#olgusal_karsit/temiz/aliked-lightglue/eski/grup_basari_25/jm-bn40*100--> | 78.3%<!--=faz3_tek_kare.json#olgusal_karsit/temiz/aliked-lightglue/guncel/grup_basari_25/jm-bn40*100--> |
+| Montego Bay, Jamaica | October 2022 | November 2025 | 53.3%<!--=faz3_tek_kare.json#olgusal_karsit/temiz/aliked-lightglue/eski/grup_basari_25/jm-mobay*100--> | 91.7%<!--=faz3_tek_kare.json#olgusal_karsit/temiz/aliked-lightglue/guncel/grup_basari_25/jm-mobay*100--> |
+| Crawford, Jamaica | October 2022 | November 2025 | 61.7%<!--=faz3_tek_kare.json#olgusal_karsit/temiz/aliked-lightglue/eski/grup_basari_25/jm-crawford*100--> | 95.0%<!--=faz3_tek_kare.json#olgusal_karsit/temiz/aliked-lightglue/guncel/grup_basari_25/jm-crawford*100--> |
+| Fort Myers, Florida | January 2022 | October 2022 | 81.5%<!--=faz3_tek_kare.json#olgusal_karsit/temiz/aliked-lightglue/eski/grup_basari_25/fl-fortmyers*100--> | 82.7%<!--=faz3_tek_kare.json#olgusal_karsit/temiz/aliked-lightglue/guncel/grup_basari_25/fl-fortmyers*100--> |
+| Canoas, Brazil | February 2024 | May 2024 | 89.4%<!--=faz3_tek_kare.json#olgusal_karsit/temiz/aliked-lightglue/eski/grup_basari_25/br-canoas*100--> | 75.0%<!--=faz3_tek_kare.json#olgusal_karsit/temiz/aliked-lightglue/guncel/grup_basari_25/br-canoas*100--> |
+
+The single-frame gap averages 26<!--=faz3_tek_kare.json#olgusal_karsit/temiz/aliked-lightglue/basari_25_farki_guncel_eksi_eski/deger*100--> points, with a 95% interval of 1<!--=faz3_tek_kare.json#olgusal_karsit/temiz/aliked-lightglue/basari_25_farki_guncel_eksi_eski/alt*100--> to 50<!--=faz3_tek_kare.json#olgusal_karsit/temiz/aliked-lightglue/basari_25_farki_guncel_eksi_eski/ust*100--> points. Most of the harm is in Jamaica, where the old map was taken
+three years before the hurricane, so the age of the map and the effect of the disaster cannot be told apart there. In Canoas the "new" map was taken
+during the flood, on 7 May, and shows the streets under water, while the flights took place on 25-26 May, after most of the water had gone. That is a likely
+reason why the old map did better there.
+
+The gap along a flight averages 21<!--=faz3_ucus.json#degismis_eslenik/filtre_guvenli/fark_guncel_eksi_eski/deger*100--> points, with an interval of -1<!--=faz3_ucus.json#degismis_eslenik/filtre_guvenli/fark_guncel_eksi_eski/alt*100--> to 44<!--=faz3_ucus.json#degismis_eslenik/filtre_guvenli/fark_guncel_eksi_eski/ust*100--> points: large, but not certain with five sites. These flights start with about
+110 m of position uncertainty; at disaster sites, the motion estimate alone kept 0.0%<!--=faz3_ucus.json#sonuclar/degismis/eski/yalniz_odometri/basari_25/deger*100--> of frames within 25 m.
+Flights are 800 m long and the first 200 m, where the filter is still finding the position, are left out; with them included, success with the old map at all eight disaster sites
 would be 78.5%<!--=faz3_ucus.json#ilk_adimlar_dahil/degismis/eski/filtre_guvenli/basari_25/deger*100--> instead of 83.3%<!--=faz3_ucus.json#sonuclar/degismis/eski/filtre_guvenli/basari_25/deger*100-->.
+**These flights are easier than real ones.** The filter assumes the same scale error (2%) and heading drift (0.5° per step) as the model that generates
+the motion noise. In a real flight the noise is not known in advance, so success could be lower.
 
 ### 2. Does the system know when it is wrong?
 
@@ -54,8 +73,9 @@ An answer is accepted only if its error bound is below 25 m. How much of the map
 
 As the map ages the system accepts fewer answers. Wrong answers it trusts stay below 1% of all frames, but their share among accepted
 answers grows. The method was chosen on these same sites, so this is somewhat optimistic.
-In flight, the filter that weighs answers by confidence was sure of a wrong position more often at sites without a disaster: 3.7%<!--=faz3_ucus.json#sonuclar/kontrol/eski/filtre_guvenli/emin_ama_yanlis/deger*100-->, against
-0.6%<!--=faz3_ucus.json#sonuclar/kontrol/eski/filtre_saf/emin_ama_yanlis/deger*100--> for the plain filter. It can only partly say why it is unsure:
+**In flight, the filter that weighs answers by confidence was not better than the plain filter.** With the old map, frames within 25 m were 92.8%<!--=faz3_ucus.json#sonuclar/kontrol/eski/filtre_guvenli/basari_25/deger*100--> at sites without a disaster
+(plain filter 92.7%<!--=faz3_ucus.json#sonuclar/kontrol/eski/filtre_saf/basari_25/deger*100-->) and 83.3%<!--=faz3_ucus.json#sonuclar/degismis/eski/filtre_guvenli/basari_25/deger*100--> at disaster sites (plain 79.9%<!--=faz3_ucus.json#sonuclar/degismis/eski/filtre_saf/basari_25/deger*100-->); the intervals overlap. It was sure of a wrong
+position in 3.7%<!--=faz3_ucus.json#sonuclar/kontrol/eski/filtre_guvenli/emin_ama_yanlis/deger*100--> of frames at sites without a disaster (plain 0.6%<!--=faz3_ucus.json#sonuclar/kontrol/eski/filtre_saf/emin_ama_yanlis/deger*100-->) and 1.8%<!--=faz3_ucus.json#sonuclar/degismis/eski/filtre_guvenli/emin_ama_yanlis/deger*100--> at disaster sites (plain 2.1%<!--=faz3_ucus.json#sonuclar/degismis/eski/filtre_saf/emin_ama_yanlis/deger*100-->); these intervals overlap too. It can only partly say why it is unsure:
 it cannot separate "the map changed" from "matched the wrong place" (AUC 0.54<!--=faz4_neden.json#degisim_ayrimi_auc/deger-->, a coin toss is 0.50). The interface shows them as one
 reason.
 
@@ -196,19 +216,23 @@ cd arayuz && npm ci && npm test
   lens error. It was not tried on real camera frames.
 - **A rough starting point is assumed.** For a single frame the system searches around a guess at most 200 m from the true place, not
   everywhere. Compass (±10°), height (±5%) and tilt (0.7°) readings are noisy but assumed available.
-- **The most changed maps are missing from the main tables.** 49<!--=faz2_referans.json#kapi/kullanilabilir_harita--> of 58<!--=faz2_referans.json#kapi/harita_sayisi--> maps were used; reference positions could
-  not be measured on the rest, so results are optimistic. On those, 37.8%<!--=faz3_degisim.json#olculemeyen/tum/basari/deger*100--> of frames were located within a 50 m limit.
+- **Some of the hardest maps are missing from the main tables.** 49<!--=faz2_referans.json#kapi/kullanilabilir_harita--> of 58<!--=faz2_referans.json#kapi/harita_sayisi--> maps were used. Of the nine left out, the true
+  position could not be measured reliably on six, and three failed the accuracy check. Seven of the nine are from disaster sites, so results are optimistic. On those, 37.8%<!--=faz3_degisim.json#olculemeyen/tum/basari/deger*100--> of frames were located within a 50 m limit.
 - **Few disaster sites.** The old/new comparison rests on five sites, repair on two disaster sites. In five of the six
   pairs the flights are 1-19 days apart; in one, the repairing flight came a day after the measured one. Only the repaired area was measured.
 - **The error bound is not a guarantee.** It can be exceeded more often at a new site, and it does not cover errors in the reference.
-  The target was 20% exceedance; among answered frames it was 24.9%<!--=faz4_sinir.json#yontemler/bolge_risk_dogrusal/tum/10/cevapli_asim*100-->. At the worst site it was 38.6%<!--=faz4_sinir.json#yontemler/bolge_risk_dogrusal/tum/10/en_kotu_asim*100--> against a limit of 40%, and
-  only this one of four methods met it.
+  The target was at most 20% of all frames, and it was met (14.6%<!--=faz4_sinir.json#yontemler/bolge_risk_dogrusal/tum/10/asim*100-->); among answered frames alone it was 24.9%<!--=faz4_sinir.json#yontemler/bolge_risk_dogrusal/tum/10/cevapli_asim*100-->. At the worst site it was 38.6%<!--=faz4_sinir.json#yontemler/bolge_risk_dogrusal/tum/10/en_kotu_asim*100--> against a limit of 40%, and
+  only this one of the four calculation methods tried met it.
 - **The C++ engine's confidence was not measured separately.** The bound was tuned on Python output. On one frame the engine was 317 m off
   and accepted its answer, while Python rejected that frame.
-- **Some targets were missed.** Map alignment check: 84.6%<!--=faz2_referans.json#kapi/dort_kaymada_da_gecen_oran_olculebilen*100--> of measurable maps, 75.9%<!--=faz2_referans.json#kapi/dort_kaymada_da_gecen_oran_tum*100--> of all maps (target 90%).
-  Single-frame success at unchanged sites (target 70%) was met only by the slow RoMa matcher: 73.5%<!--=faz3_tek_kare.json#kapi/basari_25/deger*100-->. ALIKED, which the system uses,
+- **The alignment check passed only with a second method.** The satellite map and the drone mosaic are a few metres apart, and this offset has to be measured
+  first to know the true position. The check shifts a map on purpose and looks at whether the shift is recovered. With the second method, 93.1%<!--=faz2_hizalama_ortak.json#kapi/gecen_oran*100--> of maps passed (target 90%); when the offsets computed from two separate halves of the same map must also agree,
+  84.5%<!--=faz2_hizalama_ortak.json#kapi/gecen_ve_yarilari_uyusan_oran*100-->. The first method had missed the target: 84.6%<!--=faz2_referans.json#kapi/dort_kaymada_da_gecen_oran_olculebilen*100--> of measurable maps, 75.9%<!--=faz2_referans.json#kapi/dort_kaymada_da_gecen_oran_tum*100--> of all maps. The position results
+  on this page were computed with the first method's reference and were not changed.
+- **Some targets were missed.** Single-frame success at unchanged sites (target 70%) was met only by the slow RoMa matcher: 73.5%<!--=faz3_tek_kare.json#kapi/basari_25/deger*100-->. ALIKED, which the system uses,
   stayed at 55.9%<!--=faz3_tek_kare.json#eslestiriciler/temiz/aliked-lightglue/kontrol/eski/basari_25/deger*100-->. Engine speed and agreement with Python also missed. The confidence and repair experiments used the matcher as it was.
-- **Causes were tested on artificially degraded images.** There is no real fog, smoke or night imagery.
+- **Motion is not estimated from images.** It is the true path plus generated noise, and the filter knows the kind of noise in advance.
+- **Telling the reasons apart was tested only on artificially degraded images.** There is no real fog, smoke or night imagery.
 - **Settings were chosen on the development sites.** The Türkiye data was measured once, at the very end.
 
 ## Data and licences
