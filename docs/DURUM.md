@@ -10,10 +10,11 @@ Son güncelleme: 31 Aralık 2026.
 | 3 Temel yöntemler | Bitti | Kapı RoMa ile tuttu (%73,5, sınır %70); sistemin kullandığı ALIKED %56'da kaldı, RoMa kare başına ~5 s (ADR 0007) |
 | 4 Güven | Bitti | Sınır yöntemi ölçütü kıl payı geçti (ADR 0008). Neden modeli F1 ölçütünü geçti ama "harita değişmiş" ile "yanlış eşleşme"yi ayıramıyor (AUC 0,54); arayüz ikisini birleştiriyor (ADR 0005 eki) |
 | 5 Onarım | Bitti | Kapı tuttu: başarı +20 puan, zarar %1,3. Kazanç değişime özgü değil; büyük ortak kaymada koruma eksik (ADR 0009) |
-| 6 Motor | Bitti, **kapı tutmadı** | Bellek ve ortanca fark tuttu; hız (p95 829 ms, sınır 500) ve eşlik (%7,1 kare 2 m üstü, sınır %5) tutmadı (ADR 0010). Kapalı döngü: haritayla 60/60 uçuş vardı, haritasız %68; onarım fark yaratmadı |
+| 6 Motor | Bitti; ilk ölçümde **kapı tutmadı**, ikincide tuttu | İlk ölçüm: p95 829 ms, %7,1 kare 2 m üstü (ADR 0010). İkinci, 8 bölge: 366 ms, %3,1, bellek 2033 MB (sınır 2048), motorun yanlış güveni 227'de 1. Eski karşılaştırmayla eşlik hâlâ %7,2 (ADR 0014). Kapalı döngü: haritayla 60/60 uçuş vardı, haritasız %68; onarım fark yaratmadı |
 | 7 Arayüz | Bitti, 31 Aralık'ta düzeltildi | Hata çemberi gerçek konumu içerecek biçimde yeniden hesaplanıyor, kamera ile harita yan yana, axe 0 ihlal. Bu sürümde canlı uçuş henüz denenmedi (DESIGN_RATIONALE eki) |
 | 8 Bitiriş | Bitti | Türkiye testi bir kez koşuldu: 4 yerde %65 bulundu, %64 kabul, 377 karede 1 yanlış güven; beklenti doğrulanmadı (ADR 0011). README iki dilde |
 | 9 Filtre kurtarması | Bitti, **olumsuz sonuç** | İki tur da kapalı döngüde gereksiz duruş yaptı; filtre eski ayarında kaldı (ADR 0012) |
+| 12 Gerçek kare | İlk ölçüm bitti; görüntüden hareket kaldı | VPAIR, tek uçuş, güncel hava fotoğrafı: 199 karenin 190'ı 25 m içinde, 0 yanlış güven. Beklenti (%30-50) tutmadı; benzetimin iyimserliğini ölçmüyor (ADR 0015) |
 | 2b Hizalama, ikinci yöntem | Bitti | Kapı tuttu: 58 haritanın 54'ü (%93,1, sınır %90). İki yarının uyuşması da istenince %84,5; iki sayı hep birlikte verilir (ADR 0013) |
 
 ## Sonraki işler

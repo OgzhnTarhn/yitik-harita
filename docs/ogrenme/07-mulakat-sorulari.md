@@ -17,6 +17,8 @@ ikinci uçuşa etkisini yarar ve zarar olarak ayrı ayrı ölçmek. "Bulamadım"
 **3. Gerçek uçuş yaptın mı?**
 Hayır. Kareler, gerçek drone uçuşlarından üretilmiş harita mozaiklerinden benzetilmiş kamerayla kesiliyor. Görüntü içeriği gerçek,
 hareket ve kamera bozulması benzetim. Paralaks, yuvarlanan perde (rolling shutter) ve gerçek IMU gürültüsü eksik.
+Ayrıca açık bir veri setindeki gerçek uçak karelerinde bir kez denendi: 199 karenin 190'ı 25 m içinde bulundu (ADR 0015). Harita orada
+güncel hava fotoğrafıydı ve uçak 300 m'deydi, bu yüzden eski uydu haritasıyla alçak uçuş hakkında bir şey söylemez.
 
 **4. Mozaikten kare kesmek sonucu neden iyimser yapabilir?**
 Mozaikte perspektif farkları düzeltilmiştir; yüksek yapıların yana yatması görünmez. Haritaya daha çok benzeyen, yani daha kolay

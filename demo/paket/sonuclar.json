@@ -222,27 +222,27 @@
   {
    "ad": "Motor hızı (ekran kartı)",
    "olcut": "Karelerin %95'i en çok 500 ms",
-   "sonuc": "829 ms",
-   "gecti": false
+   "sonuc": "366 ms (ilk ölçümde 829 ms ile tutmamıştı)",
+   "gecti": true
   },
   {
    "ad": "Motor belleği (ekran kartı)",
    "olcut": "En çok 2 GB",
-   "sonuc": "1791 MB",
+   "sonuc": "2033 MB (sınır 2048 MB)",
    "gecti": true
   },
   {
    "ad": "Motor, Python ile aynı mı",
    "olcut": "Fark ortancası en çok 0,5 m; karelerin en çok %5'inde 2 m üstü",
-   "sonuc": "Ortanca 0,16 m; %7,1 kare 2 m üstü",
-   "gecti": false
+   "sonuc": "Aynı ayardaki Python'a göre ortanca 0,02 m; %3,1 kare 2 m üstü (ilk ölçümde %7,1 ile tutmamıştı)",
+   "gecti": true
   }
  ],
  "sinirlar": [
-  "Kareler drone mozaiklerinden kesildi. Yer düz kabul edildi; hareket bulanıklığı, titreşim ve gerçek lens hatası yok.",
+  "Kareler drone mozaiklerinden kesildi. Yer düz kabul edildi; hareket bulanıklığı, titreşim ve gerçek lens hatası yok. Gerçek kamera karesi yalnız bir uçuşta, güncel haritayla denendi: 199 karenin 190'ı 25 m içinde bulundu.",
   "En çok değişen haritaların referansı ölçülemediği için ana tablolara giremedi. Sonuçlar bu yönden iyimserdir.",
   "Onarım deneyinde yalnız iki afet yeri var; altı çiftin beşinde iki uçuşun arası 1-19 gündür. Yalnız onarılan alanın içi ölçüldü.",
-  "Hata sınırı bir garanti değildir; yeni bir yerde beklenenden sık aşılabilir. Python çıktısıyla ayarlandı, C++ motorunun güveni ayrıca ölçülmedi.",
+  "Hata sınırı bir garanti değildir; yeni bir yerde beklenenden sık aşılabilir. Python çıktısıyla ayarlandı; C++ motorunun kabul ettiği 227 karenin 1'i yanlıştı.",
   "Uçuşta güvene göre ağırlık veren filtre, afet yaşamamış yerlerde karelerin %3,7'sinde yanlış konumdan emin oldu; sade filtrede bu %0,6 idi. Aralıklar örtüşüyor; güvenli filtrenin üstün olduğu gösterilemedi.",
   "Uçuşlar gerçeğinden kolay: filtre, hareket gürültüsünü üreten modelle aynı ölçek ve yön sapmasını varsayıyor.",
   "Ayarlar geliştirme bölgelerinde seçildi."

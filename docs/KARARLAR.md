@@ -92,3 +92,9 @@ Her satır: tarih, karar, bakılan seçenekler, neden.
     için kapalı döngü 60 yerine 18 uçuşta kesildi. Filtre eski ayarında; kurtarma kodda açılabilir bir ayar olarak duruyor.
 35. **Hizalama kapısı ikinci yöntemle tuttu, ama iki sayı birlikte verilir (ADR 0013).** 58 haritanın 54'ü geçti. Bağımsız iki yarının da
     uyuşması istenince 49'a iniyor. Yayımlanan konum sonuçları eski referansla hesaplandı ve değiştirilmedi.
+36. **Motor kapısı ikinci ölçümde tuttu, ilk ölçüm silinmedi (ADR 0014).** Süre 829 ms'den 366 ms'ye indi. Python'la eşlik aynı ayardaki Python'a göre
+    ölçüldü; eski karşılaştırmayla fark hâlâ %7,2, bu yüzden iki sayı birlikte verilir. Bellek sınırın yalnız 15 MB altında: motora yeni bir şey
+    eklenirse önce bellek ölçülür.
+37. **Gerçek kare ölçümü beklentiden çok iyi çıktı, ama ana sonuç yapılmadı (ADR 0015).** VPAIR'de 199 karenin 190'ı 25 m içinde bulundu; beklenti
+    %30-50'ydi. Harita güncel hava fotoğrafı, uçak yüksekte ve harita dar bir şerit olduğu için bu sayı uydu haritalı sonuçlarla yan yana konmaz.
+    Kareler depoya ve demoya girmez.

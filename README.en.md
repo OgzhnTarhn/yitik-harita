@@ -5,7 +5,8 @@ When GPS is lost, a drone can find its position by looking at a satellite map. B
 This project measures three things: how much positioning degrades with an old map after a disaster, whether the system knows when it is
 wrong, and whether a map repaired with images from a first flight helps a second one.
 
-> **No real flight was made.** Frames were cut with a simulated camera from orthomosaics built from real drone flights. The closed-loop
+> **No real flight was made.** Frames were cut with a simulated camera from orthomosaics built from real drone flights; only the
+> frames in section 6 come from a real aircraft, through an existing dataset. The closed-loop
 > flight is a computer simulation. The system was not tested in the field or measured on an embedded device.
 
 [Türkçe](README.md)
@@ -27,8 +28,11 @@ In short:
 - As the map changes the system goes quiet. On single frames, those it trusts but gets wrong are below 1% of all frames. In the flight
   filter it is 3.7%<!--=faz3_ucus.json#sonuclar/kontrol/eski/filtre_guvenli/emin_ama_yanlis/deger*100-->, even at sites without a disaster.
 - A repaired map helps on single frames of the second flight (62.6%<!--=faz5_onarim.json#onarim/eski/basari/deger*100--> → 83.0%<!--=faz5_onarim.json#onarim/politikalar/uc_kapi/basari/deger*100-->), but this could not be shown to come from repairing change.
-- Three targets set beforehand were missed: the map alignment check, engine speed, and engine agreement with Python. The matching target
-  (70%) was met only by the slow RoMa matcher; ALIKED, which the system uses, stayed at 55.9%<!--=faz3_tek_kare.json#eslestiriciler/temiz/aliked-lightglue/kontrol/eski/basari_25/deger*100-->.
+- Of 199<!--=faz12_vpair.json#kareler/kare--> frames taken from a real aircraft, 95.5%<!--=faz12_vpair.json#kareler/basari/deger*100--> were located within 25 m on an up-to-date map, with no setting changed. Real frames were not tried
+  with an old map.
+- Three targets set beforehand were missed at first: the map alignment check, engine speed, and engine agreement with Python. After the methods were
+  fixed and measured again, all three were met; the first numbers are kept on this page. The matching target (70%) was met only by the slow RoMa matcher;
+  ALIKED, which the system uses, stayed at 55.9%<!--=faz3_tek_kare.json#eslestiriciler/temiz/aliked-lightglue/kontrol/eski/basari_25/deger*100-->.
 
 ### 1. How much does an old map hurt?
 
@@ -132,9 +136,21 @@ not mean "never".
 
 **Repair made no difference here.** A few correct frames are enough over a whole flight, so the old map also completed every flight.
 
-The C++ engine takes 829<!--=faz6_motor.json#ekran-karti/sure_p95_ms--> ms per frame (p95) on the laptop GPU; the target was 500 ms and was **missed**. Process memory is 1791<!--=faz6_motor.json#ekran-karti/bellek_mb--> MB. The median
-difference from Python is 0.16<!--=faz6_motor.json#ekran-karti/medyan_fark_m--> m, but 7.1%<!--=faz6_motor.json#ekran-karti/fark_2m_ustu_orani*100--> of the 126<!--=faz6_motor.json#ekran-karti/ikisi_de_cevapli--> frames both answered differ by more than 2 m, and on 13<!--=faz6_motor.json#ekran-karti/biri_cevapli--> frames only one answered (limit 5%, missed). This was
-measured on 160<!--=faz6_motor.json#ekran-karti/kare--> frames at 4 sites. On a CPU one frame takes about 40 seconds. No embedded device was measured.
+The C++ engine was measured twice on the laptop GPU. Time is the value that 95% of frames stay under (p95).
+
+| | Target | First run (4 sites, 160<!--=faz6_motor.json#ekran-karti/kare--> frames) | Second run (8 sites, 320<!--=faz6_motor_2.json#sekiz/kare--> frames) | Only the 4 new sites of the second run |
+|---|---|---|---|---|
+| Time per frame | at most 500 ms | 829<!--=faz6_motor.json#ekran-karti/sure_p95_ms--> ms, missed | 366<!--=faz6_motor_2.json#sekiz/sure_p95_ms--> ms | 361<!--=faz6_motor_2.json#yeni_dort/sure_p95_ms--> ms |
+| Frames more than 2 m from Python | at most 5% | 7.1%<!--=faz6_motor.json#ekran-karti/fark_2m_ustu_orani*100-->, missed | 3.1%<!--=faz6_motor_2.json#sekiz/fark_2m_ustu_orani*100--> | 2.5%<!--=faz6_motor_2.json#yeni_dort/fark_2m_ustu_orani*100--> |
+| Median difference from Python | at most half a metre | 0.16<!--=faz6_motor.json#ekran-karti/medyan_fark_m--> m | 0.02<!--=faz6_motor_2.json#sekiz/medyan_fark_m--> m | 0.02<!--=faz6_motor_2.json#yeni_dort/medyan_fark_m--> m |
+| Process memory | at most 2048 MB | 1791<!--=faz6_motor.json#ekran-karti/bellek_mb--> MB | 2033<!--=faz6_motor_2.json#sekiz/bellek_mb--> MB | 2014<!--=faz6_motor_2.json#yeni_dort/bellek_mb--> MB |
+
+- The speed comes from computing map features before the flight and from running the matcher in half precision. Preparation takes 1 to 3.5 minutes per site
+  and at most 1337<!--=faz6_motor_2.json#hazirlik/us-asheville-cap/boyut_mb--> MB of disk.
+- **The agreement comparison changed too.** The second run compares against Python in the same setting as the engine. With the speed-up setting that Python
+  used in the first run, 7.2%<!--=faz6_motor_2.json#sekiz/budamali_pythona_gore/fark_2m_ustu_orani*100--> of frames still differ. Taken one by one, three of the eight sites are above 5%.
+- Of the 227<!--=faz6_motor_2.json#sekiz/guven/motor/kabul--> frames the engine accepted, 1<!--=faz6_motor_2.json#sekiz/guven/motor/yanlis--> was wrong (37<!--=faz6_motor_2.json#sekiz/guven/motor/en_buyuk_yanlis_m--> m).
+- On a CPU one frame takes about 40 seconds. No embedded device was measured.
 
 ### 5. Türkiye test
 
@@ -159,6 +175,25 @@ filter. The wrong answer it trusted is a single
 frame, too few to say "better" or "worse". At Kahramanmaraş the system could not locate most frames, but was not wrong on those it accepted.
 There was no comparison with a post-earthquake satellite map, so this test does not show how much the change itself matters. Four sites are
 too few to generalise.
+
+### 6. Real camera frames
+
+All frames so far were cut from mosaics. The system was also tried once, with no setting changed, on frames taken from a real aircraft: the
+[VPAIR sample package](https://zenodo.org/records/6473989), south of Bonn, 13 October 2020, about 300 m above ground, a single flight.
+
+| Measure | Result |
+|---|---|
+| Frames located within 25 m | 190<!--=faz12_vpair.json#bulunan--> / 199<!--=faz12_vpair.json#kareler/kare--> (95.5%<!--=faz12_vpair.json#kareler/basari/deger*100-->) |
+| Median position error | 4.9<!--=faz12_vpair.json#kareler/medyan_m--> m |
+| Accepted frames | 186<!--=faz12_vpair.json#kabul_sayisi--> |
+| Frames it trusted but got wrong | 0<!--=faz12_vpair.json#yanlis_guven_sayisi--> |
+
+Of the nine frames not found, five are over the Rhine and four over fields. All 160<!--=faz12_vpair.json#ortu/yerlesim/kare--> mostly built-up frames were found.
+
+**This does not mean that old maps are harmless or that the simulation was pessimistic.** The map was built from aerial photos taken in 2019-2021, not from satellite images, so it was up
+to date. The aircraft flew higher, so each frame shows a wider area. The map is only a strip about 300 m wide around the flight path, which leaves fewer wrong candidates. The share of
+each was not measured. The expectation written beforehand was 30-50%, and it was wrong. What the result shows is that the method held up with a real lens, terrain height and bank angles
+up to 16<!--=faz12_vpair.json#en_buyuk_yatis_derece--> degrees. The starting guess, compass error and height error were still added artificially. Neighbouring frames overlap, so this is not 199 independent pieces of evidence.
 
 ## Demo
 
@@ -213,7 +248,7 @@ cd arayuz && npm ci && npm test
 ## Limits
 
 - **No real flight.** Frames were cut from drone orthomosaics. The ground is treated as flat; there is no vibration, motion blur or real
-  lens error. It was not tried on real camera frames.
+  lens error. Real camera frames were tried on one flight only, with an up-to-date map (section 6).
 - **A rough starting point is assumed.** For a single frame the system searches around a guess at most 200 m from the true place, not
   everywhere. Compass (±10°), height (±5%) and tilt (0.7°) readings are noisy but assumed available.
 - **Some of the hardest maps are missing from the main tables.** 49<!--=faz2_referans.json#kapi/kullanilabilir_harita--> of 58<!--=faz2_referans.json#kapi/harita_sayisi--> maps were used. Of the nine left out, the true
@@ -223,14 +258,14 @@ cd arayuz && npm ci && npm test
 - **The error bound is not a guarantee.** It can be exceeded more often at a new site, and it does not cover errors in the reference.
   The target was at most 20% of all frames, and it was met (14.6%<!--=faz4_sinir.json#yontemler/bolge_risk_dogrusal/tum/10/asim*100-->); among answered frames alone it was 24.9%<!--=faz4_sinir.json#yontemler/bolge_risk_dogrusal/tum/10/cevapli_asim*100-->. At the worst site it was 38.6%<!--=faz4_sinir.json#yontemler/bolge_risk_dogrusal/tum/10/en_kotu_asim*100--> against a limit of 40%, and
   only this one of the four calculation methods tried met it.
-- **The C++ engine's confidence was not measured separately.** The bound was tuned on Python output. On one frame the engine was 317 m off
-  and accepted its answer, while Python rejected that frame.
+- **The C++ engine's confidence was measured on few frames.** The bound was tuned on Python output. In the second run 1<!--=faz6_motor_2.json#sekiz/guven/motor/yanlis--> of the 227<!--=faz6_motor_2.json#sekiz/guven/motor/kabul--> frames the engine
+  accepted was wrong; in the first run it was 317 m off on one frame and accepted the answer. Memory is also just below its limit (2033<!--=faz6_motor_2.json#sekiz/bellek_mb--> MB, limit 2048).
 - **The alignment check passed only with a second method.** The satellite map and the drone mosaic are a few metres apart, and this offset has to be measured
   first to know the true position. The check shifts a map on purpose and looks at whether the shift is recovered. With the second method, 93.1%<!--=faz2_hizalama_ortak.json#kapi/gecen_oran*100--> of maps passed (target 90%); when the offsets computed from two separate halves of the same map must also agree,
   84.5%<!--=faz2_hizalama_ortak.json#kapi/gecen_ve_yarilari_uyusan_oran*100-->. The first method had missed the target: 84.6%<!--=faz2_referans.json#kapi/dort_kaymada_da_gecen_oran_olculebilen*100--> of measurable maps, 75.9%<!--=faz2_referans.json#kapi/dort_kaymada_da_gecen_oran_tum*100--> of all maps. The position results
   on this page were computed with the first method's reference and were not changed.
 - **Some targets were missed.** Single-frame success at unchanged sites (target 70%) was met only by the slow RoMa matcher: 73.5%<!--=faz3_tek_kare.json#kapi/basari_25/deger*100-->. ALIKED, which the system uses,
-  stayed at 55.9%<!--=faz3_tek_kare.json#eslestiriciler/temiz/aliked-lightglue/kontrol/eski/basari_25/deger*100-->. Engine speed and agreement with Python also missed. The confidence and repair experiments used the matcher as it was.
+  stayed at 55.9%<!--=faz3_tek_kare.json#eslestiriciler/temiz/aliked-lightglue/kontrol/eski/basari_25/deger*100-->. The confidence and repair experiments used the matcher as it was.
 - **Motion is not estimated from images.** It is the true path plus generated noise, and the filter knows the kind of noise in advance.
 - **Telling the reasons apart was tested only on artificially degraded images.** There is no real fog, smoke or night imagery.
 - **Settings were chosen on the development sites.** The Türkiye data was measured once, at the very end.
@@ -241,6 +276,7 @@ Raw data is not in the repository.
 
 - [OpenAerialMap](https://openaerialmap.org): drone mosaics. Mostly CC BY 4.0; list of regions [here](docs/arastirma/05-veri-kontrolu.md).
 - [Maxar Open Data](https://registry.opendata.aws/maxar-open-data/): satellite images before and after disasters. CC BY-NC 4.0.
+- [VPAIR sample package](https://zenodo.org/records/6473989) (Schleiss, Rouatbi, Cremers): real aircraft frames and their positions. CC BY 4.0. The frames are not in this repository.
 
 Because of the Maxar images, the results are for non-commercial use. The demo package (`demo/paket`) contains Maxar imagery, so it is shared under CC BY-NC 4.0 as well.
 
