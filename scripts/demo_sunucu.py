@@ -643,6 +643,8 @@ class UcusYoneticisi:
             dur_olayi = self._dur_olayi
             t = threading.Thread(target=self._yurut, args=(ucus_id, harita_id, dur_olayi), daemon=True)
             self._is_parcacigi = t
+            # Harita yuklenmesi saniyeler surer; ekran bu sirada bekleme durumuna gecsin
+            self._yayinla_kilitsiz({"tur": "durum", "hal": "ucuyor", "kayit": None})
             t.start()
         return ucus_id
 

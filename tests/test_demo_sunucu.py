@@ -510,3 +510,29 @@ def test_adim_cevir_adaysiz_ve_nedenli():
     assert sonuc_iyi["konum"] == [500101.0, 4000100.0]
     assert sonuc_iyi["neden"] is None
     assert sonuc_iyi["nedenler"] == {}
+
+
+def test_ucus_basladigini_harita_yuklenmeden_duyurur(tmp_path: Path):
+    """Harita yuklenirken ekran bekleme durumuna gecebilsin: ilk mesaj bos kayitla 'ucuyor' olmali."""
+    paket, arayuz, motor_harita = _sentetik_paket_kur(tmp_path, drone_buyuk=True)
+    birak = threading.Event()
+
+    def yavas_fabrika(_h):
+        birak.wait(timeout=10.0)
+        return SahteMotor()
+
+    sunucu, adres = _sunucu_baslat(paket, arayuz, motor_harita, motor_fabrikasi=yavas_fabrika)
+    try:
+        with requests.get(f"{adres}/api/akis", stream=True, timeout=3) as r:
+            satirlar = (json.loads(s[6:]) for s in r.iter_lines(decode_unicode=True) if s and s.startswith("data: "))
+            assert next(satirlar)["hal"] == "bos"
+            assert requests.post(f"{adres}/api/ucus", json={"haritaId": "eski"}, timeout=5).status_code == 202
+            assert next(satirlar) == {"tur": "durum", "hal": "ucuyor", "kayit": None}
+            birak.set()
+            sonraki = next(satirlar)
+            assert sonraki["tur"] == "durum" and sonraki["kayit"]["adimlar"] == []
+    finally:
+        birak.set()
+        sunucu.ucus.kapat()
+        sunucu.shutdown()
+        sunucu.server_close()
