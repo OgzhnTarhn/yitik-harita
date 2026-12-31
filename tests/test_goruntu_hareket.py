@@ -1,5 +1,6 @@
 """Hareket deneyi: hata katsayisi, kaybin yeri, parcalama, bozulma durumlari ve olcutler (ADR 0016)."""
 
+import json
 import math
 import sys
 from pathlib import Path
@@ -92,3 +93,41 @@ def test_olcutler_sinirda_tutar_ustunde_tutmaz() -> None:
 def test_hatasiz_okuma_gercek_pozu_verir() -> None:
     t = _ucus()[0][3]
     assert gh.olculen(t, None) == Poz(0.0, 0.0, 100.0, t["yaw"], 0.02, -0.01)
+
+
+def test_belirsizlik_filtreye_yalniz_istenince_gider_taban_bugunku_ayarda_kalir(monkeypatch) -> None:
+    cagri = []
+
+    def sahte_iz(x, ayar, tohum):
+        cagri.append(("adim_std" in x, ayar))
+        return [(10.0, 5.0), (30.0, 5.0), (300.0, 40.0)]
+
+    monkeypatch.setattr(gh, "ucus_izi", sahte_iz)
+    durum = {"taban": {"artim": 0}, "G1": {"artim": 1, "adim_std": 2}}
+    ayar, std_ver = gh.ADAYLAR["belirsizlik_onsel"]
+    satir = gh.filtre_kos((durum, ayar, gh.FiltreAyari(), std_ver))
+    assert cagri == [(False, gh.FiltreAyari())] * gh.TOHUM + [(True, ayar)] * gh.TOHUM
+    assert satir["G1"][0] == [(True, True, False, False), (False, True, True, False), (False, False, False, True)]
+    cagri.clear()
+    gh.filtre_kos((durum, ayar, gh.FiltreAyari(), False))
+    assert not any(var for var, _ in cagri)
+
+
+@pytest.mark.parametrize("tur", [1, 2])
+def test_yazilan_kararlar_kendi_sayilariyla_tutarli(tur: int) -> None:
+    ad = "faz13_hareket.json" if tur == 1 else "faz13_hareket_2.json"
+    c = json.loads((gh.KOK / "results" / ad).read_text(encoding="utf8"))
+    f = c["filtre"]
+    for durum in ("G1", "G1k", "G2", "G3", "G4", "E1", "E2"):
+        assert f[durum]["tuttu"] == gh.olcut2(f[durum]["roller"]), durum
+    assert f["is_tuttu"] == all(f[g]["tuttu"] for g in gh.GORUNTULU)
+    for veri in ("benzetim", "gercek_kare"):
+        if veri in c:
+            assert c[veri]["olcut"] == gh.olcut1(c[veri])
+
+
+def test_ikinci_tur_secilen_ayari_yeni_ucuslarda_kosar() -> None:
+    secim = json.loads((gh.KOK / "results/faz13_hareket_secim.json").read_text(encoding="utf8"))
+    ekler, ayar, std_ver = gh.TURLAR[2]
+    assert "" not in ekler and (ayar, std_ver) == gh.ADAYLAR["belirsizlik_onsel"]
+    assert secim["belirsizlik_onsel"]["is_tuttu"]

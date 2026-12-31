@@ -14,7 +14,7 @@ import numpy as np
 
 import gercek_kare
 from faz3_ozet import aralik
-from guven_ortak import KOK, oku
+from guven_ortak import KOK, OLCEK_TURU, oku, paket_egit, tablo
 from tek_kare import KAMERA, VERI, kare_yap, tohum
 from yitik import aday, eslestir, izgara, yorunge
 from yitik.filtre import FiltreAyari
@@ -304,11 +304,11 @@ def filtre_olcumu(havuz, hazir: list[dict], ayar: FiltreAyari, std_ver: bool) ->
     """Her durumu verilen ayarla kosar; taban her zaman bugunku ayar ve yapay harekettir."""
     satir, kunye = {}, []
     sonuc = havuz.map(filtre_kos, [(q["durum"], ayar, FiltreAyari(), std_ver) for q in hazir])
-    for q, tablo in zip(hazir, sonuc, strict=True):
+    for q, sonuc_u in zip(hazir, sonuc, strict=True):
         x = q["durum"]["taban"]
-        for ad, tohumlar in tablo.items():
+        for ad, tohumlar in sonuc_u.items():
             satir.setdefault(ad, []).extend(a for s in tohumlar for a in s)
-        kunye += [(x["rol"], x["grup"], t) for t, s in enumerate(tablo["taban"]) for _ in s]
+        kunye += [(x["rol"], x["grup"], t) for t, s in enumerate(sonuc_u["taban"]) for _ in s]
     rol, grup, no = (np.array(v) for v in zip(*kunye, strict=True))
     d = {ad: np.array(v, float) for ad, v in satir.items()}
     c = {}
@@ -344,13 +344,54 @@ def gercek_kare_olcumu() -> dict:
     return hareket_olcumu([yol_olc(u) for u in gercek])
 
 
+def gercek_ucus(ayar: FiltreAyari) -> dict:
+    """199 gercek kare tek ucus olarak: hareket goruntuden, harita olcumu ADR 0015 kosusundan. Kapi degil, gosterim."""
+    kareler, no = vpair_kareleri(), tohum("vpair-ucus")
+    with np.load(ARA / "vpair.npz") as z:
+        cift = {(kareler[i]["dosya"], kareler[i + 1]["dosya"]): z[f"{i}_{i + 1}"]
+                for i in range(len(kareler) - 1) if f"{i}_{i + 1}" in z.files}  # fmt: skip
+    rng = np.random.default_rng(no)
+    pusula, olcek = np.clip(rng.normal(0, 4), -8, 8), 1 + float(np.clip(rng.normal(0, 0.03), -0.05, 0.05))
+    tek = list({t["dosya"]: t for t in kareler}.values())
+    tek = [t | {"olc_h": t["h"] * olcek, "olc_yaw": t["yaw"] + math.radians(pusula + rng.normal(0, 1))} for t in tek]
+
+    def eslesme(a, b):
+        m = cift[a, b].astype(float)
+        return m[:, :2], m[:, 2:]
+
+    g = GoruntuHareketi(gercek_kare.KAMERA, eslesme)
+    adim = [g.ilerle(t["dosya"], olculen(t)) for t in tek]
+    olcum = json.loads((gercek_kare.CALISMA / "kareler.json").read_text(encoding="utf8"))
+    paket = paket_egit(tablo(oku("tek_kare", "temiz", "aliked-lightglue")), None, OLCEK_TURU)
+    k = [paket.karar(s, t["olc_yaw"], t["olc_h"])
+         for t, s in zip(olcum["kareler"], olcum["sonuclar"]["eski"], strict=True)]  # fmt: skip
+    assert [t["dosya"] for t in olcum["kareler"]] == [t["dosya"] for t in tek]
+    gercek = np.array([[t["e"], t["n"]] for t in tek])
+    aci, uzak = rng.uniform(0, 2 * math.pi), 200 * math.sqrt(rng.uniform())
+    x = {"on": gercek[0] + uzak * np.array([math.sin(aci), math.cos(aci)]), "u": 0, "gercek": gercek,
+         "artim": np.array([a.artim for a in adim]), "adim_std": np.array([a.std_m for a in adim]),
+         "aday": [q["adaylar"] for q in k], "p": [q["olasiliklar"] for q in k]}  # fmt: skip
+    iz = np.array([q for t in range(TOHUM) for q in ucus_izi(x, ayar, t)])
+    yalniz = np.nan_to_num([np.nan if s["hata"] is None else s["hata"] for s in olcum["sonuclar"]["eski"]], nan=1e9)
+    return {
+        "kare": len(tek), "yol_m": float(np.hypot(*np.diff(gercek, axis=0).T).sum()),
+        "pusula_hatasi_derece": float(pusula),
+        "yalniz_harita_basari": float(np.mean(yalniz[ISINMA:] <= DOGRU_M)),
+        "basari": float(np.mean(iz[:, 0] <= DOGRU_M)),
+        "ortanca_m": float(np.median(iz[:, 0])), "en_buyuk_m": float(iz[:, 0].max()),
+        "emin": float(np.mean(2 * iz[:, 1] <= DOGRU_M)),
+        "emin_ama_yanlis": float(np.mean((2 * iz[:, 1] <= DOGRU_M) & (iz[:, 0] > DOGRU_M))),
+        "yalniz_hareket_sapma": sapma(x["artim"], gercek),
+    }  # fmt: skip
+
+
 def yaz(ad: str, c: dict) -> None:
     c = yuvarla(c)
     (KOK / "results" / ad).write_text(json.dumps(c, ensure_ascii=False, indent=1) + "\n", encoding="utf8")
     for a in ("benzetim", "gercek_kare"):
         if a in c:
             print(a, {k: v for k, v in c[a].items() if k in (*OKUMALAR, "yapay_hareket", "olcut")})
-    for ad, v in c["filtre"].items():
+    for ad, v in [*c["filtre"].items(), *((f"onceki {a}", v) for a, v in c.get("onceki_ayar", {}).items())]:
         print(ad, v if not isinstance(v, dict) or "roller" not in v else
               (v.get("tuttu"), {r: {o: q["deger"] for o, q in w.items()} for r, w in v["roller"].items()}))  # fmt: skip
 
@@ -360,12 +401,17 @@ def ozet(tur: int) -> None:
     hazir = oku_hazir(ekler)
     with ProcessPoolExecutor(SUREC) as havuz:
         f = filtre_olcumu(havuz, hazir, ayar, std_ver)
+        # duzeltme gercekten gerekli miydi: ayni yeni ucuslar bugunku ayarla
+        onceki = filtre_olcumu(havuz, hazir, *ADAYLAR["bugunku"]) if tur == 2 else None
     ms = [float(np.load(p)["ms"]) for ek in ekler for p in sorted((ARA / f"ucus{ek}").glob("*.npz"))]
     ek_bilgi = {"yapay_hareket": sapma_ozeti([q["yapay"] for q in hazir]), "esleme_ms": float(np.median(ms))}
     ek_bilgi["kayiptan_sonra_eslesen"] = float(np.mean([q["donus"] for q in hazir]))
     c = {"benzetim": hareket_olcumu([q["olcum"] for q in hazir]) | ek_bilgi, "filtre": f}
     if tur == 1:
         c["gercek_kare"] = gercek_kare_olcumu()
+    else:
+        c |= {"onceki_ayar": onceki, "gercek_ucus": gercek_ucus(ayar)}
+        print("gercek_ucus", yuvarla(c["gercek_ucus"]))
     yaz(f"faz13_hareket{'' if tur == 1 else f'_{tur}'}.json", c)
 
 

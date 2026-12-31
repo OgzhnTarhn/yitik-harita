@@ -1,0 +1,1010 @@
+{
+ "benzetim": {
+  "hatasiz": {
+   "ucus": 152,
+   "ortanca": 0.0002,
+   "p90": 0.0004,
+   "en_buyuk": 0.0007,
+   "sinirda": 1.0
+  },
+  "goruntu_payi": {
+   "ucus": 152,
+   "ortanca": 0.0027,
+   "p90": 0.0054,
+   "en_buyuk": 0.0086,
+   "sinirda": 1.0
+  },
+  "tam": {
+   "ucus": 152,
+   "ortanca": 0.0246,
+   "p90": 0.0761,
+   "en_buyuk": 0.1238,
+   "sinirda": 0.5526
+  },
+  "adim": 5927,
+  "olculen_adim": 1.0,
+  "adim_hatasi_rms_m": 1.8858,
+  "bildirilen_std_rms_m": 1.737,
+  "olcut": {
+   "1a": true,
+   "1b": true
+  },
+  "yapay_hareket": {
+   "ucus": 152,
+   "ortanca": 0.0181,
+   "p90": 0.0383,
+   "en_buyuk": 0.0654,
+   "sinirda": 0.8092
+  },
+  "esleme_ms": 32.6431,
+  "kayiptan_sonra_eslesen": 0.8947
+ },
+ "filtre": {
+  "taban": {
+   "roller": {
+    "kontrol": {
+     "basari": {
+      "deger": 0.9477,
+      "alt": 0.9005,
+      "ust": 0.994
+     },
+     "emin": {
+      "deger": 0.9271,
+      "alt": 0.8602,
+      "ust": 0.9923
+     },
+     "emin_ama_yanlis": {
+      "deger": 0.0009,
+      "alt": 0.0,
+      "ust": 0.0021
+     },
+     "arama_disi": {
+      "deger": 0.0,
+      "alt": 0.0,
+      "ust": 0.0
+     },
+     "basari_farki": {
+      "deger": 0.0,
+      "alt": 0.0,
+      "ust": 0.0
+     }
+    },
+    "degismis": {
+     "basari": {
+      "deger": 0.9136,
+      "alt": 0.807,
+      "ust": 0.9929
+     },
+     "emin": {
+      "deger": 0.9165,
+      "alt": 0.802,
+      "ust": 0.9902
+     },
+     "emin_ama_yanlis": {
+      "deger": 0.011,
+      "alt": 0.0,
+      "ust": 0.032
+     },
+     "arama_disi": {
+      "deger": 0.0168,
+      "alt": 0.0022,
+      "ust": 0.0394
+     },
+     "basari_farki": {
+      "deger": 0.0,
+      "alt": 0.0,
+      "ust": 0.0
+     }
+    }
+   }
+  },
+  "G1": {
+   "roller": {
+    "kontrol": {
+     "basari": {
+      "deger": 0.9284,
+      "alt": 0.8758,
+      "ust": 0.9765
+     },
+     "emin": {
+      "deger": 0.8888,
+      "alt": 0.8096,
+      "ust": 0.9619
+     },
+     "emin_ama_yanlis": {
+      "deger": 0.0114,
+      "alt": 0.0002,
+      "ust": 0.0263
+     },
+     "arama_disi": {
+      "deger": 0.0,
+      "alt": 0.0,
+      "ust": 0.0
+     },
+     "basari_farki": {
+      "deger": -0.0193,
+      "alt": -0.048,
+      "ust": 0.0105
+     }
+    },
+    "degismis": {
+     "basari": {
+      "deger": 0.9075,
+      "alt": 0.7914,
+      "ust": 0.9951
+     },
+     "emin": {
+      "deger": 0.8992,
+      "alt": 0.7776,
+      "ust": 0.987
+     },
+     "emin_ama_yanlis": {
+      "deger": 0.0116,
+      "alt": 0.0011,
+      "ust": 0.0289
+     },
+     "arama_disi": {
+      "deger": 0.0072,
+      "alt": 0.0,
+      "ust": 0.0168
+     },
+     "basari_farki": {
+      "deger": -0.0061,
+      "alt": -0.022,
+      "ust": 0.0071
+     }
+    }
+   },
+   "tuttu": true
+  },
+  "G1k": {
+   "roller": {
+    "kontrol": {
+     "basari": {
+      "deger": 0.9377,
+      "alt": 0.8883,
+      "ust": 0.9823
+     },
+     "emin": {
+      "deger": 0.8944,
+      "alt": 0.8194,
+      "ust": 0.9663
+     },
+     "emin_ama_yanlis": {
+      "deger": 0.0104,
+      "alt": 0.0012,
+      "ust": 0.0247
+     },
+     "arama_disi": {
+      "deger": 0.0,
+      "alt": 0.0,
+      "ust": 0.0
+     },
+     "basari_farki": {
+      "deger": -0.01,
+      "alt": -0.041,
+      "ust": 0.0203
+     }
+    },
+    "degismis": {
+     "basari": {
+      "deger": 0.9112,
+      "alt": 0.7973,
+      "ust": 0.9918
+     },
+     "emin": {
+      "deger": 0.901,
+      "alt": 0.7814,
+      "ust": 0.9825
+     },
+     "emin_ama_yanlis": {
+      "deger": 0.0113,
+      "alt": 0.0022,
+      "ust": 0.0244
+     },
+     "arama_disi": {
+      "deger": 0.01,
+      "alt": 0.0006,
+      "ust": 0.023
+     },
+     "basari_farki": {
+      "deger": -0.0024,
+      "alt": -0.0125,
+      "ust": 0.0069
+     }
+    }
+   },
+   "tuttu": true
+  },
+  "G2": {
+   "roller": {
+    "kontrol": {
+     "basari": {
+      "deger": 0.8867,
+      "alt": 0.8278,
+      "ust": 0.9468
+     },
+     "emin": {
+      "deger": 0.8992,
+      "alt": 0.8355,
+      "ust": 0.9618
+     },
+     "emin_ama_yanlis": {
+      "deger": 0.0443,
+      "alt": 0.0187,
+      "ust": 0.0717
+     },
+     "arama_disi": {
+      "deger": 0.0,
+      "alt": 0.0,
+      "ust": 0.0
+     },
+     "basari_farki": {
+      "deger": -0.061,
+      "alt": -0.0966,
+      "ust": -0.03
+     }
+    },
+    "degismis": {
+     "basari": {
+      "deger": 0.8404,
+      "alt": 0.7276,
+      "ust": 0.9368
+     },
+     "emin": {
+      "deger": 0.8715,
+      "alt": 0.7545,
+      "ust": 0.9612
+     },
+     "emin_ama_yanlis": {
+      "deger": 0.0461,
+      "alt": 0.0183,
+      "ust": 0.0827
+     },
+     "arama_disi": {
+      "deger": 0.0284,
+      "alt": 0.0,
+      "ust": 0.0845
+     },
+     "basari_farki": {
+      "deger": -0.0732,
+      "alt": -0.1214,
+      "ust": -0.0279
+     }
+    }
+   },
+   "tuttu": true
+  },
+  "G3": {
+   "roller": {
+    "kontrol": {
+     "basari": {
+      "deger": 0.9025,
+      "alt": 0.8429,
+      "ust": 0.9565
+     },
+     "emin": {
+      "deger": 0.792,
+      "alt": 0.697,
+      "ust": 0.8857
+     },
+     "emin_ama_yanlis": {
+      "deger": 0.0142,
+      "alt": 0.0032,
+      "ust": 0.0294
+     },
+     "arama_disi": {
+      "deger": 0.0,
+      "alt": 0.0,
+      "ust": 0.0
+     },
+     "basari_farki": {
+      "deger": -0.0453,
+      "alt": -0.0784,
+      "ust": -0.0129
+     }
+    },
+    "degismis": {
+     "basari": {
+      "deger": 0.8859,
+      "alt": 0.7595,
+      "ust": 0.9861
+     },
+     "emin": {
+      "deger": 0.8249,
+      "alt": 0.6943,
+      "ust": 0.93
+     },
+     "emin_ama_yanlis": {
+      "deger": 0.0119,
+      "alt": 0.0018,
+      "ust": 0.0271
+     },
+     "arama_disi": {
+      "deger": 0.0056,
+      "alt": 0.0,
+      "ust": 0.0159
+     },
+     "basari_farki": {
+      "deger": -0.0277,
+      "alt": -0.056,
+      "ust": -0.0026
+     }
+    }
+   },
+   "tuttu": true
+  },
+  "G4": {
+   "roller": {
+    "kontrol": {
+     "basari": {
+      "deger": 0.8665,
+      "alt": 0.8106,
+      "ust": 0.9191
+     },
+     "emin": {
+      "deger": 0.789,
+      "alt": 0.6922,
+      "ust": 0.884
+     },
+     "emin_ama_yanlis": {
+      "deger": 0.0295,
+      "alt": 0.0154,
+      "ust": 0.0459
+     },
+     "arama_disi": {
+      "deger": 0.0,
+      "alt": 0.0,
+      "ust": 0.0
+     },
+     "basari_farki": {
+      "deger": -0.0812,
+      "alt": -0.117,
+      "ust": -0.0418
+     }
+    },
+    "degismis": {
+     "basari": {
+      "deger": 0.8519,
+      "alt": 0.7341,
+      "ust": 0.9433
+     },
+     "emin": {
+      "deger": 0.8274,
+      "alt": 0.7046,
+      "ust": 0.9291
+     },
+     "emin_ama_yanlis": {
+      "deger": 0.0249,
+      "alt": 0.0155,
+      "ust": 0.0383
+     },
+     "arama_disi": {
+      "deger": 0.0058,
+      "alt": 0.0,
+      "ust": 0.0161
+     },
+     "basari_farki": {
+      "deger": -0.0617,
+      "alt": -0.08,
+      "ust": -0.0438
+     }
+    }
+   },
+   "tuttu": true
+  },
+  "E1": {
+   "roller": {
+    "kontrol": {
+     "basari": {
+      "deger": 0.9015,
+      "alt": 0.86,
+      "ust": 0.9474
+     },
+     "emin": {
+      "deger": 0.9096,
+      "alt": 0.8402,
+      "ust": 0.9749
+     },
+     "emin_ama_yanlis": {
+      "deger": 0.0453,
+      "alt": 0.0211,
+      "ust": 0.0681
+     },
+     "arama_disi": {
+      "deger": 0.0072,
+      "alt": 0.0,
+      "ust": 0.0163
+     },
+     "basari_farki": {
+      "deger": -0.0463,
+      "alt": -0.0735,
+      "ust": -0.0205
+     }
+    },
+    "degismis": {
+     "basari": {
+      "deger": 0.865,
+      "alt": 0.7538,
+      "ust": 0.9515
+     },
+     "emin": {
+      "deger": 0.9,
+      "alt": 0.7828,
+      "ust": 0.9804
+     },
+     "emin_ama_yanlis": {
+      "deger": 0.048,
+      "alt": 0.0292,
+      "ust": 0.0693
+     },
+     "arama_disi": {
+      "deger": 0.017,
+      "alt": 0.0,
+      "ust": 0.0419
+     },
+     "basari_farki": {
+      "deger": -0.0486,
+      "alt": -0.0717,
+      "ust": -0.0284
+     }
+    }
+   },
+   "tuttu": true
+  },
+  "E2": {
+   "roller": {
+    "kontrol": {
+     "basari": {
+      "deger": 0.4346,
+      "alt": 0.367,
+      "ust": 0.503
+     },
+     "emin": {
+      "deger": 0.8735,
+      "alt": 0.8044,
+      "ust": 0.9354
+     },
+     "emin_ama_yanlis": {
+      "deger": 0.4618,
+      "alt": 0.3905,
+      "ust": 0.5405
+     },
+     "arama_disi": {
+      "deger": 0.0,
+      "alt": 0.0,
+      "ust": 0.0
+     },
+     "basari_farki": {
+      "deger": -0.5132,
+      "alt": -0.5742,
+      "ust": -0.4524
+     }
+    },
+    "degismis": {
+     "basari": {
+      "deger": 0.5264,
+      "alt": 0.4603,
+      "ust": 0.5915
+     },
+     "emin": {
+      "deger": 0.8706,
+      "alt": 0.746,
+      "ust": 0.9545
+     },
+     "emin_ama_yanlis": {
+      "deger": 0.3551,
+      "alt": 0.2662,
+      "ust": 0.4409
+     },
+     "arama_disi": {
+      "deger": 0.0203,
+      "alt": 0.0003,
+      "ust": 0.053
+     },
+     "basari_farki": {
+      "deger": -0.3872,
+      "alt": -0.4825,
+      "ust": -0.293
+     }
+    }
+   },
+   "tuttu": false
+  },
+  "taban_tek_tohum": {
+   "kontrol": 0.9455,
+   "degismis": 0.9335
+  },
+  "is_tuttu": true
+ },
+ "onceki_ayar": {
+  "taban": {
+   "roller": {
+    "kontrol": {
+     "basari": {
+      "deger": 0.9477,
+      "alt": 0.9005,
+      "ust": 0.994
+     },
+     "emin": {
+      "deger": 0.9271,
+      "alt": 0.8602,
+      "ust": 0.9923
+     },
+     "emin_ama_yanlis": {
+      "deger": 0.0009,
+      "alt": 0.0,
+      "ust": 0.0021
+     },
+     "arama_disi": {
+      "deger": 0.0,
+      "alt": 0.0,
+      "ust": 0.0
+     },
+     "basari_farki": {
+      "deger": 0.0,
+      "alt": 0.0,
+      "ust": 0.0
+     }
+    },
+    "degismis": {
+     "basari": {
+      "deger": 0.9136,
+      "alt": 0.807,
+      "ust": 0.9929
+     },
+     "emin": {
+      "deger": 0.9165,
+      "alt": 0.802,
+      "ust": 0.9902
+     },
+     "emin_ama_yanlis": {
+      "deger": 0.011,
+      "alt": 0.0,
+      "ust": 0.032
+     },
+     "arama_disi": {
+      "deger": 0.0168,
+      "alt": 0.0022,
+      "ust": 0.0394
+     },
+     "basari_farki": {
+      "deger": 0.0,
+      "alt": 0.0,
+      "ust": 0.0
+     }
+    }
+   }
+  },
+  "G1": {
+   "roller": {
+    "kontrol": {
+     "basari": {
+      "deger": 0.9358,
+      "alt": 0.8908,
+      "ust": 0.9797
+     },
+     "emin": {
+      "deger": 0.9271,
+      "alt": 0.8593,
+      "ust": 0.9933
+     },
+     "emin_ama_yanlis": {
+      "deger": 0.0129,
+      "alt": 0.0,
+      "ust": 0.0337
+     },
+     "arama_disi": {
+      "deger": 0.0,
+      "alt": 0.0,
+      "ust": 0.0
+     },
+     "basari_farki": {
+      "deger": -0.0119,
+      "alt": -0.0348,
+      "ust": 0.006
+     }
+    },
+    "degismis": {
+     "basari": {
+      "deger": 0.906,
+      "alt": 0.7968,
+      "ust": 0.9869
+     },
+     "emin": {
+      "deger": 0.9143,
+      "alt": 0.7991,
+      "ust": 0.9877
+     },
+     "emin_ama_yanlis": {
+      "deger": 0.0195,
+      "alt": 0.0027,
+      "ust": 0.0426
+     },
+     "arama_disi": {
+      "deger": 0.022,
+      "alt": 0.0007,
+      "ust": 0.0538
+     },
+     "basari_farki": {
+      "deger": -0.0075,
+      "alt": -0.0207,
+      "ust": 0.0039
+     }
+    }
+   },
+   "tuttu": true
+  },
+  "G1k": {
+   "roller": {
+    "kontrol": {
+     "basari": {
+      "deger": 0.935,
+      "alt": 0.8864,
+      "ust": 0.9817
+     },
+     "emin": {
+      "deger": 0.9263,
+      "alt": 0.858,
+      "ust": 0.9931
+     },
+     "emin_ama_yanlis": {
+      "deger": 0.0112,
+      "alt": 0.0,
+      "ust": 0.0323
+     },
+     "arama_disi": {
+      "deger": 0.0,
+      "alt": 0.0,
+      "ust": 0.0
+     },
+     "basari_farki": {
+      "deger": -0.0128,
+      "alt": -0.0361,
+      "ust": 0.0039
+     }
+    },
+    "degismis": {
+     "basari": {
+      "deger": 0.8993,
+      "alt": 0.7818,
+      "ust": 0.9891
+     },
+     "emin": {
+      "deger": 0.9141,
+      "alt": 0.7957,
+      "ust": 0.9894
+     },
+     "emin_ama_yanlis": {
+      "deger": 0.0264,
+      "alt": 0.0056,
+      "ust": 0.0567
+     },
+     "arama_disi": {
+      "deger": 0.0179,
+      "alt": 0.0002,
+      "ust": 0.0419
+     },
+     "basari_farki": {
+      "deger": -0.0143,
+      "alt": -0.0318,
+      "ust": 0.0007
+     }
+    }
+   },
+   "tuttu": true
+  },
+  "G2": {
+   "roller": {
+    "kontrol": {
+     "basari": {
+      "deger": 0.8182,
+      "alt": 0.7687,
+      "ust": 0.8709
+     },
+     "emin": {
+      "deger": 0.9062,
+      "alt": 0.8482,
+      "ust": 0.9609
+     },
+     "emin_ama_yanlis": {
+      "deger": 0.1044,
+      "alt": 0.0671,
+      "ust": 0.1443
+     },
+     "arama_disi": {
+      "deger": 0.0002,
+      "alt": 0.0,
+      "ust": 0.0006
+     },
+     "basari_farki": {
+      "deger": -0.1295,
+      "alt": -0.1853,
+      "ust": -0.084
+     }
+    },
+    "degismis": {
+     "basari": {
+      "deger": 0.7532,
+      "alt": 0.6526,
+      "ust": 0.8524
+     },
+     "emin": {
+      "deger": 0.883,
+      "alt": 0.7623,
+      "ust": 0.964
+     },
+     "emin_ama_yanlis": {
+      "deger": 0.1368,
+      "alt": 0.084,
+      "ust": 0.1895
+     },
+     "arama_disi": {
+      "deger": 0.0269,
+      "alt": 0.0,
+      "ust": 0.0721
+     },
+     "basari_farki": {
+      "deger": -0.1604,
+      "alt": -0.2391,
+      "ust": -0.0854
+     }
+    }
+   },
+   "tuttu": false
+  },
+  "G3": {
+   "roller": {
+    "kontrol": {
+     "basari": {
+      "deger": 0.9024,
+      "alt": 0.8492,
+      "ust": 0.9513
+     },
+     "emin": {
+      "deger": 0.9139,
+      "alt": 0.8336,
+      "ust": 0.9911
+     },
+     "emin_ama_yanlis": {
+      "deger": 0.0403,
+      "alt": 0.0224,
+      "ust": 0.06
+     },
+     "arama_disi": {
+      "deger": 0.0,
+      "alt": 0.0,
+      "ust": 0.0
+     },
+     "basari_farki": {
+      "deger": -0.0453,
+      "alt": -0.069,
+      "ust": -0.0216
+     }
+    },
+    "degismis": {
+     "basari": {
+      "deger": 0.8841,
+      "alt": 0.7625,
+      "ust": 0.9744
+     },
+     "emin": {
+      "deger": 0.9054,
+      "alt": 0.774,
+      "ust": 0.9871
+     },
+     "emin_ama_yanlis": {
+      "deger": 0.0315,
+      "alt": 0.0096,
+      "ust": 0.0575
+     },
+     "arama_disi": {
+      "deger": 0.0206,
+      "alt": 0.0007,
+      "ust": 0.0479
+     },
+     "basari_farki": {
+      "deger": -0.0295,
+      "alt": -0.053,
+      "ust": -0.0073
+     }
+    }
+   },
+   "tuttu": true
+  },
+  "G4": {
+   "roller": {
+    "kontrol": {
+     "basari": {
+      "deger": 0.8453,
+      "alt": 0.802,
+      "ust": 0.8875
+     },
+     "emin": {
+      "deger": 0.9117,
+      "alt": 0.8331,
+      "ust": 0.986
+     },
+     "emin_ama_yanlis": {
+      "deger": 0.096,
+      "alt": 0.0663,
+      "ust": 0.13
+     },
+     "arama_disi": {
+      "deger": 0.0,
+      "alt": 0.0,
+      "ust": 0.0
+     },
+     "basari_farki": {
+      "deger": -0.1025,
+      "alt": -0.1401,
+      "ust": -0.067
+     }
+    },
+    "degismis": {
+     "basari": {
+      "deger": 0.8225,
+      "alt": 0.7054,
+      "ust": 0.9131
+     },
+     "emin": {
+      "deger": 0.9024,
+      "alt": 0.769,
+      "ust": 0.9858
+     },
+     "emin_ama_yanlis": {
+      "deger": 0.0901,
+      "alt": 0.0535,
+      "ust": 0.1302
+     },
+     "arama_disi": {
+      "deger": 0.0208,
+      "alt": 0.0007,
+      "ust": 0.0482
+     },
+     "basari_farki": {
+      "deger": -0.0911,
+      "alt": -0.1331,
+      "ust": -0.0543
+     }
+    }
+   },
+   "tuttu": false
+  },
+  "E1": {
+   "roller": {
+    "kontrol": {
+     "basari": {
+      "deger": 0.9221,
+      "alt": 0.8753,
+      "ust": 0.9666
+     },
+     "emin": {
+      "deger": 0.919,
+      "alt": 0.8544,
+      "ust": 0.9803
+     },
+     "emin_ama_yanlis": {
+      "deger": 0.0249,
+      "alt": 0.0091,
+      "ust": 0.0419
+     },
+     "arama_disi": {
+      "deger": 0.0092,
+      "alt": 0.0,
+      "ust": 0.0183
+     },
+     "basari_farki": {
+      "deger": -0.0257,
+      "alt": -0.0518,
+      "ust": -0.0054
+     }
+    },
+    "degismis": {
+     "basari": {
+      "deger": 0.883,
+      "alt": 0.7703,
+      "ust": 0.9701
+     },
+     "emin": {
+      "deger": 0.9147,
+      "alt": 0.7977,
+      "ust": 0.9926
+     },
+     "emin_ama_yanlis": {
+      "deger": 0.0382,
+      "alt": 0.0159,
+      "ust": 0.0637
+     },
+     "arama_disi": {
+      "deger": 0.019,
+      "alt": 0.0,
+      "ust": 0.0473
+     },
+     "basari_farki": {
+      "deger": -0.0306,
+      "alt": -0.0521,
+      "ust": -0.0119
+     }
+    }
+   },
+   "tuttu": true
+  },
+  "E2": {
+   "roller": {
+    "kontrol": {
+     "basari": {
+      "deger": 0.431,
+      "alt": 0.3635,
+      "ust": 0.5011
+     },
+     "emin": {
+      "deger": 0.879,
+      "alt": 0.8018,
+      "ust": 0.9459
+     },
+     "emin_ama_yanlis": {
+      "deger": 0.4762,
+      "alt": 0.408,
+      "ust": 0.5527
+     },
+     "arama_disi": {
+      "deger": 0.0,
+      "alt": 0.0,
+      "ust": 0.0
+     },
+     "basari_farki": {
+      "deger": -0.5168,
+      "alt": -0.5792,
+      "ust": -0.4547
+     }
+    },
+    "degismis": {
+     "basari": {
+      "deger": 0.5248,
+      "alt": 0.4577,
+      "ust": 0.5908
+     },
+     "emin": {
+      "deger": 0.8813,
+      "alt": 0.7605,
+      "ust": 0.9597
+     },
+     "emin_ama_yanlis": {
+      "deger": 0.3633,
+      "alt": 0.2699,
+      "ust": 0.4524
+     },
+     "arama_disi": {
+      "deger": 0.0183,
+      "alt": 0.0011,
+      "ust": 0.0466
+     },
+     "basari_farki": {
+      "deger": -0.3887,
+      "alt": -0.4848,
+      "ust": -0.2955
+     }
+    }
+   },
+   "tuttu": false
+  },
+  "taban_tek_tohum": {
+   "kontrol": 0.9455,
+   "degismis": 0.9335
+  },
+  "is_tuttu": false
+ },
+ "gercek_ucus": {
+  "kare": 199,
+  "yol_m": 8976.2365,
+  "pusula_hatasi_derece": -3.1204,
+  "yalniz_harita_basari": 0.9524,
+  "basari": 1.0,
+  "ortanca_m": 5.4194,
+  "en_buyuk_m": 22.6351,
+  "emin": 0.9947,
+  "emin_ama_yanlis": 0.0,
+  "yalniz_hareket_sapma": 0.0855
+ }
+}
