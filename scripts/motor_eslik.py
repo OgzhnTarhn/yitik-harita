@@ -16,7 +16,7 @@ import numpy as np
 
 from faz4_sinir import yuvarla
 from faz6_motor import ISINMA, MOTOR_KLASOR, VARSAYILAN_BOLGELER, VERI, _satir, kapi_hesapla, karsilastir
-from guven_ortak import KOK, OLCEK_TURU, oku, paket_egit, tablo
+from guven_ortak import AL_M, KOK, OLCEK_TURU, oku, paket_egit, tablo
 from tek_kare import KAMERA, konum_sozluk
 from yitik import aday, eslestir, izgara, konumla
 
@@ -77,6 +77,24 @@ def satirlar(bolge: str, t, donanim: str = "ekran-karti", ek: str = "") -> dict[
     return cozumler
 
 
+def _kabul(s: dict) -> bool:
+    return s["konum"] is not None and s["pl"] is not None and s["pl"] <= AL_M
+
+
+def guven(satirlar: list[dict], oteki: list[dict] | None = None) -> dict:
+    """Kabul edilen (hata siniri AL_M icinde) kareleri ve bunlardan gercekte AL_M'den cok yanilanlari sayar.
+
+    oteki: ayni karelerin oteki surumdeki kararlari; onun reddettigi yanlislar ayrica sayilir.
+    """
+    yanlis = {i: h for i, s in enumerate(satirlar) if _kabul(s) and (h := math.dist(s["konum"], s["gercek"])) > AL_M}
+    c = {
+        "kabul": sum(map(_kabul, satirlar)),
+        "yanlis": len(yanlis),
+        "en_buyuk_yanlis_m": max(yanlis.values(), default=None),
+    }
+    return c if oteki is None else c | {"otekinin_reddettigi_yanlis": sum(not _kabul(oteki[i]) for i in yanlis)}
+
+
 def birlestir(bolgeler: dict[str, dict[str, list[dict]]], bellek: dict[str, float]) -> dict:
     """Bolgelerin kararlarini birlestirir; her bolgenin ilk ISINMA karesi yalniz sureden cikar, eslikte sayilir."""
     motor = [m | ({"sure_ms": None} if i < ISINMA else {}) for s in bolgeler.values() for i, m in enumerate(s["motor"])]
@@ -85,6 +103,7 @@ def birlestir(bolgeler: dict[str, dict[str, list[dict]]], bellek: dict[str, floa
     b = karsilastir(budamali, motor, isinma=0)
     return genel | {
         "bolgeler": list(bolgeler), "bellek_mb": tepe, "kapi": kapi_hesapla(genel, tepe),
+        "guven": {"motor": guven(motor, ayni), "python": guven(ayni, motor)},
         "budamali_pythona_gore": {k: b[k] for k in ("medyan_fark_m", "fark_2m_ustu_orani", "biri_cevapli")},
     }  # fmt: skip
 

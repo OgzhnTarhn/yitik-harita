@@ -6,7 +6,7 @@ from pathlib import Path
 import pytest
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "scripts"))
-from motor_eslik import birlestir
+from motor_eslik import birlestir, guven
 
 
 def _kare(e: float, sure: float = 100.0) -> dict:
@@ -30,3 +30,15 @@ def test_isinma_sureden_cikar_ama_eslikte_sayilir() -> None:
 def test_kapi_ayrilan_karede_ve_bellekte_kalir() -> None:
     assert not birlestir({"a": _bolge(5.0)}, {"a": 100.0})["kapi"]["gecti"]
     assert not birlestir({"a": _bolge()}, {"a": 3000.0})["kapi"]["gecti"]
+
+
+def test_guven_kabul_edileni_ve_kabul_edip_yanilani_sayar() -> None:
+    def satir(e: float | None, pl: float | None) -> dict:
+        return {"konum": None if e is None else (e, 0.0), "pl": pl, "sure_ms": 1.0, "gercek": (0.0, 0.0)}
+
+    # dogru kabul, yanlis kabul, sinirda reddedilen yanlis, cevapsiz
+    s = guven([satir(3.0, 5.0), satir(300.0, 5.0), satir(300.0, 60.0), satir(None, None)])
+    assert s == {"kabul": 2, "yanlis": 1, "en_buyuk_yanlis_m": 300.0}
+    assert guven([satir(3.0, 5.0)])["en_buyuk_yanlis_m"] is None
+    yanlislar, oteki = [satir(300.0, 5.0)] * 2, [satir(300.0, 60.0), satir(300.0, 5.0)]
+    assert guven(yanlislar, oteki)["otekinin_reddettigi_yanlis"] == 1
