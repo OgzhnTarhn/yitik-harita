@@ -98,3 +98,6 @@ Her satır: tarih, karar, bakılan seçenekler, neden.
 37. **Gerçek kare ölçümü beklentiden çok iyi çıktı, ama ana sonuç yapılmadı (ADR 0015).** VPAIR'de 199 karenin 190'ı 25 m içinde bulundu; beklenti
     %30-50'ydi. Harita güncel hava fotoğrafı, uçak yüksekte ve harita dar bir şerit olduğu için bu sayı uydu haritalı sonuçlarla yan yana konmaz.
     Kareler depoya ve demoya girmez.
+38. **Filtre, hareketin belirsizliğini öğrendi; ayar yalnız görüntüden hareket için (ADR 0016).** İlk ölçümde eski ayar bilinmeyen hareket hatasına dayanamadı.
+    Düzeltme görülmüş uçuşlarda seçildi, kilitlendi ve yeni uçuşlarda bir kez sınandı. Yayımlanan uçuş sonuçları ve C++ motoru eski ayarda kaldı: orada hareket
+    hâlâ yapay. Motora taşımak ayrı iştir ve önce bellek ölçülür (karar 36).

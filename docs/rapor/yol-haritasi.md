@@ -62,7 +62,7 @@ README'deki tek tohumluk sayıdan biraz farklı, çünkü burada üç tohumun or
 | 2 | Arama alanı ve aday sayısı, filtrenin ne kadar emin olduğuna göre değişmiyor | En büyük kayıp ve boşa harcanan süre | 10 |
 | 3 | Motor hız ve eşlik kapısını geçmedi; kendi yanlış güveni ölçülmedi | C++ parçası tek başına savunulamıyor | 11, kapandı (ADR 0014) |
 | 4 | Gerçek kamera karesiyle hiç denenmedi | Mülakatta ilk gelecek soru | 12, bir uçuşta denendi (ADR 0015); uydu haritası ve alçak uçuşla değil |
-| 5 | Kareler arası hareket görüntüden ölçülmüyor, gürültülü sayı olarak üretiliyor | "Kamerayla uçuyor" iddiası yarım kalıyor | 12 |
+| 5 | Kareler arası hareket görüntüden ölçülmüyor, gürültülü sayı olarak üretiliyor | "Kamerayla uçuyor" iddiası yarım kalıyor | Python'da yapıldı (ADR 0016); motorda yok |
 | 6 | Uçmadan önce haritanın nerede işe yaramayacağı bilinmiyor | Yerler arası fark çok büyük | 13 |
 | 7 | Uçuş yazılımına bağlanmıyor | Sistem yalnız kendi benzetiminde çalışıyor | 14 |
 | 8 | Kullanıcı kendi bölgesini yükleyemiyor | Demo hazır paketle sınırlı | 15 |
@@ -109,7 +109,7 @@ indirme, tarayıcı testleri ve demo imajının CI'da kurulması. Ölçüt: yeni
 ## 6. Sıra
 
 1. **Faz 11, motor ölçümü.** Bitti: kapı ikinci ölçümde tuttu (ADR 0014).
-2. **Faz 12.** Gerçek kamera karesi bir kez ölçüldü (ADR 0015). Sıradaki iş hareketin görüntüden ölçülmesi: uçuş sonuçları hâlâ yapay hareket gürültüsüne dayanıyor.
+2. **Faz 12.** Gerçek kamera karesi bir kez ölçüldü (ADR 0015). Hareket görüntüden ölçüldü (ADR 0016): filtre ölçütü ikinci ölçümde tuttu, gerçek karelerde yalnız hareketle sapma hedefi tutmadı. Kapalı döngü ve motor hâlâ yapay harekete dayanıyor.
 3. **Afetin etkisini haritanın yaşından ayırmak.** Şu an kazancın çoğu, eski haritası kasırgadan üç yıl önce çekilmiş Jamaika'dan geliyor.
 4. **Faz 10, arama.** En büyük kayıp burada; alan daraltılmadan yapılır.
 5. **Uzun ve zor uçuşlar**, sonra Faz 14.

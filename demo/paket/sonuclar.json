@@ -1,5 +1,5 @@
 {
- "giris": "Sayılar gerçek drone mozaiklerinden kesilmiş karelerle, benzetimle ölçüldü. Tek istisna, sınırlar bölümündeki gerçek kare denemesidir. Gerçek uçuş yapılmadı. Oranlar önce her yerde, sonra yerlerin ortalaması alınarak hesaplandı.",
+ "giris": "Sayılar gerçek drone mozaiklerinden kesilmiş karelerle, benzetimle ölçüldü. Gerçek kareler yalnız iki yerde geçer: hareket sapması ölçütü ve sınırlar bölümündeki deneme. Gerçek uçuş yapılmadı. Oranlar önce her yerde, sonra yerlerin ortalaması alınarak hesaplandı.",
  "sorular": [
   {
    "soru": "Harita eskiyince konum bulma ne kadar bozuluyor?",
@@ -165,6 +165,42 @@
    "kaynak": "results/faz6_kapali.json"
   },
   {
+   "soru": "Hareket görüntüden ölçülürse ve hatası bilinmezse ne oluyor?",
+   "cevap": "İlk ölçümde hedef tutmadı: filtre hareketin ne kadar belirsiz olduğunu bilmiyordu. Belirsizlik verilince, daha önce kullanılmamış uçuşlarda tuttu; uçuşların yerleri aynı. Karşılığında filtre daha sık \"emin değilim\" diyor. Rüzgârı ölçemeyen bir hareket kaynağıyla ise hâlâ yanlış yerden emin oluyor. Python deneyidir, motorda yok.",
+   "olcumler": [
+    {
+     "ad": "Görüntüyle, 25 m içinde kalan kare",
+     "birim": "oran",
+     "not": "Değişmemiş yerler, eski harita",
+     "deger": 0.9284,
+     "alt": 0.8758,
+     "ust": 0.9765
+    },
+    {
+     "ad": "Algılayıcı hataları iki katken",
+     "birim": "oran",
+     "deger": 0.8867,
+     "alt": 0.8278,
+     "ust": 0.9468
+    },
+    {
+     "ad": "Kamera 6 saniye kesilip rüzgâr eserken",
+     "birim": "oran",
+     "deger": 0.8665,
+     "alt": 0.8106,
+     "ust": 0.9191
+    },
+    {
+     "ad": "Yapay hareketle, 10 saniye ölçülemeyen rüzgârda",
+     "birim": "oran",
+     "deger": 0.4346,
+     "alt": 0.367,
+     "ust": 0.503
+    }
+   ],
+   "kaynak": "results/faz13_hareket_2.json"
+  },
+  {
    "soru": "Hiç görmediği Türkiye verisinde ne oldu?",
    "cevap": "Depremden sonraki yedi drone mozaiği, dört yer, depremden önceki uydu haritası; bir kez ölçüldü. Sistem beklenenden sık cevap verdi ve yalnız bir karede yanlışına güvendi. Kahramanmaraş'ta ise karelerin çoğunu bulamadı. Dört yer genelleme için azdır.",
    "olcumler": [
@@ -238,6 +274,18 @@
    "gecti": true
   },
   {
+   "ad": "Filtrenin bilmediği hareket hatası",
+   "olcut": "Başarı en çok 10 puan düşmeli, emin olup yanıldığı kare en çok %5",
+   "sonuc": "Başarı farkı en kötü durumda -8,1 puan, emin olup yanıldığı kare %4,6 (ilk ölçümde dört durumun üçü tutmamıştı)",
+   "gecti": true
+  },
+  {
+   "ad": "Yalnız görüntüden hareketle sapma",
+   "olcut": "Yaklaşık 800 m sonunda ortanca sapma yolun en çok %3'ü",
+   "sonuc": "Benzetimde %2,6, gerçek karelerde %4,7",
+   "gecti": false
+  },
+  {
    "ad": "Filtrenin kendini kurtarması",
    "olcut": "30 uçuşun en az 29'u hedefe varmalı",
    "sonuc": "İki denemede de araç gereksiz yere durdu; özellik kapalı bırakıldı",
@@ -250,7 +298,7 @@
   "Onarım deneyinde yalnız iki afet yeri var; altı çiftin beşinde iki uçuşun arası 1-19 gündür. Yalnız onarılan alanın içi ölçüldü.",
   "Hata sınırı bir garanti değildir; yeni bir yerde beklenenden sık aşılabilir. Python çıktısıyla ayarlandı; C++ motorunun kabul ettiği 227 karenin 1'i yanlıştı.",
   "Uçuşta güvene göre ağırlık veren filtre, afet yaşamamış yerlerde karelerin %3,7'sinde yanlış konumdan emin oldu; sade filtrede bu %0,6 idi. Aralıklar örtüşüyor; güvenli filtrenin üstün olduğu gösterilemedi.",
-  "Uçuşlar gerçeğinden kolay: filtre, hareket gürültüsünü üreten modelle aynı ölçek ve yön sapmasını varsayıyor.",
+  "Uçuşlar gerçeğinden kolay: hareketin görüntüden ölçüldüğü deney dışında filtre, hareket gürültüsünü üreten modelle aynı ölçek ve yön sapmasını varsayıyor.",
   "Ayarlar geliştirme bölgelerinde seçildi."
  ],
  "atif": [

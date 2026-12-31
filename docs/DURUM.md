@@ -14,7 +14,8 @@ Son güncelleme: 31 Aralık 2026.
 | 7 Arayüz | Bitti, 31 Aralık'ta düzeltildi | Hata çemberi gerçek konumu içerecek biçimde yeniden hesaplanıyor, kamera ile harita yan yana, axe 0 ihlal. Canlı uçuş yeni motorla baştan sona denendi: hedefe vardı, motor p95 370 ms (DESIGN_RATIONALE eki) |
 | 8 Bitiriş | Bitti | Türkiye testi bir kez koşuldu: 4 yerde %65 bulundu, %64 kabul, 377 karede 1 yanlış güven; beklenti doğrulanmadı (ADR 0011). README iki dilde |
 | 9 Filtre kurtarması | Bitti, **olumsuz sonuç** | İki tur da kapalı döngüde gereksiz duruş yaptı; filtre eski ayarında kaldı (ADR 0012) |
-| 12 Gerçek kare | İlk ölçüm bitti; görüntüden hareket kaldı | VPAIR, tek uçuş, güncel hava fotoğrafı: 199 karenin 190'ı 25 m içinde, 0 yanlış güven. Beklenti (%30-50) tutmadı; benzetimin iyimserliğini ölçmüyor (ADR 0015) |
+| 12 Gerçek kare | İlk ölçüm bitti; uydu haritalı ikinci gerçek uçuş kaldı | VPAIR, tek uçuş, güncel hava fotoğrafı: 199 karenin 190'ı 25 m içinde, 0 yanlış güven. Beklenti (%30-50) tutmadı; benzetimin iyimserliğini ölçmüyor (ADR 0015) |
+| 13 Görüntüden hareket | Bitti; ilk ölçümde **kapı tutmadı**, ikincide tuttu | Filtre, bilmediği hareket hatasıyla dört durumun üçünde kaldı; hareketin belirsizliği verilince 152 yeni uçuşta dördü de tuttu (en kötü -8,1 puan, yanlış %4,6). Gerçek karelerde yalnız hareketle sapma %4,7, hedef %3: tutmadı. Görülmeyen rüzgâr çözülmedi. Motorda yok (ADR 0016) |
 | 2b Hizalama, ikinci yöntem | Bitti | Kapı tuttu: 58 haritanın 54'ü (%93,1, sınır %90). İki yarının uyuşması da istenince %84,5; iki sayı hep birlikte verilir (ADR 0013) |
 
 ## Sonraki işler

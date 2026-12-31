@@ -6,7 +6,7 @@ This project measures three things: how much positioning degrades with an old ma
 wrong, and whether a map repaired with images from a first flight helps a second one.
 
 > **No real flight was made.** Frames were cut with a simulated camera from orthomosaics built from real drone flights; only the
-> frames in section 6 come from a real aircraft, through an existing dataset. The closed-loop
+> real frames in sections 6 and 7 come from an aircraft, through an existing dataset. The closed-loop
 > flight is a computer simulation. The system was not tested in the field or measured on an embedded device.
 
 [Türkçe](README.md)
@@ -30,11 +30,13 @@ In short:
 - A repaired map helps on single frames of the second flight (62.6%<!--=faz5_onarim.json#onarim/eski/basari/deger*100--> → 83.0%<!--=faz5_onarim.json#onarim/politikalar/uc_kapi/basari/deger*100-->), but this could not be shown to come from repairing change.
 - Of 199<!--=faz12_vpair.json#kareler/kare--> frames taken from a real aircraft, 95.5%<!--=faz12_vpair.json#kareler/basari/deger*100--> were located within 25 m on an up-to-date map, with no setting changed. Real frames were not tried
   with an old map.
-- Three targets set beforehand were missed at first: the map alignment check, engine speed, and engine agreement with Python. After the methods were
-  fixed and measured again, all three were met; the first numbers are kept on this page. The matching target (70%) was met only by the slow RoMa matcher;
+- With motion measured from images and errors the filter does not know about, the first run missed the target; after one round of fixing it was met on new flights. With a motion source that
+  cannot measure wind, frames within 25 m at unchanged sites fall from 94.8%<!--=faz13_hareket_2.json#filtre/taban/roller/kontrol/basari/deger*100--> to 43.5%<!--=faz13_hareket_2.json#filtre/E2/roller/kontrol/basari/deger*100--> (section 7).
+- Four targets set beforehand were missed at first: the map alignment check, engine speed, engine agreement with Python, and the filter coping with unknown motion errors. After the methods were
+  fixed and measured again, all four were met; the first numbers are kept on this page. The matching target (70%) was met only by the slow RoMa matcher;
   ALIKED, which the system uses, stayed at 55.9%<!--=faz3_tek_kare.json#eslestiriciler/temiz/aliked-lightglue/kontrol/eski/basari_25/deger*100-->.
-- One target was never met: the flight filter recovering by itself from a wrong place. Both attempts made the vehicle stop when it should not have, so the feature stays off
-  ([ADR 0012](docs/adr/0012-filtre-kurtarma.md), in Turkish).
+- Two targets were never met. The flight filter cannot recover by itself from a wrong place: both attempts made the vehicle stop when it should not have, so the feature stays off
+  ([ADR 0012](docs/adr/0012-filtre-kurtarma.md), in Turkish). On real frames, flying on motion alone drifts by 4.7%<!--=faz13_hareket.json#gercek_kare/tam/ortanca*100--> of the path; the target was at most 3%.
 
 ### 1. How much does an old map hurt?
 
@@ -65,7 +67,7 @@ The gap along a flight averages 21<!--=faz3_ucus.json#degismis_eslenik/filtre_gu
 Flights are 800 m long and the first 200 m, where the filter is still finding the position, are left out; with them included, success with the old map at all eight disaster sites
 would be 78.5%<!--=faz3_ucus.json#ilk_adimlar_dahil/degismis/eski/filtre_guvenli/basari_25/deger*100--> instead of 83.3%<!--=faz3_ucus.json#sonuclar/degismis/eski/filtre_guvenli/basari_25/deger*100-->.
 **These flights are easier than real ones.** The filter assumes the same scale error (2%) and heading drift (0.5° per step) as the model that generates
-the motion noise. In a real flight the noise is not known in advance, so success could be lower.
+the motion noise. In a real flight the noise is not known in advance, so success could be lower; section 7 measures unknown noise.
 
 ### 2. Does the system know when it is wrong?
 
@@ -198,6 +200,43 @@ to date. The aircraft flew higher, so each frame shows a wider area. The map is 
 each was not measured. The expectation written beforehand was 30-50%, and it was wrong. What the result shows is that the method held up with a real lens, terrain height and bank angles
 up to 16<!--=faz12_vpair.json#en_buyuk_yatis_derece--> degrees. The starting guess and the compass, height and tilt errors were still added artificially. Neighbouring frames overlap, so this is not 199 independent pieces of evidence.
 
+### 7. Measuring motion from the images
+
+In the simulated flights above, the motion between two frames was generated, and the filter knew its noise in advance. Here motion is measured from points shared by two
+consecutive frames. This is a Python experiment; the C++ engine does not have it yet.
+
+**Flying on this motion alone, without a map**, how far off is the position after about 800 m? Median, as a share of the path:
+
+| | Simulation (77<!--=faz13_hareket.json#benzetim/tam/ucus--> flights) | Real frames (11<!--=faz13_hareket.json#gercek_kare/tam/ucus--> pieces) |
+|---|---|---|
+| If the sensors had no error | 0.0%<!--=faz13_hareket.json#benzetim/hatasiz/ortanca*100--> | 1.7%<!--=faz13_hareket.json#gercek_kare/hatasiz/ortanca*100--> |
+| With compass, height and tilt errors | 2.6%<!--=faz13_hareket.json#benzetim/tam/ortanca*100--> | 4.7%<!--=faz13_hareket.json#gercek_kare/tam/ortanca*100--> |
+
+The sensor errors were added artificially in both columns. The target was at most 3%. It was met in simulation and **missed on real frames**. The simulation is optimistic because two consecutive frames are cut from the same mosaic.
+
+**Together with the map**, under disturbances the filter does not know about (152<!--=faz13_hareket_2.json#benzetim/tam/ucus--> new flights, old map, unchanged sites first, then changed ones):
+
+| Source of motion | Frames within 25 m | Frames where it was sure but wrong |
+|---|---|---|
+| Generated, noise known (as in the earlier sections) | 94.8%<!--=faz13_hareket_2.json#filtre/taban/roller/kontrol/basari/deger*100--> / 91.4%<!--=faz13_hareket_2.json#filtre/taban/roller/degismis/basari/deger*100--> | 0.1%<!--=faz13_hareket_2.json#filtre/taban/roller/kontrol/emin_ama_yanlis/deger*100--> / 1.1%<!--=faz13_hareket_2.json#filtre/taban/roller/degismis/emin_ama_yanlis/deger*100--> |
+| Images | 92.8%<!--=faz13_hareket_2.json#filtre/G1/roller/kontrol/basari/deger*100--> / 90.8%<!--=faz13_hareket_2.json#filtre/G1/roller/degismis/basari/deger*100--> | 1.1%<!--=faz13_hareket_2.json#filtre/G1/roller/kontrol/emin_ama_yanlis/deger*100--> / 1.2%<!--=faz13_hareket_2.json#filtre/G1/roller/degismis/emin_ama_yanlis/deger*100--> |
+| Images, sensor errors doubled | 88.7%<!--=faz13_hareket_2.json#filtre/G2/roller/kontrol/basari/deger*100--> / 84.0%<!--=faz13_hareket_2.json#filtre/G2/roller/degismis/basari/deger*100--> | 4.4%<!--=faz13_hareket_2.json#filtre/G2/roller/kontrol/emin_ama_yanlis/deger*100--> / 4.6%<!--=faz13_hareket_2.json#filtre/G2/roller/degismis/emin_ama_yanlis/deger*100--> |
+| Images, camera out for 6 seconds | 90.2%<!--=faz13_hareket_2.json#filtre/G3/roller/kontrol/basari/deger*100--> / 88.6%<!--=faz13_hareket_2.json#filtre/G3/roller/degismis/basari/deger*100--> | 1.4%<!--=faz13_hareket_2.json#filtre/G3/roller/kontrol/emin_ama_yanlis/deger*100--> / 1.2%<!--=faz13_hareket_2.json#filtre/G3/roller/degismis/emin_ama_yanlis/deger*100--> |
+| Images, camera out for 6 seconds with a 6 m/s wind | 86.7%<!--=faz13_hareket_2.json#filtre/G4/roller/kontrol/basari/deger*100--> / 85.2%<!--=faz13_hareket_2.json#filtre/G4/roller/degismis/basari/deger*100--> | 2.9%<!--=faz13_hareket_2.json#filtre/G4/roller/kontrol/emin_ama_yanlis/deger*100--> / 2.5%<!--=faz13_hareket_2.json#filtre/G4/roller/degismis/emin_ama_yanlis/deger*100--> |
+| Generated, 10 seconds of wind it cannot measure | 43.5%<!--=faz13_hareket_2.json#filtre/E2/roller/kontrol/basari/deger*100--> / 52.6%<!--=faz13_hareket_2.json#filtre/E2/roller/degismis/basari/deger*100--> | 46.2%<!--=faz13_hareket_2.json#filtre/E2/roller/kontrol/emin_ama_yanlis/deger*100--> / 35.5%<!--=faz13_hareket_2.json#filtre/E2/roller/degismis/emin_ama_yanlis/deger*100--> |
+
+- The target for the four image rows was a drop of at most 10 points from the first row and at most 5% sure but wrong. **Three of the four missed it in the first run.** With doubled errors the filter was
+  sure but wrong on 20.5%<!--=faz13_hareket.json#filtre/G2/roller/kontrol/emin_ama_yanlis/deger*100--> of frames at unchanged sites and 14.9%<!--=faz13_hareket.json#filtre/G2/roller/degismis/emin_ama_yanlis/deger*100--> at changed ones, because it did not know how uncertain the motion was.
+- The fix changed two things: the filter is given the uncertainty of each motion step, and the compass and height error it assumes was raised to that of the simulated sensors (from 2° and 2% to 4° and 3%).
+  This setting was picked from five candidates on the first flights, then tested once on new flights, and all four rows met the target. The old setting misses two rows on the same flights: doubled errors, and the gap with wind.
+- **The cost:** the filter says "not sure" more often. During a gap, the frames it is sure about at unchanged sites fell from 91.4%<!--=faz13_hareket_2.json#onceki_ayar/G3/roller/kontrol/emin/deger*100--> to 79.2%<!--=faz13_hareket_2.json#filtre/G3/roller/kontrol/emin/deger*100-->.
+- **The margin is thin.** With doubled errors the 95% intervals cross both limits: the sure-but-wrong share reaches 8.3%<!--=faz13_hareket_2.json#filtre/G2/roller/degismis/emin_ama_yanlis/ust*100-->, and the change in success reaches -12.1<!--=faz13_hareket_2.json#filtre/G2/roller/degismis/basari_farki/alt*100--> points. The flights are new, the sites are not.
+- **Reality may be harder.** The map was searched around a guess recorded beforehand, not around the place the filter had found. If the filter drifted far, a real search would miss the right place too.
+- **The last row is not solved.** With a motion source that cannot measure the vehicle being pushed by wind, the filter becomes sure of a wrong place.
+
+When the real frames of section 6 were replayed as one flight with this setting, all of them stayed within 25 m after the first 10 frames (map alone: 95.2%<!--=faz13_hareket_2.json#gercek_ucus/yalniz_harita_basari*100-->). The map was up to date, the compass and
+height errors were artificial, the frames had been seen before and it is a single flight, so this is a demonstration, not evidence. Criteria and details: [ADR 0016](docs/adr/0016-goruntuden-hareket.md), in Turkish.
+
 ## Demo
 
 You need Docker.
@@ -271,7 +310,8 @@ cd arayuz && npm ci && npm test
   on this page were computed with the first method's reference and were not changed.
 - **Some targets were missed.** Single-frame success at unchanged sites (target 70%) was met only by the slow RoMa matcher: 73.5%<!--=faz3_tek_kare.json#kapi/basari_25/deger*100-->. ALIKED, which the system uses,
   stayed at 55.9%<!--=faz3_tek_kare.json#eslestiriciler/temiz/aliked-lightglue/kontrol/eski/basari_25/deger*100-->. The confidence and repair experiments used the matcher as it was.
-- **Motion is not estimated from images.** It is the true path plus generated noise, and the filter knows the kind of noise in advance.
+- **Motion is measured from images only in section 7.** In the other flight results and in the engine it is the true path plus generated noise, and the filter knows the kind of noise
+  in advance. In section 7 the compass, height and tilt errors are still assumed, not real.
 - **Telling the reasons apart was tested only on artificially degraded images.** There is no real fog, smoke or night imagery.
 - **Settings were chosen on the development sites.** The Türkiye data was measured once, at the very end.
 

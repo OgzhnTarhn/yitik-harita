@@ -26,6 +26,15 @@ diyebilir.
 Ölçek ve yön hatası ayrıca ölçülmez. Doğru ölçeğe sahip parçacıklar harita ölçümlerine daha iyi uyduğu için yaşar; filtre bu
 hataları dolaylı öğrenir.
 
+## Hareket ne kadar belirsiz?
+
+Filtre her adımda parçacıkları biraz dağıtır. Dağıtma az olursa parçacıklar birbirine yapışır; araç gerçekte başka yere gitmişse doğru harita ölçümü
+uzakta kalır ve "aykırı" sayılır. Filtre yanlış yerden emin olur. ADR 0016'da olan buydu: görüntü 6 saniye kesilince hareket yalnız tahmin edildi, ama
+filtre onu yine yarım metre hatalı sandı.
+
+Çare, hareketi ölçen kodun kendi hatasını da söylemesi (`src/yitik/hareket.py`, `std_m`) ve filtrenin o kadar dağıtmasıdır. Bedeli, kesintiden sonra daha
+sık "emin değilim" demesidir. Rüzgârı hiç görmeyen bir hareket kaynağı ise hatasını söyleyemez; orada bu çare işe yaramaz.
+
 ## Belirsizlik
 
 Ağırlıklı kovaryansın en büyük özdeğerinin karekökü, en kötü yöndeki standart sapmadır. Kapalı döngüde bu sayı 50 m'yi geçince
@@ -36,3 +45,5 @@ araç görevi durdurur.
 1. Olasılıkların toplamı neden 0,98 ile sınırlanıyor? (Filtreye her zaman "hepsi yanlış olabilir" payı bırakmak için.)
 2. Parçacık sayısını 1500'den 15 000'e çıkarmak neyi düzeltir, neyi düzeltmez? (Örnekleme gürültüsünü azaltır; kötü olasılık
    tahminini düzeltmez.)
+3. Hareketin belirsizliği olduğundan küçük bildirilirse ne olur, büyük bildirilirse ne olur? (Küçükse filtre yanlış yerden emin olur;
+   büyükse gereksiz yere kararsız kalır.)

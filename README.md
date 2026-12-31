@@ -6,7 +6,7 @@ Bu proje üç şeyi ölçer: afetten sonra eski haritayla konum bulmak ne kadar 
 görüntüsüyle onarılan harita ikinci uçuşa yarıyor mu?
 
 > **Gerçek uçuş yapılmadı.** Kareler, gerçek drone uçuşlarından üretilmiş harita mozaiklerinden benzetilmiş bir kamerayla
-> kesildi; yalnız 6. bölümdeki kareler gerçek bir uçaktan, hazır bir veri setinden geliyor. Kapalı döngü uçuşu bilgisayar benzetimidir. Sistem sahada denenmedi ve gömülü bir cihazda ölçülmedi.
+> kesildi; yalnız 6. ve 7. bölümdeki gerçek kareler bir uçaktan, hazır bir veri setinden geliyor. Kapalı döngü uçuşu bilgisayar benzetimidir. Sistem sahada denenmedi ve gömülü bir cihazda ölçülmedi.
 
 [English](README.en.md)
 
@@ -26,10 +26,12 @@ Kısaca:
 - Harita değiştikçe sistem susuyor. Tek karede güvenip yanıldığı kare bütün karelerin %1'inden az. Uçuş filtresinde ise afet yaşamamış yerlerde bile %3,7<!--=faz3_ucus.json#sonuclar/kontrol/eski/filtre_guvenli/emin_ama_yanlis/deger*100-->.
 - Onarılan harita ikinci uçuşun tek tek karelerinde işe yarıyor (%62,6<!--=faz5_onarim.json#onarim/eski/basari/deger*100--> → %83,0<!--=faz5_onarim.json#onarim/politikalar/uc_kapi/basari/deger*100-->), ama bunun değişimi onarmaktan geldiği gösterilemedi.
 - Gerçek bir uçaktan çekilmiş 199<!--=faz12_vpair.json#kareler/kare--> karenin %95,5<!--=faz12_vpair.json#kareler/basari/deger*100-->'i, hiçbir ayar değiştirilmeden, güncel bir haritada 25 m içinde bulundu. Gerçek kare eski haritayla denenmedi.
-- Önceden konan hedeflerden üçü ilk ölçümde tutmadı: harita hizalama denetimi, motorun hızı, motorun Python'la eşliği. Yöntem düzeltilip yeniden ölçülünce
-  üçü de tuttu; ilk sayılar da bu sayfada duruyor. Eşleştirme hedefi (%70) yalnız yavaş RoMa ile tuttu; sistemin kullandığı ALIKED %55,9<!--=faz3_tek_kare.json#eslestiriciler/temiz/aliked-lightglue/kontrol/eski/basari_25/deger*100-->'da kaldı.
-- Bir hedef hiç tutmadı: uçuş filtresinin yanlış yerden kendini kurtarması. İki deneme de aracı gereksiz yere durdurdu, özellik kapalı bırakıldı
-  ([ADR 0012](docs/adr/0012-filtre-kurtarma.md)).
+- Hareket görüntüden ölçülüp filtreye bilmediği hatalar verilince ilk ölçüm tutmadı, bir düzeltme turundan sonra yeni uçuşlarda tuttu. Rüzgârı ölçemeyen bir hareket kaynağıyla ise
+  25 m içindeki kare değişmemiş yerlerde %94,8<!--=faz13_hareket_2.json#filtre/taban/roller/kontrol/basari/deger*100-->'den %43,5<!--=faz13_hareket_2.json#filtre/E2/roller/kontrol/basari/deger*100-->'e düşüyor (7. bölüm).
+- Önceden konan hedeflerden dördü ilk ölçümde tutmadı: harita hizalama denetimi, motorun hızı, motorun Python'la eşliği, filtrenin bilmediği hareket hatasına dayanması. Yöntem düzeltilip yeniden ölçülünce
+  dördü de tuttu; ilk sayılar da bu sayfada duruyor. Eşleştirme hedefi (%70) yalnız yavaş RoMa ile tuttu; sistemin kullandığı ALIKED %55,9<!--=faz3_tek_kare.json#eslestiriciler/temiz/aliked-lightglue/kontrol/eski/basari_25/deger*100-->'da kaldı.
+- İki hedef hiç tutmadı. Uçuş filtresi yanlış yerden kendini kurtaramıyor: iki deneme de aracı gereksiz yere durdurdu, özellik kapalı bırakıldı
+  ([ADR 0012](docs/adr/0012-filtre-kurtarma.md)). Gerçek karelerde yalnız hareketle gidilince sapma yolun %4,7<!--=faz13_hareket.json#gercek_kare/tam/ortanca*100-->'si, hedef en çok %3'tü.
 
 ### 1. Eski harita ne kadar bozuyor?
 
@@ -58,7 +60,7 @@ Uçuştaki fark ortalama 21<!--=faz3_ucus.json#degismis_eslenik/filtre_guvenli/f
 yaklaşık 110 m'lik başlangıç belirsizliğiyle başlar; afet yerlerinde yalnız hareket tahminiyle karelerin %0,0<!--=faz3_ucus.json#sonuclar/degismis/eski/yalniz_odometri/basari_25/deger*100-->'ı 25 m içinde kaldı.
 Uçuş 800 m'dir ve filtre konumu buluncaya kadar geçen ilk 200 m ölçüme girmez; girseydi sekiz afet yerinin hepsinde eski haritayla başarı %83,3<!--=faz3_ucus.json#sonuclar/degismis/eski/filtre_guvenli/basari_25/deger*100--> yerine %78,5<!--=faz3_ucus.json#ilk_adimlar_dahil/degismis/eski/filtre_guvenli/basari_25/deger*100--> olurdu.
 **Bu uçuşlar gerçeğinden kolay.** Filtre, hareket gürültüsünün ölçek sapmasını (%2) ve yön kaymasını (adım başına 0,5°) benzetimi üreten modelle aynı
-varsayıyor. Gerçek uçuşta gürültü önceden bilinmez, o yüzden başarı daha düşük olabilir.
+varsayıyor. Gerçek uçuşta gürültü önceden bilinmez, o yüzden başarı daha düşük olabilir; bilinmeyen gürültüyle ölçüm 7. bölümde.
 
 ### 2. Sistem yanıldığını biliyor mu?
 
@@ -187,6 +189,43 @@ yüksekte olduğu için her kare daha geniş bir alan gösteriyor. Harita yalnı
 payı ayrı ayrı ölçülmedi. Ölçümden önce yazılan beklenti %30-50'ydi ve tutmadı. Sonucun gösterdiği şu: yöntem gerçek lens, arazi yüksekliği ve 16<!--=faz12_vpair.json#en_buyuk_yatis_derece--> dereceye varan
 yatışla bozulmadı. Başlangıç tahmini ile pusula, yükseklik ve eğim hatası yine yapay eklendi. Kareler birbirine komşu, yani 199 bağımsız kanıt değil.
 
+### 7. Hareket görüntüden ölçülünce
+
+Yukarıdaki benzetim uçuşlarında iki kare arasındaki hareket yapay üretildi ve filtre onun gürültüsünü önceden biliyordu. Burada hareket, art arda iki karenin
+ortak noktalarından ölçüldü. Bu bir Python deneyidir; C++ motorunda henüz yok.
+
+**Yalnız bu hareketle, haritasız gidilirse** yaklaşık 800 m sonunda ne kadar sapılıyor? Yolun yüzdesi olarak, ortanca:
+
+| | Benzetim (77<!--=faz13_hareket.json#benzetim/tam/ucus--> uçuş) | Gerçek kareler (11<!--=faz13_hareket.json#gercek_kare/tam/ucus--> parça) |
+|---|---|---|
+| Algılayıcılar hatasız olsaydı | %0,0<!--=faz13_hareket.json#benzetim/hatasiz/ortanca*100--> | %1,7<!--=faz13_hareket.json#gercek_kare/hatasiz/ortanca*100--> |
+| Pusula, yükseklik ve eğim hatasıyla | %2,6<!--=faz13_hareket.json#benzetim/tam/ortanca*100--> | %4,7<!--=faz13_hareket.json#gercek_kare/tam/ortanca*100--> |
+
+Algılayıcı hataları iki sütunda da yapay eklendi. Hedef en çok %3'tü. Benzetimde tuttu, **gerçek karelerde tutmadı**. Benzetim iyimser, çünkü art arda iki kare aynı mozaikten kesiliyor.
+
+**Haritayla birlikte**, filtrenin bilmediği bozulmalarla (152<!--=faz13_hareket_2.json#benzetim/tam/ucus--> yeni uçuş, eski harita, önce değişmemiş sonra değişmiş yerler):
+
+| Hareketin kaynağı | 25 m içinde kalan kare | Emin olup yanıldığı kare |
+|---|---|---|
+| Yapay, gürültüsü bilinen (önceki bölümlerdeki) | %94,8<!--=faz13_hareket_2.json#filtre/taban/roller/kontrol/basari/deger*100--> / %91,4<!--=faz13_hareket_2.json#filtre/taban/roller/degismis/basari/deger*100--> | %0,1<!--=faz13_hareket_2.json#filtre/taban/roller/kontrol/emin_ama_yanlis/deger*100--> / %1,1<!--=faz13_hareket_2.json#filtre/taban/roller/degismis/emin_ama_yanlis/deger*100--> |
+| Görüntü | %92,8<!--=faz13_hareket_2.json#filtre/G1/roller/kontrol/basari/deger*100--> / %90,8<!--=faz13_hareket_2.json#filtre/G1/roller/degismis/basari/deger*100--> | %1,1<!--=faz13_hareket_2.json#filtre/G1/roller/kontrol/emin_ama_yanlis/deger*100--> / %1,2<!--=faz13_hareket_2.json#filtre/G1/roller/degismis/emin_ama_yanlis/deger*100--> |
+| Görüntü, algılayıcı hataları iki kat | %88,7<!--=faz13_hareket_2.json#filtre/G2/roller/kontrol/basari/deger*100--> / %84,0<!--=faz13_hareket_2.json#filtre/G2/roller/degismis/basari/deger*100--> | %4,4<!--=faz13_hareket_2.json#filtre/G2/roller/kontrol/emin_ama_yanlis/deger*100--> / %4,6<!--=faz13_hareket_2.json#filtre/G2/roller/degismis/emin_ama_yanlis/deger*100--> |
+| Görüntü, kamera 6 saniye kesik | %90,2<!--=faz13_hareket_2.json#filtre/G3/roller/kontrol/basari/deger*100--> / %88,6<!--=faz13_hareket_2.json#filtre/G3/roller/degismis/basari/deger*100--> | %1,4<!--=faz13_hareket_2.json#filtre/G3/roller/kontrol/emin_ama_yanlis/deger*100--> / %1,2<!--=faz13_hareket_2.json#filtre/G3/roller/degismis/emin_ama_yanlis/deger*100--> |
+| Görüntü, kamera 6 saniye kesik, o sırada 6 m/s rüzgâr | %86,7<!--=faz13_hareket_2.json#filtre/G4/roller/kontrol/basari/deger*100--> / %85,2<!--=faz13_hareket_2.json#filtre/G4/roller/degismis/basari/deger*100--> | %2,9<!--=faz13_hareket_2.json#filtre/G4/roller/kontrol/emin_ama_yanlis/deger*100--> / %2,5<!--=faz13_hareket_2.json#filtre/G4/roller/degismis/emin_ama_yanlis/deger*100--> |
+| Yapay, ölçülemeyen 10 saniyelik rüzgâr | %43,5<!--=faz13_hareket_2.json#filtre/E2/roller/kontrol/basari/deger*100--> / %52,6<!--=faz13_hareket_2.json#filtre/E2/roller/degismis/basari/deger*100--> | %46,2<!--=faz13_hareket_2.json#filtre/E2/roller/kontrol/emin_ama_yanlis/deger*100--> / %35,5<!--=faz13_hareket_2.json#filtre/E2/roller/degismis/emin_ama_yanlis/deger*100--> |
+
+- Hedef, görüntüyle ölçülen dört satırda başarının ilk satıra göre en çok 10 puan düşmesi ve emin olup yanıldığı karenin %5'i geçmemesiydi. **İlk ölçümde dördün üçü tutmadı.** Hata iki katına
+  çıkınca filtre, değişmemiş yerlerde karelerin %20,5<!--=faz13_hareket.json#filtre/G2/roller/kontrol/emin_ama_yanlis/deger*100-->'inde, değişmiş yerlerde %14,9<!--=faz13_hareket.json#filtre/G2/roller/degismis/emin_ama_yanlis/deger*100-->'unda emin olup yanıldı, çünkü hareketin ne kadar belirsiz olduğunu bilmiyordu.
+- Düzeltmede iki şey değişti: hareketin her adımdaki belirsizliği filtreye verildi ve filtrenin varsaydığı pusula ve yükseklik hatası, benzetimdeki algılayıcınınkine çıkarıldı (2° ve %2 yerine 4° ve %3).
+  Bu ayar, ilk uçuşlarda denenen beş aday arasından seçildi, sonra yeni uçuşlarda bir kez sınandı ve dört satır da tuttu. Eski ayar aynı uçuşlarda iki satırda kalıyor: iki kat hata ve rüzgârlı kesinti.
+- **Bedeli:** filtre daha sık "emin değilim" diyor. Kesintide emin olduğu kare değişmemiş yerlerde %91,4<!--=faz13_hareket_2.json#onceki_ayar/G3/roller/kontrol/emin/deger*100-->'ten %79,2<!--=faz13_hareket_2.json#filtre/G3/roller/kontrol/emin/deger*100-->'ye indi.
+- **Pay dar.** Hata iki katken %95 aralıkları iki sınırı da aşıyor: emin olup yanıldığı kare %8,3<!--=faz13_hareket_2.json#filtre/G2/roller/degismis/emin_ama_yanlis/ust*100-->'e, başarı farkı -12,1<!--=faz13_hareket_2.json#filtre/G2/roller/degismis/basari_farki/alt*100--> puana uzanıyor. Uçuşlar yeni, yerler aynı.
+- **Gerçekte daha zor olabilir.** Harita araması filtrenin bulduğu yerin değil, önceden kaydedilmiş bir tahminin çevresinde yapıldı. Filtre çok saparsa gerçekte arama da doğru yeri kaçırırdı.
+- **Son satır çözülmedi.** Rüzgârın aracı sürüklediğini ölçemeyen bir hareket kaynağıyla filtre yanlış yerden emin oluyor.
+
+6. bölümdeki gerçek kareler bu ayarla tek uçuş gibi oynatılınca, ilk 10 kareden sonra hepsi 25 m içinde kaldı (yalnız haritayla %95,2<!--=faz13_hareket_2.json#gercek_ucus/yalniz_harita_basari*100-->). Harita günceldi, pusula ve yükseklik hatası yapaydı,
+kareler daha önce görülmüştü ve bu tek uçuştur; kanıt değil, gösterimdir. Ölçütler ve ayrıntı: [ADR 0016](docs/adr/0016-goruntuden-hareket.md).
+
 ## Demo
 
 Docker kurulu olmalı.
@@ -258,7 +297,8 @@ cd arayuz && npm ci && npm test
   sonuçları ilk yöntemin referansıyla hesaplandı ve değiştirilmedi.
 - **Hedefi tutmayan ölçütler var.** Değişmemiş yerde tek kare başarısı (hedef %70) yalnız yavaş RoMa ile tuttu: %73,5<!--=faz3_tek_kare.json#kapi/basari_25/deger*100-->. Sistemin kullandığı ALIKED %55,9<!--=faz3_tek_kare.json#eslestiriciler/temiz/aliked-lightglue/kontrol/eski/basari_25/deger*100-->'da kaldı.
   Güven ve onarım deneyleri bu hâldeki eşleştiriciyle yapıldı.
-- **Hareket tahmini görüntüden gelmiyor.** Gerçek yola gürültü eklenerek üretiliyor ve filtre bu gürültünün türünü önceden biliyor.
+- **Hareket yalnız 7. bölümde görüntüden ölçülüyor.** Öteki uçuş sonuçlarında ve motorda gerçek yola gürültü eklenerek üretiliyor ve filtre bu gürültünün türünü önceden biliyor.
+  7. bölümde de pusula, yükseklik ve eğim hataları gerçek değil, varsayımdır.
 - **Neden ayrımı yapay bozulmuş görüntüyle sınandı.** Gerçek sis, duman ya da gece görüntüsü yok.
 - **Ayarlar geliştirme bölgelerinde seçildi.** Türkiye verisi yalnız bir kez, en sonda ölçüldü.
 
