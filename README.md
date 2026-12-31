@@ -140,9 +140,10 @@ C++ motoru dizüstü ekran kartında iki kez ölçüldü. Süre, karelerin %95'i
 - Hız, harita hesabının uçuştan önceye alınmasından ve eşleştiricinin yarım hassasiyetle çalışmasından geliyor. Hazırlık yer başına 1 ile 3,5 dakika
   sürüyor ve en çok 1337<!--=faz6_motor_2.json#hazirlik/us-asheville-cap/boyut_mb--> MB yer tutuyor.
 - **Eşlik karşılaştırması da değişti.** İkinci ölçüm, motorla aynı ayarda çalışan Python'a göre. Python'un ilk ölçümdeki hızlandırma ayarı açıkken ayrılan kare
-  hâlâ %7,2<!--=faz6_motor_2.json#sekiz/budamali_pythona_gore/fark_2m_ustu_orani*100-->. Tek tek bakınca sekiz yerin üçünde oran %5'in üstünde.
+  hâlâ %7,2<!--=faz6_motor_2.json#sekiz/budamali_pythona_gore/fark_2m_ustu_orani*100-->. Tek tek bakınca %5'i aşan yer, aynı ayarda sekizde üç, hızlandırma ayarıyla sekizde beş.
+- Bu oranlar yalnız ikisinin de cevap verdiği kareler içindir. Yalnız birinin cevap verdiği kare ilk ölçümde 13<!--=faz6_motor.json#ekran-karti/biri_cevapli-->, ikincide 4<!--=faz6_motor_2.json#sekiz/biri_cevapli-->, hızlandırma ayarıyla 26<!--=faz6_motor_2.json#sekiz/budamali_pythona_gore/biri_cevapli-->.
 - Motorun kabul ettiği 227<!--=faz6_motor_2.json#sekiz/guven/motor/kabul--> karenin 1<!--=faz6_motor_2.json#sekiz/guven/motor/yanlis-->'i yanlıştı (37<!--=faz6_motor_2.json#sekiz/guven/motor/en_buyuk_yanlis_m--> m).
-- İşlemcide bir kare yaklaşık 40 saniye sürüyor. Gömülü cihazda ölçülmedi.
+- İşlemci yalnız ilk ölçümde denendi: kare başına ortanca yaklaşık 40 saniye. Gömülü cihazda ölçülmedi.
 
 ### 5. Türkiye testi
 
@@ -179,12 +180,12 @@ Buraya kadarki bütün kareler mozaiklerden kesildi. Sistem, hiçbir ayarı değ
 | Kabul edilen kare | 186<!--=faz12_vpair.json#kabul_sayisi--> |
 | Güvenip yanıldığı kare | 0<!--=faz12_vpair.json#yanlis_guven_sayisi--> |
 
-Bulunamayan dokuz karenin beşi Ren'in üstünde, dördü tarlalarda. Yerleşim ağırlıklı 160<!--=faz12_vpair.json#ortu/yerlesim/kare--> karenin hepsi bulundu.
+Bulunamayan dokuz karenin beşi suyun (Ren) üstünde, dördü tarlalarda. Yerleşim ağırlıklı 160<!--=faz12_vpair.json#ortu/yerlesim/kare--> karenin hepsi bulundu.
 
 **Bu, "eski harita sorun değil" ya da "benzetim karamsar" demek değildir.** Harita uydudan değil, 2019-2021 arasında çekilmiş hava fotoğrafından kuruldu, yani günceldi. Uçak
 yüksekte olduğu için her kare daha geniş bir alan gösteriyor. Harita yalnız uçuş yolunun çevresindeki yaklaşık 300 m'lik şerit olduğundan yanlış aday da az. Bunların
 payı ayrı ayrı ölçülmedi. Ölçümden önce yazılan beklenti %30-50'ydi ve tutmadı. Sonucun gösterdiği şu: yöntem gerçek lens, arazi yüksekliği ve 16<!--=faz12_vpair.json#en_buyuk_yatis_derece--> dereceye varan
-yatışla bozulmadı. Başlangıç tahmini, pusula ve yükseklik hatası yine yapay eklendi. Kareler birbirine komşu, yani 199 bağımsız kanıt değil.
+yatışla bozulmadı. Başlangıç tahmini ile pusula, yükseklik ve eğim hatası yine yapay eklendi. Kareler birbirine komşu, yani 199 bağımsız kanıt değil.
 
 ## Demo
 

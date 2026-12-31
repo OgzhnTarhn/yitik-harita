@@ -150,9 +150,10 @@ The C++ engine was measured twice on the laptop GPU. Time is the value that 95% 
 - The speed comes from computing map features before the flight and from running the matcher in half precision. Preparation takes 1 to 3.5 minutes per site
   and at most 1337<!--=faz6_motor_2.json#hazirlik/us-asheville-cap/boyut_mb--> MB of disk.
 - **The agreement comparison changed too.** The second run compares against Python in the same setting as the engine. With the speed-up setting that Python
-  used in the first run, 7.2%<!--=faz6_motor_2.json#sekiz/budamali_pythona_gore/fark_2m_ustu_orani*100--> of frames still differ. Taken one by one, three of the eight sites are above 5%.
+  used in the first run, 7.2%<!--=faz6_motor_2.json#sekiz/budamali_pythona_gore/fark_2m_ustu_orani*100--> of frames still differ. Taken one by one, three of the eight sites are above 5% in the same setting, and five with the speed-up setting.
+- These shares cover only frames that both answered. Frames that only one answered: 13<!--=faz6_motor.json#ekran-karti/biri_cevapli--> in the first run, 4<!--=faz6_motor_2.json#sekiz/biri_cevapli--> in the second, 26<!--=faz6_motor_2.json#sekiz/budamali_pythona_gore/biri_cevapli--> with the speed-up setting.
 - Of the 227<!--=faz6_motor_2.json#sekiz/guven/motor/kabul--> frames the engine accepted, 1<!--=faz6_motor_2.json#sekiz/guven/motor/yanlis--> was wrong (37<!--=faz6_motor_2.json#sekiz/guven/motor/en_buyuk_yanlis_m--> m).
-- On a CPU one frame takes about 40 seconds. No embedded device was measured.
+- The CPU was measured only in the first run: a median of about 40 seconds per frame. No embedded device was measured.
 
 ### 5. Türkiye test
 
@@ -190,12 +191,12 @@ All frames so far were cut from mosaics. The system was also tried once, with no
 | Accepted frames | 186<!--=faz12_vpair.json#kabul_sayisi--> |
 | Frames it trusted but got wrong | 0<!--=faz12_vpair.json#yanlis_guven_sayisi--> |
 
-Of the nine frames not found, five are over the Rhine and four over fields. All 160<!--=faz12_vpair.json#ortu/yerlesim/kare--> mostly built-up frames were found.
+Of the nine frames not found, five are over water (the Rhine) and four over fields. All 160<!--=faz12_vpair.json#ortu/yerlesim/kare--> mostly built-up frames were found.
 
 **This does not mean that old maps are harmless or that the simulation was pessimistic.** The map was built from aerial photos taken in 2019-2021, not from satellite images, so it was up
 to date. The aircraft flew higher, so each frame shows a wider area. The map is only a strip about 300 m wide around the flight path, which leaves fewer wrong candidates. The share of
 each was not measured. The expectation written beforehand was 30-50%, and it was wrong. What the result shows is that the method held up with a real lens, terrain height and bank angles
-up to 16<!--=faz12_vpair.json#en_buyuk_yatis_derece--> degrees. The starting guess, compass error and height error were still added artificially. Neighbouring frames overlap, so this is not 199 independent pieces of evidence.
+up to 16<!--=faz12_vpair.json#en_buyuk_yatis_derece--> degrees. The starting guess and the compass, height and tilt errors were still added artificially. Neighbouring frames overlap, so this is not 199 independent pieces of evidence.
 
 ## Demo
 
