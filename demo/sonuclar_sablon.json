@@ -3,7 +3,7 @@
  "sorular": [
   {
    "soru": "Harita eskiyince konum bulma ne kadar bozuluyor?",
-   "cevap": "Aynı kareler, aynı yerler: afetten önceki haritadan afetten sonrakine geçince uçuş boyunca başarı yükseliyor. Yalnız beş ayrı yer ölçülebildi, bu yüzden farkın büyüklüğü kesin değil.",
+   "cevap": "Yere göre çok değişiyor. Beş yerin ortalamasında afetten sonraki harita daha iyi, ama kazancın çoğu Jamaika'daki üç yerden geliyor. Tek karede Florida'da fark çıkmadı; Canoas'ta eski harita daha iyiydi; oradaki güncel harita sel sırasında çekilmişti. Beş yerle farkın büyüklüğü kesin değil.",
    "olcumler": [
     {
      "ad": "Eski haritayla 25 m içinde bulunan kare",
@@ -228,7 +228,8 @@
   "En çok değişen haritaların referansı ölçülemediği için ana tablolara giremedi. Sonuçlar bu yönden iyimserdir.",
   "Onarım deneyinde yalnız iki afet yeri var; altı çiftin beşinde iki uçuşun arası 1-19 gündür. Yalnız onarılan alanın içi ölçüldü.",
   "Hata sınırı bir garanti değildir; yeni bir yerde beklenenden sık aşılabilir. Python çıktısıyla ayarlandı, C++ motorunun güveni ayrıca ölçülmedi.",
-  "Uçuşta güvene göre ağırlık veren filtre, afet yaşamamış yerlerde karelerin %3,7<!--=faz3_ucus.json#sonuclar/kontrol/eski/filtre_guvenli/emin_ama_yanlis/deger*100-->'sinde yanlış konumdan emin oldu; sade filtrede bu %0,6<!--=faz3_ucus.json#sonuclar/kontrol/eski/filtre_saf/emin_ama_yanlis/deger*100--> idi.",
+  "Uçuşta güvene göre ağırlık veren filtre, afet yaşamamış yerlerde karelerin %3,7<!--=faz3_ucus.json#sonuclar/kontrol/eski/filtre_guvenli/emin_ama_yanlis/deger*100-->'sinde yanlış konumdan emin oldu; sade filtrede bu %0,6<!--=faz3_ucus.json#sonuclar/kontrol/eski/filtre_saf/emin_ama_yanlis/deger*100--> idi. Aralıklar örtüşüyor; güvenli filtrenin üstün olduğu gösterilemedi.",
+  "Uçuşlar gerçeğinden kolay: filtre, hareket gürültüsünü üreten modelle aynı ölçek ve yön sapmasını varsayıyor.",
   "Ayarlar geliştirme bölgelerinde seçildi."
  ],
  "atif": [
