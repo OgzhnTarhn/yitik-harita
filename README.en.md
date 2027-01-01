@@ -6,7 +6,7 @@ This project measures three things: how much positioning degrades with an old ma
 wrong, and whether a map repaired with images from a first flight helps a second one.
 
 > **No real flight was made.** Frames were cut with a simulated camera from orthomosaics built from real drone flights; only the
-> real frames in sections 6 and 7 come from an aircraft, through an existing dataset. The closed-loop
+> real frames in sections 6 and 7 come from an aircraft, and those in section 9 from a drone, through existing datasets. The closed-loop
 > flight is a computer simulation. The system was not tested in the field or measured on an embedded device.
 
 [Türkçe](README.md)
@@ -273,6 +273,20 @@ In 152<!--=faz15_uyari.json#gps/ucus--> new simulated flights (16<!--=faz15_uyar
 - When the map stops helping, the screen also says "about this far without a map". The stated distance was not longer than what was really possible in 99.0<!--=faz15_uyari.json#kalan_yol/filtrenin_bildigi/uzun_degil/deger*100-->% of flights, but
   with a 4° compass error the filter does not know about, that drops to 74.5<!--=faz15_uyari.json#kalan_yol/sabit_yon_4_derece/uzun_degil/deger*100-->%. Details: [ADR 0018](docs/adr/0018-gps-uyarisi-ve-kalan-yol.md).
 
+### 9. Can it come home with neither map nor GPS?
+
+The aircraft keeps the frames it saw on the way out and recognises them on the way back. Tested on real drone frames: RescueNet, Mexico Beach after the hurricane, 7 flights,
+45<!--=faz24_donus.json#olcum/temiz/donus--> out-and-back legs, median 916<!--=faz24_donus.json#olcum/temiz/yol_ortanca_m--> m. No map and no GPS were used. Rates are averaged over flights.
+
+| | Home within 25 m, with the trail | Motion only | Median error, with the trail | Motion only |
+|---|---|---|---|---|
+| All frames arrive | 94.6%<!--=faz24_donus.json#olcum/temiz/iz/evde*100--> | 40.0%<!--=faz24_donus.json#olcum/temiz/yalniz_hareket/evde*100--> | 6.1<!--=faz24_donus.json#olcum/temiz/iz/hata_ortanca_m--> m | 26.1<!--=faz24_donus.json#olcum/temiz/yalniz_hareket/hata_ortanca_m--> m |
+| No images for about 180 m on the way back | 94.6%<!--=faz24_donus.json#olcum/kesinti/iz/evde*100--> | 22.6%<!--=faz24_donus.json#olcum/kesinti/yalniz_hareket/evde*100--> | 6.1<!--=faz24_donus.json#olcum/kesinti/iz/hata_ortanca_m--> m | 37.7<!--=faz24_donus.json#olcum/kesinti/yalniz_hareket/hata_ortanca_m--> m |
+
+- The targets were written before measuring (90%, 80%, error at least halved, at most 1% wrong corrections) and were met. All three misses come from the same flight.
+- These are survey flights: the way back is about 30 m beside the way out and minutes later. Light hours later and routes of several kilometres were not tried.
+- Real frames were replayed on a computer; compass and height errors are artificial. Not in the engine or the screens. Details: [ADR 0026](docs/adr/0026-goruntuyle-donus.md).
+
 ## Demo
 
 You need Docker.
@@ -378,6 +392,7 @@ Raw data is not in the repository.
 - [Maxar Open Data](https://registry.opendata.aws/maxar-open-data/): satellite images before and after disasters. CC BY-NC 4.0.
 - [Copernicus DEM GLO-30](https://registry.opendata.aws/copernicus-dem/): only for the question about terrain slope. © DLR e.V. 2010-2014 and © Airbus Defence and Space GmbH 2014-2018, provided under COPERNICUS by the European Union and ESA.
 - [VPAIR sample package](https://zenodo.org/records/6473989) (Schleiss, Rouatbi, Cremers): real aircraft frames and their positions. CC BY 4.0. The frames are not in this repository.
+- [RescueNet](https://springernature.figshare.com/collections/6647354) (Rahnemoonfar et al. 2023): real drone frames after the hurricane. CC0. The frames are not in this repository.
 
 Because of the Maxar images, the results are for non-commercial use. The demo package (`demo/paket`) contains Maxar imagery, so it is shared under CC BY-NC 4.0 as well.
 

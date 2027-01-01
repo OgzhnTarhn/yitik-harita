@@ -6,7 +6,7 @@ Bu proje üç şeyi ölçer: afetten sonra eski haritayla konum bulmak ne kadar 
 görüntüsüyle onarılan harita ikinci uçuşa yarıyor mu?
 
 > **Gerçek uçuş yapılmadı.** Kareler, gerçek drone uçuşlarından üretilmiş harita mozaiklerinden benzetilmiş bir kamerayla
-> kesildi; yalnız 6. ve 7. bölümdeki gerçek kareler bir uçaktan, hazır bir veri setinden geliyor. Kapalı döngü uçuşu bilgisayar benzetimidir. Sistem sahada denenmedi ve gömülü bir cihazda ölçülmedi.
+> kesildi; yalnız 6. ve 7. bölümdeki gerçek kareler bir uçaktan, 9. bölümdekiler drone'dan, hazır veri setlerinden geliyor. Kapalı döngü uçuşu bilgisayar benzetimidir. Sistem sahada denenmedi ve gömülü bir cihazda ölçülmedi.
 
 [English](README.en.md)
 
@@ -264,6 +264,20 @@ ve "GPS ile harita uyuşmuyor" diyor. Hangisinin yanlış olduğunu söylemiyor,
 - Harita işe yaramaz olunca ekran ayrıca "haritasız yaklaşık şu kadar yol" diyor. Söylenen yol uçuşların %99,0<!--=faz15_uyari.json#kalan_yol/filtrenin_bildigi/uzun_degil/deger*100-->'unda gerçekte gidilebilenden uzun çıkmadı, ama pusulada filtrenin
   bilmediği 4° hata olunca bu %74,5<!--=faz15_uyari.json#kalan_yol/sabit_yon_4_derece/uzun_degil/deger*100-->'e düşüyor. Ayrıntı: [ADR 0018](docs/adr/0018-gps-uyarisi-ve-kalan-yol.md).
 
+### 9. Ne harita ne GPS varken eve dönebilir mi?
+
+Araç giderken gördüğü kareleri saklıyor, dönüşte onları tanıyıp yolunu düzeltiyor. Gerçek drone kareleriyle denendi: RescueNet, kasırga sonrası Mexico Beach, 7 uçuş,
+45<!--=faz24_donus.json#olcum/temiz/donus--> gidiş-dönüş, ortanca 916<!--=faz24_donus.json#olcum/temiz/yol_ortanca_m--> m. Harita ve GPS kullanılmadı. Oranlar uçuşların ortalamasıdır.
+
+| | 25 m içinde eve varan, izle | Yalnız hareketle | Ortanca hata, izle | Yalnız hareketle |
+|---|---|---|---|---|
+| Bütün kareler gelir | %94,6<!--=faz24_donus.json#olcum/temiz/iz/evde*100--> | %40,0<!--=faz24_donus.json#olcum/temiz/yalniz_hareket/evde*100--> | 6,1<!--=faz24_donus.json#olcum/temiz/iz/hata_ortanca_m--> m | 26,1<!--=faz24_donus.json#olcum/temiz/yalniz_hareket/hata_ortanca_m--> m |
+| Dönüşte yaklaşık 180 m görüntü yok | %94,6<!--=faz24_donus.json#olcum/kesinti/iz/evde*100--> | %22,6<!--=faz24_donus.json#olcum/kesinti/yalniz_hareket/evde*100--> | 6,1<!--=faz24_donus.json#olcum/kesinti/iz/hata_ortanca_m--> m | 37,7<!--=faz24_donus.json#olcum/kesinti/yalniz_hareket/hata_ortanca_m--> m |
+
+- Hedefler ölçümden önce yazıldı (%90, %80, hata yarıya inmeli, yanlış düzeltme en çok %1) ve tuttu. Kaçıran üç dönüşün üçü de aynı uçuştan.
+- Uçuşlar tarama uçuşu: dönüş, gidişin yaklaşık 30 m yanındaki şeritten ve dakikalar sonra. Saatler sonraki ışıkta ve birkaç kilometrelik yolda denenmedi.
+- Gerçek kareler bilgisayarda yeniden oynatıldı; pusula ve yükseklik hatası yapay. Motorda ve ekranda yok. Ayrıntı: [ADR 0026](docs/adr/0026-goruntuyle-donus.md).
+
 ## Demo
 
 Docker kurulu olmalı.
@@ -367,6 +381,7 @@ Ham veri depoda yok.
 - [Maxar Open Data](https://registry.opendata.aws/maxar-open-data/): afet öncesi ve sonrası uydu görüntüsü. CC BY-NC 4.0.
 - [Copernicus DEM GLO-30](https://registry.opendata.aws/copernicus-dem/): yalnız arazi eğimi sorusunda. © DLR e.V. 2010-2014 ve © Airbus Defence and Space GmbH 2014-2018; COPERNICUS kapsamında Avrupa Birliği ve ESA sağlar.
 - [VPAIR örnek paketi](https://zenodo.org/records/6473989) (Schleiss, Rouatbi, Cremers): gerçek uçak kareleri ve konumları. CC BY 4.0. Kareler depoda yok.
+- [RescueNet](https://springernature.figshare.com/collections/6647354) (Rahnemoonfar ve ark. 2023): kasırga sonrası gerçek drone kareleri. CC0. Kareler depoda yok.
 
 Maxar görüntüsü yüzünden sonuçlar ticari olmayan kullanım içindir. Demo paketi (`demo/paket`) Maxar görüntüsü içerdiği için o da CC BY-NC 4.0 ile paylaşılır.
 

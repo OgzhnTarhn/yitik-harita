@@ -35,7 +35,7 @@ Son güncelleme: 1 Ocak 2027.
 | 21 | Otopilot benzetimi (ArduPilot, MAVLink) | Bekliyor |
 | 22 | Uçuş öncesi harita sağlığı | Bekliyor |
 | 23 | Tek komutla yeni bölge (ADR 0019) | Kod bitti (`scripts/bolge_ekle.py`); 8 yeni bölge indirildi, ölçülecek |
-| 24 | Görüntüyle geri dönüş (19. faza bağlı) | Bekliyor |
+| 24 | Görüntüyle geri dönüş, gerçek drone kareleriyle (ADR 0026) | Bitti: dört ölçüt de tuttu, 45 dönüşte %95; motora eklenmedi |
 | 25 | Yayın hazırlığı; lisans ve depoyu açma kararı kullanıcının | Bekliyor |
 
 ## Bilinmesi gerekenler

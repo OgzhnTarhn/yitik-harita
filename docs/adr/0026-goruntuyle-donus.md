@@ -51,3 +51,22 @@ yükseklik yanlışı birbirini götürüyor. İzin asıl yararı kesintide ve v
 - Gerçek konum drone'un GPS'idir. Keşif uçuşlarının birinde ters yöne giden karelerin arasında 13-15 m sabit fark görüldü; GPS'in geç yazması olabilir, nedeni
   kesin değil. Bu fark hataya eklenir.
 - Ürüne (C++ motoru, ekran) girmedi; önce işe yarayıp yaramadığı ölçülüyor. Dönüş yolunda engelden kaçınma yoktur.
+
+
+## Sonuç (1 Ocak 2027)
+
+Yedi ölçüm uçuşu, 45<!--=faz24_donus.json#olcum/temiz/donus--> dönüş, ortanca gidiş-dönüş 916<!--=faz24_donus.json#olcum/temiz/yol_ortanca_m--> m:
+
+| Koşul | 25 m içinde eve varan, iz | Yalnız hareket | Ortanca hata, iz | Yalnız hareket |
+|---|---|---|---|---|
+| Temiz | %94,6<!--=faz24_donus.json#olcum/temiz/iz/evde*100--> | %40,0<!--=faz24_donus.json#olcum/temiz/yalniz_hareket/evde*100--> | 6,1<!--=faz24_donus.json#olcum/temiz/iz/hata_ortanca_m--> m | 26,1<!--=faz24_donus.json#olcum/temiz/yalniz_hareket/hata_ortanca_m--> m |
+| 10 kare görüntü yok | %94,6<!--=faz24_donus.json#olcum/kesinti/iz/evde*100--> | %22,6<!--=faz24_donus.json#olcum/kesinti/yalniz_hareket/evde*100--> | 6,1<!--=faz24_donus.json#olcum/kesinti/iz/hata_ortanca_m--> m | 37,7<!--=faz24_donus.json#olcum/kesinti/yalniz_hareket/hata_ortanca_m--> m |
+
+- **Dört ölçüt de tuttu.** İz koşulların ikisinde de %95 aralığı [89,3<!--=faz24_donus.json#olcum/kesinti/iz/evde_alt*100-->; 98,2<!--=faz24_donus.json#olcum/kesinti/iz/evde_ust*100-->] ile aynı oranda eve vardı. Kabul edilen 3371<!--=faz24_donus.json#olcum/temiz/duzeltme--> (temiz) ve 2050<!--=faz24_donus.json#olcum/kesinti/duzeltme-->
+  (kesinti) düzeltmenin hiçbiri 25 m'den çok şaşmadı.
+- **Yalnız hareket ölçümde, keşiften çok daha kötü çıktı.** Keşifte temiz koşulda çoğu zaman yetiyordu; ölçümde dönüşlerin yarısından azında yetti.
+- **Kaçıran üç dönüşün üçü de aynı uçuştan** (`1013_153959`, en büyük hata 36,4<!--=faz24_donus.json#olcum/temiz/iz/hata_en_buyuk_m--> m). Hepsinde son bir iki karede ne izle eşleşme ne de ardışık kareler arasında hareket ölçülebildi.
+- **Belirsizlik ize göredir.** İz gidişte onlarca metre sapmışken bile sistem kendini 1-2 m belirsiz gösterir; bu, haritadaki yerinden değil, izdeki yerinden emin
+  olmasıdır. Eve yaklaştıkça iki yer birleşir. Ekrana konacaksa bu fark yazılmalı.
+
+Özellik araştırma kodunda kaldı; C++ motoruna ve ekrana eklenmedi.

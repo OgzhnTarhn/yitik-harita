@@ -109,3 +109,5 @@ Her satır: tarih, karar, bakılan seçenekler, neden.
     karelerde hata %10 eğime kadar eğimle büyümedi. İkisi de motora yeni kod ve bellek getireceği için bırakıldı.
 42. **"Bu bölgede harita tutmuyor" uyarısı eklenmedi (ADR 0021).** Yalnız eşleşen kare sayısına bakan 36 kuralın hiçbiri yanlış alarmı %5'in altında tutamadı. Filtrenin
     belirsizliği de katılınca yanlış alarm kalmadı ama haritasız yolların yarısından azı yakalandı. Konum haritasız yolda iyi taşındığı için ekranda kalan yol göstergesi yeterli görüldü.
+43. **Görüntüyle geri dönüş işe yaradı, araştırma kodunda kaldı (ADR 0026).** Gerçek drone karelerinde hedeflerin dördü de tuttu. Motora taşımak bellek ister (giderken görülen
+    karelerin özellikleri saklanır) ve belirsizliği "ize göre" olduğu için ekranda ayrıca anlatılması gerekir; ikisi de ayrı iş.
