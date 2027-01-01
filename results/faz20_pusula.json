@@ -1,0 +1,89 @@
+{
+  "pusula": {
+    "ucus": 152,
+    "yer": 16,
+    "deneme": 456,
+    "goruntu_yonu_hatasi_derece": 1.14,
+    "sabit": {
+      "0.0": {
+        "duzeltmesiz": {
+          "sapma": 18.44,
+          "ek_sapma": 17.1
+        },
+        "bugunku": {
+          "ucus_ort": 3.26,
+          "ucus_basari": 1.0,
+          "sapma": 14.95,
+          "ek_sapma": 13.07,
+          "std": 22.11,
+          "yon_hatasi": 1.55,
+          "kalan": 556.88
+        },
+        "yon_de": {
+          "ucus_ort": 3.29,
+          "ucus_basari": 1.0,
+          "sapma": 14.58,
+          "ek_sapma": 12.73,
+          "std": 19.35,
+          "yon_hatasi": 1.67,
+          "kalan": 621.25
+        }
+      },
+      "5.0": {
+        "duzeltmesiz": {
+          "sapma": 47.01,
+          "ek_sapma": 44.82
+        },
+        "bugunku": {
+          "ucus_ort": 5.42,
+          "ucus_basari": 0.99,
+          "sapma": 18.78,
+          "ek_sapma": 16.59,
+          "std": 21.95,
+          "yon_hatasi": 2.05,
+          "kalan": 558.12
+        },
+        "yon_de": {
+          "ucus_ort": 4.23,
+          "ucus_basari": 0.99,
+          "sapma": 14.91,
+          "ek_sapma": 13.86,
+          "std": 19.42,
+          "yon_hatasi": 1.81,
+          "kalan": 618.12
+        }
+      },
+      "ucusun": {
+        "duzeltmesiz": {
+          "sapma": 31.25,
+          "ek_sapma": 28.92
+        },
+        "bugunku": {
+          "ucus_ort": 3.9,
+          "ucus_basari": 1.0,
+          "sapma": 17.16,
+          "ek_sapma": 14.53,
+          "std": 21.94,
+          "yon_hatasi": 1.9,
+          "kalan": 560.0
+        },
+        "yon_de": {
+          "ucus_ort": 3.38,
+          "ucus_basari": 1.0,
+          "sapma": 15.14,
+          "ek_sapma": 13.37,
+          "std": 19.25,
+          "yon_hatasi": 1.82,
+          "kalan": 622.5
+        }
+      }
+    },
+    "oran": {
+      "filtre_duzeltmesiz": 0.37,
+      "yon_bugunku": 0.835,
+      "yon_bugunku_hatasiz": 0.974
+    },
+    "filtre_gecti": true,
+    "yon_girer": false
+  }
+}

@@ -7,14 +7,20 @@ from dataclasses import dataclass
 import numpy as np
 from scipy.special import logsumexp
 
+YON_ARALIGI = float(np.deg2rad(40.0))  # yanlis adayin yonu pusulanin cevresinde bu aralikta duzgun dagilir
+
 
 @dataclass(frozen=True)
 class Olcumler:
-    """Aday konumlar (m,2), her adayin dogru olma olasiligi (m,) ve std (m,); artan kutle aykiridir."""
+    """Aday konumlar (m,2), her adayin dogru olma olasiligi (m,) ve std (m,); artan kutle aykiridir.
+
+    pusula_farki: her aday icin pusulanin yonu eksi goruntuden cozulen yon (rad); verilirse yon yanlisi da duzelir.
+    """
 
     konumlar: np.ndarray
     olasiliklar: np.ndarray
     std_m: np.ndarray
+    pusula_farki: np.ndarray | None = None
 
 
 @dataclass(frozen=True)
@@ -29,6 +35,7 @@ class FiltreAyari:
     aykiri_yogunluk: float = 1.0 / (600.0 * 600.0)
     yumusatma: float = 1.0  # 1: her karenin kaniti tam sayilir; 0.5 denendi, varsayilan olmadi (ADR 0012)
     rastgele_oran: float = 0.0  # kurtarma payi; 0: kapali, kapali dongude gereksiz durusa yol acti (ADR 0012)
+    pusula_std: float = float(np.deg2rad(3.0))  # yalniz pusula_farki verilirse; denendi, urune girmedi (ADR 0020)
     kurtarma_kaniti: float = 2.0  # filtreyi desteklemeyen art arda olcumlerin toplam olasiligi buna varinca kurtar
 
 
@@ -89,6 +96,12 @@ class ParcacikFiltresi:
         d2 = ((self.x[:, None, :] - z[None, :, :]) ** 2).sum(axis=2)
         log_n = -d2 / (2.0 * sd**2) - np.log(2.0 * np.pi * sd**2)
         terimler = np.log(np.maximum(p, 1e-300))[None, :] + log_n
+        if olcumler.pusula_farki is not None:
+            fark = np.asarray(olcumler.pusula_farki, dtype=np.float64).reshape(1, -1) - self.yon[:, None]
+            fark = np.arctan2(np.sin(fark), np.cos(fark))
+            # Yonun duzgun dagildigi aykiri duruma gore olabilirlik orani; konum terimiyle ayni birimde kalir
+            sy = self.ayar.pusula_std
+            terimler = terimler - fark**2 / (2.0 * sy**2) + np.log(YON_ARALIGI / (np.sqrt(2.0 * np.pi) * sy))
         ayk = np.full((self.x.shape[0], 1), np.log(max(aykiri * self.ayar.aykiri_yogunluk, 1e-300)))
         log_olas = logsumexp(np.concatenate([terimler, ayk], axis=1), axis=1)
         # Olcumun filtrenin durdugu yerden aciklanma olasiligi; dusukse olcum filtreye karsi kanit sayilir

@@ -1,0 +1,37 @@
+{
+  "kare": 199,
+  "dogru": 190,
+  "egim_ortanca": 2.5,
+  "egim_en_cok": 10.1,
+  "duzlemden_fark_en_cok_m": 10.6,
+  "ucte": [
+    {
+      "egim_yuzde": [
+        0.2,
+        1.8
+      ],
+      "medyan_hata_m": 4.93,
+      "kare": 64
+    },
+    {
+      "egim_yuzde": [
+        1.8,
+        3.8
+      ],
+      "medyan_hata_m": 4.59,
+      "kare": 63
+    },
+    {
+      "egim_yuzde": [
+        3.8,
+        10.1
+      ],
+      "medyan_hata_m": 5.04,
+      "kare": 63
+    }
+  ],
+  "oran": 1.02,
+  "spearman": 0.0,
+  "bulunamayan_egim_ortanca": 1.0,
+  "duzeltme_yazilir": false
+}

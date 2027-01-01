@@ -140,3 +140,30 @@ def test_ilerle_bildirilen_belirsizlik_kadar_dagitir_kucukse_ayari_kullanir() ->
 
     assert abs(yayilim(0.0) - 0.5) < 0.02 and abs(yayilim(0.1) - 0.5) < 0.02
     assert abs(yayilim(8.0) - 8.0) < 0.2
+
+
+def _pusulali_ucus(hata: float, fark_ver: bool) -> float:
+    """Yol hesabi `hata` radyan saat yonunde donmus; donen: filtrenin bu hatayi bilmedeki yanlisi."""
+    f, g, rng = ParcacikFiltresi(np.zeros(2), 5.0, FiltreAyari(yon_std=0.07), 3), np.zeros(2), np.random.default_rng(4)
+    c, s = np.cos(hata), np.sin(hata)
+    for _ in range(25):
+        a = np.array([5.0, 19.0])
+        g = g + a
+        f.ilerle(np.array([c * a[0] + s * a[1], c * a[1] - s * a[0]]))
+        fark = np.array([hata + rng.normal(0, 0.02)]) if fark_ver else None
+        f.guncelle(Olcumler((g + rng.normal(0, 3, 2))[None], np.array([0.9]), np.array([5.0]), fark))
+    return abs(float(f._agirlik() @ f.yon) - hata)
+
+
+def test_filtre_pusula_hatasini_konumlardan_ogrenir() -> None:
+    hata = float(np.deg2rad(5.0))
+    yalniz_konum, yon_de = _pusulali_ucus(hata, False), _pusulali_ucus(hata, True)
+    assert yalniz_konum < hata / 2
+    assert yon_de < hata / 4
+
+
+def test_ters_yondeki_pusula_farki_sayiyi_bozmaz() -> None:
+    f = ParcacikFiltresi(np.zeros(2), 5.0, FiltreAyari(), 3)
+    f.guncelle(Olcumler(np.zeros((1, 2)), np.array([0.9]), np.array([5.0]), np.array([np.pi])))
+    d = f.kestirim()
+    assert np.isfinite([d.e, d.n, d.std_m]).all() and d.std_m < 10
