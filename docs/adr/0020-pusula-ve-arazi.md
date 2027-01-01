@@ -65,7 +65,7 @@ Sapma önce yer içinde ortanca, sonra yerler arasında ortalamadır.
 - **Filtre pusulayı düzeltiyor: ölçüt tuttu.** 5° hatada eklenen sapma, düzeltmesiz yolun %37,0<!--=faz20_pusula.json#pusula/oran/filtre_duzeltmesiz*100-->'si (sınır %50).
 - **Yönü ayrıca ölçmek ürüne girmedi.** Bugünkü filtrenin %83,5<!--=faz20_pusula.json#pusula/oran/yon_bugunku*100-->'ine iniyor; şart en çok %75'ti. Kod Python filtresinde seçenek olarak
   kaldı, C++ motoruna yazılmadı.
-- **Arazi düzeltmesi yazılmadı.** En düz kareler (eğim en çok %1,8<!--=faz20_arazi.json#ucte/0/egim_yuzde/1-->) 4,9<!--=faz20_arazi.json#ucte/0/medyan_hata_m--> m, en eğimli kareler (%3,8<!--=faz20_arazi.json#ucte/2/egim_yuzde/0-->-10,1<!--=faz20_arazi.json#ucte/2/egim_yuzde/1-->) 5,0<!--=faz20_arazi.json#ucte/2/medyan_hata_m--> m ortanca hatalı;
+- **Arazi düzeltmesi yazılmadı.** En düz kareler (eğim en çok %1,8<!--=faz20_arazi.json#ucte/0/egim_yuzde/1-->) 4,9<!--=faz20_arazi.json#ucte/0/medyan_hata_m--> m, en eğimli kareler (%3,8<!--=faz20_arazi.json#ucte/2/egim_yuzde/0--> ile %10,1<!--=faz20_arazi.json#ucte/2/egim_yuzde/1-->) 5,0<!--=faz20_arazi.json#ucte/2/medyan_hata_m--> m ortanca hatalı;
   oran 1,0<!--=faz20_arazi.json#oran-->, sınır 1,5'ti. Sıra ilişkisi de yok (0,0<!--=faz20_arazi.json#spearman-->).
 
 **Eğim neden etkisiz?** Nokta eşlemesi karenin iki yanında da yapılıyor; düz bir yamaçta bir yandaki kayma öbür yandakini büyük ölçüde götürüyor. Hesaba göre %10

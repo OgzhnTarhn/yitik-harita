@@ -77,5 +77,5 @@ Alarmların çoğu Dandora'da onarılmış haritayla geliyor: filtre 11-15 metre
 derken haklı, ama yanlış olan harita. Kararın dayandığı ölçüm 152 uçuşluk küme olduğu için özellik ekrana kondu; motor sonucu yanına yazıldı ve eşik
 sonradan değiştirilmedi.
 
-**Kalan yol temkinli, ama yalnız hareket hatası bilindiğinde.** Söylenen ortanca 600<!--=faz15_uyari.json#kalan_yol/filtrenin_bildigi/tahmin_ortanca_m--> m, gerçekte gidilebilen 1.300<!--=faz15_uyari.json#kalan_yol/filtrenin_bildigi/gercek_ortanca_m--> m. Pusulada filtrenin bilmediği 4° sabit hata varsa söylenen yol
+**Kalan yol temkinli, ama yalnız hareket hatası bilindiğinde.** Söylenen ortanca 600<!--=faz15_uyari.json#kalan_yol/filtrenin_bildigi/tahmin_ortanca_m--> m, gerçekte gidilebilen 1300<!--=faz15_uyari.json#kalan_yol/filtrenin_bildigi/gercek_ortanca_m--> m. Pusulada filtrenin bilmediği 4° sabit hata varsa söylenen yol
 uçuşların %74,5<!--=faz15_uyari.json#kalan_yol/sabit_yon_4_derece/uzun_degil/deger*100-->'inde, gürültü iki katıysa %81,7<!--=faz15_uyari.json#kalan_yol/iki_kat/uzun_degil/deger*100-->'sinde güvenli. Ekran bu yüzden sayıyı aşağı yuvarlıyor ve "yaklaşık" diyor.
