@@ -108,14 +108,32 @@ class ParcacikFiltresi:
         log_acik = logsumexp(self.logw[:, None] + terimler) - logsumexp(self.logw)
         destek = 1.0 / (1.0 + np.exp(np.clip(ayk[0, 0] - log_acik, -700.0, 700.0)))
         self._karsi_kanit = 0.0 if destek >= 0.5 else self._karsi_kanit + min(float(p.sum()), 1.0)
-        self.logw = self.logw + self.ayar.yumusatma * log_olas
-        self.logw = self.logw - logsumexp(self.logw)
-        w = self._agirlik()
-        ess = 1.0 / float((w**2).sum())
-        if ess < self.x.shape[0] / 2.0:
-            self._yeniden_ornekle(w)
+        self._agirlikla(self.ayar.yumusatma * log_olas)
         if self.ayar.rastgele_oran > 0.0 and self._karsi_kanit >= self.ayar.kurtarma_kaniti:
             self._rastgele_ekle(z, p, sd)
+
+    def guncelle_harita(self, log_kanit: np.ndarray, x0: float, y0: float, hucre_m: float, disari: float) -> None:
+        """Butun yerlerin kanitiyla agirliklari gunceller (ADR 0023).
+
+        log_kanit[i, j]: aracin (x0 + j x hucre_m, y0 - i x hucre_m) yerinde olmasinin log olabilirlik orani; disari:
+        izgaranin disinda kalan parcaciklarin aldigi deger. Aradaki yerler dort komsudan bulunur.
+        """
+        satir, sutun = (y0 - self.x[:, 1]) / hucre_m, (self.x[:, 0] - x0) / hucre_m
+        R, C = log_kanit.shape
+        ic = (satir >= 0) & (sutun >= 0) & (satir <= R - 1) & (sutun <= C - 1)
+        i, j = np.minimum(satir[ic].astype(int), R - 2), np.minimum(sutun[ic].astype(int), C - 2)
+        a, b = satir[ic] - i, sutun[ic] - j
+        k = log_kanit
+        deger = np.full(len(self.x), float(disari))
+        deger[ic] = (1 - a) * ((1 - b) * k[i, j] + b * k[i, j + 1]) + a * ((1 - b) * k[i + 1, j] + b * k[i + 1, j + 1])
+        self._agirlikla(deger)
+
+    def _agirlikla(self, log_olas: np.ndarray) -> None:
+        self.logw = self.logw + log_olas
+        self.logw = self.logw - logsumexp(self.logw)
+        w = self._agirlik()
+        if 1.0 / float((w**2).sum()) < self.x.shape[0] / 2.0:
+            self._yeniden_ornekle(w)
 
     def _yeniden_ornekle(self, w: np.ndarray) -> None:
         k = self.x.shape[0]

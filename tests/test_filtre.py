@@ -167,3 +167,28 @@ def test_ters_yondeki_pusula_farki_sayiyi_bozmaz() -> None:
     f.guncelle(Olcumler(np.zeros((1, 2)), np.array([0.9]), np.array([5.0]), np.array([np.pi])))
     d = f.kestirim()
     assert np.isfinite([d.e, d.n, d.std_m]).all() and d.std_m < 10
+
+
+def _tepe_haritasi(yer: tuple[float, float]) -> np.ndarray:
+    """(0, 400) kosesinden baslayan 10 m'lik izgarada `yer` cevresinde tek tepe."""
+    kuzey, dogu = np.mgrid[400:-1:-10, 0:401:10]
+    return np.log(0.05 + np.exp(-((dogu - yer[0]) ** 2 + (kuzey - yer[1]) ** 2) / (2 * 20**2)))
+
+
+def test_harita_kaniti_filtreyi_tepeye_ceker() -> None:
+    f = ParcacikFiltresi(np.array([200.0, 200.0]), 80.0, FiltreAyari(), 5)
+    for _ in range(6):
+        f.guncelle_harita(_tepe_haritasi((260.0, 150.0)), 0.0, 400.0, 10.0, np.log(0.05))
+    d = f.kestirim()
+    assert np.hypot(d.e - 260, d.n - 150) < 8 and d.std_m < 20
+
+
+def test_harita_kaniti_ara_degerleri_dort_komsudan_bulur_ve_disariya_taban_verir() -> None:
+    f = ParcacikFiltresi(np.zeros(2), 1.0, FiltreAyari(parcacik=3), 0)
+    f.x = np.array([[5.0, 395.0], [10.0, 400.0], [-50.0, 395.0]])
+    k = np.zeros((41, 41))
+    k[0, 1], k[1, 0], k[1, 1] = 1.0, 2.0, 1.0
+    gelen = []
+    f._agirlikla = gelen.append
+    f.guncelle_harita(k, 0.0, 400.0, 10.0, -7.0)
+    np.testing.assert_allclose(gelen[0], [1.0, 1.0, -7.0])
