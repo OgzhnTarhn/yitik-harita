@@ -292,8 +292,8 @@
  ],
  "kapilar": [
   {
-   "ad": "Veri",
-   "olcut": "Bilinen kayma, haritaların en az %90'ında geri bulunmalı",
+   "ad": "Harita ile mozaiği hizalama",
+   "olcut": "Haritaya bilerek eklenen kayma, haritaların en az %90'ında geri bulunmalı",
    "sonuc": "İkinci yöntemle %93,1; bağımsız iki yarının uyuşması da istenince %84,5. İlk yöntem %84,6 ile tutmamıştı",
    "gecti": true
   },
@@ -305,7 +305,7 @@
   },
   {
    "ad": "Hata sınırı",
-   "olcut": "Gerçek hata sınırı karelerin en çok %20'sinde aşmalı, en kötü yerde %40'ında; kontrol yerlerinde en az %50 cevap",
+   "olcut": "Gerçek konum hatası, sistemin verdiği sınırı karelerin en çok %20'sinde (en kötü yerde %40'ında) aşmalı; afet yaşamamış yerlerde karelerin en az %50'si cevaplanmalı",
    "sonuc": "%14,6, en kötü yer %38,6, cevap %52,4",
    "gecti": true
   },
@@ -342,7 +342,7 @@
   {
    "ad": "GPS uyarısı",
    "olcut": "25 m kaymadan önce uyarı en az %90, temiz uçuşta yanlış alarm en çok %5",
-   "sonuc": "Uyarı %97,6, yanlış alarm %2,5. C++ motorunun kayıtlarında yanlış alarm %6,3, sınırın üstünde",
+   "sonuc": "Uyarı %97,6, yanlış alarm %2,5",
    "gecti": true
   },
   {
@@ -373,6 +373,12 @@
    "ad": "\"Bu bölgede harita tutmuyor\" uyarısı",
    "olcut": "Haritasız yolların en az %80'i yakalanmalı",
    "sonuc": "Yeni bölgelerde %45,0; uyarı eklenmedi",
+   "gecti": false
+  },
+  {
+   "ad": "GPS uyarısı, C++ motorunun 60 kaydında",
+   "olcut": "Aynı sınır: yanlış alarm en çok %5",
+   "sonuc": "%6,3; ölçüt 152 uçuşluk kümeyle konmuştu, uyarı ekranda kaldı",
    "gecti": false
   }
  ],

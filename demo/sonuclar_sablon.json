@@ -269,8 +269,8 @@
  ],
  "kapilar": [
   {
-   "ad": "Veri",
-   "olcut": "Bilinen kayma, haritaların en az %90'ında geri bulunmalı",
+   "ad": "Harita ile mozaiği hizalama",
+   "olcut": "Haritaya bilerek eklenen kayma, haritaların en az %90'ında geri bulunmalı",
    "sonuc": "İkinci yöntemle %93,1<!--=faz2_hizalama_ortak.json#kapi/gecen_oran*100-->; bağımsız iki yarının uyuşması da istenince %84,5<!--=faz2_hizalama_ortak.json#kapi/gecen_ve_yarilari_uyusan_oran*100-->. İlk yöntem %84,6<!--=faz2_referans.json#kapi/dort_kaymada_da_gecen_oran_olculebilen*100--> ile tutmamıştı",
    "gecti": true
   },
@@ -282,7 +282,7 @@
   },
   {
    "ad": "Hata sınırı",
-   "olcut": "Gerçek hata sınırı karelerin en çok %20'sinde aşmalı, en kötü yerde %40'ında; kontrol yerlerinde en az %50 cevap",
+   "olcut": "Gerçek konum hatası, sistemin verdiği sınırı karelerin en çok %20'sinde (en kötü yerde %40'ında) aşmalı; afet yaşamamış yerlerde karelerin en az %50'si cevaplanmalı",
    "sonuc": "%14,6<!--=faz4_sinir.json#yontemler/bolge_risk_dogrusal/tum/25/asim*100-->, en kötü yer %38,6<!--=faz4_sinir.json#yontemler/bolge_risk_dogrusal/tum/25/en_kotu_asim*100-->, cevap %52,4<!--=faz4_sinir.json#yontemler/bolge_risk_dogrusal/kontrol/25/kullanilabilirlik*100-->",
    "gecti": true
   },
@@ -319,7 +319,7 @@
   {
    "ad": "GPS uyarısı",
    "olcut": "25 m kaymadan önce uyarı en az %90, temiz uçuşta yanlış alarm en çok %5",
-   "sonuc": "Uyarı %97,6<!--=faz15_uyari.json#gps/ortalama/etkinken*100-->, yanlış alarm %2,5<!--=faz15_uyari.json#gps/yanlis_alarm/deger*100-->. C++ motorunun kayıtlarında yanlış alarm %6,3<!--=faz15_uyari.json#gps_motor/yanlis_alarm/deger*100-->, sınırın üstünde",
+   "sonuc": "Uyarı %97,6<!--=faz15_uyari.json#gps/ortalama/etkinken*100-->, yanlış alarm %2,5<!--=faz15_uyari.json#gps/yanlis_alarm/deger*100-->",
    "gecti": true
   },
   {
@@ -350,6 +350,12 @@
    "ad": "\"Bu bölgede harita tutmuyor\" uyarısı",
    "olcut": "Haritasız yolların en az %80'i yakalanmalı",
    "sonuc": "Yeni bölgelerde %45,0<!--=faz18_uzun_ucus.json#yeni/uyari/yakalama/oran/deger*100-->; uyarı eklenmedi",
+   "gecti": false
+  },
+  {
+   "ad": "GPS uyarısı, C++ motorunun 60 kaydında",
+   "olcut": "Aynı sınır: yanlış alarm en çok %5",
+   "sonuc": "%6,3<!--=faz15_uyari.json#gps_motor/yanlis_alarm/deger*100-->; ölçüt 152 uçuşluk kümeyle konmuştu, uyarı ekranda kaldı",
    "gecti": false
   }
  ],
