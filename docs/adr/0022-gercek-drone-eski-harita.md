@@ -68,3 +68,14 @@ Oranlar önce uçuş içinde, sonra uçuşlar arasında ortalanır. Aralık 25 k
 - Uçuşlar tarama uçuşudur: sokak sokak gidip gelir. Uzun düz yolculuk değildir.
 - Haritaların ikisi uydu değil uçak çekimi. Uydudan çekilmiş, eğik ve puslu bir harita daha zor olabilir.
 - Pusula ve yükseklik hatası gerçek değerin üstüne eklenen yapay gürültüdür; drone'un kendi yön hatası da içindedir ama ayrıca bilinmiyor.
+
+## Ek, 1 Ocak 2027: kullanılan düzeltme
+
+Ölçüm uçuşları koşulmadan önce yazıldı; yalnız iki keşif uçuşuna bakıldı.
+
+- **İlk aday yetmedi.** 2017 haritasında tek kare başarısı olduğu gibi %1'in altında, sekiz kareyi eşleyip dizen geniş görüşle %7, on iki kareyle %9. Sorun yalnız görüşün
+  darlığı değil, aramanın doğru yeri aday listesine koyamaması.
+- **Düzeltme hakkı ADR 0023'teki sisteme kullanılıyor:** yerleşimli arama, dört karelik görüş, bütün yerlerin kanıtı ve daha sağlam hareket. Ayarları keşif uçuşları ve
+  geliştirme yerlerinde seçilip kilitlendi. "Geniş görüş benimsenir" satırı bu sistem için okunur.
+- Yedi ölçüm uçuşunda iki yol da bir kez çalıştırılır: **olduğu gibi** ve **yeni sistem**. Ölçütlerin sayıları aynı kalır.
+- Keşif uçuşlarının biri yeni sistemle de %80'in altında (%52) kaldı. Ölçütün tutup tutmayacağı belli değil.
