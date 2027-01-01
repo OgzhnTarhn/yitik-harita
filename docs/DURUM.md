@@ -34,7 +34,7 @@ Son güncelleme: 1 Ocak 2027.
 | 20 | Pusula düzeltmesi; arazi eğimi hatayı artırıyor mu (ADR 0020) | Bitti: filtre pusulayı zaten düzeltiyor (%63 az sapma), ek düzeltme ve yükseklik modeli gerekmedi |
 | 21 | Otopilot benzetimi (ArduPilot, MAVLink; ADR 0024) | Köprü denendi ve düzeltildi (sahte konumla 1200 m, uydu kapalı); gerçek motorla 20 + 4 uçuşluk ölçüm bekliyor |
 | 22 | Uçuş öncesi harita sağlığı (ADR 0025) | Kod yazıldı; benzersizlik ölçüleri için ekran kartı gerekiyor, sonra seçim ve tek ölçüm |
-| 23 | Tek komutla yeni bölge (ADR 0019) | Dört ölçüt tuttu: 8 yeni bölgenin 5'i açıldı, 3'ü nedenini söyleyip durdu. Bir paket C++ motoruyla daha uçurulacak |
+| 23 | Tek komutla yeni bölge (ADR 0019) | Dört ölçüt tuttu: 8 yeni bölgenin 5'i açıldı, 3'ü nedenini söyleyip durdu. Bir paket `PAKET=` ve C++ motoruyla açıldı, iki kare uçuruldu |
 | 24 | Görüntüyle geri dönüş, gerçek drone kareleriyle (ADR 0026) | Bitti: dört ölçüt de tuttu, 45 dönüşte %95; motora eklenmedi |
 | 25 | Yayın hazırlığı; lisans ve depoyu açma kararı kullanıcının | README kısaldı, ayrıntı `docs/rapor/sonuclar.md` dosyasında; geçmiş taraması temiz. Video ve son gözden geçirme kaldı |
 

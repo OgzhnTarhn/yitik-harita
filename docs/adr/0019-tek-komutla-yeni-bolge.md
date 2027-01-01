@@ -55,3 +55,5 @@ seçilmez.
   satırda söylüyordu. Ölçümden **sonra** eklendi: karelerin yarısından azı bulunduysa komut ve ekran bunu açıkça yazar. Ölçütleri etkilemez.
 - Ölçümden sonra düzeltilen ikinci şey: demo sunucusunun ortak alanında başka bir bölgenin onarım onayı kalabiliyordu, çünkü kimlikler her pakette
   `o1`'den başlıyor. Onay artık onarımın yeriyle birlikte eşleşiyor.
+- Açılan paketlerden biri (Jamaika, Montego Bay) `PAKET=... docker compose up` ile, C++ motoru işlemcide çalışırken açıldı ve canlı uçuş başlatıldı. İki kare uçuruldu, ikisinde de
+  konum geldi. Bu, zincirin uçtan uca çalıştığını gösterir; başarı oranı değildir.
