@@ -28,30 +28,32 @@ Son güncelleme: 1 Ocak 2027.
 | 14 | Afet mi, harita yaşı mı (ADR 0017) | Bitti: afetin payı 4 yerin 3'ünde (ortalama 12 puan), yaşın payı 4 şehrin hiçbirinde |
 | 15 | Sahte GPS uyarısı, son güvenilir nokta ve kalan yol (ADR 0018) | Ölçüm ve ekran bitti; C++ motorundaki kalan yol derlenip yeni kayıtlar alınacak |
 | 16 | Uçuş sonu raporu, onarımı dışa aktarma, üç yol aynı ekranda, sesli uyarı | Bitti; yeni kayıtlarla son bakış kaldı |
-| 17 | Aramayı iyileştirme (20 aday, ucuz ön eleme) | Bekliyor |
+| 17 | Aramayı iyileştirme: yerleşimli arama, dört karelik görüş, bütün haritanın kanıtı (ADR 0023) | Ölçülüyor: yeni bölgelerdeki uçuşlar bitti, uydu pencerelerinin 32 işinden 23'ü bitti. C++ kodu yazıldı, derlenmedi |
 | 18 | Uzun ve zor uçuş (3 km), bozulduğu nokta; "bu bölgede harita işe yaramıyor" uyarısı (ADR 0021) | Bitti: haritasız 1 km iki kümede de geçti; bölge uyarısı kabul edilmedi |
-| 19 | Alçak gerçek uçuş ve uydu haritası (UAV-VisLoc; önce lisans) | Bekliyor |
+| 19 | Alçak gerçek uçuş ve eski harita (RescueNet kareleri, 2015-2018 haritaları; ADR 0022) | Ölçülüyor: yedi uçuşun hareketi bitti, konumlamanın başı yazıldı |
 | 20 | Pusula düzeltmesi; arazi eğimi hatayı artırıyor mu (ADR 0020) | Bitti: filtre pusulayı zaten düzeltiyor (%63 az sapma), ek düzeltme ve yükseklik modeli gerekmedi |
-| 21 | Otopilot benzetimi (ArduPilot, MAVLink) | Bekliyor |
-| 22 | Uçuş öncesi harita sağlığı | Bekliyor |
-| 23 | Tek komutla yeni bölge (ADR 0019) | Kod bitti (`scripts/bolge_ekle.py`); 8 yeni bölge indirildi, ölçülecek |
+| 21 | Otopilot benzetimi (ArduPilot, MAVLink; ADR 0024) | `scripts/otopilot.py` yazıldı, hiç uçurulmadı. İlk denemede yatış işaretini doğrula |
+| 22 | Uçuş öncesi harita sağlığı (ADR 0025) | Kod yazıldı; benzersizlik ölçüleri için ekran kartı gerekiyor, sonra seçim ve tek ölçüm |
+| 23 | Tek komutla yeni bölge (ADR 0019) | Dört ölçüt tuttu: 8 yeni bölgenin 5'i açıldı, 3'ü nedenini söyleyip durdu. Bir paket C++ motoruyla daha uçurulacak |
 | 24 | Görüntüyle geri dönüş, gerçek drone kareleriyle (ADR 0026) | Bitti: dört ölçüt de tuttu, 45 dönüşte %95; motora eklenmedi |
-| 25 | Yayın hazırlığı; lisans ve depoyu açma kararı kullanıcının | Bekliyor |
+| 25 | Yayın hazırlığı; lisans ve depoyu açma kararı kullanıcının | README kısaldı, ayrıntı `docs/rapor/sonuclar.md` dosyasında; geçmiş taraması temiz. Video ve son gözden geçirme kaldı |
 
 ## Bilinmesi gerekenler
 
 - Python: `.venv/Scripts/python.exe`. `uv run`, `uv add` sürerken kilitte bekler.
 - `rasterio` ile iş parçacığı havuzu bu makinede takılıyor; bölgeleri ayrı süreçlerde çalıştır.
 - Bölge hazırlığı ile ekran kartı koşularını aynı anda çalıştırma; bellek yetmiyor.
-- Codex kullanılamıyor (402). Gemini ve Antigravity Claude çalışıyor.
+- README ve ayrıntılı sonuçlar elle yazılmaz: `.konsey/taslak/` (git dışı) içindeki taslaklardan `veri/readme_kur.py` üretir.
 - Saklı veri `veri/sakli/`; yalnız kapsama/hizalama için açılır.
 
-## Kalınan yer (1 Ocak 2027, 16.00)
+## Kalınan yer (1 Ocak 2027, 17.00)
 
-- **17:** yeni bölgelerdeki uçuşlar bitti (bugünkü %78,8, yeni %93,8; emin olup yanıldığı kare %3,5 ve %1,5). Uydu pencereleri koşuyor; bitince `faz17_olcum.py ozet`, sonra sonuç ADR 0023'e yazılır.
-- **19:** yedi gerçek uçuş koşuyor (`faz19_gercek_drone.py kos`, yazılmış olanı atlar); bitince `faz17_skor.py gercek` ve `faz19_gercek_drone.py ozet`.
+**Ölçümler kullanıcının isteğiyle durduruldu; o istemeden ekran kartı işi başlatma.** Biten parçalar yazılı, aynı komut kaldığı yerden sürer.
+
+- **17:** yeni bölgelerdeki uçuşlar bitti (bugünkü %78,8, yeni %93,8; emin olup yanıldığı kare %3,5 ve %1,5). Uydu pencerelerinden eksik olanlar `faz17_olcum.py afet --arama ozet` (2) ve `--arama yerlesim` (7) ile biter; sonra `faz17_olcum.py ozet`, sonra sonuç ADR 0023'e yazılır.
+- **19:** `faz19_gercek_drone.py kos --kume olcum --tur tek,yerlesim`, sonra `--kume kesif --tur yerlesim` (yazılmış olanı atlar); bitince `faz17_skor.py gercek` ve `faz19_gercek_drone.py ozet`.
 - **Motor:** yerleşimli arama C++'a taşındı, üç modelin incelemesindeki doğrulanan hatalar düzeltildi. **Henüz derlenmedi**, bu yüzden commit edilmedi; çalışma klasöründe duruyor.
 - **Demo ve paket tarafı:** yazıldı, 30 test geçiyor; son inceleme bekleniyor. Farkı `.konsey/devam/yerlesim-python.patch` (git dışı). Yalnız 17'nin ölçütleri tutarsa alınır; o zaman
   `demo/paket/guven.json` da yeni aramanın kareleriyle yeniden kurulmalı (`"arama": "yerlesim"`).
 - **22:** `faz22_kesif.py ozellik` ekran kartı boşalınca, sonra `faz22_saglik.py sec` ve kilit commit'i, en son ölçüm.
-- **25:** kısa README taslakları `.konsey/taslak/` içinde; 19. fazın sayısı eksik olduğu için README değişmedi. Geçmiş taraması temiz: anahtar, kişisel yol, e-posta, model ağırlığı yok.
+- **25:** 19. faz bitince README'nin ilk tablosuna gerçek uçuş satırı girer; benzetim satırı çıkar. Geçmiş taraması (183 commit): anahtar, kişisel yol, e-posta, model ağırlığı yok; depo 60 MB, en büyüğü demo paketi.
