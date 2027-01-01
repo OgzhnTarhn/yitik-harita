@@ -265,6 +265,22 @@ Araç giderken gördüğü kareleri saklıyor, dönüşte onları tanıyıp yolu
 - Uçuşlar tarama uçuşu: dönüş, gidişin yaklaşık 30 m yanındaki şeritten ve dakikalar sonra. Saatler sonraki ışıkta ve birkaç kilometrelik yolda denenmedi.
 - Gerçek kareler bilgisayarda yeniden oynatıldı; pusula ve yükseklik hatası yapay. Motorda ve ekranda yok. Ayrıntı: [ADR 0026](../adr/0026-goruntuyle-donus.md).
 
+## 10. Daha iyi arama yetti mi?
+
+Bugünkü arama karede **ne** olduğuna bakıyor, **nerede** olduğuna bakmıyor. Yerleşimli arama kareyi bir şablon gibi haritanın üstünde kaydırıyor. Ayarlarda hiç kullanılmamış 21<!--=faz17_yerlesim.json#tek_kare/yer--> yerde,
+1580<!--=faz17_yerlesim.json#tek_kare/kare--> karede bir kez ölçüldü. Yerlerin 16'sında kareler de uydudan kesildi.
+
+| | Bugünkü arama | Yerleşimli arama | Şart |
+|---|---|---|---|
+| Tek kare, 25 m içinde | %82,4<!--=faz17_yerlesim.json#tek_kare/bugunku/basari/deger*100--> | %86,5<!--=faz17_yerlesim.json#tek_kare/yeni/basari/deger*100--> | en az 5 puan artış |
+| Tek kare, güvenip yanılma | %0,6<!--=faz17_yerlesim.json#tek_kare/bugunku/yanlis_guven/deger*100--> | %0,6<!--=faz17_yerlesim.json#tek_kare/yeni/yanlis_guven/deger*100--> | en çok 1 puan artış |
+| Benzetim uçuşu, beş yeni bölge, 25 m içinde | %78,8<!--=faz17_yerlesim.json#ucus/bugunku/basari/deger*100--> | %93,8<!--=faz17_yerlesim.json#ucus/yeni/basari/deger*100--> | en çok 1 puan düşüş |
+
+- **İlk şart tutmadı, arama değiştirilmedi.** Artış 4,1<!--=faz17_yerlesim.json#tek_kare/fark/basari/deger*100--> puan [2,5<!--=faz17_yerlesim.json#tek_kare/fark/basari/alt*100-->; 5,9<!--=faz17_yerlesim.json#tek_kare/fark/basari/ust*100-->]; gerçek ama ölçümden önce yazılan 5 puanın altında.
+- **Arama düzeldi, sonuç aynı ölçüde düzelmedi.** Doğru yer ilk 5 adayda %70,9<!--=faz17_yerlesim.json#neden/adayda/bugunku*100--> yerine %94,5<!--=faz17_yerlesim.json#neden/adayda/yeni*100--> oranında. Ama yerlerin 12<!--=faz17_yerlesim.json#neden/tavanda_yer-->'sinde bugünkü arama zaten %95 ve üstündeydi, en zor yerlerde de
+  doğru aday bulunduktan sonra eşleştirme tutmuyor.
+- Uçuştaki artış 15<!--=faz17_yerlesim.json#ucus/ucus--> uçuştan ve çoğu tek yerden (Haiti) geliyor. Ayrıntı: [ADR 0023](../adr/0023-yerlesimli-arama.md).
+
 ## Sınırlar
 
 - **Gerçek uçuş yok.** Kareler drone mozaiklerinden kesildi. Yer düz kabul edildi; titreşim, hareket bulanıklığı ve gerçek lens hatası yok. Gerçek kamera karesi haritayla yalnız bir uçuşta denendi, o harita da günceldi (6. bölüm); haritasız dönüş dokuz gerçek drone uçuşunda denendi (9. bölüm).

@@ -52,6 +52,7 @@ All were written before measuring ([decision records](docs/adr), in Turkish).
 | Return by image | At least 90% of returns within 25 m of home, 80% when images are interrupted | 94.6%<!--=faz24_donus.json#olcum/temiz/iz/evde*100--> and 94.6%<!--=faz24_donus.json#olcum/kesinti/iz/evde*100--> on real drone frames | Met |
 | Drift when flying on images only | Median drift after about 800 m at most 3% of the path | 2.6%<!--=faz13_hareket.json#benzetim/tam/ortanca*100--> in simulation, 4.7%<!--=faz13_hareket.json#gercek_kare/tam/ortanca*100--> on real frames | **Missed** |
 | Filter recovering by itself | At least 29 of 30 flights reach the goal | Both attempts made the vehicle stop when it should not have; the feature stays off | **Missed** |
+| Layout search | Single-frame success at unseen places up by at least 5 points | 86.5<!--=faz17_yerlesim.json#tek_kare/yeni/basari/deger*100-->% instead of 82.4<!--=faz17_yerlesim.json#tek_kare/bugunku/basari/deger*100-->%, up 4.1<!--=faz17_yerlesim.json#tek_kare/fark/basari/deger*100--> points; the search was not changed | **Missed** |
 | "The map does not hold here" warning | At least 80% of paths without a map caught | 45.0%<!--=faz18_uzun_ucus.json#yeni/uyari/yakalama/oran/deger*100--> in new areas; the warning was not added | **Missed** |
 | GPS warning, on 60 recordings of the C++ engine | Same limit: false alarm on at most 5% | 6.3%<!--=faz15_uyari.json#gps_motor/yanlis_alarm/deger*100-->; the criterion was set on the 152-flight set, and the warning stayed on screen | **Missed** |
 

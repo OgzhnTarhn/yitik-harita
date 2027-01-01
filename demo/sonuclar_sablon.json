@@ -347,6 +347,12 @@
    "gecti": false
   },
   {
+   "ad": "Yerleşimli arama",
+   "olcut": "Görülmemiş yerlerde tek kare başarısı en az 5 puan artmalı",
+   "sonuc": "%82,4<!--=faz17_yerlesim.json#tek_kare/bugunku/basari/deger*100--> yerine %86,5<!--=faz17_yerlesim.json#tek_kare/yeni/basari/deger*100-->, artış 4,1<!--=faz17_yerlesim.json#tek_kare/fark/basari/deger*100--> puan; arama değiştirilmedi",
+   "gecti": false
+  },
+  {
    "ad": "\"Bu bölgede harita tutmuyor\" uyarısı",
    "olcut": "Haritasız yolların en az %80'i yakalanmalı",
    "sonuc": "Yeni bölgelerde %45,0<!--=faz18_uzun_ucus.json#yeni/uyari/yakalama/oran/deger*100-->; uyarı eklenmedi",

@@ -52,6 +52,7 @@ Hepsi ölçümden önce yazıldı ([karar kayıtları](docs/adr)).
 | Görüntüyle geri dönüş | Dönüşlerin en az %90'ı, görüntü kesilince %80'i eve 25 m içinde varmalı | Gerçek drone karelerinde %94,6<!--=faz24_donus.json#olcum/temiz/iz/evde*100--> ve %94,6<!--=faz24_donus.json#olcum/kesinti/iz/evde*100--> | Tuttu |
 | Yalnız görüntüden hareketle sapma | Yaklaşık 800 m sonunda ortanca sapma yolun en çok %3'ü | Benzetimde %2,6<!--=faz13_hareket.json#benzetim/tam/ortanca*100-->, gerçek karelerde %4,7<!--=faz13_hareket.json#gercek_kare/tam/ortanca*100--> | **Tutmadı** |
 | Filtrenin kendini kurtarması | 30 uçuşun en az 29'u hedefe varmalı | İki denemede de araç gereksiz yere durdu; özellik kapalı bırakıldı | **Tutmadı** |
+| Yerleşimli arama | Görülmemiş yerlerde tek kare başarısı en az 5 puan artmalı | %82,4<!--=faz17_yerlesim.json#tek_kare/bugunku/basari/deger*100--> yerine %86,5<!--=faz17_yerlesim.json#tek_kare/yeni/basari/deger*100-->, artış 4,1<!--=faz17_yerlesim.json#tek_kare/fark/basari/deger*100--> puan; arama değiştirilmedi | **Tutmadı** |
 | "Bu bölgede harita tutmuyor" uyarısı | Haritasız yolların en az %80'i yakalanmalı | Yeni bölgelerde %45,0<!--=faz18_uzun_ucus.json#yeni/uyari/yakalama/oran/deger*100-->; uyarı eklenmedi | **Tutmadı** |
 | GPS uyarısı, C++ motorunun 60 kaydında | Aynı sınır: yanlış alarm en çok %5 | %6,3<!--=faz15_uyari.json#gps_motor/yanlis_alarm/deger*100-->; ölçüt 152 uçuşluk kümeyle konmuştu, uyarı ekranda kaldı | **Tutmadı** |
 

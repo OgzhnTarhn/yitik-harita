@@ -370,6 +370,12 @@
    "gecti": false
   },
   {
+   "ad": "Yerleşimli arama",
+   "olcut": "Görülmemiş yerlerde tek kare başarısı en az 5 puan artmalı",
+   "sonuc": "%82,4 yerine %86,5, artış 4,1 puan; arama değiştirilmedi",
+   "gecti": false
+  },
+  {
    "ad": "\"Bu bölgede harita tutmuyor\" uyarısı",
    "olcut": "Haritasız yolların en az %80'i yakalanmalı",
    "sonuc": "Yeni bölgelerde %45,0; uyarı eklenmedi",

@@ -273,6 +273,22 @@ The aircraft keeps the frames it saw on the way out and recognises them on the w
 - These are survey flights: the way back is about 30 m beside the way out and minutes later. Light hours later and routes of several kilometres were not tried.
 - Real frames were replayed on a computer; compass and height errors are artificial. Not in the engine or the screens. Details: [ADR 0026](../adr/0026-goruntuyle-donus.md).
 
+## 10. Was a better search enough?
+
+Today's search looks at **what** is in a frame, not **where** it is. Layout search slides the frame over the map like a template. It was measured once, on 1580<!--=faz17_yerlesim.json#tek_kare/kare--> frames from 21<!--=faz17_yerlesim.json#tek_kare/yer--> places
+that were never used for tuning. In 16 of those places the frames were also cut from satellite images.
+
+| | Today's search | Layout search | Requirement |
+|---|---|---|---|
+| Single frame, within 25 m | 82.4<!--=faz17_yerlesim.json#tek_kare/bugunku/basari/deger*100-->% | 86.5<!--=faz17_yerlesim.json#tek_kare/yeni/basari/deger*100-->% | at least 5 points better |
+| Single frame, sure but wrong | 0.6<!--=faz17_yerlesim.json#tek_kare/bugunku/yanlis_guven/deger*100-->% | 0.6<!--=faz17_yerlesim.json#tek_kare/yeni/yanlis_guven/deger*100-->% | at most 1 point worse |
+| Simulated flight, five new areas, within 25 m | 78.8<!--=faz17_yerlesim.json#ucus/bugunku/basari/deger*100-->% | 93.8<!--=faz17_yerlesim.json#ucus/yeni/basari/deger*100-->% | at most 1 point worse |
+
+- **The first requirement was missed, so the search was not changed.** The gain is 4.1<!--=faz17_yerlesim.json#tek_kare/fark/basari/deger*100--> points [2.5<!--=faz17_yerlesim.json#tek_kare/fark/basari/alt*100-->; 5.9<!--=faz17_yerlesim.json#tek_kare/fark/basari/ust*100-->]: real, but below the 5 points written down before measuring.
+- **The search improved, the outcome did not improve as much.** The right place is among the first 5 candidates in 94.5<!--=faz17_yerlesim.json#neden/adayda/yeni*100-->% of frames instead of 70.9<!--=faz17_yerlesim.json#neden/adayda/bugunku*100-->%. But 12<!--=faz17_yerlesim.json#neden/tavanda_yer--> of the places were already at
+  95% or more, and at the hardest ones matching fails even after the right candidate is found.
+- The gain in flight comes from 15<!--=faz17_yerlesim.json#ucus/ucus--> flights, most of it from one place (Haiti). Details: [ADR 0023](../adr/0023-yerlesimli-arama.md), in Turkish.
+
 ## Limits
 
 - **No real flight.** Frames were cut from drone orthomosaics. The ground is treated as flat; there is no vibration, motion blur or real

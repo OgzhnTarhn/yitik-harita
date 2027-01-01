@@ -30,7 +30,7 @@ Son güncelleme: 1 Ocak 2027.
 | 16 | Uçuş sonu raporu, onarımı dışa aktarma, üç yol aynı ekranda, sesli uyarı | Bitti; yeni kayıtlarla son bakış kaldı |
 | 17 | Aramayı iyileştirme: yerleşimli arama, dört karelik görüş, bütün haritanın kanıtı (ADR 0023) | Bitti, **ilk ölçüt tutmadı**: tek karede +4,1 puan (şart 5), uçuşta %78,8 → %93,8. Varsayılan olmadı; C++ kodu motorda kapalı duruyor |
 | 18 | Uzun ve zor uçuş (3 km), bozulduğu nokta; "bu bölgede harita işe yaramıyor" uyarısı (ADR 0021) | Bitti: haritasız 1 km iki kümede de geçti; bölge uyarısı kabul edilmedi |
-| 19 | Alçak gerçek uçuş ve eski harita (RescueNet kareleri, 2015-2018 haritaları; ADR 0022) | Ölçülüyor: yedi uçuşun hareketi bitti, konumlamanın başı yazıldı |
+| 19 | Alçak gerçek uçuş ve eski harita (RescueNet kareleri, 2015-2018 haritaları; ADR 0022) | Ölçülüyor: yedi uçuşun 2017 ve 2018 haritaları bitti; kaba harita ve keşif uçuşları kaldı |
 | 20 | Pusula düzeltmesi; arazi eğimi hatayı artırıyor mu (ADR 0020) | Bitti: filtre pusulayı zaten düzeltiyor (%63 az sapma), ek düzeltme ve yükseklik modeli gerekmedi |
 | 21 | Otopilot benzetimi (ArduPilot, MAVLink; ADR 0024) | Köprü denendi ve düzeltildi (sahte konumla 1200 m, uydu kapalı); gerçek motorla 20 + 4 uçuşluk ölçüm bekliyor |
 | 22 | Uçuş öncesi harita sağlığı (ADR 0025) | Kod yazıldı; benzersizlik ölçüleri için ekran kartı gerekiyor, sonra seçim ve tek ölçüm |
@@ -46,12 +46,14 @@ Son güncelleme: 1 Ocak 2027.
 - README ve ayrıntılı sonuçlar elle yazılmaz: `.konsey/taslak/` (git dışı) içindeki taslaklardan `veri/readme_kur.py` üretir.
 - Saklı veri `veri/sakli/`; yalnız kapsama/hizalama için açılır.
 
-## Kalınan yer (1 Ocak 2027, 22.30)
+## Kalınan yer (1 Ocak 2027, 23.30)
 
-Kullanıcı ölçümleri yeniden başlattı (22.10). Biten parçalar yazılı, aynı komut kaldığı yerden sürer.
+**Ölçümler kullanıcının isteğiyle durdu (oyun); o "devam" demeden ekran kartı işi başlatma.** Her iş biten parçayı atlar, aynı komut kaldığı yerden sürer.
 
-- **19:** `faz19_gercek_drone.py kos --kume olcum --tur tek,yerlesim`, sonra `--kume kesif --tur yerlesim` (yazılmış olanı atlar); bitince `faz17_skor.py gercek` ve `faz19_gercek_drone.py ozet`.
-- **Yerleşimli aramanın demo ve paket tarafı** yazıldı ama alınmadı (ölçüt tutmadı). Farkı `.konsey/devam/yerlesim-python.patch` (git dışı).
-- **21:** motor 8090'da açıkken her çift için `otopilot.py kos CIFT`, sonra aynısı `--dis-konum-yok --ucus 1`, en son `otopilot.py ozet`. Uçuş başına yaklaşık 3 dakika.
-- **22:** `faz22_kesif.py ozellik` ekran kartı boşalınca, sonra `faz22_saglik.py sec` ve kilit commit'i, en son ölçüm.
+- **19:** yedi ölçüm uçuşu 2017 ve 2018 haritalarında bitti, skorlar hazır; sonuç daha hesaplanmadı. Kalan: bir uçuşun kaba 2018 haritası ve iki keşif uçuşu (yaklaşık 15 dakika), sonra
+  `faz19_gercek_drone.py ozet`. Sonuç ADR 0022'ye, README'nin ilk tablosuna ve rapora yazılır. Sırası: `.konsey/devam/faz19.sh`.
+- **22:** `faz22_kesif.py ozellik --dilim 0/2` ve `1/2`, sonra `faz22_saglik.py sec`; `configs/saglik.json` **commit'lenir**, ondan sonra `ozellik` ve `ozet`. Artık yer yer kaydediyor. `.konsey/devam/faz22.sh`.
+- **21:** Docker açıkken `.konsey/devam/faz21.py` (motoru açar, 20 + 4 uçuş, kapatır; yaklaşık 75 dakika). Motor imajı `yitik-motor-gpu:yerlesim`.
+- **15, 16:** yeni motorla canlı kayıtlar (kalan yol ve "kayan GPS") ve son ekran kontrolü.
+- **17:** kapandı. Yerleşimli aramanın demo ve paket tarafı yazılmıştı, alınmadı; farkı `.konsey/devam/yerlesim-python.patch` (git dışı).
 - **25:** 19. faz bitince README'nin ilk tablosuna gerçek uçuş satırı girer; benzetim satırı çıkar. Geçmiş taraması (183 commit): anahtar, kişisel yol, e-posta, model ağırlığı yok; depo 60 MB, en büyüğü demo paketi.

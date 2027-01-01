@@ -1,4 +1,4 @@
-# 7. Yirmi mülakat sorusu ve kısa cevapları
+# 7. Mülakat soruları ve kısa cevapları
 
 Cevapları ezberleme; her birinde adı geçen dosyayı aç ve kendi cümlenle anlat. Ölçülen sayılar burada yazmaz, çünkü değişebilir;
 güncel sayılar [README](../../README.md) içindeki sonuç tablosundadır.
@@ -76,6 +76,10 @@ aralığı sıfırı içermiyorsa kullanılır (`docs/adr/0001-kabul-olcutleri.m
 Ölçütü gevşetmedim. Nedenini ölçtüm, bir düzeltme turu yaptım, yine tutmadıysa sonucu olumsuz diye yazdım. Örnek: filtrenin
 kendini kurtarması (Faz 9) iki denemede de gereksiz duruş yaptı, ayar açılmadı ve sonuç olumsuz diye yazıldı. Referans kayması kapısı (Faz 2)
 ise ilk yöntemle tutmadı; ölçüt değişmeden ikinci bir yöntemle tuttu ve daha sıkı sayı da yanında veriliyor.
+
+**Ek: Bir iyileştirmen neden sisteme girmedi?**
+Yerleşimli arama görülmemiş 21 yerde başarıyı 4,1 puan artırdı; ölçümden önce yazdığım şart 5 puandı. Eşiği sonuca bakıp indirmedim. Neden bu kadar az arttığını da ölçtüm: doğru yer artık aday
+listesinde, ama kolay yerlerde eski arama da yetiyordu, zor yerlerde bir sonraki adım (eşleştirme) tutmuyor. Yani sıradaki iş arama değil, eşleştirme (ADR 0023).
 
 ## Filtre ve onarım
 
