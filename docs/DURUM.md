@@ -45,3 +45,13 @@ Son güncelleme: 1 Ocak 2027.
 - Bölge hazırlığı ile ekran kartı koşularını aynı anda çalıştırma; bellek yetmiyor.
 - Codex kullanılamıyor (402). Gemini ve Antigravity Claude çalışıyor.
 - Saklı veri `veri/sakli/`; yalnız kapsama/hizalama için açılır.
+
+## Kalınan yer (1 Ocak 2027, 16.00)
+
+- **17:** yeni bölgelerdeki uçuşlar bitti (bugünkü %78,8, yeni %93,8; emin olup yanıldığı kare %3,5 ve %1,5). Uydu pencereleri koşuyor; bitince `faz17_olcum.py ozet`, sonra sonuç ADR 0023'e yazılır.
+- **19:** yedi gerçek uçuş koşuyor (`faz19_gercek_drone.py kos`, yazılmış olanı atlar); bitince `faz17_skor.py gercek` ve `faz19_gercek_drone.py ozet`.
+- **Motor:** yerleşimli arama C++'a taşındı, üç modelin incelemesindeki doğrulanan hatalar düzeltildi. **Henüz derlenmedi**, bu yüzden commit edilmedi; çalışma klasöründe duruyor.
+- **Demo ve paket tarafı:** yazıldı, 30 test geçiyor; son inceleme bekleniyor. Farkı `.konsey/devam/yerlesim-python.patch` (git dışı). Yalnız 17'nin ölçütleri tutarsa alınır; o zaman
+  `demo/paket/guven.json` da yeni aramanın kareleriyle yeniden kurulmalı (`"arama": "yerlesim"`).
+- **22:** `faz22_kesif.py ozellik` ekran kartı boşalınca, sonra `faz22_saglik.py sec` ve kilit commit'i, en son ölçüm.
+- **25:** kısa README taslakları `.konsey/taslak/` içinde; 19. fazın sayısı eksik olduğu için README değişmedi. Geçmiş taraması temiz: anahtar, kişisel yol, e-posta, model ağırlığı yok.
