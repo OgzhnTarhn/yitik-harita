@@ -3,6 +3,7 @@
 import numpy as np
 import pytest
 
+from yitik.izgara import Raster
 from yitik.yerlesim import HucreHaritasi, YerlesimDizini, hucre_maskesi, l2, skor_haritasi, tepeler
 
 
@@ -46,8 +47,25 @@ def test_bos_harita_aday_vermez(harita):
     assert tepeler(skor, dogu, kuzey, (1300.0, 4800.0), 300.0, 5) == []
 
 
-def test_dizin_yalniz_cevreyi_arar_ve_geri_yuklenir(harita, tmp_path):
-    dizin = YerlesimDizini(None, None, _hucreler=harita)
+@pytest.fixture
+def bos():
+    return Raster(np.zeros((960, 1280, 3), np.uint8), np.zeros((960, 1280), bool), 1000.0, 5000.0, 0.5, 32637)
+
+
+def test_aday_hazir_harita_noktasina_yaslanir(harita, bos):
+    dolu = Raster(bos.rgb, ~bos.maske, bos.x0, bos.y0, bos.gsd, bos.epsg)
+    dizin = YerlesimDizini(dolu, None, _hucreler=harita)
+    (yer, skor, _), *_ = dizin.ara(harita.tanim[20:36, 30:46].astype(np.float32), (1250.0, 4850.0), 150.0, 4)
+    assert tuple(yer) in {tuple(m) for m in dizin.izgara}
+    assert np.abs(yer - [1304, 4776]).max() <= 25 and skor == pytest.approx(1.0, abs=1e-4)
+    iki = [(np.array([1301.0, 4776.0]), 0.9, 0), (np.array([1310.0, 4780.0]), 0.8, 1), (np.array([900.0, 0.0]), 0.7, 2)]
+    yasli = dizin.yasla(iki)
+    assert [x[1] for x in yasli] == [0.9, 0.7]  # ayni noktaya dusen ikinci aday bosuna eslestirilmez
+    assert tuple(yasli[1][0]) == (900.0, 0.0)  # hazir nokta uzaksa yer degismez
+
+
+def test_dizin_yalniz_cevreyi_arar_ve_geri_yuklenir(harita, bos, tmp_path):
+    dizin = YerlesimDizini(bos, None, _hucreler=harita)
     sorgu, merkez = harita.tanim[20:36, 30:46].astype(np.float32), (1250.0, 4850.0)
     bulunan = dizin.ara(sorgu, merkez, 150.0, 4)
     tam = tepeler(*skor_haritasi(harita, sorgu, np.ones((16, 16), bool)), merkez, 150.0, 4)
@@ -56,11 +74,11 @@ def test_dizin_yalniz_cevreyi_arar_ve_geri_yuklenir(harita, tmp_path):
     disla = np.hypot(*(dizin.merkezler - bulunan[0][0]).T) < 50
     assert np.hypot(*(dizin.ara(sorgu, merkez, 150.0, 1, disla=disla)[0][0] - bulunan[0][0])) >= 50
     dizin.kaydet(tmp_path / "d.npz")
-    geri = YerlesimDizini.yukle(tmp_path / "d.npz", None, None).ara(sorgu, merkez, 150.0, 4)
+    geri = YerlesimDizini.yukle(tmp_path / "d.npz", bos, None).ara(sorgu, merkez, 150.0, 4)
     assert np.allclose([x[0] for x in geri], [x[0] for x in bulunan])
 
 
-def test_dizin_harita_disinda_aday_vermez(harita):
-    dizin = YerlesimDizini(None, None, _hucreler=harita)
+def test_dizin_harita_disinda_aday_vermez(harita, bos):
+    dizin = YerlesimDizini(bos, None, _hucreler=harita)
     assert dizin.ara(harita.tanim[:16, :16], (90000.0, 4850.0), 300.0, 5) == []
     assert dizin.ara(np.zeros((16, 16, 32)), (1300.0, 4800.0), 300.0, 5) == []

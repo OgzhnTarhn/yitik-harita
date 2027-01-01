@@ -11,10 +11,11 @@ from pathlib import Path
 
 import numpy as np
 
-from yitik.aday import DinoTanimlayici, parca_kes
+from yitik.aday import DinoTanimlayici, parca_kes, parca_merkezleri
 from yitik.izgara import Raster
 
 HUCRE = 16  # bir karenin bir kenarindaki hucre sayisi (224 piksel / 14)
+IZGARA_M, YASLAMA_M = 50.0, 40.0  # harita noktalarinin ucustan once hesaplandigi izgara; bundan uzaksa yaslanmaz
 KATMAN = 10  # DINOv2'nin sondan ikinci katmani; gelistirme verisinde secildi (ADR 0023)
 
 
@@ -30,6 +31,12 @@ def hucre_maskesi(maske: np.ndarray, n: int = HUCRE, en_az: float = 0.9) -> np.n
     t[1:, 1:] = maske.astype(np.int64).cumsum(0).cumsum(1)
     dolu = t[r[1:]][:, c[1:]] - t[r[:-1]][:, c[1:]] - t[r[1:]][:, c[:-1]] + t[r[:-1]][:, c[:-1]]
     return dolu >= en_az * np.outer(np.diff(r), np.diff(c))
+
+
+def sekiz_bit(tanim: np.ndarray) -> tuple[np.ndarray, float]:
+    """Hucre tanimlarini dortte bir yer tutan int8'e cevirir -> (dizi, olcek); deger = dizi x olcek."""
+    olcek = max(float(np.abs(tanim).max()), 1e-9) / 127
+    return np.round(tanim / olcek).astype(np.int8), olcek
 
 
 def hucrele(d: DinoTanimlayici, goruntuler: list[np.ndarray], katmanlar: tuple[int, ...] = (11,)) -> np.ndarray:
@@ -149,6 +156,24 @@ class YerlesimDizini:
         self.hucreler = _hucreler
 
     @cached_property
+    def izgara(self) -> np.ndarray:
+        """Harita noktalari ucustan once bu merkezlerde hesaplanir."""
+        return parca_merkezleri(self.raster, IZGARA_M, self.parca_m)
+
+    def yasla(self, adaylar: list[tuple]) -> list[tuple]:
+        """Adayi en yakin hazir merkeze tasir: 220 m'lik harita parcasi 160 m'lik kareyi yine icine alir."""
+        cikti, gorulen = [], set()
+        for yer, skor, _ in adaylar:
+            if len(self.izgara):
+                uzak = np.hypot(*(self.izgara - yer).T)
+                if uzak.min() <= YASLAMA_M:
+                    yer = self.izgara[uzak.argmin()]
+            if tuple(yer) not in gorulen:
+                gorulen.add(tuple(yer))
+                cikti.append((np.array(yer), skor, len(cikti)))
+        return cikti
+
+    @cached_property
     def merkezler(self) -> np.ndarray:
         """Aranabilen butun yerler (hucre koseleri), satir satir; `ara`nin disla maskesi bu siradadir."""
         h = self.hucreler
@@ -173,7 +198,7 @@ class YerlesimDizini:
         skor, dogu, kuzey = skor_haritasi(alt, tanim, maske)
         if disla is not None:
             skor[np.asarray(disla).reshape(R + 1, C + 1)[r0 : r1 + 1, c0 : c1 + 1]] = -np.inf
-        return tepeler(skor, dogu, kuzey, m, yaricap_m, k, en_az_aralik_m)
+        return self.yasla(tepeler(skor, dogu, kuzey, m, yaricap_m, k, en_az_aralik_m))
 
     def kaydet(self, yol: str | Path) -> None:
         h = self.hucreler
