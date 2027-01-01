@@ -71,6 +71,9 @@ buna göre düzeltilir. Ölçülemezse sıfır alınır ve sonuçta belirtilir.
 Derna'nın sayılması, yaş haritalarının başka mevsimden olması, eksik görüntünün başarısızlık sayılması, aynı gün çekilen iki görüntünün karışması ve
 komşu karelerin bağımsız sayılması.
 
+İlk çalıştırma hiçbir kare üretmeden durdu: gölgedeki tek tük simsiyah pikseller "görüntü yok" sayılmıştı. 9 metrekareden küçük siyah lekeler artık dolu
+sayılıyor. Bu da hiçbir eşleşme sonucu görülmeden düzeltildi.
+
 ## Yanında yapılacak keşif
 
 Bunlardan iddia çıkarılmaz, yalnız açıklama aranır:

@@ -9,9 +9,11 @@ import glob
 import json
 import math
 from concurrent.futures import ThreadPoolExecutor
+from dataclasses import replace
 from datetime import date
 from pathlib import Path
 
+import cv2
 import numpy as np
 from pyproj import Transformer
 
@@ -23,6 +25,7 @@ SONUC = KOK / "results/faz14_afet_yas.json"
 PAY_M, GSD, AL_M = 480.0, 0.30, 25.0
 SINIR, EN_AZ_YER = 0.10, 3
 EN_AZ_DOLU, BLOK_M = 0.99, 250.0
+LEKE_PX = 100  # bundan kucuk bosluk golgedeki siyah pikseldir, eksik goruntu degil (9 metrekare)
 
 
 def pencereler(ayar: dict) -> list[dict]:
@@ -94,7 +97,15 @@ def goruntu(p: dict, gun: str, epsg: int, kutu) -> izgara.Raster:
     yollar = sorted((VERI / "ham" / p["ad"]).glob(f"{gun}_*.tif"))
     if len({y.name.split("_")[1] for y in yollar}) != 1:
         raise SystemExit(f"{p['ad']} {gun}: tek bir uydu cekimi bekleniyordu")
-    return izgara.oku_ortak(yollar, epsg, kutu, GSD)
+    return lekeleri_doldur(izgara.oku_ortak(yollar, epsg, kutu, GSD))
+
+
+def lekeleri_doldur(r: izgara.Raster) -> izgara.Raster:
+    """Dosyada bos deger ile siyah piksel ayni sayidir; kucuk lekeler gercek goruntudur."""
+    _, etiket, olcu, _ = cv2.connectedComponentsWithStats((~r.maske).astype(np.uint8), connectivity=8)
+    leke = olcu[:, cv2.CC_STAT_AREA] < LEKE_PX
+    leke[0] = False  # 0: dolu alan
+    return replace(r, maske=r.maske | leke[etiket])
 
 
 def kayma_olc(soru: izgara.Raster, harita: izgara.Raster) -> dict:

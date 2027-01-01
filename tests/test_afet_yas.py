@@ -11,6 +11,7 @@ KOK = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(KOK / "scripts"))
 
 import afet_yas  # noqa: E402
+from yitik.izgara import Raster  # noqa: E402
 
 AYAR = json.loads((KOK / "configs/afet_yas.json").read_text(encoding="utf8"))
 
@@ -96,3 +97,11 @@ def test_sakli_karar_sayilarla_tutarli():
     assert s["afet_goruldu"]["yer"] == sum(v["goruldu"] for v in sayilan)
     assert s["afet_goruldu"]["iddia"] == (s["afet_goruldu"]["yer"] >= afet_yas.EN_AZ_YER)
     assert s["yas_goruldu"]["iddia"] == (s["yas_goruldu"]["yer"] >= afet_yas.EN_AZ_YER)
+
+
+def test_siyah_lekeler_dolu_sayilir_gercek_bosluk_kalir():
+    maske = np.ones((60, 60), bool)
+    maske[5, 5] = maske[20:25, 20:25] = False  # golge
+    maske[40:, :] = False  # goruntu kenari
+    r = afet_yas.lekeleri_doldur(Raster(np.zeros((60, 60, 3), np.uint8), maske, 0.0, 0.0, 0.3, 32611))
+    assert r.maske[:40].all() and not r.maske[40:].any()
