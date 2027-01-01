@@ -14,7 +14,7 @@ from pathlib import Path
 import numpy as np
 
 import bolge_hazirla
-from yitik import aday, eslestir, izgara, referans, yorunge
+from yitik import aday, eslestir, izgara, referans, yerlesim, yorunge
 from yitik.gorunum import gorunum
 from yitik.kamera import Kamera, Poz, boz, kare_uret
 from yitik.konumla import KareKonumlayici, Olcum
@@ -142,7 +142,18 @@ def konum_sozluk(k):
     }
 
 
-def bolge_kos(bolge, eslestirici, tanimlayici, ortam, roller, adet, tur, olculemeyen=False, ilk_ucus=0):
+def dizin_al(klasor: Path, rol: str, harita, tanimlayici, arama: str = "ozet"):
+    """Haritanin arama dizini; bir kez hesaplanir, bolge klasorunde saklanir."""
+    ad, sinif = {"ozet": ("dizin", aday.HaritaDizini), "yerlesim": ("yerlesim", yerlesim.YerlesimDizini)}[arama]
+    yol = klasor / f"{ad}_{rol}.npz"
+    if yol.exists():
+        return sinif.yukle(yol, harita, tanimlayici)
+    dizin = sinif(harita, tanimlayici)
+    dizin.kaydet(yol)
+    return dizin
+
+
+def bolge_kos(bolge, eslestirici, tanimlayici, ortam, roller, adet, tur, olculemeyen=False, ilk_ucus=0, arama="ozet"):
     klasor = VERI / bolge
     haz = json.loads((klasor / "hazirlik.json").read_text(encoding="utf8"))
     drone = izgara.oku(klasor / "drone.tif")
@@ -173,12 +184,7 @@ def bolge_kos(bolge, eslestirici, tanimlayici, ortam, roller, adet, tur, olculem
         if olculemeyen:  # ADR 0002 ikincil cozumleme: kayma sifir sayilir, yalniz 50 m ustu hata yanlis sayilir
             bilgi = {"dx_m": 0.0, "dy_m": 0.0}
         harita = izgara.oku(klasor / f"harita_{rol}.tif")
-        yol = klasor / f"dizin_{rol}.npz"
-        if yol.exists():
-            dizin = aday.HaritaDizini.yukle(yol, harita, tanimlayici)
-        else:
-            dizin = aday.HaritaDizini(harita, tanimlayici)
-            dizin.kaydet(yol)
+        dizin = dizin_al(klasor, rol, harita, tanimlayici, arama)
         motor = KareKonumlayici(KAMERA, eslestirici, dizin)
         satirlar = []
         for t, (kare, _) in zip(kareler, goruntuler, strict=True):
@@ -216,6 +222,7 @@ def bolge_kos(bolge, eslestirici, tanimlayici, ortam, roller, adet, tur, olculem
 
 
 def main():
+    global VERI
     p = argparse.ArgumentParser()
     p.add_argument("--eslestirici", required=True)
     p.add_argument("--bolge", nargs="*")
@@ -225,10 +232,16 @@ def main():
     p.add_argument("--adet", type=int, default=KARE_SAYISI)
     p.add_argument("--ek", default="", help="cikti klasorune ek ad (deneme kosulari icin)")
     p.add_argument("--ilk-ucus", type=int, default=0, help="ilk ucus numarasi; yeni numara yeni yorunge demek")
+    p.add_argument("--arama", default="ozet", choices=["ozet", "yerlesim"], help="yerlesim: ADR 0023")
+    p.add_argument("--veri", default="gelistirme", help="veri/ altindaki bolge klasoru; yeni: ADR 0019 bolgeleri")
     p.add_argument("--olculemeyen", action="store_true", help="yalniz referansi olculemeyen haritalar")
     a = p.parse_args()
     if a.olculemeyen:
         a.ek += "_olculemeyen"
+    if a.arama != "ozet":
+        a.ek += f"_{a.arama}"
+    if a.veri != VERI.name:
+        VERI, a.ek = KOK / "veri" / a.veri, f"{a.ek}_{a.veri}bolge"
     bolgeler = a.bolge or sorted(q.parent.name for q in VERI.glob("*/hazirlik.json"))
     klasor = CIKTI / ("ucus" if a.tur == "ucus" else "tek_kare") / a.ortam / (a.eslestirici + a.ek)
     klasor.mkdir(parents=True, exist_ok=True)
@@ -238,7 +251,7 @@ def main():
     e, d = eslestir.eslestirici_yap(a.eslestirici), aday.DinoTanimlayici()
     for b in kalan:
         bas = time.time()
-        s = bolge_kos(b, e, d, a.ortam, a.roller, a.adet, a.tur, a.olculemeyen, a.ilk_ucus)
+        s = bolge_kos(b, e, d, a.ortam, a.roller, a.adet, a.tur, a.olculemeyen, a.ilk_ucus, a.arama)
         (klasor / f"{b}.json").write_text(json.dumps(s), encoding="utf8")
         ozet = {}
         for rol, L in s["sonuclar"].items():
