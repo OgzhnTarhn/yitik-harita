@@ -28,11 +28,11 @@ Son güncelleme: 1 Ocak 2027.
 | 14 | Afet mi, harita yaşı mı (ADR 0017) | Bitti: afetin payı 4 yerin 3'ünde (ortalama 12 puan), yaşın payı 4 şehrin hiçbirinde |
 | 15 | Sahte GPS uyarısı, son güvenilir nokta ve kalan yol (ADR 0018) | Ölçüm ve ekran bitti; C++ motorundaki kalan yol derlenip yeni kayıtlar alınacak |
 | 16 | Uçuş sonu raporu, onarımı dışa aktarma, üç yol aynı ekranda, sesli uyarı | Bitti; yeni kayıtlarla son bakış kaldı |
-| 17 | Aramayı iyileştirme: yerleşimli arama, dört karelik görüş, bütün haritanın kanıtı (ADR 0023) | Ölçülüyor: yeni bölgelerdeki uçuşlar bitti, uydu pencerelerinin 32 işinden 23'ü bitti. C++ kodu yazıldı, derlenmedi |
+| 17 | Aramayı iyileştirme: yerleşimli arama, dört karelik görüş, bütün haritanın kanıtı (ADR 0023) | Ölçülüyor: yeni bölgelerdeki uçuşlar bitti, uydu pencerelerinin 32 işinden 23'ü bitti. C++ kodu yazıldı, derlendi, 26 testi geçiyor; gerçek modellerle denenmedi |
 | 18 | Uzun ve zor uçuş (3 km), bozulduğu nokta; "bu bölgede harita işe yaramıyor" uyarısı (ADR 0021) | Bitti: haritasız 1 km iki kümede de geçti; bölge uyarısı kabul edilmedi |
 | 19 | Alçak gerçek uçuş ve eski harita (RescueNet kareleri, 2015-2018 haritaları; ADR 0022) | Ölçülüyor: yedi uçuşun hareketi bitti, konumlamanın başı yazıldı |
 | 20 | Pusula düzeltmesi; arazi eğimi hatayı artırıyor mu (ADR 0020) | Bitti: filtre pusulayı zaten düzeltiyor (%63 az sapma), ek düzeltme ve yükseklik modeli gerekmedi |
-| 21 | Otopilot benzetimi (ArduPilot, MAVLink; ADR 0024) | `scripts/otopilot.py` yazıldı, hiç uçurulmadı. İlk denemede yatış işaretini doğrula |
+| 21 | Otopilot benzetimi (ArduPilot, MAVLink; ADR 0024) | Köprü denendi ve düzeltildi (sahte konumla 1200 m, uydu kapalı); gerçek motorla 20 + 4 uçuşluk ölçüm bekliyor |
 | 22 | Uçuş öncesi harita sağlığı (ADR 0025) | Kod yazıldı; benzersizlik ölçüleri için ekran kartı gerekiyor, sonra seçim ve tek ölçüm |
 | 23 | Tek komutla yeni bölge (ADR 0019) | Dört ölçüt tuttu: 8 yeni bölgenin 5'i açıldı, 3'ü nedenini söyleyip durdu. Bir paket C++ motoruyla daha uçurulacak |
 | 24 | Görüntüyle geri dönüş, gerçek drone kareleriyle (ADR 0026) | Bitti: dört ölçüt de tuttu, 45 dönüşte %95; motora eklenmedi |
@@ -52,8 +52,9 @@ Son güncelleme: 1 Ocak 2027.
 
 - **17:** yeni bölgelerdeki uçuşlar bitti (bugünkü %78,8, yeni %93,8; emin olup yanıldığı kare %3,5 ve %1,5). Uydu pencerelerinden eksik olanlar `faz17_olcum.py afet --arama ozet` (2) ve `--arama yerlesim` (7) ile biter; sonra `faz17_olcum.py ozet`, sonra sonuç ADR 0023'e yazılır.
 - **19:** `faz19_gercek_drone.py kos --kume olcum --tur tek,yerlesim`, sonra `--kume kesif --tur yerlesim` (yazılmış olanı atlar); bitince `faz17_skor.py gercek` ve `faz19_gercek_drone.py ozet`.
-- **Motor:** yerleşimli arama C++'a taşındı, üç modelin incelemesindeki doğrulanan hatalar düzeltildi. **Henüz derlenmedi**, bu yüzden commit edilmedi; çalışma klasöründe duruyor.
-- **Demo ve paket tarafı:** yazıldı, 30 test geçiyor; son inceleme bekleniyor. Farkı `.konsey/devam/yerlesim-python.patch` (git dışı). Yalnız 17'nin ölçütleri tutarsa alınır; o zaman
+- **Motor:** yerleşimli arama C++'a taşındı (`c03d7c5`); derleme uyarısız, 26 test geçiyor. Yeni arama yalnız harita klasöründe hücre tanımları varsa açılır, bugünkü haritalarda davranış aynıdır.
+  Ekran kartı isteyen kısım kaldı: `scripts/onnx_aktar.py --yalniz-arama`, Python ile eşlik (`scripts/motor_eslik.py`), süre ve bellek, 60 kapalı döngü uçuşu.
+- **Demo ve paket tarafı:** yazıldı, 30 test geçiyor, incelemesi bitti. Farkı `.konsey/devam/yerlesim-python.patch` (git dışı). Yalnız 17'nin ölçütleri tutarsa alınır; o zaman
   `demo/paket/guven.json` da yeni aramanın kareleriyle yeniden kurulmalı (`"arama": "yerlesim"`).
 - **22:** `faz22_kesif.py ozellik` ekran kartı boşalınca, sonra `faz22_saglik.py sec` ve kilit commit'i, en son ölçüm.
 - **25:** 19. faz bitince README'nin ilk tablosuna gerçek uçuş satırı girer; benzetim satırı çıkar. Geçmiş taraması (183 commit): anahtar, kişisel yol, e-posta, model ağırlığı yok; depo 60 MB, en büyüğü demo paketi.
