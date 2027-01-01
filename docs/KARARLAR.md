@@ -107,3 +107,5 @@ Her satır: tarih, karar, bakılan seçenekler, neden.
     için oranlar drone sonuçlarıyla yan yana konmaz. Ana sonuç tablosu değişmedi; yalnız "ayrılamıyor" cümlesinin yanına bu deney yazıldı.
 41. **Pusula düzeltmesi ve arazi yüksekliği eklenmedi (ADR 0020).** Filtre pusula hatasını konumlardan zaten öğreniyor; yönü ayrıca ölçmek %16,5 kazandırdı, şart %25'ti. Gerçek
     karelerde hata %10 eğime kadar eğimle büyümedi. İkisi de motora yeni kod ve bellek getireceği için bırakıldı.
+42. **"Bu bölgede harita tutmuyor" uyarısı eklenmedi (ADR 0021).** Yalnız eşleşen kare sayısına bakan 36 kuralın hiçbiri yanlış alarmı %5'in altında tutamadı. Filtrenin
+    belirsizliği de katılınca yanlış alarm kalmadı ama haritasız yolların yarısından azı yakalandı. Konum haritasız yolda iyi taşındığı için ekranda kalan yol göstergesi yeterli görüldü.

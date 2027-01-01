@@ -29,7 +29,7 @@ Son güncelleme: 1 Ocak 2027.
 | 15 | Sahte GPS uyarısı, son güvenilir nokta ve kalan yol (ADR 0018) | Ölçüm ve ekran bitti; C++ motorundaki kalan yol derlenip yeni kayıtlar alınacak |
 | 16 | Uçuş sonu raporu, onarımı dışa aktarma, üç yol aynı ekranda, sesli uyarı | Bitti; yeni kayıtlarla son bakış kaldı |
 | 17 | Aramayı iyileştirme (20 aday, ucuz ön eleme) | Bekliyor |
-| 18 | Uzun ve zor uçuş (3 km), bozulduğu nokta; "bu bölgede harita işe yaramıyor" uyarısı | Bekliyor |
+| 18 | Uzun ve zor uçuş (3 km), bozulduğu nokta; "bu bölgede harita işe yaramıyor" uyarısı (ADR 0021) | Bitti: haritasız 1 km iki kümede de geçti; bölge uyarısı kabul edilmedi |
 | 19 | Alçak gerçek uçuş ve uydu haritası (UAV-VisLoc; önce lisans) | Bekliyor |
 | 20 | Pusula düzeltmesi; arazi eğimi hatayı artırıyor mu (ADR 0020) | Bitti: filtre pusulayı zaten düzeltiyor (%63 az sapma), ek düzeltme ve yükseklik modeli gerekmedi |
 | 21 | Otopilot benzetimi (ArduPilot, MAVLink) | Bekliyor |

@@ -253,7 +253,9 @@ def kosul_ozeti(ucuslar: list[dict]) -> dict:
             s[ad] |= {
                 "bosluk_sonu_hata_ortanca_m": round(float(np.median([x["hata"][bosluk(x)[1] - 1] for x in k])), 1),
                 "tutunan_ucus": sum(x is not None for x in t),
-                "tutunma_ortanca_m": float(np.median([x for x in t if x is not None])) if any(t) else None,
+                "tutunma_ortanca_m": float(np.median([x for x in t if x is not None]))
+                if any(x is not None for x in t)
+                else None,
             }
     return s
 
