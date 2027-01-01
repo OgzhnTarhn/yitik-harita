@@ -1,0 +1,202 @@
+{
+ "ayar": {
+  "taban_m": 4.0,
+  "kat": 2.7,
+  "ani_kat": 3.2,
+  "gecersiz_std_m": 25.0,
+  "etkin_sinir_m": 20.0
+ },
+ "gps": {
+  "yer": 16,
+  "ucus": 152,
+  "temiz_deneme": 760,
+  "yanlis_alarm": {
+   "deger": 0.025,
+   "alt": 0.0,
+   "ust": 0.0625
+  },
+  "hizlar": {
+   "0.5": {
+    "deneme": 711,
+    "etkin_oran": {
+     "deger": 0.8231,
+     "alt": 0.7122,
+     "ust": 0.9231
+    },
+    "etkinken": {
+     "deger": 0.9908,
+     "alt": 0.9771,
+     "ust": 1.0
+    },
+    "hepsi": {
+     "deger": 0.9203,
+     "alt": 0.8458,
+     "ust": 0.9779
+    },
+    "sapma_ortanca_m": 14.0
+   },
+   "1.0": {
+    "deneme": 755,
+    "etkin_oran": {
+     "deger": 0.8473,
+     "alt": 0.7622,
+     "ust": 0.9285
+    },
+    "etkinken": {
+     "deger": 0.9653,
+     "alt": 0.9359,
+     "ust": 0.9885
+    },
+    "hepsi": {
+     "deger": 0.8784,
+     "alt": 0.7963,
+     "ust": 0.9516
+    },
+    "sapma_ortanca_m": 16.0
+   },
+   "2.0": {
+    "deneme": 753,
+    "etkin_oran": {
+     "deger": 0.8269,
+     "alt": 0.7456,
+     "ust": 0.9062
+    },
+    "etkinken": {
+     "deger": 0.9723,
+     "alt": 0.9543,
+     "ust": 0.9887
+    },
+    "hepsi": {
+     "deger": 0.8615,
+     "alt": 0.8001,
+     "ust": 0.9221
+    },
+    "sapma_ortanca_m": 16.0
+   }
+  },
+  "ortalama": {
+   "etkinken": 0.9761,
+   "etkin_oran": 0.8324
+  },
+  "gecti": true
+ },
+ "kalan_yol": {
+  "filtrenin_bildigi": {
+   "ucus": 152,
+   "uzun_degil": {
+    "deger": 0.9896,
+    "alt": 0.9688,
+    "ust": 1.0
+   },
+   "tahmin_ortanca_m": 600.0,
+   "gercek_ortanca_m": 1300.0,
+   "tahmin_aralik_m": [
+    420.0,
+    640.0
+   ]
+  },
+  "sabit_yon_4_derece": {
+   "ucus": 152,
+   "uzun_degil": {
+    "deger": 0.7451,
+    "alt": 0.6458,
+    "ust": 0.8339
+   },
+   "tahmin_ortanca_m": 600.0,
+   "gercek_ortanca_m": 910.0,
+   "tahmin_aralik_m": [
+    420.0,
+    640.0
+   ]
+  },
+  "iki_kat": {
+   "ucus": 152,
+   "uzun_degil": {
+    "deger": 0.8169,
+    "alt": 0.7154,
+    "ust": 0.9054
+   },
+   "tahmin_ortanca_m": 600.0,
+   "gercek_ortanca_m": 760.0,
+   "tahmin_aralik_m": [
+    420.0,
+    640.0
+   ]
+  },
+  "gecti": true
+ },
+ "gps_motor": {
+  "yer": 6,
+  "ucus": 60,
+  "temiz_deneme": 300,
+  "yanlis_alarm": {
+   "deger": 0.0633,
+   "alt": 0.0,
+   "ust": 0.17
+  },
+  "hizlar": {
+   "0.5": {
+    "deneme": 205,
+    "etkin_oran": {
+     "deger": 0.896,
+     "alt": 0.688,
+     "ust": 1.0
+    },
+    "etkinken": {
+     "deger": 0.996,
+     "alt": 0.988,
+     "ust": 1.0
+    },
+    "hepsi": {
+     "deger": 0.964,
+     "alt": 0.9,
+     "ust": 1.0
+    },
+    "sapma_ortanca_m": 14.0
+   },
+   "1.0": {
+    "deneme": 243,
+    "etkin_oran": {
+     "deger": 0.972,
+     "alt": 0.916,
+     "ust": 1.0
+    },
+    "etkinken": {
+     "deger": 0.996,
+     "alt": 0.988,
+     "ust": 1.0
+    },
+    "hepsi": {
+     "deger": 0.98,
+     "alt": 0.948,
+     "ust": 1.0
+    },
+    "sapma_ortanca_m": 16.0
+   },
+   "2.0": {
+    "deneme": 240,
+    "etkin_oran": {
+     "deger": 0.98,
+     "alt": 0.94,
+     "ust": 1.0
+    },
+    "etkinken": {
+     "deger": 0.986,
+     "alt": 0.966,
+     "ust": 1.0
+    },
+    "hepsi": {
+     "deger": 0.978,
+     "alt": 0.96,
+     "ust": 0.996
+    },
+    "sapma_ortanca_m": 16.0
+   }
+  },
+  "ortalama": {
+   "etkinken": 0.9927,
+   "etkin_oran": 0.9493
+  },
+  "gecti": false
+ }
+}

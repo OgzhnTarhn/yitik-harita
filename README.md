@@ -226,6 +226,24 @@ Algılayıcı hataları iki sütunda da yapay eklendi. Hedef en çok %3'tü. Ben
 6. bölümdeki gerçek kareler bu ayarla tek uçuş gibi oynatılınca, ilk 10 kareden sonra hepsi 25 m içinde kaldı (yalnız haritayla %95,2<!--=faz13_hareket_2.json#gercek_ucus/yalniz_harita_basari*100-->). Harita günceldi, pusula ve yükseklik hatası yapaydı,
 kareler daha önce görülmüştü ve bu tek uçuştur; kanıt değil, gösterimdir. Ölçütler ve ayrıntı: [ADR 0016](docs/adr/0016-goruntuden-hareket.md).
 
+### 8. GPS yanlışsa fark ediliyor mu?
+
+Kesilen GPS görülür, **yavaşça kayan** GPS görülmez: konum normal biçimde gelmeye devam eder. Sistem yerini kameradan ayrıca bulduğu için ikisini karşılaştırıyor
+ve "GPS ile harita uyuşmuyor" diyor. Hangisinin yanlış olduğunu söylemiyor, çünkü bunu bilemez. GPS, konum hesabına hiç girmiyor.
+
+152<!--=faz15_uyari.json#gps/ucus--> yeni benzetim uçuşunda (16<!--=faz15_uyari.json#gps/yer--> yer, eski harita) GPS'e saniyede 0,5-2 m büyüyen bir kayma eklendi. Radyo sinyali üretilmedi.
+
+| | Sonuç | Hedef |
+|---|---|---|
+| Kayma 25 m'ye varmadan uyarı, denetim etkinken | %97,6<!--=faz15_uyari.json#gps/ortalama/etkinken*100--> | en az %90 |
+| Temiz uçuşta yanlış alarm | %2,5<!--=faz15_uyari.json#gps/yanlis_alarm/deger*100--> [0,0<!--=faz15_uyari.json#gps/yanlis_alarm/alt*100-->; 6,2<!--=faz15_uyari.json#gps/yanlis_alarm/ust*100-->] | en çok %5 |
+| Denetimin etkin olduğu kayma | %83,2<!--=faz15_uyari.json#gps/ortalama/etkin_oran*100--> | en az %70 |
+
+- Denetim, konumun kendisi çok belirsizken kapanıyor ve ekran bunu yazıyor. Kapalı olduğu anlar da sayılınca kayma hızına göre %86,2<!--=faz15_uyari.json#gps/hizlar/2.0/hepsi/deger*100--> ile %92,0<!--=faz15_uyari.json#gps/hizlar/0.5/hepsi/deger*100--> arası yakalanıyor.
+- **C++ motorunun 60<!--=faz15_uyari.json#gps_motor/ucus--> kayıtlı uçuşunda yanlış alarm %6,3<!--=faz15_uyari.json#gps_motor/yanlis_alarm/deger*100-->, hedefin üstünde.** Çoğu, filtrenin yanlış yerden fazla emin olduğu tek bir yerden geliyor.
+- Harita işe yaramaz olunca ekran ayrıca "haritasız yaklaşık şu kadar yol" diyor. Söylenen yol uçuşların %99,0<!--=faz15_uyari.json#kalan_yol/filtrenin_bildigi/uzun_degil/deger*100-->'unda gerçekte gidilebilenden uzun çıkmadı, ama pusulada filtrenin
+  bilmediği 4° hata olunca bu %74,5<!--=faz15_uyari.json#kalan_yol/sabit_yon_4_derece/uzun_degil/deger*100-->'e düşüyor. Ayrıntı: [ADR 0018](docs/adr/0018-gps-uyarisi-ve-kalan-yol.md).
+
 ## Demo
 
 Docker kurulu olmalı.

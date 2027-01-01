@@ -57,3 +57,25 @@ geçmedi; yani uyarının haber vereceği kötü uçuş yok. 3 kilometrelik uçu
 - Yanlış GPS yalnız yavaş ve düz bir kayma olarak benzetildi. Ani sıçrama daha kolay yakalanır; aracın hareketine uydurulan bir kayma daha zor olabilir.
 - Kalkışta GPS yanlışsa filtre de yanlış yerden başlar; bu durum sınanmıyor.
 - Kalan yol hesabı hareket ölçümünün hatasını bildiğini varsayar. Daha kötü iki hareket ölçümüyle de denenip yanında yazılır.
+
+## Sonuç (1 Ocak 2027)
+
+Ölçüm bir kez yapıldı: 152<!--=faz15_uyari.json#gps/ucus--> yeni uçuş, 16<!--=faz15_uyari.json#gps/yer--> yer. Köşeli parantez, yerler yeniden örneklenerek bulunan %95 aralığıdır.
+
+| | Sonuç | Ölçüt | |
+|---|---|---|---|
+| Yakalama (denetim etkinken, üç hızın ortalaması) | %97,6<!--=faz15_uyari.json#gps/ortalama/etkinken*100--> | en az %90 | tuttu |
+| Yanlış alarm | %2,5<!--=faz15_uyari.json#gps/yanlis_alarm/deger*100--> [0,0<!--=faz15_uyari.json#gps/yanlis_alarm/alt*100-->; 6,2<!--=faz15_uyari.json#gps/yanlis_alarm/ust*100-->] | en çok %5 | tuttu |
+| Denetimin etkin olduğu kayma | %83,2<!--=faz15_uyari.json#gps/ortalama/etkin_oran*100--> | en az %70 | tuttu |
+| Kalan yol, gerçekte gidilebilenden uzun değil | %99,0<!--=faz15_uyari.json#kalan_yol/filtrenin_bildigi/uzun_degil/deger*100--> | en az %80 | tuttu |
+
+Denetimin etkin olmadığı anlar da sayılınca yakalama, saniyede 0,5, 1 ve 2 metre kaymada %92,0<!--=faz15_uyari.json#gps/hizlar/0.5/hepsi/deger*100-->, %87,8<!--=faz15_uyari.json#gps/hizlar/1.0/hepsi/deger*100--> ve %86,2<!--=faz15_uyari.json#gps/hizlar/2.0/hepsi/deger*100-->.
+Uyarı geldiğinde GPS ortanca 14-16 metre sapmıştı.
+
+**C++ motorunun uçtuğu 60<!--=faz15_uyari.json#gps_motor/ucus--> kayıtta yanlış alarm %6,3<!--=faz15_uyari.json#gps_motor/yanlis_alarm/deger*100--> [0,0<!--=faz15_uyari.json#gps_motor/yanlis_alarm/alt*100-->; 17,0<!--=faz15_uyari.json#gps_motor/yanlis_alarm/ust*100-->], yani %5 sınırının üstünde.** Yakalama orada %99,3<!--=faz15_uyari.json#gps_motor/ortalama/etkinken*100-->.
+Alarmların çoğu Dandora'da onarılmış haritayla geliyor: filtre 11-15 metre yanılırken kendinden fazla emin. Yani uyarı o anda "GPS ile harita uyuşmuyor"
+derken haklı, ama yanlış olan harita. Kararın dayandığı ölçüm 152 uçuşluk küme olduğu için özellik ekrana kondu; motor sonucu yanına yazıldı ve eşik
+sonradan değiştirilmedi.
+
+**Kalan yol temkinli, ama yalnız hareket hatası bilindiğinde.** Söylenen ortanca 600<!--=faz15_uyari.json#kalan_yol/filtrenin_bildigi/tahmin_ortanca_m--> m, gerçekte gidilebilen 1.300<!--=faz15_uyari.json#kalan_yol/filtrenin_bildigi/gercek_ortanca_m--> m. Pusulada filtrenin bilmediği 4° sabit hata varsa söylenen yol
+uçuşların %74,5<!--=faz15_uyari.json#kalan_yol/sabit_yon_4_derece/uzun_degil/deger*100-->'inde, gürültü iki katıysa %81,7<!--=faz15_uyari.json#kalan_yol/iki_kat/uzun_degil/deger*100-->'sinde güvenli. Ekran bu yüzden sayıyı aşağı yuvarlıyor ve "yaklaşık" diyor.

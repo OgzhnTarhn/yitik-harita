@@ -237,6 +237,24 @@ The sensor errors were added artificially in both columns. The target was at mos
 When the real frames of section 6 were replayed as one flight with this setting, all of them stayed within 25 m after the first 10 frames (map alone: 95.2%<!--=faz13_hareket_2.json#gercek_ucus/yalniz_harita_basari*100-->). The map was up to date, the compass and
 height errors were artificial, the frames had been seen before and it is a single flight, so this is a demonstration, not evidence. Criteria and details: [ADR 0016](docs/adr/0016-goruntuden-hareket.md), in Turkish.
 
+### 8. Does it notice a wrong GPS?
+
+A lost GPS is visible; a **slowly drifting** GPS is not, because positions keep arriving normally. The system also finds its position from the camera, so it compares the two
+and says "GPS and map disagree". It does not say which one is wrong, because it cannot know. GPS never enters the position estimate.
+
+In 152<!--=faz15_uyari.json#gps/ucus--> new simulated flights (16<!--=faz15_uyari.json#gps/yer--> places, old map) a drift growing by 0.5-2 m per second was added to GPS. No radio signal was generated.
+
+| | Result | Target |
+|---|---|---|
+| Warning before the drift reaches 25 m, while the check is active | 97.6<!--=faz15_uyari.json#gps/ortalama/etkinken*100-->% | at least 90% |
+| False alarm in clean flights | 2.5<!--=faz15_uyari.json#gps/yanlis_alarm/deger*100-->% [0.0<!--=faz15_uyari.json#gps/yanlis_alarm/alt*100-->; 6.2<!--=faz15_uyari.json#gps/yanlis_alarm/ust*100-->] | at most 5% |
+| Drifts during which the check was active | 83.2<!--=faz15_uyari.json#gps/ortalama/etkin_oran*100-->% | at least 70% |
+
+- The check switches off when the position itself is too uncertain, and the screen says so. Counting those moments too, 86.2<!--=faz15_uyari.json#gps/hizlar/2.0/hepsi/deger*100-->% to 92.0<!--=faz15_uyari.json#gps/hizlar/0.5/hepsi/deger*100-->% of drifts are caught, depending on speed.
+- **In 60<!--=faz15_uyari.json#gps_motor/ucus--> recorded flights of the C++ engine the false alarm rate is 6.3<!--=faz15_uyari.json#gps_motor/yanlis_alarm/deger*100-->%, above the target.** Most come from one place where the filter is too sure of a wrong position.
+- When the map stops helping, the screen also says "about this far without a map". The stated distance was not longer than what was really possible in 99.0<!--=faz15_uyari.json#kalan_yol/filtrenin_bildigi/uzun_degil/deger*100-->% of flights, but
+  with a 4° compass error the filter does not know about, that drops to 74.5<!--=faz15_uyari.json#kalan_yol/sabit_yon_4_derece/uzun_degil/deger*100-->%. Details: [ADR 0018](docs/adr/0018-gps-uyarisi-ve-kalan-yol.md).
+
 ## Demo
 
 You need Docker.
