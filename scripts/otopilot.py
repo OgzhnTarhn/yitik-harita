@@ -1,6 +1,6 @@
 """ArduPilot benzetimi uydu konumu olmadan, haritadan bulunan konumla ucar (ADR 0024).
 
-Kurulum: uv pip install pymavlink; ArduPilot'un resmi benzetim programi veri/otopilot/arducopter olarak iner (indir).
+Kurulum: uv sync --group otopilot; 'indir' ArduPilot'un resmi benzetim programini veri/otopilot klasorune indirir.
 Motor:   konum motoru 8090'da, ust klasorunde cift adlariyla haritalar (scripts/kapali_dongu.py ile ayni duzen).
 Kullanim: indir | kos CIFT [--ucus 5] [--dis-konum-yok] | ozet -> results/faz21_otopilot.json
 """
@@ -27,6 +27,7 @@ from yitik.kopru import AkisHareketi, KonumKoprusu, YerelCerceve
 
 KOK = Path(__file__).resolve().parents[1]
 KLASOR, CIKTI = KOK / "veri/otopilot", KOK / "veri/sonuc/otopilot"
+SONUC = KOK / "results/faz21_otopilot.json"
 ADRES = "https://firmware.ardupilot.org/Copter/stable/SITL_x86_64_linux_gnu/arducopter"
 AYARLAR = "https://raw.githubusercontent.com/ArduPilot/ardupilot/master/Tools/autotest/default_params/copter.parm"
 KAP, PORT = "yitik-otopilot", 5760
@@ -267,7 +268,7 @@ class Ucus:
         havuz.shutdown(wait=True)
         son = self.c.harita(*a.gercek()[:2])
         s |= {"durum": durum, "varis_hatasi_m": round(float(np.hypot(*(son - rota[-1]))), 1),
-              "yol_m": self.uzunluk, "iletiler": a.yazilar[-8:]}  # fmt: skip
+              "yol_m": self.uzunluk, "iletiler": [x for x in a.yazilar if x[0] >= ucus_bas]}  # fmt: skip
         a.uydu(True)
         return s
 
@@ -310,12 +311,47 @@ def kos(cift: str, adet: int, dis_konum: bool, port: int) -> None:
               round(float(np.percentile(g, 95))), "ms", s["iletiler"][-2:], flush=True)  # fmt: skip
 
 
+def ozetle(ucuslar: list[dict]) -> dict:
+    """ADR 0024'teki dort olcu. Yanlis varis: gorev bitti sayildi ama gercek konum hedeften uzak."""
+    ara = np.concatenate([u["gonderim_ms"] for u in ucuslar])
+    vardi = [u["durum"] == "vardi" for u in ucuslar]
+    yakin = [u["varis_hatasi_m"] <= HEDEF_M for u in ucuslar]
+    hata = [u["varis_hatasi_m"] for u, v in zip(ucuslar, vardi, strict=True) if v]
+    return {
+        "ucus": len(ucuslar),
+        "varan": sum(v and y for v, y in zip(vardi, yakin, strict=True)),
+        "yanlis_varis": sum(v and not y for v, y in zip(vardi, yakin, strict=True)),
+        "varis_hatasi_ortanca_m": float(np.median(hata)) if hata else None,
+        "gonderim_p95_ms": float(np.percentile(ara, 95)) if len(ara) else None,
+        "ekf_kopmasi": sum(any("ekf failsafe" in m.lower() for _, m in u["iletiler"]) for u in ucuslar),
+        "durumlar": {d: sum(u["durum"] == d for u in ucuslar) for d in sorted({u["durum"] for u in ucuslar})},
+        "yol_m": round(sum(u["yol_m"] for u in ucuslar)),
+    }
+
+
+def ozet() -> None:
+    oku = {ek: [json.loads((CIKTI / f"{c}{ek}.json").read_text(encoding="utf8")) for c in CIFT_LISTESI]
+           for ek in ("", "_yalniz")}  # fmt: skip
+    hepsi, yalniz = (ozetle([u for x in oku[ek] for u in x]) for ek in ("", "_yalniz"))
+    c = {"haritali": hepsi, "dis_konumsuz": yalniz,
+         "ciftler": {a: ozetle(x) for a, x in zip(CIFT_LISTESI, oku[""], strict=True)}}  # fmt: skip
+    c["olcut"] = {
+        "varis": hepsi["ucus"] == 20 and hepsi["varan"] >= 18, "yanlis_varis": hepsi["yanlis_varis"] == 0,
+        "hiz": hepsi["gonderim_p95_ms"] <= 250, "kopma": hepsi["ekf_kopmasi"] == 0,
+    }  # fmt: skip
+    SONUC.write_text(json.dumps(c, ensure_ascii=False, indent=1) + "\n", encoding="utf8")
+    print(json.dumps({k: c[k] for k in ("haritali", "dis_konumsuz", "olcut")}, ensure_ascii=False, indent=1))
+
+
 if __name__ == "__main__":
     p = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    p.add_argument("is_", choices=("indir", "kos"))
+    p.add_argument("is_", choices=("indir", "kos", "ozet"))
     p.add_argument("cift", nargs="?", choices=CIFT_LISTESI)
     p.add_argument("--ucus", type=int, default=5)
     p.add_argument("--dis-konum-yok", action="store_true")
     p.add_argument("--port", type=int, default=8090)
     p = p.parse_args()
-    indir() if p.is_ == "indir" else kos(p.cift, p.ucus, not p.dis_konum_yok, p.port)
+    if p.is_ == "kos":
+        kos(p.cift, p.ucus, not p.dis_konum_yok, p.port)
+    else:
+        {"indir": indir, "ozet": ozet}[p.is_]()
