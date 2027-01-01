@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import argparse
 import copy
+import hashlib
 import json
 import math
 import mimetypes
@@ -220,10 +221,13 @@ class Onarimlar:
         self._kilit = threading.Lock()
         self._hazirla_kilit = threading.Lock()
         self._durum_yolu = self._motor_harita / "durum.json"
+        paket_ham = (self._paket / "paket.json").read_bytes()
+        # Ortak alanda baska bolgenin resmi kalmis olabilir; ad pakete ozel
+        self._onarilmis_jpg = self._motor_harita / f"onarilmis-{hashlib.sha256(paket_ham).hexdigest()[:12]}.jpg"
         self._hazir_kume: frozenset[int] | None = None
         self.guncel_harita: Raster | None = None  # son kurulan onarilmis harita
 
-        paket_veri = json.loads((self._paket / "paket.json").read_text(encoding="utf-8"))
+        paket_veri = json.loads(paket_ham)
         self._liste: list[dict[str, Any]] = copy.deepcopy(paket_veri.get("onarimlar", []))
         self._durumu_yukle()
 
@@ -245,7 +249,8 @@ class Onarimlar:
         harita = {o["id"]: o for o in kayitli if isinstance(o, dict) and "id" in o}
         for o in self._liste:
             k = harita.get(o["id"])
-            if k is not None and k.get("durum") in _GECERLI_ONARIM_DURUMLARI:
+            ayni_yer = k is not None and k.get("kose") == o.get("kose")  # kimlikler her pakette o1'den baslar
+            if ayni_yer and k.get("durum") in _GECERLI_ONARIM_DURUMLARI:
                 o["durum"] = k["durum"]
                 o["zaman"] = k.get("zaman")
 
@@ -269,8 +274,8 @@ class Onarimlar:
             return frozenset(i + 1 for i, o in enumerate(self._liste) if o["durum"] == "onaylandi")
 
     def onarilmis_goruntu_yolu(self) -> Path:
-        """Onayli bolge varsa DIR/onarilmis.jpg, yoksa PAKET/harita/eski.jpg yolunu doner."""
-        onarilmis_jpg = self._motor_harita / "onarilmis.jpg"
+        """Onayli bolge varsa onarilmis haritanin resmini, yoksa PAKET/harita/eski.jpg yolunu doner."""
+        onarilmis_jpg = self._onarilmis_jpg
         if self.onayli_var_mi() and onarilmis_jpg.is_file():
             return onarilmis_jpg
         return self._paket / "harita" / "eski.jpg"
@@ -338,11 +343,11 @@ class Onarimlar:
         return disa_aktar.goruntu_bilgisi(self.onayli_drone(), paket["bolge"], tarih, drone_atif)
 
     def hazirla(self) -> Path:
-        """Mevcut onayli bolgeler icin DIR/onarilmis/ klasorunu ve DIR/onarilmis.jpg dosyasini kurar."""
+        """Mevcut onayli bolgeler icin DIR/onarilmis/ klasorunu ve onarilmis haritanin resmini kurar."""
         with self._hazirla_kilit:
             kodlar = self.onayli_kodlar()
             hedef_klasor = self._motor_harita / "onarilmis"
-            onarilmis_jpg = self._motor_harita / "onarilmis.jpg"
+            onarilmis_jpg = self._onarilmis_jpg
             if self._hazir_kume == kodlar and (hedef_klasor / "harita.png").is_file() and onarilmis_jpg.is_file():
                 return hedef_klasor
 

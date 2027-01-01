@@ -264,7 +264,7 @@ def test_onarim_hazirla_geri_al_ve_kalicilik(tmp_path: Path):
 
     # onarilmis.jpg eski.jpg ile ayni boyutta olmali
     eski_jpg = resim.oku(paket / "harita/eski.jpg")
-    onar_jpg = resim.oku(motor_harita / "onarilmis.jpg")
+    onar_jpg = resim.oku(next(motor_harita.glob("onarilmis-*.jpg")))
     assert onar_jpg is not None and onar_jpg.shape == eski_jpg.shape
 
     if os.name == "posix":  # motor kapta baska kullaniciyla okur
@@ -568,3 +568,16 @@ def test_disa_aktarma_onay_ister_ve_uydu_pikseli_icermez(tmp_path: Path):
         sunucu.ucus.kapat()
         sunucu.shutdown()
         sunucu.server_close()
+
+
+def test_baska_bolgenin_onayi_ve_resmi_kullanilmaz(tmp_path: Path):
+    """Ortak alan baska bir pakette kalmis olabilir; onarim kimlikleri her pakette ayni."""
+    paket, _, motor_harita = _sentetik_paket_kur(tmp_path)
+    motor_harita.mkdir(parents=True, exist_ok=True)
+    baska = [{"id": "r1", "kose": [0, 0, 1, 1], "durum": "onaylandi", "zaman": "2026-01-01T00:00:00Z"}]
+    (motor_harita / "durum.json").write_text(json.dumps(baska), encoding="utf8")
+    (motor_harita / "onarilmis-baska.jpg").write_bytes(b"baska bolge")
+    onarimlar = Onarimlar(paket, motor_harita, lambda parcalar: np.zeros((len(parcalar), 768), np.float32))
+    assert not onarimlar.onayli_var_mi()
+    onarimlar.karar_ver("r1", "onaylandi")
+    assert onarimlar.onarilmis_goruntu_yolu() == paket / "harita/eski.jpg"
