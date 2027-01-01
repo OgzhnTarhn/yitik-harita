@@ -34,14 +34,16 @@ KAP, PORT = "yitik-otopilot", 5760
 CIFT_LISTESI = ("canoas-25-28", "canoas-dogu-28", "dandora", "ruai-yeni-dandora3")
 YUKSEKLIK_M, HIZ_MS = 100.0, 10.0
 KARE_S, AKIS_S = 2.0, 0.2  # motora giden kare ve otopilota giden konum araligi
+HIZ_STD_MS = 1.0  # goruntuden olculen hizin hatasi; otopilot bunu iletiden degil ayardan okur
+HAZIRLIK_KATI = 4  # yerde bekleme, kalkis ve baslangica gidis (hepsi uyduyla) bu kadar hizli benzetilir
 UYDULU_M, VARIS_M, HEDEF_M, BEKLEME_S = 100.0, kd.VARIS_M, 25.0, 30.0
 GUIDED, KAYNAK_KOMUTU = 4, 42007  # MAV_CMD_SET_EKF_SOURCE_SET
 # 1. kaynak uydu, 2. kaynak dis konum; yukseklik hep barometre, yon hep pusula
 PARAMETRELER = {
-    "VISO_TYPE": 1, "VISO_DELAY_MS": 0, "VISO_POS_M_NSE": 1.0,
+    "VISO_TYPE": 1, "VISO_DELAY_MS": 0, "VISO_POS_M_NSE": 1.0, "VISO_VEL_M_NSE": HIZ_STD_MS,
     "EK3_SRC1_POSXY": 3, "EK3_SRC1_VELXY": 3, "EK3_SRC1_POSZ": 1, "EK3_SRC1_VELZ": 3, "EK3_SRC1_YAW": 1,
     "EK3_SRC2_POSXY": 6, "EK3_SRC2_VELXY": 6, "EK3_SRC2_POSZ": 1, "EK3_SRC2_VELZ": 0, "EK3_SRC2_YAW": 1,
-    "SIM_WIND_SPD": 3, "SIM_WIND_DIR": 220, "ARMING_CHECK": 0,
+    "SIM_WIND_SPD": 3, "SIM_WIND_DIR": 220,
 }  # fmt: skip
 
 
@@ -79,7 +81,7 @@ class Arac:
         self.mav, self.son, self.yazilar, self._dur = mavutil.mavlink, {}, [], False
         self.bas = time.time()
         self.m.wait_heartbeat(timeout=60)
-        for ad, hz in {"SIMSTATE": 20, "SIM_STATE": 20, "ATTITUDE": 20, "GLOBAL_POSITION_INT": 10,
+        for ad, hz in {"SIMSTATE": 50, "SIM_STATE": 50, "ATTITUDE": 50, "GLOBAL_POSITION_INT": 10,
                        "GPS_GLOBAL_ORIGIN": 1, "EKF_STATUS_REPORT": 2}.items():  # fmt: skip
             no = getattr(self.mav, f"MAVLINK_MSG_ID_{ad}")
             self.komut(self.mav.MAV_CMD_SET_MESSAGE_INTERVAL, no, 1e6 / hz)
@@ -89,6 +91,11 @@ class Arac:
     def t(self) -> float:
         return time.time() - self.bas
 
+    def saat(self) -> float:
+        """Otopilotun kendi saati (s): son iletisinin damgasi ve ondan bu yana gecen sure."""
+        i = self.son["ATTITUDE"]
+        return i.time_boot_ms / 1000 + self.t() - i.gelis
+
     def _oku(self) -> None:
         while not self._dur:
             i = self.m.recv_match(blocking=True, timeout=1)
@@ -96,12 +103,13 @@ class Arac:
                 continue
             if i.get_type() == "STATUSTEXT":
                 self.yazilar.append((round(self.t(), 1), i.text))
+            i.gelis = self.t()  # ileti ve gelis ani tek okumada alinabilsin
             self.son[i.get_type()] = i
 
     def _nabiz(self) -> None:
         while not self._dur:
             self.m.mav.heartbeat_send(self.mav.MAV_TYPE_GCS, self.mav.MAV_AUTOPILOT_INVALID, 0, 0, 0)
-            time.sleep(1)
+            time.sleep(0.25)
 
     def komut(self, no: int, *p: float) -> None:
         p = [*p, *[0] * (7 - len(p))]
@@ -127,10 +135,10 @@ class Arac:
     def mod(self) -> int:
         return self.son["HEARTBEAT"].custom_mode if "HEARTBEAT" in self.son else -1
 
-    def gercek(self) -> tuple[float, float, float, float, float, float]:
-        """Benzetimin bildigi enlem, boylam, yerden yukseklik, yon, yunuslama, yatis."""
+    def gercek(self) -> tuple[float, float, float, float, float, float, float]:
+        """Benzetimin bildigi enlem, boylam, yerden yukseklik, yon, yunuslama, yatis ve bunlarin gelis ani."""
         s = self.son["SIMSTATE"]
-        return s.lat / 1e7, s.lng / 1e7, self.son["SIM_STATE"].alt, s.yaw, s.pitch, s.roll
+        return s.lat / 1e7, s.lng / 1e7, self.son["SIM_STATE"].alt, s.yaw, s.pitch, s.roll, s.gelis
 
     def inanilan(self) -> tuple[float, float]:
         g = self.son["GLOBAL_POSITION_INT"]
@@ -147,15 +155,27 @@ class Arac:
 
         a = self.son["ATTITUDE"]
         q = QuaternionBase([a.roll, a.pitch, a.yaw])
-        govde = q.dcm.transposed() * type(q.dcm.a)(float(hiz[0]), float(hiz[1]), 0.0)
+        govde = (q.dcm.T @ [float(hiz[0]), float(hiz[1]), 0.0]).tolist()
         konum_kov, hiz_kov = [0.0] * 21, [0.0] * 21
         konum_kov[0] = konum_kov[6] = std_m**2
         konum_kov[11], hiz_kov[0], hiz_kov[6], hiz_kov[11] = 1.0, 0.25, 0.25, 1.0
         z = -self.son["GLOBAL_POSITION_INT"].relative_alt / 1000
         self.m.mav.odometry_send(
             int(t * 1e6), self.mav.MAV_FRAME_LOCAL_FRD, self.mav.MAV_FRAME_BODY_FRD, *map(float, yerel), z,
-            list(q.q), govde.x, govde.y, govde.z, 0, 0, 0, konum_kov, hiz_kov, sifirlama % 256,
+            list(q.q), *govde, 0, 0, 0, konum_kov, hiz_kov, sifirlama % 256,
             self.mav.MAV_ESTIMATOR_TYPE_VISION, 100)  # fmt: skip
+
+    def calistir(self, c: YerelCerceve) -> None:
+        """Motorlari calistirir. Otopilot dis konum gelmeden izin vermez; yerde uyduyla bilinen konum gonderilir."""
+        son, no = time.time() + 60, 0
+        while not self.son["HEARTBEAT"].base_mode & self.mav.MAV_MODE_FLAG_SAFETY_ARMED:
+            if time.time() > son:
+                raise RuntimeError(f"Motorlar 60 saniyede çalışmadı; son iletiler: {self.yazilar[-5:]}")
+            self.konum_gonder(self.saat(), c.yerel(c.harita(*self.inanilan())), np.zeros(2), 1.0, 0)
+            if no % 20 == 19:
+                self.komut(self.mav.MAV_CMD_COMPONENT_ARM_DISARM, 1)
+            no += 1
+            time.sleep(0.1)
 
     def kapat(self) -> None:
         self._dur = True
@@ -181,9 +201,13 @@ class Ucus:
         """Harita konumunu drone mozaiginin cercevesine tasir; kayma birkac metre oldugu icin tek adim yeter."""
         return np.asarray(en, float) - (self.haritaya(en) - np.asarray(en, float))
 
-    def cek(self, adim: int) -> tuple[np.ndarray, float, Poz, np.ndarray]:
-        """Gercek pozdan kare, gecerli piksel orani, algilayicilarin bildirdigi poz ve gercek konum."""
-        enlem, boylam, h, yaw, pitch, roll = self.a.gercek()
+    def cek(self, adim: int) -> tuple[float, np.ndarray, float, Poz, np.ndarray]:
+        """Karenin cekildigi an, gercek pozdan kare, gecerli piksel orani, algilayicilarin o andaki pozu, gercek konum.
+
+        Algilayicilar kare cizilmeden okunur: 100 m'de 1 derecelik egim farki yerde 1,7 m eder.
+        """
+        o, yukseklik = self.a.son["ATTITUDE"], self.a.son["GLOBAL_POSITION_INT"].relative_alt / 1000
+        enlem, boylam, h, yaw, pitch, roll, an = self.a.gercek()
         p = self.c.harita(enlem, boylam)
         kuzey = self.c.yakinsama(p)
         r = self.rng
@@ -191,15 +215,14 @@ class Ucus:
              "bulaniklik": r.uniform(0, 3), "parlaklik": r.uniform(-20, 20), "kontrast": r.uniform(0.8, 1.2),
              "jpeg": int(r.integers(60, 96))}  # fmt: skip
         kare, oran = kare_yap(t, self.drone, "temiz")
-        o = self.a.son["ATTITUDE"]
-        h_olcum = self.a.son["GLOBAL_POSITION_INT"].relative_alt / 1000 * self.h_olcek
-        return kare, oran, Poz(0, 0, h_olcum, o.yaw - kuzey + self.pusula, o.pitch, -o.roll), p
+        return an, kare, oran, Poz(0, 0, yukseklik * self.h_olcek, o.yaw - kuzey + self.pusula, o.pitch, -o.roll), p
 
     def uc(self, dis_konum: bool) -> dict:
         a, rota = self.a, self.rota
         a.uydu(True)
         a.hedef(*self.c.dunya(rota[0]))
         a.bekle(lambda: np.hypot(*(self.c.harita(*a.inanilan()) - rota[0])) < 5, 240, "Başlangıç noktasına varış")
+        a.ayar("SIM_SPEEDUP", 1)
         time.sleep(3)
         bas = self.haritaya(rota[0]) + self.rng.normal(0, kd.BASLANGIC_STD_M, 2)
         self.motor.baslat(bas, 10.0)
@@ -210,8 +233,8 @@ class Ucus:
         ucus_bas, son_gonderim, adim = a.t(), None, 0
         a.hedef(*self.c.dunya(rota[1]))
         while a.t() - ucus_bas < 2.5 * self.uzunluk / HIZ_MS:
-            t, adim = a.t(), adim + 1
-            kare, oran, olcum, gercek = self.cek(adim)
+            dongu, adim = a.t(), adim + 1
+            t, kare, oran, olcum, gercek = self.cek(adim)
             if oran < 0.5:
                 durum = "goruntu_alanindan_cikti"
                 break
@@ -234,7 +257,7 @@ class Ucus:
                 aci = self.c.yakinsama(dunya)
                 hiz = np.array([simdi.hiz[1] * math.cos(aci) - simdi.hiz[0] * math.sin(aci),
                                 simdi.hiz[1] * math.sin(aci) + simdi.hiz[0] * math.cos(aci)])  # fmt: skip
-                a.konum_gonder(a.t(), self.c.yerel(dunya), hiz, simdi.std_m, simdi.sifirlama)
+                a.konum_gonder(a.saat(), self.c.yerel(dunya), hiz, simdi.std_m, simdi.sifirlama)
                 if son_gonderim is not None:
                     s["gonderim_ms"].append(round(1000 * (a.t() - son_gonderim)))
                 son_gonderim = a.t()
@@ -264,7 +287,7 @@ class Ucus:
                     durum = "vardi"
                     break
                 a.hedef(*self.c.dunya(rota[hedef]))
-            time.sleep(max(0.0, AKIS_S - (a.t() - t)))
+            time.sleep(max(0.0, AKIS_S - (a.t() - dongu)))
         havuz.shutdown(wait=True)
         son = self.c.harita(*a.gercek()[:2])
         s |= {"durum": durum, "varis_hatasi_m": round(float(np.hypot(*(son - rota[-1]))), 1),
@@ -289,6 +312,7 @@ def kos(cift: str, adet: int, dis_konum: bool, port: int) -> None:
         with benzetim(enlem, boylam):
             a = Arac()
             try:
+                a.ayar("SIM_SPEEDUP", HAZIRLIK_KATI)
                 a.bekle(lambda a=a: {"GPS_GLOBAL_ORIGIN", "SIMSTATE", "SIM_STATE", "GLOBAL_POSITION_INT"} <= set(a.son)
                         and a.son["EKF_STATUS_REPORT"].flags & 0x10, 90, "Uydu konumu")  # fmt: skip
                 o = a.son["GPS_GLOBAL_ORIGIN"]
@@ -297,8 +321,9 @@ def kos(cift: str, adet: int, dis_konum: bool, port: int) -> None:
                 a.ayar("WPNAV_SPEED_UP", 800)
                 a.komut(a.mav.MAV_CMD_DO_SET_MODE, 1, GUIDED)
                 a.bekle(lambda a=a: a.mod == GUIDED, 20, "GUIDED kipi")
-                a.komut(a.mav.MAV_CMD_COMPONENT_ARM_DISARM, 1)
-                time.sleep(2)
+                a.ayar("SIM_SPEEDUP", 1)
+                a.calistir(c)
+                a.ayar("SIM_SPEEDUP", HAZIRLIK_KATI)
                 a.komut(a.mav.MAV_CMD_NAV_TAKEOFF, 0, 0, 0, 0, 0, 0, YUKSEKLIK_M)
                 a.bekle(lambda a=a: a.gercek()[2] > 0.97 * YUKSEKLIK_M, 90, "Kalkış")
                 s = Ucus(a, motor, drone, halkalar, c, cift, no).uc(dis_konum)

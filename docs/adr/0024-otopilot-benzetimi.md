@@ -42,3 +42,20 @@ bekleniyor.
 - Benzetimdir: gerçek otopilot donanımı, telsiz ve rüzgârlı hava yok; benzetimin rüzgârı 3 m/s'dir.
 - İlk ve ikinci görüntü farklı tarihli drone uçuşlarındandır ama kamera kusursuzdur (donma, titreşim bulanıklığı yok).
 - Kod yalnız bilinen noktalar arasında uçurur; iniş, engelden kaçınma ve otomatik hedef seçimi yoktur.
+
+## Ölçümden önceki hata ayıklama (1 Ocak 2027)
+
+Köprü, konum motoru **yerine** gerçek konuma 2 m gürültü ekleyen bir cevaplayıcıyla denendi; ekran kartı kullanılmadı. Bunlar ölçüm değildir, ölçütler ve yollar değişmedi.
+İlk dört deneme `canoas-25-28` çiftinin 0. yolundaydı (ölçümde de var); sonrakiler ölçümde olmayan `ruai-ward-chokka` çiftinde yapıldı.
+
+| Görülen | Neden | Yapılan |
+|---|---|---|
+| Otopilot motorları çalıştırmıyor ("VisOdom: not healthy") | Dış konum seçiliyse uçmadan önce veri ister | Köprü yerdeyken uyduyla bilinen konumu gönderir; denetim kapatılmadı |
+| İlk iletide hata | Hızı gövde eksenine çeviren satır hiç çalışmamıştı | Düzeltildi, testi yazıldı |
+| Uydu kesildikten 2 saniye sonra EKF failsafe: konumun ret oranı 0,01, hızınki 2,2 | Otopilot hız belirsizliğini iletiden değil `VISO_VEL_M_NSE` ayarından okur (varsayılan 0,1 m/s) | Ayar 1,0 m/s. Sonraki uçuşta ölçülen hata eksen başına 0,8 m/s |
+| Araç yatarken hızda 6 m/s'ye varan hata | Kare bir anın pozundan çiziliyor, eğim çizim bittikten sonra okunuyordu | Kare, eğim ve zaman damgası aynı anda alınır |
+
+Yatış ve yunuslama işaretleri otopilotun dönüş matrisiyle karşılaştırıldı (`tests/test_otopilot.py`). Yerde bekleme, kalkış ve başlangıç noktasına gidiş uyduyla yapıldığı ve ölçülmediği için 4 kat hızlı
+benzetilir; ölçülen kısım gerçek zamandadır.
+
+Bu düzeltmelerle deneme uçuşu 1200 m'lik yolu uydu kapalıyken tamamladı. Konum sahte cevaplayıcıdan geldiği için bu, yalnız köprünün çalıştığını gösterir.
