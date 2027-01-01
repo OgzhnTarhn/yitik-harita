@@ -1,0 +1,165 @@
+{
+ "aciklama": "ADR 0017. soru: karelerin kesildigi goruntu; yakin: ayni donemin baska goruntusu (null: goruntunun kendisi); once/eski: sinanan harita. Ayni gunde iki cekim varsa adin sonunda uydu cekiminin kodu var. karar: sayima giren yer. merkez: enlem, boylam.",
+ "yarim_kenar_m": 500,
+ "kare": 80,
+ "afet": [
+  {
+   "ad": "altadena",
+   "olay": "yangın, 7 Ocak 2025",
+   "hasar": "agir",
+   "hasarli": [
+    34.19353,
+    -118.13118
+   ],
+   "saglam": [
+    34.16202,
+    -118.12534
+   ],
+   "soru": "2025-01-14_10400100A07CE400",
+   "yakin": "2025-01-15",
+   "once": "2025-01-01",
+   "karar": true
+  },
+  {
+   "ad": "paiporta",
+   "olay": "sel, 29 Ekim 2024",
+   "hasar": "agir",
+   "hasarli": [
+    39.43273,
+    -0.42056
+   ],
+   "saglam": [
+    39.46462,
+    -0.39614
+   ],
+   "soru": "2024-11-09",
+   "yakin": "2024-11-10",
+   "once": "2024-10-26",
+   "karar": true
+  },
+  {
+   "ad": "porto-alegre",
+   "olay": "su baskını, Mayıs 2024",
+   "hasar": "agir",
+   "hasarli": [
+    -29.98276,
+    -51.19554
+   ],
+   "saglam": [
+    -30.01077,
+    -51.17071
+   ],
+   "soru": "2024-05-07",
+   "yakin": "2024-05-09",
+   "once": "2024-02-02",
+   "karar": true
+  },
+  {
+   "ad": "fort-myers-beach",
+   "olay": "kasırga Ian, 28 Eylül 2022",
+   "hasar": "agir",
+   "hasarli": [
+    26.45305,
+    -81.94967
+   ],
+   "saglam": [
+    26.49209,
+    -81.94517
+   ],
+   "soru": "2022-10-03",
+   "yakin": "2022-09-30_10300100DB06A700",
+   "once": "2022-01-21",
+   "karar": true
+  },
+  {
+   "ad": "derna",
+   "olay": "baraj seli, 10 Eylül 2023",
+   "hasar": "agir",
+   "hasarli": [
+    32.76365,
+    22.64186
+   ],
+   "saglam": [
+    32.74983,
+    22.66402
+   ],
+   "soru": "2023-09-13",
+   "yakin": null,
+   "once": "2023-07-01",
+   "karar": false
+  },
+  {
+   "ad": "mandalay",
+   "olay": "deprem, 28 Mart 2025",
+   "hasar": "hafif",
+   "hasarli": [
+    21.9527,
+    96.07861
+   ],
+   "saglam": [
+    21.9249,
+    96.08798
+   ],
+   "soru": "2025-04-03_1030010110B24A00",
+   "yakin": "2025-03-31",
+   "once": "2025-03-23",
+   "karar": false
+  }
+ ],
+ "yas": [
+  {
+   "ad": "marakes",
+   "merkez": [
+    31.63,
+    -8.007
+   ],
+   "soru": "2023-08-28",
+   "yakin": "2023-08-06",
+   "eski": [
+    "2022-07-31",
+    "2021-05-02",
+    "2019-07-21"
+   ],
+   "asil": "2019-07-21"
+  },
+  {
+   "ad": "taroudant",
+   "merkez": [
+    30.47316,
+    -8.88
+   ],
+   "soru": "2018-07-17",
+   "yakin": "2018-07-29",
+   "eski": [
+    "2022-09-20"
+   ],
+   "asil": "2022-09-20"
+  },
+  {
+   "ad": "kingston",
+   "merkez": [
+    17.985,
+    -76.812
+   ],
+   "soru": "2025-10-20",
+   "yakin": "2025-10-31",
+   "eski": [
+    "2023-10-15"
+   ],
+   "asil": "2023-10-15"
+  },
+  {
+   "ad": "tampa",
+   "merkez": [
+    27.954,
+    -82.499
+   ],
+   "soru": "2024-02-06_1050010038C4D200",
+   "yakin": "2024-02-01",
+   "eski": [
+    "2022-03-13"
+   ],
+   "asil": "2022-03-13"
+  }
+ ]
+}

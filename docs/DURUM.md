@@ -1,6 +1,6 @@
 # Durum
 
-Son güncelleme: 31 Aralık 2026.
+Son güncelleme: 1 Ocak 2027.
 
 | Faz | Durum | Sonuç |
 |---|---|---|
@@ -20,7 +20,23 @@ Son güncelleme: 31 Aralık 2026.
 
 ## Sonraki işler
 
-Ölçüme dayalı öncelik sırası ve Faz 9-15 önerisi: [rapor/yol-haritasi.md](rapor/yol-haritasi.md).
+1 Ocak 2027'de kalan bütün işler fazlara ayrıldı. Sırayla yapılır; ölçüm gereken her fazda ölçüt önce ADR olarak yazılır. Eski gerekçeler:
+[rapor/yol-haritasi.md](rapor/yol-haritasi.md).
+
+| Faz | İş | Durum |
+|---|---|---|
+| 14 | Afet mi, harita yaşı mı (ADR 0017) | Sürüyor |
+| 15 | Sahte GPS uyarısı, son güvenilir nokta ve kalan yol (ADR 0018) | Sürüyor |
+| 16 | Uçuş sonu raporu, onarımı dışa aktarma, üç yol aynı ekranda, sesli uyarı | Bekliyor |
+| 17 | Aramayı iyileştirme (20 aday, ucuz ön eleme) | Bekliyor |
+| 18 | Uzun ve zor uçuş (3 km), bozulduğu nokta; "bu bölgede harita işe yaramıyor" uyarısı | Bekliyor |
+| 19 | Alçak gerçek uçuş ve uydu haritası (UAV-VisLoc; önce lisans) | Bekliyor |
+| 20 | Pusula düzeltmesi; arazi eğimi hatayı artırıyor mu | Bekliyor |
+| 21 | Otopilot benzetimi (ArduPilot, MAVLink) | Bekliyor |
+| 22 | Uçuş öncesi harita sağlığı | Bekliyor |
+| 23 | Tek komutla yeni bölge | Bekliyor |
+| 24 | Görüntüyle geri dönüş (19. faza bağlı) | Bekliyor |
+| 25 | Yayın hazırlığı; lisans ve depoyu açma kararı kullanıcının | Bekliyor |
 
 ## Bilinmesi gerekenler
 
