@@ -52,6 +52,22 @@ def test_iyi_ucusta_uyari_yanlis_alarm_bozuk_ucusta_degil():
     assert f18.uyari_sonucu(ucus(0, hata=80.0, p=0.1), AYAR)["tur"] == "disarida"
 
 
+def test_ikinci_turda_uyari_belirsizlik_de_ister():
+    k = ucus(0, p=0.1)
+    assert not f18.uyari_sonucu(k, AYAR, std_m=25)["uyardi"]
+    k["std"] = [30.0] * 151
+    assert f18.uyari_sonucu(k, AYAR, std_m=25)["uyardi"]
+
+
+def test_kural_secimi_yanlis_alarm_sinirini_gecen_yoksa_bos_doner():
+    u = [{"grup": g, "kosullar": {"temel": ucus(0, p=0.1), "bos1000": ucus(1000)}} for g in "abc"]
+    assert f18.kural_sec(u, [(AYAR, 0.0)])["secilen"] is None
+    s = f18.kural_sec(
+        [{"grup": x["grup"], "kosullar": {"temel": ucus(0), "bos1000": ucus(1000)}} for x in u], [(AYAR, 0.0)]
+    )
+    assert s["secilen"]["yakalama"]["oran"]["deger"] == 1.0 and s["uygun"] == 1
+
+
 def test_tutunma_bes_kare_ister():
     k = ucus(500, hata=5.0, kayip_hata=lambda i: 60.0)
     k["hata"][55], k["hata"][57] = 60.0, 60.0

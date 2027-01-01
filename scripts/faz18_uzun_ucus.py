@@ -36,6 +36,10 @@ GORUS_M = 190.0  # parcanin yari kenari (110) + karenin gordugu alanin yari kena
 
 BASARI_M, KOTU_M, SON_KARE, TUTUNMA_KARE, ISINMA_KARE = 25.0, 50.0, 10, 5, 10
 KURAL_ADAYLARI = [BolgeAyari(*k) for k in itertools.product((10, 15, 20), (0.3, 0.5, 0.7), (1, 2, 3, 4))]
+IKINCI_TUR = [
+    (BolgeAyari(*k), std)
+    for *k, std in itertools.product((5, 8, 10, 15, 20), (0.3, 0.5, 0.7), (1, 2, 3), (0, 8, 10, 12, 15, 18, 20, 25))
+]
 SECIM_YANLIS_ALARM = 0.05
 
 
@@ -179,10 +183,13 @@ def tutunma_m(k: dict) -> float | None:
     return None
 
 
-def uyari_sonucu(k: dict, ayar: BolgeAyari) -> dict:
-    """tur: yakalama (haritasiz yol var), alarm (yok ve ucus iyi), disarida (yok ama ucus bozuk)."""
+def uyari_sonucu(k: dict, ayar: BolgeAyari, std_m: float = 0.0) -> dict:
+    """tur: yakalama (haritasiz yol var), alarm (yok ve ucus iyi), disarida (yok ama ucus bozuk).
+
+    std_m: ikinci turda uyari icin filtre belirsizliginin de en az bu kadar olmasi istenir.
+    """
     d = BolgeDenetimi(ayar)
-    u, hata = np.array([d.kare(p) for p in k["p"]]), np.asarray(k["hata"])
+    u, hata = np.array([d.kare(p) for p in k["p"]]) & (np.asarray(k["std"]) >= std_m), np.asarray(k["hata"])
     if not k["bosluk_m"]:
         iyi = (hata[ISINMA_KARE:] <= KOTU_M).all()
         return {"tur": "alarm" if iyi else "disarida", "uyardi": bool(u.any()), "oran": float(u.mean())}
@@ -195,8 +202,8 @@ def uyari_sonucu(k: dict, ayar: BolgeAyari) -> dict:
     return {"tur": "yakalama", "uyardi": bool(len(gelen)), "gecikme_m": int(gelen[0]) * ADIM_M if len(gelen) else None}
 
 
-def uyari_ozeti(ucuslar: list[dict], ayar: BolgeAyari) -> dict:
-    r = [(u["grup"], uyari_sonucu(k, ayar)) for u in ucuslar for k in u["kosullar"].values()]
+def uyari_ozeti(ucuslar: list[dict], ayar: BolgeAyari, std_m: float = 0.0) -> dict:
+    r = [(u["grup"], uyari_sonucu(k, ayar, std_m)) for u in ucuslar for k in u["kosullar"].values()]
     s = {"disarida": sum(x["tur"] == "disarida" for _, x in r)}
     for tur in ("yakalama", "alarm"):
         x = [(g, v) for g, v in r if v["tur"] == tur]
@@ -206,11 +213,24 @@ def uyari_ozeti(ucuslar: list[dict], ayar: BolgeAyari) -> dict:
     return s | {"gecikme_ortanca_m": float(np.median(gec)) if gec else None}
 
 
-def kural_sec(ucuslar: list[dict]) -> BolgeAyari:
-    """Yanlis alarmi en cok %5 olanlar arasinda en cok yakalayan; esitlikte en erken uyaran."""
-    olculen = [(a, uyari_ozeti(ucuslar, a)) for a in KURAL_ADAYLARI]
-    uygun = [(a, s) for a, s in olculen if s["alarm"]["oran"]["deger"] <= SECIM_YANLIS_ALARM]
-    return max(uygun, key=lambda x: (x[1]["yakalama"]["oran"]["deger"], -(x[1]["gecikme_ortanca_m"] or 1e9)))[0]
+def kural_sec(ucuslar: list[dict], adaylar: list[tuple[BolgeAyari, float]]) -> dict:
+    """Yanlis alarmi en cok %5 olanlar arasinda en cok yakalayan, esitlikte en erken uyaran; yoksa secilen bos."""
+    olculen = [(a, std, uyari_ozeti(ucuslar, a, std)) for a, std in adaylar]
+
+    def yaz(x):
+        a, std, o = x
+        return {"kare": a.kare, "esik": a.esik, "en_az": a.en_az, "std_m": std} | o
+
+    def yakalama(x):
+        return x[2]["yakalama"]["oran"]["deger"], -(x[2]["gecikme_ortanca_m"] or 1e9)
+
+    uygun = [x for x in olculen if x[2]["alarm"]["oran"]["deger"] <= SECIM_YANLIS_ALARM]
+    return {
+        "aday": len(olculen),
+        "uygun": len(uygun),
+        "secilen": yaz(max(uygun, key=yakalama)) if uygun else None,
+        "en_az_yanlis_alarm": yaz(min(olculen, key=lambda x: (x[2]["alarm"]["oran"]["deger"], -yakalama(x)[0]))),
+    }
 
 
 def kosul_ozeti(ucuslar: list[dict]) -> dict:
@@ -253,21 +273,27 @@ def ozet() -> None:
             "yerler": {u["ad"]: {k: basarili(v) for k, v in u["kosullar"].items()} for u in ucuslar},
         }
         if kume == "gelistirme":
-            kural = kural_sec(ucuslar)
-            s["kural"] = {"kare": kural.kare, "esik": kural.esik, "en_az": kural.en_az}
+            # Ikinci tur (tek duzeltme): filtrenin belirsizligi de kurala katildi
+            s["uyari"] = {
+                "ilk_tur": kural_sec(ucuslar, [(k, 0.0) for k in KURAL_ADAYLARI]),
+                "ikinci_tur": kural_sec(ucuslar, IKINCI_TUR),
+            }
             bozulan = [
                 k
                 for k in ("bos500", "bos1000", "bos1500", "bos2000")
                 if s[kume]["kosullar"][k]["basari"]["deger"] < 0.8
             ]
             s["bozuldugu_bosluk_m"] = KOSULLAR[bozulan[0]][1] if bozulan else None
-        s[kume]["uyari"] = uyari_ozeti(ucuslar, kural)
+        secilen = s["uyari"]["ilk_tur"]["secilen"] or s["uyari"]["ikinci_tur"]["secilen"]
+        if secilen:
+            kural = BolgeAyari(secilen["kare"], secilen["esik"], secilen["en_az"])
+            s[kume]["uyari"] = uyari_ozeti(ucuslar, kural, secilen["std_m"])
     SONUC.write_text(json.dumps(s, ensure_ascii=False, indent=1) + "\n", encoding="utf8", newline="\n")
     for kume in ("gelistirme", "yeni"):
         if kume in s:
             print(kume, s[kume]["yer"], "yer", {k: v["basari"] for k, v in s[kume]["kosullar"].items()})
-            print("  uyari", s[kume]["uyari"])
-    print("kural", s["kural"], "bozuldugu bosluk", s["bozuldugu_bosluk_m"])
+            print("  uyari", s[kume].get("uyari", "olculmedi: gelistirmede uygun kural yok"))
+    print("bozuldugu bosluk", s["bozuldugu_bosluk_m"], "\nuyari", s["uyari"])
 
 
 if __name__ == "__main__":

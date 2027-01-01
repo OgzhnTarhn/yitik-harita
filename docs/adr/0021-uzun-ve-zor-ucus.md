@@ -60,3 +60,13 @@ Yeni bölgelerde 3 km'lik yol üçten az yere sığarsa uyarı "kabul edildi" de
 - Benzetimdir; kareler drone mozaiğinden kesildi, hareket üretildi. Rüzgâr yok.
 - Haritasız yol yapaydır: gerçek bir yıkım alanında doğru parçalar biraz tutabilir, yanlış eşleşmelerin türü farklı olabilir.
 - Uçuş başına bir yol ve bir gürültü örneği var. Yer sayısı az, aralıklar geniş olacak.
+
+## Ek, 1 Ocak 2027: uyarı kuralının seçimi
+
+Yeni bölgelerin uyarı sonucuna bakılmadan yazıldı. Geliştirme yerlerinin 21'ine 3 km'lik yol sığdı.
+
+- **İlk tur:** yalnız eşleşen kare sayısına bakan 36 kuralın hiçbiri yanlış alarmı %5'in altında tutamadı. Üç yerde eşleşme seyrek olduğu hâlde konum 20 m'nin
+  altında kalıyor, yani "harita tutmuyor" ile "konum bozuluyor" aynı şey değil.
+- **İkinci tur (izinli tek düzeltme):** kurala filtrenin kendi belirsizliği de katıldı. 360 kuraldan ikisi yanlış alarm sınırını geçti.
+- **Kilitlenen kural:** son 15 karenin hiçbirinde olasılık 0,3'e varmıyorsa ve belirsizlik en az 25 m ise uyar. Geliştirmede yakalaması düşük (sayılar
+  `results/faz18_uzun_ucus.json` içinde), ölçütü geçmesi beklenmiyor. Yine de yeni bölgelerde bir kez, bu hâliyle ölçülür; başka tur yapılmaz.
