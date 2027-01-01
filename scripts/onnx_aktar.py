@@ -8,6 +8,7 @@ Fark sinirlarin disindaysa 1 ile biter.
 
 import argparse
 import math
+import os
 from pathlib import Path
 
 import numpy as np
@@ -19,6 +20,7 @@ from lightglue import lightglue as lg_modul
 from yitik import aday, eslestir, yerlesim
 
 KOK = Path(__file__).resolve().parents[1]
+os.environ["ORT_DISABLE_TELEMETRY"] = "1"  # onnxruntime asagida, bundan sonra yuklenir
 NOKTA = 2048
 KARE_PX, HARITA_PX = 640, 880
 

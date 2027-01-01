@@ -4,6 +4,7 @@
 #include <array>
 #include <cmath>
 #include <cstdint>
+#include <cstdlib>
 #include <cstring>
 #include <filesystem>
 #include <limits>
@@ -25,6 +26,12 @@ constexpr int kDinoBoyut = 768;
 constexpr int kTanimBoyut = 128;
 constexpr float kAlikedSkorEsik = 0.01f;
 constexpr float kLightGlueGuvenEsik = 0.1f;
+
+// ONNX Runtime'in resmi surumleri kullanim bilgisini Microsoft'a gonderir; motor disariya baglanmamali
+Ort::Env ortam_ac() {
+  setenv("ORT_DISABLE_TELEMETRY", "1", 1);
+  return Ort::Env{ORT_LOGGING_LEVEL_WARNING, "yitik"};
+}
 
 Ort::Session oturum_yukle(Ort::Env& ortam, const Ort::SessionOptions& ayar, const std::filesystem::path& yol) {
   if (!std::filesystem::exists(yol)) {
@@ -86,7 +93,7 @@ void rgb_dino_chw(const cv::Mat& rgb, std::vector<float>& cikti) {
 }  // namespace
 
 struct Modeller::Ic {
-  Ort::Env ortam{ORT_LOGGING_LEVEL_WARNING, "yitik"};
+  Ort::Env ortam = ortam_ac();
   Ort::MemoryInfo bellek{Ort::MemoryInfo::CreateCpu(OrtArenaAllocator, OrtMemTypeDefault)};
   std::unique_ptr<Ort::Session> aliked_kare;
   std::unique_ptr<Ort::Session> aliked_harita;

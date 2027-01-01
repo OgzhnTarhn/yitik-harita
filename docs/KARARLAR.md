@@ -111,3 +111,5 @@ Her satır: tarih, karar, bakılan seçenekler, neden.
     belirsizliği de katılınca yanlış alarm kalmadı ama haritasız yolların yarısından azı yakalandı. Konum haritasız yolda iyi taşındığı için ekranda kalan yol göstergesi yeterli görüldü.
 43. **Görüntüyle geri dönüş işe yaradı, araştırma kodunda kaldı (ADR 0026).** Gerçek drone karelerinde hedeflerin dördü de tuttu. Motora taşımak bellek ister (giderken görülen
     karelerin özellikleri saklanır) ve belirsizliği "ize göre" olduğu için ekranda ayrıca anlatılması gerekir; ikisi de ayrı iş.
+44. **ONNX Runtime'ın kullanım bilgisi gönderimi kapatıldı.** Kütüphanenin 1.32 sürümü bu bilgiyi varsayılan olarak Microsoft'a HTTPS ile gönderiyor (kendi `Privacy.md` dosyası). İnternetsiz çalışması
+    gereken bir motor dışarıya bağlanmamalı. `ORT_DISABLE_TELEMETRY` motorun ve demo sunucusunun içinde, kütüphane yüklenmeden verilir; böylece nasıl çalıştırılırsa çalıştırılsın kapalıdır.

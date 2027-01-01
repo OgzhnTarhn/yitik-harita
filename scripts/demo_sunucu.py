@@ -26,12 +26,16 @@ from typing import Any
 
 import cv2
 import numpy as np
-import onnxruntime as ort
 import requests
 
 _BETIK_DIZINI = Path(__file__).resolve().parent
 if str(_BETIK_DIZINI) not in sys.path:
     sys.path.insert(0, str(_BETIK_DIZINI))
+
+# ONNX Runtime'in resmi surumleri kullanim bilgisini Microsoft'a gonderir; kutuphane yuklenmeden kapatilir
+os.environ["ORT_DISABLE_TELEMETRY"] = "1"
+
+import onnxruntime as ort  # noqa: E402
 
 import kapali_dongu  # noqa: E402
 from yitik import disa_aktar, izgara, neden, resim  # noqa: E402

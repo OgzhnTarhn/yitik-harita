@@ -7,6 +7,7 @@ import io
 import json
 import math
 import os
+import subprocess
 import sys
 import threading
 import time
@@ -581,3 +582,21 @@ def test_baska_bolgenin_onayi_ve_resmi_kullanilmaz(tmp_path: Path):
     assert not onarimlar.onayli_var_mi()
     onarimlar.karar_ver("r1", "onaylandi")
     assert onarimlar.onarilmis_goruntu_yolu() == paket / "harita/eski.jpg"
+
+
+def test_onnxruntime_yuklenirken_kullanim_bilgisi_gonderimi_kapalidir() -> None:
+    """Kutuphane ortam degiskenine baslarken bakar; sonradan kapatmak gec kalir."""
+    kod = """
+import os, sys
+os.environ.pop("ORT_DISABLE_TELEMETRY", None)
+class Bak:
+    def find_spec(self, ad, yol=None, hedef=None):
+        if ad == "onnxruntime":
+            print("deger", os.environ.get("ORT_DISABLE_TELEMETRY"))
+sys.meta_path.insert(0, Bak())
+import demo_sunucu
+"""
+    betikler = Path(__file__).resolve().parents[1] / "scripts"
+    s = subprocess.run([sys.executable, "-c", kod], cwd=betikler, capture_output=True, text=True, timeout=60)
+    assert s.returncode == 0, s.stderr
+    assert s.stdout.split() == ["deger", "1"]
