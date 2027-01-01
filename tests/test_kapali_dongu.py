@@ -8,7 +8,7 @@ import pytest
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "scripts"))
 
-from kapali_dongu import Adim, topla, ucus, yola_uzaklik  # noqa: E402
+from kapali_dongu import GPS_KAYMA_KARESI, Adim, GpsBenzetimi, topla, ucus, yola_uzaklik  # noqa: E402
 from yitik.izgara import Raster  # noqa: E402
 
 HALKA = [{"dx_m": 3.0, "dy_m": -2.0, "egim": [[0.0, 0.0], [0.0, 0.0]], "merkez": [0.0, 0.0]}]
@@ -55,3 +55,21 @@ def test_yola_uzaklik():
     rota = np.array([[0.0, 0.0], [10.0, 0.0], [10.0, 10.0]])
     assert yola_uzaklik(np.array([5.0, 3.0]), rota) == pytest.approx(3.0)
     assert yola_uzaklik(np.array([13.0, 14.0]), rota) == pytest.approx(5.0)
+
+
+@pytest.mark.parametrize("senaryo", ["dogru", "kayan"])
+def test_gps_benzetimi_yalniz_kayinca_uyarir(senaryo):
+    g = GpsBenzetimi(senaryo, 0)
+    kareler = [g.kare([500000.0 + 20 * i, 4e6], [500001.0 + 20 * i, 4e6 + 1], 3.0) for i in range(40)]
+    ilk = next((i for i, k in enumerate(kareler) if k["uyari"]), None)
+    if senaryo == "dogru":
+        assert ilk is None
+    else:
+        assert GPS_KAYMA_KARESI < ilk <= GPS_KAYMA_KARESI + 13  # 25 m kaymadan once
+        assert kareler[-1]["uyari"] and kareler[-1]["fark"] > 40
+
+
+def test_gps_senaryosu():
+    assert GpsBenzetimi("yok", 0).kare([0.0, 0.0], [0.0, 0.0], 3.0) is None
+    with pytest.raises(ValueError):
+        GpsBenzetimi("baska", 0)

@@ -4,7 +4,7 @@ import { useCallback, useEffect, useId, useRef, useState } from "react";
 import { gorunenAlan, type Gorunum, olcekUzunlugu, rotaGorunumu, sinirla, svgNokta } from "@/lib/harita";
 import type { Durum } from "@/lib/hukum";
 import { metre, tarih } from "@/lib/hukum";
-import type { HaritaBilgisi, Nokta, Onarim } from "@/lib/turler";
+import type { Gps, HaritaBilgisi, Nokta, Onarim } from "@/lib/turler";
 import { alanNo } from "./OnarimDurumu";
 
 interface Props {
@@ -17,6 +17,8 @@ interface Props {
   yon?: number;
   durum?: Durum;
   eski?: boolean; // son bilinen konum; veri akmiyor
+  gps?: Gps;
+  sonNokta?: Nokta; // haritayla dogrulanan son nokta; son kare dogrulandiysa verilmez
   onarimlar?: Onarim[];
   seciliOnarim?: string | null;
   ustGoruntu?: { goruntu: string; kesim: number } | null; // karsilastirma: solun yuzdesi
@@ -155,6 +157,8 @@ export function Harita(p: Props) {
               <polyline points={yol(s, p.iz)} className="iz" strokeWidth={3 * mpp} />
             </>
           )}
+          {p.sonNokta && <Uc s={s} n={p.sonNokta} mpp={mpp} ad="Son doğrulanan" bas />}
+          {p.gps && k && <GpsIsareti k={k} g={svgNokta(s, p.gps.konum)} uyari={p.gps.uyari} mpp={mpp} />}
           {k && p.durum && (
             <g opacity={p.eski ? 0.65 : 1}>
               <circle cx={k[0]} cy={k[1]} r={p.durum.yaricap} className="hale" strokeWidth={6 * mpp} />
@@ -211,6 +215,25 @@ function Uc({ s, n, mpp, ad, bas }: { s: HaritaBilgisi["sinir"]; n?: Nokta; mpp:
   );
 }
 
+/** GPS konumu: arti isareti. Haritayla uyusmuyorsa araca giden cizgi de cizilir. */
+function GpsIsareti({ k, g, uyari, mpp }: { k: Nokta; g: Nokta; uyari: boolean; mpp: number }) {
+  return (
+    <g className="gps">
+      {uyari && (
+        <>
+          <line x1={k[0]} y1={k[1]} x2={g[0]} y2={g[1]} className="hale" strokeWidth={6 * mpp} />
+          <line x1={k[0]} y1={k[1]} x2={g[0]} y2={g[1]} strokeWidth={2.5 * mpp} strokeDasharray={`${6 * mpp} ${4 * mpp}`} />
+        </>
+      )}
+      <g transform={`translate(${g[0]} ${g[1]}) scale(${mpp})`}>
+        <path d="M-10,0H10M0,-10V10" className="hale" strokeWidth="8" />
+        <path d="M-10,0H10M0,-10V10" strokeWidth="4" />
+        <text x="16" y="6" fontSize="16" className="harita-yazi">GPS</text>
+      </g>
+    </g>
+  );
+}
+
 /** Eski ve yeni goruntunun sinir cizgisi; hangi tarafin ne oldugu cizginin yaninda yazar. */
 function Ayrac({ x, ust, alt, mpp, kesim }: { x: number; ust: number; alt: number; mpp: number; kesim: number }) {
   const y = alt - 52 * mpp;
@@ -227,7 +250,8 @@ function Ayrac({ x, ust, alt, mpp, kesim }: { x: number; ust: number; alt: numbe
 function ozet(p: Props): string {
   if (p.durum && p.konum) {
     const d = { guvenilir: "güvenilir", dikkat: "dikkat", yok: "konum yok" }[p.durum.hukum];
-    return `Harita. Araç konumu: ${d}, hata çemberi ${metre(p.durum.yaricap)}.`;
+    const gps = p.gps?.uyari ? ` GPS konumu ${metre(p.gps.fark)} uzakta görünüyor.` : "";
+    return `Harita. Araç konumu: ${d}, hata çemberi ${metre(p.durum.yaricap)}.${gps}`;
   }
   return p.onarimlar?.length ? `Harita. ${p.onarimlar.length} değişim alanı işaretli.` : "Harita.";
 }

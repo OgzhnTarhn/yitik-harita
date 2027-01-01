@@ -7,8 +7,13 @@ import { Serit } from "@/bilesenler/Serit";
 import { UcusEkrani } from "@/bilesenler/UcusEkrani";
 import { GUVEN_SINIRI_M, metre, tarih } from "@/lib/hukum";
 import type { Kayit, Paket } from "@/lib/turler";
-import { type Canli, useCanli, useKararlar, useKayit, useMotor, usePaket } from "@/lib/veri";
+import { type Canli, type GpsSecimi, useCanli, useKararlar, useKayit, useMotor, usePaket } from "@/lib/veri";
 
+const GPS_SECENEKLERI: [GpsSecimi, string, string][] = [
+  ["yok", "Yok", "Uydu konumu kesik"],
+  ["dogru", "Var", "Birkaç metre hatayla doğru"],
+  ["kayan", "Var ama kayıyor", "20 saniye sonra gerçek yerden uzaklaşmaya başlar"],
+];
 const ESKI_SAYILIR_S = 20; // motor islemcide kare basina birkac saniye surebilir
 
 export default function Gorev() {
@@ -100,6 +105,7 @@ function Baslat({ paket, c, sec, setSec, basarisiz }: {
   const { onarimlar } = useKararlar(paket.onarimlar);
   const [hata, setHata] = useState<string | null>(null);
   const [bekle, setBekle] = useState(false);
+  const [gps, setGps] = useState<GpsSecimi>("yok");
   const onayli = onarimlar.filter((o) => o.durum === "onaylandi").length;
   if (!bagli || motor === "kapali")
     return (
@@ -119,10 +125,10 @@ function Baslat({ paket, c, sec, setSec, basarisiz }: {
         o.preventDefault();
         setBekle(true);
         setHata(null);
-        void c.baslat(sec).then((h) => { setHata(h); setBekle(false); if (h) yenile(); });
+        void c.baslat(sec, gps).then((h) => { setHata(h); setBekle(false); if (h) yenile(); });
       }}>
       <h2>Yeni uçuş</h2>
-      <p>{paket.bolge}. Araç uydu konumu almaz; yolunu yalnız kameraya ve seçtiğiniz haritaya göre bulur.</p>
+      <p>{paket.bolge}. Araç yolunu yalnız kameraya ve seçtiğiniz haritaya göre bulur; uydu konumunu kullanmaz.</p>
       <fieldset>
         <legend>Araç hangi haritayı kullansın?</legend>
         {secenek.map(([id, h]) => {
@@ -137,6 +143,15 @@ function Baslat({ paket, c, sec, setSec, basarisiz }: {
             </label>
           );
         })}
+      </fieldset>
+      <fieldset>
+        <legend>Karşılaştırmak için uydu konumu (benzetim)</legend>
+        {GPS_SECENEKLERI.map(([id, ad, aciklama]) => (
+          <label key={id} className="secenek">
+            <input type="radio" name="gps" value={id} checked={gps === id} onChange={() => setGps(id)} />
+            <span><strong>{ad}</strong><br />{aciklama}</span>
+          </label>
+        ))}
       </fieldset>
       {onayli === 0 && <p><Link href="/degisim/">Değişen alanlara bakıp onarım onaylayın</Link></p>}
       {hata && <p className="alan-hata" role="alert">{hata}</p>}

@@ -299,7 +299,7 @@ def test_paket_kur_ve_kayit_ekle_sentetik(tmp_path: Path, monkeypatch: pytest.Mo
 
     sahte_demo = types.ModuleType("demo_sunucu")
 
-    def sahte_adim_cevir(adim, no, onceki_tahmin, taban, neden_modeli, kare_yolu):
+    def sahte_adim_cevir(adim, no, onceki_tahmin, taban, neden_modeli, kare_yolu, gps=None):
         return {
             "no": no,
             "gercek": adim.kayit["gercek"],
@@ -314,6 +314,7 @@ def test_paket_kur_ve_kayit_ekle_sentetik(tmp_path: Path, monkeypatch: pytest.Mo
             "nedenler": {},
             "sureMs": 1.0,
             "kare": kare_yolu,
+            "gps": gps,
         }
 
     sahte_demo.adim_cevir = sahte_adim_cevir
@@ -338,7 +339,8 @@ def test_paket_kur_ve_kayit_ekle_sentetik(tmp_path: Path, monkeypatch: pytest.Mo
 
     monkeypatch.setattr(kapali_dongu, "ucus", sahte_ucus)
 
-    kayit_veri = av.kayit_ekle(cikti, "eski", "http://127.0.0.1:8090", ucus_no=0, kayit_id="eski-0")
+    kayit_veri = av.kayit_ekle(cikti, "eski", "http://127.0.0.1:8090", ucus_no=0, kayit_id="eski-0", gps="dogru")
+    assert kayit_veri["adimlar"][0]["gps"]["uyari"] is False
     assert kayit_veri["haritaId"] == "eski"
     assert kayit_veri["durum"] == "vardi"
     assert len(kayit_veri["adimlar"]) == 1

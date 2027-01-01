@@ -131,12 +131,13 @@ export function useKararlar(ilk: Onarim[]): Kararlar {
 
 /* ---- Canli ucus ---- */
 
+export type GpsSecimi = "yok" | "dogru" | "kayan";
 export type CanliHal = "baglaniyor" | "kopuk" | "bos" | "ucuyor" | "bitti";
 export interface Canli {
   hal: CanliHal;
   kayit: Kayit | null;
   sonVeriSaniye: number; // son adimdan beri gecen sure
-  baslat: (haritaId: string) => Promise<string | null>; // hata metni ya da null
+  baslat: (haritaId: string, gps: GpsSecimi) => Promise<string | null>; // hata metni ya da null
   durdur: () => Promise<void>;
   yenidenBaglan: () => void;
 }
@@ -182,10 +183,10 @@ export function useCanli(): Canli {
     return () => clearInterval(z);
   }, [hal]);
 
-  const baslat = useCallback(async (haritaId: string) => {
+  const baslat = useCallback(async (haritaId: string, gps: GpsSecimi) => {
     try {
       const c = await fetch("/api/ucus", {
-        method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ haritaId }),
+        method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ haritaId, gps }),
       });
       if (c.ok) return null;
       return ((await c.json()) as { hata?: string }).hata ?? "Uçuş başlatılamadı. Motorun günlüğüne bakın.";

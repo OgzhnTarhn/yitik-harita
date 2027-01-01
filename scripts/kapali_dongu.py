@@ -21,6 +21,7 @@ import requests
 from cift_referansi import CIFTLER, zinciri_tasi
 from tek_kare import KAMERA, YARICAP_M, kare_yap, tohum
 from yitik import izgara, yorunge
+from yitik.uyari import GpsDenetimi
 
 KOK = Path(__file__).resolve().parents[1]
 VERI = KOK / "veri/gelistirme"
@@ -29,6 +30,8 @@ NOKTA_ARALIGI_M, VARIS_M = 100.0, 15.0
 UZUNLUKLAR_M = (1200.0, 800.0, 600.0, 400.0)  # alana sigan ilk uzunluk kullanilir
 RUZGAR_STD_MS, BASLANGIC_STD_M = 0.8, 5.0
 DUR_STD_M = 50.0  # filtre belirsizligi bunu asarsa arac gorevi durdurur
+GPS_SENARYOLARI = ("yok", "dogru", "kayan")
+GPS_KAYMA_MS, GPS_KAYMA_KARESI = 1.0, 10  # "kayan": 10. kareden sonra saniyede 1 m uzaklasir
 
 
 def rota_alani(drone, halkalar, ilk_ucus) -> np.ndarray:
@@ -99,6 +102,36 @@ class Sunucu:
         if not r.ok:
             raise RuntimeError(f"Konum motoru {r.status_code}: {r.text[:200]}")
         return r
+
+
+class GpsBenzetimi:
+    """Ekranda karsilastirilan uydu konumu. Sinyal uretilmez, konuma fark eklenir; arac bunu KULLANMAZ.
+
+    Hata modeli scripts/faz15_uyari.py ile aynidir: yavas degisen 1,5 m, beyaz 1 m, sabit 2,33 m (eksen basina).
+    """
+
+    def __init__(self, senaryo: str, tohum_degeri: int) -> None:
+        if senaryo not in GPS_SENARYOLARI:
+            raise ValueError(f"Bilinmeyen GPS senaryosu: {senaryo}")
+        self.senaryo, self._rng, self._no = senaryo, np.random.default_rng(tohum_degeri), 0
+        self._yavas, self._sabit = self._rng.normal(0, 1.5, 2), self._rng.normal(0, 2.33, 2)
+        aci = self._rng.uniform(0, 2 * math.pi)
+        self._yon, self._denetim = np.array([math.sin(aci), math.cos(aci)]), GpsDenetimi()
+
+    def kare(self, gercek, tahmin, std_m: float) -> dict | None:
+        """Bu karenin GPS konumu ve haritayla karsilastirmasi; senaryo "yok" ise None."""
+        if self.senaryo == "yok":
+            return None
+        a = math.exp(-KARE_ADIMI * DT_S / 100.0)
+        if self._no:
+            self._yavas = a * self._yavas + self._rng.normal(0, 1.5 * math.sqrt(1 - a * a), 2)
+        sure = max(0, self._no - GPS_KAYMA_KARESI) * KARE_ADIMI * DT_S
+        kayma = GPS_KAYMA_MS * sure if self.senaryo == "kayan" else 0.0
+        self._no += 1
+        p = np.asarray(gercek, float) + self._yavas + self._sabit + self._rng.normal(0, 1.0, 2) + kayma * self._yon
+        d = self._denetim.kare(tuple(tahmin), std_m, tuple(p))
+        return {"konum": [round(float(v), 2) for v in p], "fark": round(d.fark_m, 1), "uyari": d.uyari,
+                "etkin": d.etkin}  # fmt: skip
 
 
 @dataclass

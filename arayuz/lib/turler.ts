@@ -3,6 +3,14 @@ export type Nokta = [number, number]; // harita metresi: [dogu, kuzey]
 
 export type Neden = "harita_uyusmuyor" | "harita_degismis" | "dokusuz" | "goruntu_bozuk" | "yanlis_eslesme";
 
+/** Uydu konumunun haritadan bulunan konumla karsilastirmasi; arac GPS'i kullanmaz (ADR 0018) */
+export interface Gps {
+  konum: Nokta;
+  fark: number; // m
+  uyari: boolean;
+  etkin: boolean; // false: konum bu denetim icin fazla belirsiz
+}
+
 export interface Adim {
   no: number;
   /** Benzetimde bilinen gercek konum; gercek ucusta olmaz */
@@ -10,6 +18,9 @@ export interface Adim {
   /** Filtrenin tahmini ve belirsizligi */
   tahmin: Nokta;
   std: number;
+  /** Harita olmadan konumun kullanilabilir kalacagi yol (m) */
+  kalanYol?: number | null;
+  gps?: Gps | null;
   yon: number; // derece, kuzeyden saat yonunde
   /** Tek karenin haritayla bulunan konumu ve %80 hata siniri; bulunamadiysa null */
   konum: Nokta | null;

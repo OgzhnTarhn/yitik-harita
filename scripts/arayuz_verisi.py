@@ -579,6 +579,7 @@ def kayit_ekle(
     ucus_no: int = 0,
     kayit_id: str | None = None,
     kayit_ad: str | None = None,
+    gps: str = "yok",
 ) -> dict[str, Any]:
     """Calisan motorda bir kapali dongu ucusu yurutup pakete kayit olarak ekler."""
     import demo_sunucu
@@ -601,6 +602,7 @@ def kayit_ekle(
         motor_adresi, None if yalniz_odometri else {"yeni": "onarilmis"}.get(harita_id, harita_id)
     )
 
+    gps_benzetimi = kapali_dongu.GpsBenzetimi(gps, ucus_no)
     rota: list[list[float]] = []
     adimlar: list[dict[str, Any]] = []
     onceki_tahmin: list[float] | None = None
@@ -619,7 +621,8 @@ def kayit_ekle(
             no = len(adimlar)
             _kare_jpg_yaz(olay.kare, paket_klasor / "kare" / cid / f"{no}.jpg")
             kare_yolu = f"/veri/kare/{cid}/{no}.jpg"
-            adim_sozluk = demo_sunucu.adim_cevir(olay, no, onceki_tahmin, taban, neden_modeli, kare_yolu)
+            gps_kare = gps_benzetimi.kare(olay.kayit["gercek"], olay.kayit["tahmin"], olay.kayit["std"])
+            adim_sozluk = demo_sunucu.adim_cevir(olay, no, onceki_tahmin, taban, neden_modeli, kare_yolu, gps_kare)
             onceki_tahmin = olay.kayit["tahmin"]
             adimlar.append(adim_sozluk)
         else:
@@ -669,6 +672,7 @@ def _argumanlari_coz(argv: list[str] | None = None) -> argparse.Namespace:
     p.add_argument("--motor", default="http://127.0.0.1:8090", help="Konum motoru HTTP adresi.")
     p.add_argument("--no", type=int, default=0, help="Kapali dongu ucus numarasi.")
     p.add_argument("--id", dest="kayit_id", default=None, help="Kayit kimligi.")
+    p.add_argument("--gps", default="yok", choices=["yok", "dogru", "kayan"], help="Karsilastirilacak uydu konumu.")
     return p.parse_args(argv)
 
 
@@ -682,6 +686,7 @@ def main(argv: list[str] | None = None) -> None:
             ucus_no=arg.no,
             kayit_id=arg.kayit_id,
             kayit_ad=arg.ad,
+            gps=arg.gps,
         )
     else:
         paket_kur(

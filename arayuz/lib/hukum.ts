@@ -25,6 +25,29 @@ export function durumHesapla(a: Pick<Adim, "sinir" | "std">): Durum {
   return { hukum, yaricap, kaynak: haritadan ? "harita" : "yurutme" };
 }
 
+export interface SonGuvenilir {
+  i: number;
+  /** O kareden beri gecen kare ve bulunan iz boyunca gidilen yol */
+  kare: number;
+  yol: number;
+}
+
+/** Haritayla eslesen ve konumu guvenilir olan son kare; hic olmadiysa null. */
+export function sonGuvenilir(adimlar: Pick<Adim, "sinir" | "std" | "tahmin">[], secili: number): SonGuvenilir | null {
+  let yol = 0;
+  for (let i = secili; i >= 0; i--) {
+    const a = adimlar[i];
+    if (!a) return null;
+    if (kareEslesti(a) && durumHesapla(a).hukum === "guvenilir") return { i, kare: secili - i, yol };
+    const b = adimlar[i - 1];
+    if (b) yol += Math.hypot(a.tahmin[0] - b.tahmin[0], a.tahmin[1] - b.tahmin[1]);
+  }
+  return null;
+}
+
+/** Kalan yol asagi yuvarlanir: fazla soylemek araci haritasiz birakir. */
+export const kalanYolMetre = (m: number) => Math.floor(m / 50) * 50;
+
 const tam = new Intl.NumberFormat("tr-TR", { maximumFractionDigits: 0 });
 const bir = new Intl.NumberFormat("tr-TR", { maximumFractionDigits: 1 });
 export const metre = (m: number) => `${(m < 10 ? bir : tam).format(m)} m`;

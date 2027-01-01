@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { gorunenAlan, olcekUzunlugu, rotaGorunumu, sinirla, svgNokta } from "@/lib/harita";
-import { baskinNeden, durumHesapla, hukumCumlesi, nedenHali } from "@/lib/hukum";
+import { baskinNeden, durumHesapla, hukumCumlesi, kalanYolMetre, nedenHali, sonGuvenilir } from "@/lib/hukum";
 
 describe("hüküm", () => {
   it("harita sınırı küçükse güvenilir der ve o sınırı gösterir", () => {
@@ -23,6 +23,19 @@ describe("hüküm", () => {
     const d = durumHesapla({ sinir: null, std: 26 });
     expect(d.hukum).toBe("yok");
     expect(hukumCumlesi(d).cumle).not.toMatch(/\d/);
+  });
+});
+
+describe("son doğrulanan nokta ve kalan yol", () => {
+  const adim = (sinir: number | null, std: number, x: number) => ({ sinir, std, tahmin: [x, 0] as [number, number] });
+  it("son güvenilir eşleşmeyi ve o günden beri gidilen yolu bulur", () => {
+    const a = [adim(5, 3, 0), adim(5, 3, 20), adim(null, 5, 40), adim(5, 20, 60)];
+    expect(sonGuvenilir(a, 1)).toEqual({ i: 1, kare: 0, yol: 0 });
+    expect(sonGuvenilir(a, 3)).toEqual({ i: 1, kare: 2, yol: 40 });
+    expect(sonGuvenilir([adim(null, 3, 0)], 0)).toBeNull();
+  });
+  it("kalan yol aşağı yuvarlanır", () => {
+    expect([649, 50, 49, 0].map(kalanYolMetre)).toEqual([600, 50, 0, 0]);
   });
 });
 

@@ -190,7 +190,7 @@ class SahteMotor:
         self.k += [olcum["artim_e"], olcum["artim_n"]]
         self.std += self.std_artisi
         return {
-            "filtre": {"e": float(self.k[0]), "n": float(self.k[1]), "std_m": self.std},
+            "filtre": {"e": float(self.k[0]), "n": float(self.k[1]), "std_m": self.std, "kalan_yol_m": 480.0},
             "olcum": {"konum": None, "p": 0.0, "pl_m": None, "sure_ms": 2.5, "adaylar": []},
         }
 
@@ -390,7 +390,9 @@ def test_sse_ucus_ortasinda_baglanma_eksiksiz_ve_tekrarsiz(tmp_path: Path):
         t1.start()
         time.sleep(0.05)
 
-        r = requests.post(f"{adres}/api/ucus", json={"haritaId": "eski"}, timeout=5)
+        r = requests.post(f"{adres}/api/ucus", json={"haritaId": "eski", "gps": "baska"}, timeout=5)
+        assert r.status_code == 400
+        r = requests.post(f"{adres}/api/ucus", json={"haritaId": "eski", "gps": "kayan"}, timeout=5)
         assert r.status_code == 202 and "id" in r.json()
 
         assert ilk_adimlar_hazir.wait(timeout=10.0)
@@ -404,6 +406,10 @@ def test_sse_ucus_ortasinda_baglanma_eksiksiz_ve_tekrarsiz(tmp_path: Path):
         assert len(istemci1_adimlar) > 10
         assert istemci2_adimlar == list(range(len(istemci1_adimlar)))
         assert istemci1_adimlar == istemci2_adimlar
+
+        with sunucu.ucus._kilit:
+            adimlar = sunucu.ucus._kayit["adimlar"]
+        assert all(a["gps"] is not None and a["kalanYol"] == 480 for a in adimlar)
 
         # Bellekteki kare servisi (480 px genislikte JPEG)
         r_kare = requests.get(f"{adres}/api/kare/0.jpg", timeout=5)

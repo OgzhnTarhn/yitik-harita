@@ -408,6 +408,7 @@ def adim_cevir(
     taban: Raster | None,
     neden_modeli: NedenModeli | None,
     kare_yolu: str | None,
+    gps: dict[str, Any] | None = None,
 ) -> dict[str, Any]:
     """kapali_dongu.Adim nesnesini arayuzun bekledigi Adim sozlugune cevirir."""
     olcum_c = adim.cevap.get("olcum", {})
@@ -440,6 +441,9 @@ def adim_cevir(
     std_ham = _sonlu_float(adim.kayit.get("std"))
     std = round(std_ham, 2) if std_ham is not None else 0.0
     yon = round(math.degrees(float(adim.olcum["yaw"])) % 360.0, 2) % 360.0
+
+    kalan_ham = _sonlu_float(adim.cevap.get("filtre", {}).get("kalan_yol_m"))
+    kalan_yol = round(kalan_ham) if kalan_ham is not None else None
 
     nedenler: dict[str, float] = {}
     neden_sonuc: str | None = None
@@ -474,6 +478,8 @@ def adim_cevir(
         "gercek": gercek,
         "tahmin": tahmin,
         "std": std,
+        "kalanYol": kalan_yol,
+        "gps": gps,
         "yon": yon,
         "konum": konum,
         "sinir": sinir,
@@ -615,10 +621,12 @@ class UcusYoneticisi:
         with self._kilit:
             return self._kareler.get(no)
 
-    def baslat(self, harita_id: Any) -> str:
+    def baslat(self, harita_id: Any, gps: Any = "yok") -> str:
         """Yeni bir canli ucusu arka planda baslatir ve ucus kimligini doner."""
         if not isinstance(harita_id, str) or harita_id not in ("eski", "onarilmis") or harita_id not in self._haritalar:
             raise UcusHatasi(400, "Bilinmeyen harita.")
+        if gps not in kapali_dongu.GPS_SENARYOLARI:
+            raise UcusHatasi(400, "Bilinmeyen uydu konumu seçeneği.")
         if harita_id == "onarilmis" and not self._onarimlar.onayli_var_mi():
             raise UcusHatasi(409, "Önce en az bir onarımı onaylayın.")
 
@@ -641,7 +649,7 @@ class UcusYoneticisi:
             self._kare_sirasi.clear()
             self._dur_olayi = threading.Event()
             dur_olayi = self._dur_olayi
-            t = threading.Thread(target=self._yurut, args=(ucus_id, harita_id, dur_olayi), daemon=True)
+            t = threading.Thread(target=self._yurut, args=(ucus_id, harita_id, gps, dur_olayi), daemon=True)
             self._is_parcacigi = t
             # Harita yuklenmesi saniyeler surer; ekran bu sirada bekleme durumuna gecsin
             self._yayinla_kilitsiz({"tur": "durum", "hal": "ucuyor", "kayit": None})
@@ -663,7 +671,7 @@ class UcusYoneticisi:
                 except queue.Full:
                     pass
 
-    def _yurut(self, ucus_id: str, harita_id: str, dur_olayi: threading.Event) -> None:
+    def _yurut(self, ucus_id: str, harita_id: str, gps: str, dur_olayi: threading.Event) -> None:
         son_durum = "sure_bitti"
         try:
             if harita_id == "onarilmis":
@@ -679,6 +687,7 @@ class UcusYoneticisi:
             harita_adi = self._haritalar.get(harita_id, {}).get("ad", harita_id)
             olaylar = kapali_dongu.ucus(motor, drone, bilgi["halkalar"], bilgi["cift"], 0, alan=self._alan)
 
+            gps_benzetimi = kapali_dongu.GpsBenzetimi(gps, 0)
             adim_no = 0
             onceki_tahmin: Sequence[float] | None = None
             aralik = 1.0 / self._hiz
@@ -718,7 +727,9 @@ class UcusYoneticisi:
 
                 jpg = _kare_jpeg(olay.kare, 480)
                 kare_yolu = f"/api/kare/{adim_no}.jpg"
-                adim_sozluk = adim_cevir(olay, adim_no, onceki_tahmin, taban, self._neden_modeli, kare_yolu)
+                k = olay.kayit
+                gps_kare = gps_benzetimi.kare(k["gercek"], k["tahmin"], k["std"])
+                adim_sozluk = adim_cevir(olay, adim_no, onceki_tahmin, taban, self._neden_modeli, kare_yolu, gps_kare)
                 onceki_tahmin = adim_sozluk["tahmin"]
 
                 with self._kilit:
@@ -1022,7 +1033,7 @@ class DemoIsleyici(BaseHTTPRequestHandler):
 
         if yol == "/api/ucus":
             try:
-                ucus_id = self.server.ucus.baslat(veri.get("haritaId"))
+                ucus_id = self.server.ucus.baslat(veri.get("haritaId"), veri.get("gps", "yok"))
             except UcusHatasi as exc:
                 self._hata_gonder(exc.kod, exc.mesaj)
                 return
