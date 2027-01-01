@@ -7,11 +7,19 @@ import { metre, tarih } from "@/lib/hukum";
 import type { Gps, HaritaBilgisi, Nokta, Onarim } from "@/lib/turler";
 import { alanNo } from "./OnarimDurumu";
 
+export interface Yol {
+  ad: string;
+  iz: Nokta[];
+}
+/** Obur ucuslarin cizgi bicimleri: renk gormeden de ayrilir (uzun kesik, kesik nokta) */
+const BICIM = ["18 9", "12 7 0.1 7"];
+
 interface Props {
   harita: HaritaBilgisi;
   baslik: string;
   rota?: Nokta[];
   iz?: Nokta[];
+  izAdi?: string; // digerleri varken secili ucusun adi
   gercekIz?: Nokta[];
   konum?: Nokta;
   yon?: number;
@@ -19,6 +27,8 @@ interface Props {
   eski?: boolean; // son bilinen konum; veri akmiyor
   gps?: Gps;
   sonNokta?: Nokta; // haritayla dogrulanan son nokta; son kare dogrulandiysa verilmez
+  isaret?: { konum: Nokta; yaricap: number; ad: string }; // raporda en buyuk cember
+  digerleri?: Yol[]; // ayni anda gosterilen obur ucuslar
   onarimlar?: Onarim[];
   seciliOnarim?: string | null;
   ustGoruntu?: { goruntu: string; kesim: number } | null; // karsilastirma: solun yuzdesi
@@ -151,6 +161,14 @@ export function Harita(p: Props) {
           {p.gercekIz && p.gercekIz.length > 1 && (
             <polyline points={yol(s, p.gercekIz)} className="gercek" strokeWidth={2 * mpp} strokeDasharray={`${9 * mpp} ${4 * mpp}`} />
           )}
+          {p.digerleri?.map((d, i) => d.iz.length > 1 && (
+            <g key={d.ad} className={`diger diger-${i % BICIM.length}`}>
+              <polyline points={yol(s, d.iz)} className="hale" strokeWidth={6 * mpp} />
+              <polyline points={yol(s, d.iz)} strokeWidth={4 * mpp}
+                strokeDasharray={BICIM[i % BICIM.length]!.split(" ").map((v) => Number(v) * mpp).join(" ")} />
+            </g>
+          ))}
+          {p.isaret && <Isaret {...p.isaret} s={s} mpp={mpp} />}
           {p.iz && p.iz.length > 1 && (
             <>
               <polyline points={yol(s, p.iz)} className="hale" strokeWidth={6 * mpp} />
@@ -192,9 +210,11 @@ export function Harita(p: Props) {
         <span className="olcek" style={{ width: cubuk / mpp }} aria-hidden="true" />
         <span>{metre(cubuk)}</span>
         {!p.ustGoruntu && <span>{p.haritasiz ? "Görüntü yalnız arka plan" : `${p.harita.ad}, ${tarih(p.harita.tarih)}`}</span>}
+        {p.digerleri && <span className="anahtar anahtar-iz">{p.izAdi}</span>}
+        {p.digerleri?.map((d, i) => <span key={d.ad} className={`anahtar anahtar-diger-${i % BICIM.length}`}>{d.ad}</span>)}
         {p.gercekIz && (
           <>
-            <span className="anahtar anahtar-iz">Bulunan yol</span>
+            {!p.digerleri && <span className="anahtar anahtar-iz">Bulunan yol</span>}
             <span className="anahtar anahtar-gercek">Gerçek yol</span>
           </>
         )}
@@ -211,6 +231,17 @@ function Uc({ s, n, mpp, ad, bas }: { s: HaritaBilgisi["sinir"]; n?: Nokta; mpp:
     <g transform={`translate(${x} ${y}) scale(${mpp})`} className="uc">
       {bas ? <circle r="6" /> : <rect x="-6" y="-6" width="12" height="12" />}
       <text y="-14" fontSize="16" textAnchor="middle" className="harita-yazi">{ad}</text>
+    </g>
+  );
+}
+
+function Isaret({ s, konum, yaricap, ad, mpp }: { s: HaritaBilgisi["sinir"]; konum: Nokta; yaricap: number; ad: string; mpp: number }) {
+  const [x, y] = svgNokta(s, konum);
+  return (
+    <g>
+      <circle cx={x} cy={y} r={yaricap} className="hale" strokeWidth={6 * mpp} />
+      <circle cx={x} cy={y} r={yaricap} className="cember cember-dikkat" strokeWidth={3 * mpp} />
+      <text x={x} y={y - yaricap - 8 * mpp} fontSize={16 * mpp} textAnchor="middle" className="harita-yazi">{ad}</text>
     </g>
   );
 }

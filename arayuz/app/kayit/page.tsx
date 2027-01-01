@@ -1,4 +1,5 @@
 "use client";
+import Link from "next/link";
 import { useCallback, useEffect, useState } from "react";
 import { Hata, Yukleniyor } from "@/bilesenler/Haller";
 import { HukumSimge } from "@/bilesenler/Hukum";
@@ -44,7 +45,7 @@ export default function Kayitlar() {
       )}
       {secili && !k && <Yukleniyor ne="Uçuş" />}
       {secili && k === "hata" && <Hata baslik="Bu uçuş açılamadı" yenile={() => yenile(secili)}>Kayıt dosyası okunamadı. Yeniden yükleyin ya da başka bir uçuş seçin.</Hata>}
-      {p.hal === "hazir" && k && k !== "hata" && <Oynatici kayit={k} paket={p.veri} i={i} setI={setI} />}
+      {p.hal === "hazir" && k && k !== "hata" && <Oynatici kayit={k} paket={p.veri} i={i} setI={setI} digerleri={liste.flatMap((q) => { const d = kayitlar[q.id]; return q.id !== secili && d && d !== "hata" && d.haritaId !== k.haritaId ? [d] : []; })} />}
     </>
   );
 }
@@ -57,10 +58,19 @@ function OAnki({ kayit, i }: { kayit?: Kayit | "hata"; i: number }) {
   return <span className="o-anki"><HukumSimge hukum={d.hukum} boy={18} />{metre(Math.ceil(d.yaricap))}</span>;
 }
 
-function Oynatici({ kayit, paket, i: istenen, setI }: { kayit: Kayit; paket: Paket; i: number; setI: (f: (x: number) => number) => void }) {
+interface OynaticiProps {
+  kayit: Kayit;
+  paket: Paket;
+  i: number;
+  setI: (f: (x: number) => number) => void;
+  digerleri: Kayit[]; // ayni rotada, baska haritayla
+}
+
+function Oynatici({ kayit, paket, i: istenen, setI, digerleri }: OynaticiProps) {
   const [oynuyor, setOynuyor] = useState(false);
   const [hiz, setHiz] = useState(2);
   const [gercek, setGercek] = useState(false);
+  const [birlikte, setBirlikte] = useState(false);
   const son = kayit.adimlar.length - 1;
   const i = Math.max(0, Math.min(son, istenen));
   useEffect(() => {
@@ -75,9 +85,10 @@ function Oynatici({ kayit, paket, i: istenen, setI }: { kayit: Kayit; paket: Pak
   if (!harita || son < 0) return <Hata baslik="Bu uçuş boş">Kayıtta hiç kare yok. Listeden başka bir uçuş seçin.</Hata>;
   return (
     <UcusEkrani harita={harita} rota={kayit.rota} adimlar={kayit.adimlar} secili={i} baslik="Kayıt haritası" gercekGoster={gercek} haritasiz={haritasiz}
+      izAdi={kayit.ad} digerleri={birlikte ? digerleri.map((d) => ({ ad: d.ad, iz: d.adimlar.slice(0, i + 1).map((a) => a.tahmin) })) : undefined}
       alt={
         <>
-          <Serit adimlar={kayit.adimlar} secili={i} sec={git} />
+          <Serit adimlar={kayit.adimlar} secili={i} sec={git} digerleri={birlikte ? digerleri : undefined} />
           <div className="oynatma" role="group" aria-label="Oynatma">
             <button type="button" className="dugme ana" onClick={() => { if (i >= son) setI(() => 0); setOynuyor(!oynuyor); }}>
               {oynuyor ? "Duraklat" : i >= son ? "Baştan oynat" : "Oynat"}
@@ -88,6 +99,8 @@ function Oynatici({ kayit, paket, i: istenen, setI }: { kayit: Kayit; paket: Pak
               <select value={hiz} onChange={(o) => setHiz(Number(o.target.value))}>{HIZLAR.map((h) => <option key={h} value={h}>{h} kat</option>)}</select>
             </label>
             <label className="kutucuk"><input type="checkbox" checked={gercek} onChange={(o) => setGercek(o.target.checked)} />Gerçek yolu göster</label>
+            {digerleri.length > 0 && <label className="kutucuk"><input type="checkbox" checked={birlikte} onChange={(o) => setBirlikte(o.target.checked)} />Öbür uçuşları da göster</label>}
+            <Link href={`/rapor/?kayit=${kayit.id}`}>Uçuş raporu</Link>
           </div>
         </>
       } />

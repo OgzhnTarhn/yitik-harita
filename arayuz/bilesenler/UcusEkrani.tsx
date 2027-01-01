@@ -2,9 +2,10 @@
 // Gorev ve kayit ekranlarinin ortak govdesi: solda hukum, neden ve kamera karesi, sagda harita.
 import type { ReactNode } from "react";
 import { durumHesapla, metre, sonGuvenilir } from "@/lib/hukum";
+import { useSes } from "@/lib/ses";
 import type { Adim, HaritaBilgisi, Nokta } from "@/lib/turler";
 import { GpsDurumu, GpsUyarisi } from "./GpsDurumu";
-import { Harita } from "./Harita";
+import { Harita, type Yol } from "./Harita";
 import { Hukum } from "./Hukum";
 import { KalanYol } from "./KalanYol";
 import { KareCifti } from "./KareCifti";
@@ -20,11 +21,14 @@ interface Props {
   gercekGoster?: boolean;
   /** Konum yalniz hareketten hesaplaniyorsa; harita arka plan olarak durur */
   haritasiz?: boolean;
+  izAdi?: string;
+  digerleri?: Yol[];
   alt?: ReactNode;
   yan?: ReactNode;
 }
 
-export function UcusEkrani({ harita, rota, adimlar, secili, baslik, eskiSaniye, gercekGoster, haritasiz, alt, yan }: Props) {
+export function UcusEkrani({ harita, rota, adimlar, secili, baslik, eskiSaniye, gercekGoster, haritasiz, izAdi, digerleri, alt, yan }: Props) {
+  const ses = useSes(adimlar, secili);
   const a = adimlar[secili];
   if (!a) return null;
   const d = durumHesapla(a);
@@ -36,6 +40,9 @@ export function UcusEkrani({ harita, rota, adimlar, secili, baslik, eskiSaniye, 
       <div className="ucus">
         <aside className="ucus-yan" aria-label="Konum durumu" tabIndex={0}>
           <Hukum durum={d} eskiSaniye={eskiSaniye} />
+          <button type="button" className="dugme sade ses" aria-pressed={ses.acik} onClick={ses.degistir}>
+            {ses.acik ? "Sesli uyarı açık, kapat" : "Sesli uyarıyı aç"}
+          </button>
           <Nedenler adim={a} haritasiz={haritasiz} />
           <KalanYol adim={a} son={son} />
           <GpsDurumu adim={a} />
@@ -55,7 +62,7 @@ export function UcusEkrani({ harita, rota, adimlar, secili, baslik, eskiSaniye, 
           {yan}
         </aside>
         <div className="ucus-harita">
-          <Harita harita={harita} baslik={baslik} haritasiz={haritasiz} rota={rota} iz={gecmis.map((x) => x.tahmin)} konum={a.tahmin} yon={a.yon} durum={d}
+          <Harita harita={harita} baslik={baslik} haritasiz={haritasiz} izAdi={izAdi} digerleri={digerleri} rota={rota} iz={gecmis.map((x) => x.tahmin)} konum={a.tahmin} yon={a.yon} durum={d}
             gercekIz={gercekGoster ? gecmis.map((x) => x.gercek) : undefined} eski={Boolean(eskiSaniye)}
             gps={a.gps ?? undefined} sonNokta={son && son.kare > 0 ? adimlar[son.i]?.tahmin : undefined} />
           {alt}

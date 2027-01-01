@@ -45,28 +45,31 @@
   color-scheme: light;
 }
 
-:root[data-theme="dark"] {
-  --color-bg: #142021;
-  --color-surface: #1d2b2c;
-  --color-sunken: #0e1718;
-  --color-text: #e7eeea;
-  --color-text-muted: #adbcb8;
-  --color-primary: #86c5ea;
-  --color-primary-hover: #a9d6f1;
-  --color-on-primary: #0b1a22;
-  --color-border: #33464a;
-  --color-border-strong: #839693;
-  --color-focus: #a9d6f1;
-  --color-konum: #86c5ea;
-  --color-duzeltme: #dda3ea;
-  --color-duzeltme-zemin: #3a2540;
-  --color-danger: #f4a59a;
-  --color-danger-zemin: #41211d;
-  --color-warning: #f0bd76;
-  --color-warning-zemin: #3b2c14;
-  --color-success: #8ed3a9;
-  --color-success-zemin: #1a3626;
-  color-scheme: dark;
+/* Kagida hep acik tema basilir */
+@media screen {
+  :root[data-theme="dark"] {
+    --color-bg: #142021;
+    --color-surface: #1d2b2c;
+    --color-sunken: #0e1718;
+    --color-text: #e7eeea;
+    --color-text-muted: #adbcb8;
+    --color-primary: #86c5ea;
+    --color-primary-hover: #a9d6f1;
+    --color-on-primary: #0b1a22;
+    --color-border: #33464a;
+    --color-border-strong: #839693;
+    --color-focus: #a9d6f1;
+    --color-konum: #86c5ea;
+    --color-duzeltme: #dda3ea;
+    --color-duzeltme-zemin: #3a2540;
+    --color-danger: #f4a59a;
+    --color-danger-zemin: #41211d;
+    --color-warning: #f0bd76;
+    --color-warning-zemin: #3b2c14;
+    --color-success: #8ed3a9;
+    --color-success-zemin: #1a3626;
+    color-scheme: dark;
+  }
 }
 
 @media (prefers-contrast: more) {
@@ -79,6 +82,9 @@
     --color-success: #0f4a2c;
     --color-primary: #083f60;
   }
+}
+
+@media screen and (prefers-contrast: more) {
   :root[data-theme="dark"] {
     --color-text-muted: #dbe5e1;
     --color-border: #839693;

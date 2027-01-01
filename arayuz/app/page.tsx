@@ -5,9 +5,9 @@ import { Hata, Yukleniyor } from "@/bilesenler/Haller";
 import { Harita } from "@/bilesenler/Harita";
 import { Serit } from "@/bilesenler/Serit";
 import { UcusEkrani } from "@/bilesenler/UcusEkrani";
-import { GUVEN_SINIRI_M, metre, tarih } from "@/lib/hukum";
+import { durumCumlesi, metre, tarih } from "@/lib/hukum";
 import type { Kayit, Paket } from "@/lib/turler";
-import { type Canli, type GpsSecimi, useCanli, useKararlar, useKayit, useMotor, usePaket } from "@/lib/veri";
+import { CANLI_KAYIT, type Canli, type GpsSecimi, useCanli, useKararlar, useKayit, useMotor, usePaket } from "@/lib/veri";
 
 const GPS_SECENEKLERI: [GpsSecimi, string, string][] = [
   ["yok", "Yok", "Uydu konumu kesik"],
@@ -59,18 +59,11 @@ function Bitis({ kayit }: { kayit: Kayit }) {
   const son = kayit.adimlar.at(-1);
   if (!son) return null;
   const fark = Math.hypot(son.gercek[0] - son.tahmin[0], son.gercek[1] - son.tahmin[1]);
-  const ne = {
-    vardi: fark > GUVEN_SINIRI_M ? "Araç rotanın sonuna vardığını sandı ama varmadı." : "Uçuş rotanın sonuna ulaştı.",
-    sure_bitti: "Uçuş süresi doldu, rota tamamlanmadı.",
-    belirsizlikte_durdu: "Belirsizlik 50 metreyi aştığı için araç durdu.",
-    goruntu_alanindan_cikti: "Araç görüntüsü olan alanın dışına çıktı.",
-    durduruldu: "Uçuşu siz durdurdunuz.",
-    motor_koptu: "Konum motoru yanıt vermediği için uçuş kesildi. Motoru yeniden başlatıp yeni bir uçuş açın.",
-  }[kayit.durum];
   return (
     <section className="blok" role="status">
       <h3>Uçuş bitti</h3>
-      <p>{ne} Benzetimdeki gerçek konumla son tahmin arasında {metre(fark)} fark var.</p>
+      <p>{durumCumlesi(kayit.durum, fark)} Benzetimdeki gerçek konumla son tahmin arasında {metre(fark)} fark var.</p>
+      <p><Link href={`/rapor/?kayit=${CANLI_KAYIT}`}>Uçuş raporunu açın</Link></p>
     </section>
   );
 }

@@ -81,6 +81,11 @@ main:focus { outline: none; }
 .harita .gercek { stroke: #ffd27a; }
 .harita .uc circle, .harita .uc rect { fill: #ffffff; stroke: #1b2a2d; stroke-width: 3; }
 .harita .uc rect { fill: #1b2a2d; stroke: #ffffff; }
+.diger { --diger: #7a3d00; stroke: var(--diger); fill: none; stroke-linecap: round; stroke-linejoin: round; }
+.diger-1 { --diger: #5b2a86; }
+.serit .diger { stroke-width: 3; stroke: var(--color-text); }
+.serit .diger-0 { stroke-dasharray: 14 8; }
+.serit .diger-1 { stroke-dasharray: 10 6 0.1 6; }
 .harita .gps line:last-of-type, .harita .gps path:last-of-type { stroke: #a3271b; stroke-linecap: round; fill: none; }
 .harita .ayrac line:last-of-type { stroke: #1b2a2d; }
 .harita .cember { fill: var(--harita-konum); fill-opacity: 0.12; stroke: var(--harita-konum); }
@@ -95,6 +100,8 @@ main:focus { outline: none; }
 .harita-dugmeler button[aria-pressed="true"] { font-weight: 700; box-shadow: inset 0 -3px 0 var(--color-primary); }
 .harita-kunye { position: absolute; inset-block-end: 0; inset-inline-start: 0; display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-1) var(--space-3); padding: var(--space-1) var(--space-3); background: var(--color-surface); font-size: var(--boy-kucuk); max-inline-size: 100%; }
 .anahtar::before { content: ""; display: inline-block; inline-size: 1.5rem; margin-inline-end: var(--space-2); vertical-align: middle; border-block-start: 4px solid #0a5580; outline: 1px solid #ffffff; }
+.anahtar-diger-0::before { border-block-start: 4px dashed #7a3d00; }
+.anahtar-diger-1::before { border-block-start: 0; block-size: 4px; background: linear-gradient(90deg, #5b2a86 60%, #fff 60% 78%, #5b2a86 78% 94%, #fff 94%); }
 .anahtar-gercek::before { border-block-start: 4px dashed #ffd27a; outline-color: #1b2a2d; background: #1b2a2d; }
 .olcek { block-size: 0.5rem; border: 2px solid var(--color-text); border-block-start: 0; }
 
@@ -218,3 +225,29 @@ thead th { font-size: var(--boy-kucuk); color: var(--color-text-muted); backgrou
   .atla, .harita-yuzey, summary, input { border: 1px solid ButtonText; }
 }
 @media (prefers-contrast: more) { .dugme, .dugme.ana, .dugme.sade { border-color: var(--color-text); } }
+
+.ses { justify-self: start; align-self: start; }
+.dosyalar { list-style: none; display: grid; gap: var(--space-2); }
+.dosyalar a { display: inline-block; padding-block: var(--space-2); }
+
+/* Ucus raporu: ekranda okunur, yazicida tek A4 */
+.rapor { max-inline-size: 60rem; margin-inline: auto; padding: var(--space-5) var(--space-4); display: grid; gap: var(--space-5); inline-size: 100%; }
+.rapor header, .rapor section { display: grid; gap: var(--space-3); align-content: start; }
+.rapor-olculer { display: grid; grid-template-columns: repeat(auto-fit, minmax(12rem, 1fr)); gap: var(--space-4); }
+.rapor-olculer dt { font-size: var(--boy-kucuk); color: var(--color-text-muted); }
+.rapor-olculer dd { display: grid; }
+.rapor-olculer strong { font-size: var(--boy-ara); }
+.rapor-harita { display: flex; flex-direction: column; border: var(--cizgi-ayrac); block-size: 32rem; }
+.rapor-iki { display: grid; grid-template-columns: repeat(auto-fit, minmax(16rem, 1fr)); gap: var(--space-5); }
+.rapor footer { font-size: var(--boy-kucuk); color: var(--color-text-muted); display: grid; gap: var(--space-1); }
+
+@media print {
+  @page { size: A4; margin: 14mm; }
+  :root { --color-bg: #fff; --color-surface: #fff; }
+  .ust, .benzetim, .yazdirma-disi, .harita-dugmeler, .atla { display: none !important; }
+  html { font-size: 11.5px; }
+  .rapor { padding: 0; gap: var(--space-4); max-inline-size: none; }
+  .rapor-olculer { grid-template-columns: repeat(auto-fit, minmax(9rem, 1fr)); }
+  .rapor-harita { block-size: 105mm; break-inside: avoid; }
+  .rapor * { print-color-adjust: exact; }
+}

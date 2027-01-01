@@ -7,8 +7,16 @@ const EN = 1000;
 const BOY = 96;
 const TAVAN = 70;
 
-export function Serit({ adimlar, secili, sec }: { adimlar: Adim[]; secili: number; sec?: (i: number) => void }) {
-  const n = Math.max(1, adimlar.length - 1);
+interface Props {
+  adimlar: Adim[];
+  secili: number;
+  sec?: (i: number) => void;
+  /** Ayni rotadaki obur ucuslar; haritadaki cizgi bicimleriyle ayni sirada */
+  digerleri?: { ad: string; adimlar: Adim[] }[];
+}
+
+export function Serit({ adimlar, secili, sec, digerleri }: Props) {
+  const n = Math.max(1, adimlar.length - 1, ...(digerleri ?? []).map((q) => q.adimlar.length - 1));
   const y = (m: number) => BOY - (Math.min(m, TAVAN) / TAVAN) * (BOY - 6);
   const d = adimlar.map(durumHesapla);
   const s = d[secili];
@@ -25,6 +33,10 @@ export function Serit({ adimlar, secili, sec }: { adimlar: Adim[]; secili: numbe
           {d.map((q, i) => (
             <rect key={i} x={(i / n) * (EN - 8)} width={Math.max(2, (EN / n) * 0.62)} y={y(q.yaricap)} height={BOY - y(q.yaricap)}
               className={`cubuk cubuk-${q.hukum}`} />
+          ))}
+          {digerleri?.map((q, i) => (
+            <polyline key={q.ad} className={`diger diger-${i % 2}`} vectorEffect="non-scaling-stroke"
+              points={q.adimlar.map((a, j) => `${(j / n) * (EN - 8) + 2},${y(durumHesapla(a).yaricap)}`).join(" ")} />
           ))}
           <line x1={(secili / n) * (EN - 8) + 2} x2={(secili / n) * (EN - 8) + 2} y1="0" y2={BOY} className="serit-imlec" />
         </svg>

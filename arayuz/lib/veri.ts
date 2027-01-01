@@ -131,6 +131,8 @@ export function useKararlar(ilk: Onarim[]): Kararlar {
 
 /* ---- Canli ucus ---- */
 
+/** Raporda son canli ucusu secen ad */
+export const CANLI_KAYIT = "canli";
 export type GpsSecimi = "yok" | "dogru" | "kayan";
 export type CanliHal = "baglaniyor" | "kopuk" | "bos" | "ucuyor" | "bitti";
 export interface Canli {

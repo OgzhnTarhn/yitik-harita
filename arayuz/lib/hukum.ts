@@ -1,5 +1,5 @@
 // Operatorun gordugu hukum: tek yerde hesaplanir, butun ekranlar ayni sonucu gosterir.
-import type { Adim, Hukum, Neden } from "./turler";
+import type { Adim, Hukum, Kayit, Neden } from "./turler";
 
 export const GUVEN_SINIRI_M = 25;
 export const DUR_SINIRI_M = 50;
@@ -59,6 +59,18 @@ export const tarih = (iso: string) =>
   );
 
 export const HUKUM_ADI: Record<Hukum, string> = { guvenilir: "Güvenilir", dikkat: "Dikkat", yok: "Konum yok" };
+
+export const DURUM_CUMLESI: Record<Kayit["durum"], string> = {
+  vardi: "Uçuş rotanın sonuna ulaştı.",
+  sure_bitti: "Uçuş süresi doldu, rota tamamlanmadı.",
+  belirsizlikte_durdu: "Belirsizlik 50 metreyi aştığı için araç durdu.",
+  goruntu_alanindan_cikti: "Araç görüntüsü olan alanın dışına çıktı.",
+  durduruldu: "Uçuşu siz durdurdunuz.",
+  motor_koptu: "Konum motoru yanıt vermediği için uçuş kesildi. Motoru yeniden başlatıp yeni bir uçuş açın.",
+};
+/** "vardi" aracin kendi tahminidir; gercekte uzaktaysa oyle yazilir. */
+export const durumCumlesi = (durum: Kayit["durum"], farkM: number) =>
+  durum === "vardi" && farkM > GUVEN_SINIRI_M ? "Araç rotanın sonuna vardığını sandı ama varmadı." : DURUM_CUMLESI[durum];
 
 /** Hukum cumlesindeki metre yukari yuvarlanir: kusurat kesinlik izlenimi verir, asagi yuvarlamak ise hatayi saklar. */
 const enCok = (m: number) => `${tam.format(Math.ceil(m - 1e-9))} m`;

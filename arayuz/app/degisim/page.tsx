@@ -93,6 +93,20 @@ function Govde({ paket }: { paket: Paket }) {
             ))}
           </ul>
         </section>
+        <section className="blok" aria-labelledby="aktar-ad">
+          <h2 id="aktar-ad">Başka programda açın</h2>
+          {bagli ? (
+            <ul className="dosyalar">
+              <li><a href="/api/disa-aktar/degisen-alanlar.geojson" download>Alan sınırları ve kararlar (GeoJSON)</a></li>
+              {onarimlar.some((o) => o.durum === "onaylandi") ? (
+                <>
+                  <li><a href="/api/disa-aktar/onarim.tif" download>Onaylanan drone görüntüsü (GeoTIFF)</a></li>
+                  <li><a href="/api/disa-aktar/onarim.json" download>Görüntünün künyesi (JSON)</a></li>
+                </>
+              ) : <li className="kucuk">Görüntü dosyası bir alan onaylanınca hazırlanır.</li>}
+            </ul>
+          ) : <p className="kucuk">Dosyaları demo sunucusu hazırlar; şu an bağlı değil.</p>}
+        </section>
       </aside>
       <div className="ucus-harita">
         <Harita harita={eski} baslik="Eski ve yeni görüntü" ustGoruntu={{ goruntu: yeni.goruntu, kesim }} onarimlar={onarimlar}
