@@ -445,6 +445,43 @@ def paket_kur(
     alan = kapali_dongu.rota_alani(drone_b, halkalar, izgara.oku(veri_klasor / bolge_a / "drone.tif"))
     if not alan.any():
         raise ValueError(f"{cift}: iki ucusun ortak alani yok.")
+    eski_harita = izgara.oku(veri_klasor / bolge_a / "harita_eski.tif")
+    return paket_yaz(
+        cikti,
+        cift,
+        OnarimKatmani.yukle(sonuc_klasor / cift / "katman", eski_harita),
+        drone_b,
+        alan,
+        halkalar,
+        tarihler={
+            "eski": str(hazirlik_a["haritalar"]["eski"]["tarih"]),
+            "ucus1": str(hazirlik_a["drone_tarihi"]),
+            "ucus2": str(hazirlik_b["drone_tarihi"]),
+        },
+        ad=ad,
+        atif=atif,
+        guven_yol=guven_yol,
+        neden_yol=neden_yol,
+        dizin_yol=dizin_yol,
+    )
+
+
+def paket_yaz(
+    cikti: Path,
+    cift: str,
+    katman_tam: OnarimKatmani,
+    drone_b: Raster,
+    alan: np.ndarray,
+    halkalar: list[dict[str, Any]],
+    tarihler: dict[str, str],
+    ad: str | None = None,
+    atif: list[str] | None = None,
+    guven_yol: Path | None = None,
+    neden_yol: Path | None = None,
+    dizin_yol: Path | None = None,
+    uyari: str = UYARI_METNI,
+) -> Path:
+    """Onarim katmani ve ikinci ucusun goruntusunden paketi yazar; rota `alan` icinde kurulur."""
     b_tam, ortak = gecerli_sinir(drone_b), gecerli_sinir(replace(drone_b, maske=alan))
     b_gecerli = (
         max(b_tam[0], ortak[0] - UCUS_PAY_M),
@@ -469,8 +506,7 @@ def paket_kur(
         float(tasinan[:, 1].max()) + PAY_M,
     )
 
-    eski_harita = izgara.oku(veri_klasor / bolge_a / "harita_eski.tif")
-    a_sinir = eski_harita.sinir
+    a_sinir = katman_tam._taban.sinir
     kesim = (
         max(istenen[0], a_sinir[0]),
         max(istenen[1], a_sinir[1]),
@@ -480,7 +516,6 @@ def paket_kur(
     if kesim[0] >= kesim[2] or kesim[1] >= kesim[3]:
         raise ValueError(f"{cift}: ikinci ucus ile eski harita ortusmuyor.")
 
-    katman_tam = OnarimKatmani.yukle(sonuc_klasor / cift / "katman", eski_harita)
     katman = katman_kes(katman_tam, kesim)
     taban = katman._taban
 
@@ -493,9 +528,7 @@ def paket_kur(
     etiket = bolgele(katman.onarilan_maske(), taban.gsd)
     np.savez_compressed(cikti / "bolgeler.npz", etiket=etiket.astype(np.int16))
 
-    ucus1_tarih = str(hazirlik_a["drone_tarihi"])
-    eski_tarih = str(hazirlik_a["haritalar"]["eski"]["tarih"])
-    ucus2_tarih = str(hazirlik_b["drone_tarihi"])
+    ucus1_tarih, eski_tarih, ucus2_tarih = tarihler["ucus1"], tarihler["eski"], tarihler["ucus2"]
     onarimlar = onarim_listesi(katman, etiket, ucus1_tarih)
 
     goruntu_yaz(taban, cikti / "harita" / "eski.jpg")
@@ -515,7 +548,7 @@ def paket_kur(
     sinir_liste = [round(float(x), 4) for x in taban.sinir]
     paket = {
         "bolge": ad if ad else cift,
-        "uyari": UYARI_METNI,
+        "uyari": uyari,
         "haritalar": {
             "eski": {
                 "goruntu": "/veri/harita/eski.jpg",

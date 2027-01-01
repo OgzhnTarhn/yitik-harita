@@ -82,6 +82,15 @@ class GuvenPaketi:
         pl = float(self.esik * self.olcek.olcek(x[i : i + 1], np.expm1(x[i : i + 1, 0]))[0])
         return {"konum": konum[i], "p": float(p[i]), "pl": pl, "adaylar": konum, "olasiliklar": p}
 
+    @classmethod
+    def sozlukten(cls, d: dict) -> "GuvenPaketi":
+        """sozluk() ciktisini geri okur; egitim verisi olmayan yerde de karar verilebilsin diye."""
+        olasilik, olcek = guven.OlasilikModeli(), guven.OlcekModeli(d["olcek"]["tur"])
+        for model, kayit in ((olasilik, d["olasilik"]), (olcek, d["olcek"])):
+            for ad, deger in kayit.items():
+                setattr(model, ad, np.array(deger, dtype=np.float64) if isinstance(deger, list) else deger)
+        return cls(d["haric"], olasilik, olcek, np.inf if d["esik"] is None else d["esik"])
+
     def sozluk(self) -> dict:
         return {
             "haric": self.haric,

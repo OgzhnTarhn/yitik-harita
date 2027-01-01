@@ -78,8 +78,13 @@ def ucus1(cift, eslestirici, tanimlayici):
         raise KucukCift(f"birinci ucusa {len(yol)} kare sigiyor")
     rng = np.random.default_rng(tohum("onarim", cift))
     harita = izgara.oku(VERI / a / "harita_eski.tif")
+    u = tarama_ucusu(da, harita, bilgi, yol, rng, guven_paketi(ha["grup"], eslestirici.ad), eslestirici, tanimlayici)
+    return {"cift": cift, "grup": ha["grup"], "rol": ha["rol"], **u}
+
+
+def tarama_ucusu(da, harita, bilgi, yol, rng, paket, eslestirici, tanimlayici):
+    """Yolu drone mozaiginden kesilen karelerle ucar; her kareyi haritada konumlar."""
     motor = KareKonumlayici(KAMERA, eslestirici, aday.HaritaDizini(harita, tanimlayici))
-    paket = guven_paketi(ha["grup"], eslestirici.ad)
     artim = yorunge.odometri_uret(yol, yorunge.OdometriModeli(yon_kayma_std=np.deg2rad(0.2)), rng)
     gercek = referans.haritaya_tasi(bilgi, yol)
     bas = gercek[0] + rng.normal(0, 40, 2)
@@ -133,7 +138,7 @@ def ucus1(cift, eslestirici, tanimlayici):
                 "konum": None if en is None else [en.konum.e, en.konum.n, en.konum.h, en.konum.yaw], **kayit,
             }
         )  # fmt: skip
-    return {"cift": cift, "grup": ha["grup"], "rol": ha["rol"], "baslangic": bas.tolist(), "kareler": satirlar}
+    return {"baslangic": bas.tolist(), "kareler": satirlar}
 
 
 def cevre_kapisi(kareler, konumlar, taban, goruntu):

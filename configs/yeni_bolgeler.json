@@ -1,0 +1,174 @@
+[
+ {
+  "ad": "us-kentucky",
+  "oam_id": "6706aa2b445f5200014795cb",
+  "baslik": "CAP Imagery - CAP_-_KY_Flooding_July_2022 - Wooton",
+  "saglayici": "US Civil Air Patrol",
+  "lisans": "CC-BY 4.0",
+  "drone_url": "https://oin-hotosm-temp.s3.us-east-1.amazonaws.com/670680a1445f5200014794fb/0/670680a1445f5200014794fc.tif",
+  "drone_tarihi": "2022-08-24",
+  "gsd_m": 0.188,
+  "kutu": [
+   -83.312509,
+   37.164054,
+   -83.294472,
+   37.178426
+  ],
+  "harita_tarihi": "2022-06-23",
+  "harita_urls": [
+   "https://maxar-opendata.s3.amazonaws.com/events/kentucky-flooding-7-29-2022/ard/17/031133012111/2022-06-23/10300100D5B58B00-visual.tif"
+  ]
+ },
+ {
+  "ad": "us-atlanta",
+  "oam_id": "683a58c15ab2e34b53d832d9",
+  "baslik": "Americold - 5/28/2025",
+  "saglayici": "WebODM",
+  "lisans": "CC-BY 4.0",
+  "drone_url": "https://oin-hotosm-temp.s3.us-east-1.amazonaws.com/683a56155ab2e34b53d83264/0/683a56155ab2e34b53d83265.tif",
+  "drone_tarihi": "2025-05-28",
+  "gsd_m": 0.05,
+  "kutu": [
+   -84.433799,
+   33.688773,
+   -84.426905,
+   33.692566
+  ],
+  "harita_tarihi": "2024-10-02",
+  "harita_urls": [
+   "https://maxar-opendata.s3.amazonaws.com/events/HurricaneHelene-Oct24/ard/16/120200121313/2024-10-02/1030010106042100-visual.tif",
+   "https://maxar-opendata.s3.amazonaws.com/events/HurricaneHelene-Oct24/ard/16/120200121331/2024-10-02/1030010106042100-visual.tif"
+  ]
+ },
+ {
+  "ad": "jm-dream",
+  "oam_id": "69318d34116d8738ba602953",
+  "baslik": "Dream Hotel Montego Bay",
+  "saglayici": "Atlas Logistique / UNDAC",
+  "lisans": "CC-BY 4.0",
+  "drone_url": "https://oin-hotosm-temp.s3.us-east-1.amazonaws.com/69318b1b116d8738ba60232b/0/69318b1b116d8738ba60232c.tif",
+  "drone_tarihi": "2025-11-19",
+  "gsd_m": 0.029,
+  "kutu": [
+   -77.812829,
+   18.519618,
+   -77.809024,
+   18.5231
+  ],
+  "harita_tarihi": "2025-11-02",
+  "harita_urls": [
+   "https://maxar-opendata.s3.amazonaws.com/events/Hurricane-Melissa-Oct-2025/ard/18/033113200302/2025-11-02/10400100B133F100-visual.tif",
+   "https://maxar-opendata.s3.amazonaws.com/events/Hurricane-Melissa-Oct-2025/ard/18/033113200320/2025-11-02/10400100B133F100-visual.tif"
+  ]
+ },
+ {
+  "ad": "ht-canan",
+  "oam_id": "69bbe26257bbd74f1e814a02",
+  "baslik": "Canan RGB part2",
+  "saglayici": "Potentiel3.0",
+  "lisans": "CC-BY 4.0",
+  "drone_url": "https://oin-hotosm-temp.s3.us-east-1.amazonaws.com/69bbdf6057bbd74f1e813b23/0/69bbdf6057bbd74f1e813b24.tif",
+  "drone_tarihi": "2026-03-19",
+  "gsd_m": 0.082,
+  "kutu": [
+   -72.257595,
+   18.647277,
+   -72.242425,
+   18.661649
+  ],
+  "harita_tarihi": "2025-11-01",
+  "harita_urls": [
+   "https://maxar-opendata.s3.amazonaws.com/events/Hurricane-Melissa-Oct-2025/ard/18/122002311021/2025-11-01/10500100450FC000-visual.tif",
+   "https://maxar-opendata.s3.amazonaws.com/events/Hurricane-Melissa-Oct-2025/ard/18/122002311023/2025-11-01/10500100450FC000-visual.tif",
+   "https://maxar-opendata.s3.amazonaws.com/events/Hurricane-Melissa-Oct-2025/ard/18/122002311030/2025-11-01/10500100450FC000-visual.tif",
+   "https://maxar-opendata.s3.amazonaws.com/events/Hurricane-Melissa-Oct-2025/ard/18/122002311032/2025-11-01/10500100450FC000-visual.tif"
+  ]
+ },
+ {
+  "ad": "ph-marikina",
+  "oam_id": "6a0abb170bff77371e5bde3e",
+  "baslik": "CS",
+  "saglayici": "University of the Philippines Diliman Department of Geography",
+  "lisans": "CC-BY 4.0",
+  "drone_url": "https://oin-hotosm-temp.s3.us-east-1.amazonaws.com/6a0ab8f90bff77371e5bd91b/0/6a0ab8f90bff77371e5bd91c.tif",
+  "drone_tarihi": "2026-05-18",
+  "gsd_m": 0.027,
+  "kutu": [
+   121.069977,
+   14.648059,
+   121.074573,
+   14.651486
+  ],
+  "harita_tarihi": "2025-11-14",
+  "harita_urls": [
+   "https://maxar-opendata.s3.amazonaws.com/events/Typhoon-Kalmaegi-Nov-2025/ard/51/033131232132/2025-11-14/103001011E3BF900-visual.tif",
+   "https://maxar-opendata.s3.amazonaws.com/events/Typhoon-Kalmaegi-Nov-2025/ard/51/033131232310/2025-11-14/103001011E3BF900-visual.tif"
+  ]
+ },
+ {
+  "ad": "jm-aa31",
+  "oam_id": "6a1ede935c44cc297d95a9a8",
+  "baslik": "Jamaica_H-Melissa_AA_31",
+  "saglayici": "Wingtra, HOT, JFL, FLying Labs, WeRobotics, Nergist, Esri, CSOD, ",
+  "lisans": "CC-BY 4.0",
+  "drone_url": "https://oin-hotosm-temp.s3.us-east-1.amazonaws.com/6a1ed6f65c44cc297d959575/0/6a1ed6f65c44cc297d959576.tif",
+  "drone_tarihi": "2025-11-17",
+  "gsd_m": 0.019,
+  "kutu": [
+   -78.125036,
+   18.210983,
+   -78.109905,
+   18.220599
+  ],
+  "harita_tarihi": "2025-11-03",
+  "harita_urls": [
+   "https://maxar-opendata.s3.amazonaws.com/events/Hurricane-Melissa-Oct-2025/ard/17/122002313300/2025-11-03/10400100AF986800-visual.tif"
+  ]
+ },
+ {
+  "ad": "np-suryabinayak-1",
+  "oam_id": "6ae9fcc688ca8f95682d46bb",
+  "baslik": "Suryabinayak ward 1 and 2",
+  "saglayici": "gokul bhandari",
+  "lisans": "CC-BY 4.0",
+  "drone_url": "https://oin-hotosm-temp.s3.us-east-1.amazonaws.com/6ae9f17388ca8f95682d2a98/0/6ae9f17388ca8f95682d2a99.tif",
+  "drone_tarihi": "2026-11-03",
+  "gsd_m": 0.044,
+  "kutu": [
+   85.374944,
+   27.647998,
+   85.391171,
+   27.662371
+  ],
+  "harita_tarihi": "2024-10-06",
+  "harita_urls": [
+   "https://maxar-opendata.s3.amazonaws.com/events/Nepal-Floods-Sept-2024/ard/45/031331033133/2024-10-06/105001003E1F0600-visual.tif",
+   "https://maxar-opendata.s3.amazonaws.com/events/Nepal-Floods-Sept-2024/ard/45/031331033311/2024-10-06/105001003E1F0600-visual.tif",
+   "https://maxar-opendata.s3.amazonaws.com/events/Nepal-Floods-Sept-2024/ard/45/031331122022/2024-10-06/105001003E1F0600-visual.tif",
+   "https://maxar-opendata.s3.amazonaws.com/events/Nepal-Floods-Sept-2024/ard/45/031331122200/2024-10-06/105001003E1F0600-visual.tif"
+  ]
+ },
+ {
+  "ad": "np-suryabinayak-10",
+  "oam_id": "6aee23f466f7753dff6a519c",
+  "baslik": "Suryabinayak ward 10",
+  "saglayici": "Geo Service Nepal",
+  "lisans": "CC-BY 4.0",
+  "drone_url": "https://oin-hotosm-temp.s3.us-east-1.amazonaws.com/6aee1ee066f7753dff6a480f/0/6aee1ee066f7753dff6a4810.tif",
+  "drone_tarihi": "2026-11-06",
+  "gsd_m": 0.056,
+  "kutu": [
+   85.458467,
+   27.646626,
+   85.474694,
+   27.660999
+  ],
+  "harita_tarihi": "2024-04-25",
+  "harita_urls": [
+   "https://maxar-opendata.s3.amazonaws.com/events/Nepal-Floods-Sept-2024/ard/45/031331122023/2024-04-25/1040010095519A00-visual.tif",
+   "https://maxar-opendata.s3.amazonaws.com/events/Nepal-Floods-Sept-2024/ard/45/031331122032/2024-04-25/1040010095519A00-visual.tif",
+   "https://maxar-opendata.s3.amazonaws.com/events/Nepal-Floods-Sept-2024/ard/45/031331122201/2024-04-25/1040010095519A00-visual.tif",
+   "https://maxar-opendata.s3.amazonaws.com/events/Nepal-Floods-Sept-2024/ard/45/031331122210/2024-04-25/1040010095519A00-visual.tif"
+  ]
+ }
+]
