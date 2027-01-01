@@ -99,9 +99,16 @@ GuvenPaketi GuvenPaketi::coz(const std::string& json_metni) {
     }
     // null: egitimde yeterli grup yok, sinir verilemez
     p.esik_ = j.at("esik").is_null() ? INFINITY : sayi(j, "esik");
+    p.yerlesimli_ = j.value("arama", "ozet") == "yerlesim";
     return p;
   } catch (const nlohmann::json::exception& hata) {
     throw std::runtime_error(std::string("guven paketi bicim hatasi: ") + hata.what());
+  }
+}
+
+void GuvenPaketi::denetle(bool yerlesimli_harita) const {
+  if (yerlesimli_harita != yerlesimli_) {
+    throw std::runtime_error("Harita ile guven paketi ayni arama icin kurulmamis (ozet / yerlesim)");
   }
 }
 

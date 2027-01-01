@@ -135,11 +135,13 @@ int main(int argc, char** argv) {
     yitik::Harita harita = yitik::Harita::oku(harita_dir);
     yitik::Modeller modeller(modeller_dir, ekran_karti, is_parcacigi);
     yitik::GuvenPaketi guven = yitik::GuvenPaketi::oku(guven_dosya);
+    const bool yerlesimli = harita.yerlesimli();
     yitik::KareKonumlayici konumlayici(kamera, modeller, std::move(harita));
     if (ozellik_yaz) {
       konumlayici.depo_yaz((fs::path(harita_dir) / "ozellikler.bin").string());
       return 0;
     }
+    guven.denetle(yerlesimli);
 
     const fs::path taban_klasor = fs::path(kareler_dosya).parent_path();
     json kare_ciktilar = json::array();

@@ -113,3 +113,12 @@ TEST_CASE("guven paketi: bos esik sinirsiz demektir") {
     CHECK(std::isinf(k.pl_m));
   }
 }
+
+TEST_CASE("guven paketi: baska arama icin kurulmus harita kabul edilmez") {
+  json p = altin_yukle().at("c").at("paketler").at(0).at("paket");
+  CHECK_NOTHROW(GuvenPaketi::coz(p.dump()).denetle(false));
+  CHECK_THROWS_AS(GuvenPaketi::coz(p.dump()).denetle(true), std::runtime_error);
+  p["arama"] = "yerlesim";
+  CHECK_NOTHROW(GuvenPaketi::coz(p.dump()).denetle(true));
+  CHECK_THROWS_AS(GuvenPaketi::coz(p.dump()).denetle(false), std::runtime_error);
+}

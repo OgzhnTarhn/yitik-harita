@@ -172,6 +172,31 @@ Harita Harita::oku(const std::string& klasor) {
     h.merkezler[i] = cv::Point2d(ham_merkez[2 * i], ham_merkez[2 * i + 1]);
   }
 
+  const fs::path hucre_yolu = kok / "hucreler.bin";
+  if (j.contains("hucre")) {
+    if (!fs::exists(hucre_yolu)) throw std::runtime_error("hucreler.bin bulunamadi: " + hucre_yolu.string());
+    const auto& hj = j.at("hucre");
+    h.hucre_x0 = json_sayi(hj, "x0", json_yolu.string());
+    h.hucre_y0 = json_sayi(hj, "y0", json_yolu.string());
+    h.hucre_m = json_sayi(hj, "hucre_m", json_yolu.string());
+    h.hucre_olcek = json_sayi(hj, "olcek", json_yolu.string());
+    h.hucre_satir = static_cast<int>(json_sayi(hj, "satir", json_yolu.string()));
+    h.hucre_sutun = static_cast<int>(json_sayi(hj, "sutun", json_yolu.string()));
+    if (h.hucre_satir < 1 || h.hucre_sutun < 1 || h.hucre_m <= 0.0) {
+      throw std::runtime_error("harita.json icinde gecersiz hucre alani");
+    }
+    const size_t bayt = static_cast<size_t>(h.hucre_satir) * static_cast<size_t>(h.hucre_sutun) * kHucreBoyut;
+    if (fs::file_size(hucre_yolu) != bayt) {
+      throw std::runtime_error("hucreler.bin boyutu harita.json ile uyusmuyor");
+    }
+    h.hucreler.create(h.hucre_satir * h.hucre_sutun, kHucreBoyut, CV_8S);
+    std::ifstream akis(hucre_yolu, std::ios::binary);
+    if (!akis.read(reinterpret_cast<char*>(h.hucreler.data), static_cast<std::streamsize>(bayt))) {
+      throw std::runtime_error("hucreler.bin okunamadi: " + hucre_yolu.string());
+    }
+    return h;
+  }
+
   const fs::path tanim_yolu = kok / "tanimlar.bin";
   std::ifstream tanim_akisi(tanim_yolu, std::ios::binary | std::ios::ate);
   if (!tanim_akisi) {

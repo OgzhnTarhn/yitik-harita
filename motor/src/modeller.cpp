@@ -1,9 +1,12 @@
 #include "yitik/konumla.hpp"
 
+#include <algorithm>
 #include <array>
+#include <cmath>
 #include <cstdint>
 #include <cstring>
 #include <filesystem>
+#include <limits>
 #include <memory>
 #include <stdexcept>
 #include <string>
@@ -89,6 +92,7 @@ struct Modeller::Ic {
   std::unique_ptr<Ort::Session> aliked_harita;
   std::unique_ptr<Ort::Session> lightglue;
   std::unique_ptr<Ort::Session> dino;
+  std::unique_ptr<Ort::Session> yerlesim;  // eski model klasorunde olmayabilir
   bool ekran_karti = false;
 };
 
@@ -123,6 +127,12 @@ Modeller::Modeller(const std::string& klasor, bool ekran_karti, int is_parcacigi
   const char* lightglue = ekran_karti ? "lightglue_yarim.onnx" : "lightglue.onnx";
   ic_->lightglue = std::make_unique<Ort::Session>(oturum_yukle(ic_->ortam, ayar, kok / lightglue));
   ic_->dino = std::make_unique<Ort::Session>(oturum_yukle(ic_->ortam, ayar, kok / "dino.onnx"));
+  if (fs::exists(kok / "yerlesim.onnx")) {
+    ic_->yerlesim = std::make_unique<Ort::Session>(oturum_yukle(ic_->ortam, ayar, kok / "yerlesim.onnx"));
+    if (ic_->dino->GetOutputCount() < 2) {
+      throw std::runtime_error("dino.onnx eski: hucreler ciktisi yok; modelleri scripts/onnx_aktar.py ile yeniden uretin");
+    }
+  }
 
   // Isitma: her model icin tek bir bos calistirma
   (void)ozellik(cv::Mat::zeros(kAlikedKarePx, kAlikedKarePx, CV_8UC3));
@@ -137,11 +147,20 @@ Modeller::Modeller(const std::string& klasor, bool ekran_karti, int is_parcacigi
     (void)esle(bos_a, bos_b);
   }
   (void)tanimla(cv::Mat::zeros(kDinoPx, kDinoPx, CV_8UC3));
+  if (ic_->yerlesim) {  // dosyalar birbirine uymuyorsa ilk karede degil, acilista anlasilir
+    Harita h;
+    h.hucre_satir = h.hucre_sutun = kHucre;
+    h.hucre_m = h.hucre_olcek = 1.0;
+    h.hucreler = cv::Mat(kHucre * kHucre, kHucreBoyut, CV_8S, cv::Scalar(1));
+    (void)skorla(h, hucrele(cv::Mat::zeros(kDinoPx, kDinoPx, CV_8UC3)), cv::Mat(kHucre, kHucre, CV_8U, cv::Scalar(1)),
+                 {kHucre / 2.0, -kHucre / 2.0}, kHucre);
+  }
 }
 
 Modeller::~Modeller() = default;
 
 bool Modeller::ekran_karti() const { return ic_->ekran_karti; }
+bool Modeller::yerlesim_var() const { return ic_->yerlesim != nullptr; }
 
 Ozellik Modeller::ozellik(const cv::Mat& rgb) {
   if (rgb.empty() || rgb.type() != CV_8UC3 || rgb.rows != rgb.cols) {
@@ -282,6 +301,82 @@ cv::Mat Modeller::tanimla(const cv::Mat& rgb) {
   cv::Mat tanim(1, kDinoBoyut, CV_32F);
   std::memcpy(tanim.ptr<float>(0), cikti_veri, kDinoBoyut * sizeof(float));
   return tanim;
+}
+
+cv::Mat Modeller::hucrele(const cv::Mat& rgb) {
+  if (rgb.empty() || rgb.type() != CV_8UC3) {
+    throw std::runtime_error("DINO girdisi bos olmayan CV_8UC3 RGB goruntu olmalidir");
+  }
+  std::vector<float> girdi_veri;
+  rgb_dino_chw(rgb, girdi_veri);
+  const std::array<int64_t, 4> sekil = {1, 3, kDinoPx, kDinoPx};
+  Ort::Value girdi_tensor =
+      Ort::Value::CreateTensor<float>(ic_->bellek, girdi_veri.data(), girdi_veri.size(), sekil.data(), sekil.size());
+  const char* girdi_adlari[] = {"goruntu"};
+  const char* cikti_adlari[] = {"hucreler"};
+  auto ciktilar = ic_->dino->Run(Ort::RunOptions{nullptr}, girdi_adlari, &girdi_tensor, 1, cikti_adlari, 1);
+
+  cv::Mat t(kHucre * kHucre, kHucreBoyut, CV_32F);
+  std::memcpy(t.data, ciktilar[0].GetTensorData<float>(), t.total() * sizeof(float));
+  for (int i = 0; i < t.rows; ++i) {
+    float* satir = t.ptr<float>(i);
+    double kare = 0.0;
+    for (int c = 0; c < t.cols; ++c) kare += static_cast<double>(satir[c]) * satir[c];
+    const float olcek = static_cast<float>(1.0 / std::max(std::sqrt(kare), 1e-9));
+    for (int c = 0; c < t.cols; ++c) satir[c] *= olcek;
+  }
+  return t;
+}
+
+SkorHaritasi Modeller::skorla(const Harita& h, const cv::Mat& hucreler, const cv::Mat& maske, cv::Point2d m,
+                              double yaricap_m) {
+  if (!ic_->yerlesim) throw std::runtime_error("yerlesim.onnx yuklenmedi");
+  constexpr int kPay = kHucre / 2;
+  const auto sinirla = [](double v, int ust) { return static_cast<int>(std::clamp(v, 0.0, static_cast<double>(ust))); };
+  const int r0 = sinirla((h.hucre_y0 - m.y - yaricap_m) / h.hucre_m - kPay, h.hucre_satir);
+  const int r1 = sinirla((h.hucre_y0 - m.y + yaricap_m) / h.hucre_m + kPay + 1, h.hucre_satir);
+  const int c0 = sinirla((m.x - h.hucre_x0 - yaricap_m) / h.hucre_m - kPay, h.hucre_sutun);
+  const int c1 = sinirla((m.x - h.hucre_x0 + yaricap_m) / h.hucre_m + kPay + 1, h.hucre_sutun);
+  SkorHaritasi cikti{{}, h.hucre_x0 + c0 * h.hucre_m, h.hucre_y0 - r0 * h.hucre_m, h.hucre_m};
+  if (r1 <= r0 || c1 <= c0 || cv::countNonZero(maske) == 0) return cikti;
+
+  const int64_t R = r1 - r0, C = c1 - c0;
+  std::vector<std::int8_t> bolge(static_cast<size_t>(R * C) * kHucreBoyut);
+  std::vector<std::uint8_t> dolu(static_cast<size_t>(R * C));
+  for (int64_t i = 0; i < R; ++i) {
+    const size_t bas = (static_cast<size_t>(r0 + i) * static_cast<size_t>(h.hucre_sutun) + static_cast<size_t>(c0)) * kHucreBoyut;
+    std::memcpy(bolge.data() + static_cast<size_t>(i * C) * kHucreBoyut, h.hucreler.ptr<std::int8_t>() + bas,
+                static_cast<size_t>(C) * kHucreBoyut);
+  }
+  for (size_t i = 0; i < dolu.size(); ++i) {
+    const auto* t = bolge.data() + i * kHucreBoyut;
+    dolu[i] = std::any_of(t, t + kHucreBoyut, [](std::int8_t v) { return v != 0; });
+  }
+  float olcek = static_cast<float>(h.hucre_olcek);
+  std::vector<float> sorgu(reinterpret_cast<const float*>(hucreler.data),
+                           reinterpret_cast<const float*>(hucreler.data) + hucreler.total());
+  std::vector<float> sorgu_maske(kHucre * kHucre);
+  for (int i = 0; i < kHucre * kHucre; ++i) sorgu_maske[static_cast<size_t>(i)] = maske.at<uchar>(i / kHucre, i % kHucre);
+
+  const std::array<int64_t, 3> s_harita = {R, C, kHucreBoyut}, s_sorgu = {kHucre, kHucre, kHucreBoyut};
+  const std::array<int64_t, 2> s_dolu = {R, C}, s_maske = {kHucre, kHucre};
+  std::vector<Ort::Value> girdiler;
+  girdiler.push_back(Ort::Value::CreateTensor<std::int8_t>(ic_->bellek, bolge.data(), bolge.size(), s_harita.data(), 3));
+  girdiler.push_back(Ort::Value::CreateTensor<std::uint8_t>(ic_->bellek, dolu.data(), dolu.size(), s_dolu.data(), 2));
+  girdiler.push_back(Ort::Value::CreateTensor<float>(ic_->bellek, &olcek, 1, nullptr, 0));
+  girdiler.push_back(Ort::Value::CreateTensor<float>(ic_->bellek, sorgu.data(), sorgu.size(), s_sorgu.data(), 3));
+  girdiler.push_back(
+      Ort::Value::CreateTensor<float>(ic_->bellek, sorgu_maske.data(), sorgu_maske.size(), s_maske.data(), 2));
+  const char* girdi_adlari[] = {"harita", "harita_maske", "olcek", "sorgu", "sorgu_maske"};
+  const char* cikti_adlari[] = {"skor"};
+  auto c = ic_->yerlesim->Run(Ort::RunOptions{nullptr}, girdi_adlari, girdiler.data(), girdiler.size(), cikti_adlari, 1);
+  const auto sekil = c[0].GetTensorTypeAndShapeInfo().GetShape();
+  cikti.skor = cv::Mat(static_cast<int>(sekil[0]), static_cast<int>(sekil[1]), CV_32F);
+  const float* v = c[0].GetTensorData<float>();
+  for (size_t i = 0; i < cikti.skor.total(); ++i) {
+    cikti.skor.ptr<float>()[i] = v[i] > -1e8f ? v[i] : -std::numeric_limits<float>::infinity();
+  }
+  return cikti;
 }
 
 }  // namespace yitik

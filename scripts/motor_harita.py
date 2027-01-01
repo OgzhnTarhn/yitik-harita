@@ -28,6 +28,22 @@ def goruntu_yaz(raster: izgara.Raster, cikti_klasor: Path) -> None:
     resim.yaz(cikti_klasor / "maske.png", raster.maske.astype(np.uint8) * 255)
 
 
+def yerlesim_yaz(dizin, cikti_klasor: Path) -> None:
+    """Yerlesimli aramanin (ADR 0023) haritasini yazar; motor bunu bulursa ozet tanimlari kullanmaz."""
+    from yitik.yerlesim import sekiz_bit
+
+    goruntu_yaz(dizin.raster, cikti_klasor)
+    h, r = dizin.hucreler, dizin.raster
+    sekiz, olcek = sekiz_bit(h.tanim.astype(np.float32) * h.maske[..., None])
+    ustveri = {"x0": float(r.x0), "y0": float(r.y0), "gsd": float(r.gsd), "parca_m": dizin.parca_m,
+               "dizin_gsd": dizin.gsd,
+               "hucre": {"x0": float(h.x0), "y0": float(h.y0), "hucre_m": float(h.hucre_m), "satir": sekiz.shape[0],
+                         "sutun": sekiz.shape[1], "olcek": olcek}}  # fmt: skip
+    (cikti_klasor / "harita.json").write_text(json.dumps(ustveri, indent=2), encoding="utf-8")
+    np.ascontiguousarray(dizin.izgara, dtype="<f8").tofile(cikti_klasor / "merkezler.bin")
+    sekiz.tofile(cikti_klasor / "hucreler.bin")
+
+
 def donustur(
     harita_yol: Path,
     dizin_yol: Path,

@@ -48,6 +48,19 @@ TEST_CASE("altin d: 40 adimlik yol python sonucuna yakin") {
   const auto& py = j.at("sonuc");
   CHECK(std::hypot(d.e - py.at("e").get<double>(), d.n - py.at("n").get<double>()) <= 3.0);
   CHECK(std::hypot(d.e - j.at("gercek")[0].get<double>(), d.n - j.at("gercek")[1].get<double>()) <= 6.0);
+  CHECK(f.kalan_yol(0.7) == doctest::Approx(py.at("kalan_yol_m").get<double>()).epsilon(0.12));
+}
+
+TEST_CASE("filtre: haritasiz kalan yol belirsizlikle kisalir ve filtreyi degistirmez") {
+  ParcacikFiltresi f({0.0, 0.0}, 4.0, FiltreAyari{}, 3), g({0.0, 0.0}, 4.0, FiltreAyari{}, 3);
+  const double yol = f.kalan_yol(0.7);
+  CHECK(yol > 300.0);
+  CHECK(yol < 900.0);
+  f.ilerle({20.0, 0.0});
+  g.ilerle({20.0, 0.0});
+  CHECK(f.kestirim().e == g.kestirim().e);
+  CHECK(ParcacikFiltresi({0.0, 0.0}, 15.0, FiltreAyari{}, 3).kalan_yol(0.7) < yol);
+  CHECK(ParcacikFiltresi({0.0, 0.0}, 30.0, FiltreAyari{}, 3).kalan_yol(0.7) == 0.0);
 }
 
 TEST_CASE("filtre: baslangic, ilerleme ve olcum cekimi") {

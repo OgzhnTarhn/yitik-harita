@@ -27,16 +27,24 @@ struct FiltreDurumu {
 class ParcacikFiltresi {
  public:
   ParcacikFiltresi(cv::Point2d on_konum, double on_std_m, FiltreAyari ayar = {}, unsigned tohum = 0);
-  void ilerle(cv::Point2d artim_en);
+  // std_m: hareket kaynaginin bu adim icin bildirdigi belirsizlik; ayardakinden buyukse o kullanilir
+  void ilerle(cv::Point2d artim_en, double std_m = 0.0);
   void guncelle(const std::vector<cv::Point2d>& konumlar, const std::vector<double>& olasiliklar,
                 const std::vector<double>& std_m);
+  // Butun yerlerin kaniti (ADR 0023): log_kanit(i, j), aracin (x0 + j hucre_m, y0 - i hucre_m) yerinde olmasinin log
+  // olabilirlik orani (CV_64F); disari: izgaranin disinda kalan parcaciklarin aldigi deger
+  void guncelle_harita(const cv::Mat& log_kanit, double x0, double y0, double hucre_m, double disari);
   FiltreDurumu kestirim() const;
+  // Harita olmadan bu yonde (kuzeyden saat yonunde, radyan) duz gidilirse belirsizligin sinira varacagi yol (m);
+  // varmazsa en_cok_m. Filtrenin kendisi ve rastgele dizisi degismez.
+  double kalan_yol(double yon, double std_siniri_m = 25.0, double adim_m = 20.0, double en_cok_m = 5000.0) const;
 
  private:
   FiltreAyari ayar_;
   std::mt19937_64 rng_;
   std::vector<double> x_, y_, olcek_, yon_, logw_;
   double karsi_kanit_ = 0.0;
+  void normalle();  // agirliklari toplar; etkin parcacik azaldiysa yeniden ornekler
   void yeniden_ornekle();
 };
 

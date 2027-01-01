@@ -3,6 +3,7 @@
 #include <algorithm>
 #include <chrono>
 #include <cmath>
+#include <stdexcept>
 #include <utility>
 #include <vector>
 
@@ -39,7 +40,10 @@ cv::Mat tanim_parcasi(const cv::Mat& kare_rgb, const cv::Mat& kuzey_parca, const
 }  // namespace
 
 KareKonumlayici::KareKonumlayici(Kamera kamera, Modeller& modeller, Harita harita)
-    : kamera_(kamera), modeller_(modeller), harita_(std::move(harita)) {
+    : kamera_(kamera), modeller_(modeller), harita_(std::move(harita)), genis_(harita_.dizin_gsd) {
+  if (harita_.yerlesimli() && !modeller_.yerlesim_var()) {
+    throw std::runtime_error("Harita yerlesimli arama istiyor ama model klasorunde yerlesim.onnx yok");
+  }
   if (!harita_.klasor.empty()) depo_ac(harita_.klasor + "/ozellikler.bin");
 }
 
@@ -84,7 +88,8 @@ const KareKonumlayici::Kayit& KareKonumlayici::harita_ozelligi(cv::Point2d merke
   return son->second;
 }
 
-KonumlamaSonucu KareKonumlayici::konumla(const cv::Mat& kare_rgb, const Olcum& olcum) {
+KonumlamaSonucu KareKonumlayici::konumla(const cv::Mat& kare_rgb, const Olcum& olcum,
+                                         std::optional<cv::Point2d> artim) {
   const auto bas = std::chrono::steady_clock::now();
 
   cv::Matx33d h_mat;
@@ -93,11 +98,19 @@ KonumlamaSonucu KareKonumlayici::konumla(const cv::Mat& kare_rgb, const Olcum& o
   const cv::Matx33d h_ters = h_mat.inv();
 
   cv::Mat tanim_parca = tanim_parcasi(kare_rgb, kuzey_parca, kamera_, harita_, olcum, gsd, kKareKenarM);
-  cv::Mat sorgu_tanim = modeller_.tanimla(tanim_parca);
-  const std::vector<AdayMerkez> aday_listesi = ara(harita_, sorgu_tanim, olcum.on_konum, yaricap_m, k);
+  KonumlamaSonucu cikti;
+  std::vector<AdayMerkez> aday_listesi;
+  if (harita_.yerlesimli()) {
+    const cv::Mat genis = genis_.ekle(tanim_parca, artim);
+    cikti.skor = modeller_.skorla(harita_, modeller_.hucrele(genis), hucre_maskesi(genis), olcum.on_konum, yaricap_m);
+    for (const Tepe& t : yasla(tepeler(*cikti.skor, olcum.on_konum, yaricap_m, k), harita_.merkezler)) {
+      aday_listesi.push_back({t.yer, t.skor});
+    }
+  } else {
+    aday_listesi = ara(harita_, modeller_.tanimla(tanim_parca), olcum.on_konum, yaricap_m, k);
+  }
 
   const Ozellik oz_kare = modeller_.ozellik(kuzey_parca);
-  KonumlamaSonucu cikti;
   auto onceki = bas;
   const auto gecen = [&onceki] {  // son cagridan bu yana, ms
     const auto simdi = std::chrono::steady_clock::now();

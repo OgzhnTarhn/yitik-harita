@@ -35,6 +35,28 @@ std::vector<double> agirliklar(const std::vector<double>& logw) {
   return w;
 }
 
+struct Yayilim {
+  double ox = 0, oy = 0, std_m = 0;  // std_m: en belirsiz yondeki standart sapma
+};
+
+Yayilim yayilim(const std::vector<double>& x, const std::vector<double>& y, const std::vector<double>& w) {
+  Yayilim s;
+  for (size_t i = 0; i < w.size(); ++i) {
+    s.ox += w[i] * x[i];
+    s.oy += w[i] * y[i];
+  }
+  double kxx = 0.0, kxy = 0.0, kyy = 0.0;
+  for (size_t i = 0; i < w.size(); ++i) {
+    const double dx = x[i] - s.ox, dy = y[i] - s.oy;
+    kxx += w[i] * dx * dx;
+    kxy += w[i] * dx * dy;
+    kyy += w[i] * dy * dy;
+  }
+  const double en_buyuk = 0.5 * (kxx + kyy) + std::sqrt(0.25 * (kxx - kyy) * (kxx - kyy) + kxy * kxy);
+  s.std_m = std::sqrt(std::max(en_buyuk, 0.0));
+  return s;
+}
+
 double etkin_sayi(const std::vector<double>& w) {
   double t = 0.0;
   for (double d : w) t += d * d;
@@ -62,9 +84,9 @@ ParcacikFiltresi::ParcacikFiltresi(cv::Point2d on_konum, double on_std_m, Filtre
   logw_.assign(k, -std::log(static_cast<double>(k)));
 }
 
-void ParcacikFiltresi::ilerle(cv::Point2d artim_en) {
+void ParcacikFiltresi::ilerle(cv::Point2d artim_en, double std_m) {
   const size_t k = x_.size();
-  std::normal_distribution<double> yuruyus(0.0, ayar_.yon_yuruyus), adim(0.0, ayar_.adim_std_m);
+  std::normal_distribution<double> yuruyus(0.0, ayar_.yon_yuruyus), adim(0.0, std::max(ayar_.adim_std_m, std_m));
   for (size_t i = 0; i < k; ++i) yon_[i] += yuruyus(rng_);
   for (size_t i = 0; i < k; ++i) {
     const double c = std::cos(yon_[i]), s = std::sin(yon_[i]);
@@ -105,9 +127,7 @@ void ParcacikFiltresi::guncelle(const std::vector<cv::Point2d>& konumlar, const 
   const double log_acik = logtoplamexp(acik_parcacik) - log_w_toplam;
   const double destek = 1.0 / (1.0 + std::exp(std::clamp(log_ayk - log_acik, -700.0, 700.0)));
   karsi_kanit_ = destek >= 0.5 ? 0.0 : karsi_kanit_ + std::min(toplam_p, 1.0);
-  const double lse = logtoplamexp(logw_);
-  for (double& d : logw_) d -= lse;
-  if (etkin_sayi(agirliklar(logw_)) < static_cast<double>(k) / 2.0) yeniden_ornekle();
+  normalle();
 
   if (ayar_.rastgele_oran > 0.0 && karsi_kanit_ >= ayar_.kurtarma_kaniti) {
     const long long adet = std::llround(std::nearbyint(ayar_.rastgele_oran * static_cast<double>(k)));
@@ -135,6 +155,29 @@ void ParcacikFiltresi::guncelle(const std::vector<cv::Point2d>& konumlar, const 
     const double lse2 = logtoplamexp(logw_);
     for (double& d : logw_) d -= lse2;
   }
+}
+
+void ParcacikFiltresi::guncelle_harita(const cv::Mat& k, double x0, double y0, double hucre_m, double disari) {
+  if (k.type() != CV_64F || k.rows < 2 || k.cols < 2 || hucre_m <= 0.0)
+    throw std::runtime_error("filtre: kanit izgarasi en az 2x2 CV_64F olmali");
+  for (size_t p = 0; p < x_.size(); ++p) {
+    const double satir = (y0 - y_[p]) / hucre_m, sutun = (x_[p] - x0) / hucre_m;
+    if (!(satir >= 0 && sutun >= 0 && satir <= k.rows - 1 && sutun <= k.cols - 1)) {
+      logw_[p] += disari;
+      continue;
+    }
+    const int i = std::min(static_cast<int>(satir), k.rows - 2), j = std::min(static_cast<int>(sutun), k.cols - 2);
+    const double a = satir - i, b = sutun - j;
+    logw_[p] += (1 - a) * ((1 - b) * k.at<double>(i, j) + b * k.at<double>(i, j + 1)) +
+                a * ((1 - b) * k.at<double>(i + 1, j) + b * k.at<double>(i + 1, j + 1));
+  }
+  normalle();
+}
+
+void ParcacikFiltresi::normalle() {
+  const double lse = logtoplamexp(logw_);
+  for (double& d : logw_) d -= lse;
+  if (etkin_sayi(agirliklar(logw_)) < static_cast<double>(logw_.size()) / 2.0) yeniden_ornekle();
 }
 
 void ParcacikFiltresi::yeniden_ornekle() {
@@ -184,24 +227,11 @@ void ParcacikFiltresi::yeniden_ornekle() {
 FiltreDurumu ParcacikFiltresi::kestirim() const {
   const size_t k = x_.size();
   const auto w = agirliklar(logw_);
-  double ox = 0.0, oy = 0.0;
-  for (size_t i = 0; i < k; ++i) {
-    ox += w[i] * x_[i];
-    oy += w[i] * y_[i];
-  }
-  double kxx = 0.0, kxy = 0.0, kyy = 0.0;
-  for (size_t i = 0; i < k; ++i) {
-    const double dx = x_[i] - ox, dy = y_[i] - oy;
-    kxx += w[i] * dx * dx;
-    kxy += w[i] * dx * dy;
-    kyy += w[i] * dy * dy;
-  }
-  const double yari = 0.5 * (kxx + kyy);
-  const double en_buyuk = yari + std::sqrt(0.25 * (kxx - kyy) * (kxx - kyy) + kxy * kxy);
+  const Yayilim s = yayilim(x_, y_, w);
   FiltreDurumu d;
-  d.e = ox;
-  d.n = oy;
-  d.std_m = std::sqrt(std::max(en_buyuk, 0.0));
+  d.e = s.ox;
+  d.n = s.oy;
+  d.std_m = s.std_m;
   d.ess = etkin_sayi(w);
 
   // 5 m hucrelerde en yogun kutle (leksikografik ilk en buyuk)
@@ -226,6 +256,23 @@ FiltreDurumu ParcacikFiltresi::kestirim() const {
   d.mod_e = mk > 0 ? sx / mk : mx;
   d.mod_n = mk > 0 ? sy / mk : my;
   return d;
+}
+
+double ParcacikFiltresi::kalan_yol(double yon, double std_siniri_m, double adim_m, double en_cok_m) const {
+  const auto w = agirliklar(logw_);
+  std::vector<double> x = x_, y = y_, aci = yon_;
+  std::mt19937_64 rng(0);
+  std::normal_distribution<double> yuruyus(0.0, ayar_.yon_yuruyus), adim(0.0, ayar_.adim_std_m);
+  const int son = static_cast<int>(std::lround(en_cok_m / adim_m));
+  for (int i = 0; i <= son; ++i) {
+    if (yayilim(x, y, w).std_m > std_siniri_m) return std::max(0.0, (i - 1) * adim_m);
+    for (size_t j = 0; j < x.size(); ++j) {
+      aci[j] += yuruyus(rng);
+      x[j] += olcek_[j] * adim_m * std::sin(yon - aci[j]) + adim(rng);
+      y[j] += olcek_[j] * adim_m * std::cos(yon - aci[j]) + adim(rng);
+    }
+  }
+  return en_cok_m;
 }
 
 }  // namespace yitik

@@ -16,7 +16,7 @@ import torch.nn.functional as F
 from lightglue import aliked as aliked_modul
 from lightglue import lightglue as lg_modul
 
-from yitik import aday, eslestir
+from yitik import aday, eslestir, yerlesim
 
 KOK = Path(__file__).resolve().parents[1]
 NOKTA = 2048
@@ -117,7 +117,57 @@ class DinoOnnx(torch.nn.Module):
     def forward(self, x):
         oz = self.m.forward_features(x)
         gem = oz["x_norm_patchtokens"].clamp(min=1e-6).pow(3.0).mean(dim=1).pow(1.0 / 3.0)
-        return F.normalize(torch.cat([oz["x_norm_clstoken"], gem], dim=1), p=2, dim=1)
+        hucreler = self.m.get_intermediate_layers(x, n=[yerlesim.KATMAN], norm=True)[0]
+        return F.normalize(torch.cat([oz["x_norm_clstoken"], gem], dim=1), p=2, dim=1), hucreler
+
+
+class YerlesimOnnx(torch.nn.Module):
+    """Karenin hucrelerini haritanin hucreleri ustunde kaydirir (yerlesim.SkorHesabi); ortusmeyen yer -1e9."""
+
+    def forward(self, harita, harita_maske, olcek, sorgu, sorgu_maske):
+        m = harita_maske.to(torch.float32)[None, None]
+        t = harita.to(torch.float32).permute(2, 0, 1)[None] * olcek
+        t = t / t.norm(dim=1, keepdim=True).clamp(min=1e-9)
+        q, qm, pay = sorgu.permute(2, 0, 1)[None], sorgu_maske[None, None], yerlesim.HUCRE // 2
+        toplam, sayi = F.conv2d(t * m, q * qm, padding=pay), F.conv2d(m, qm, padding=pay)
+        bos = torch.full_like(toplam, -1e9)
+        return torch.where(sayi >= 0.6 * qm.sum(), toplam / sayi.clamp(min=1.0), bos)[0, 0]
+
+
+def arama_modelleri(cikti, kare) -> None:
+    """dino.onnx ve yerlesim.onnx; ciktilari PyTorch ve SkorHesabi ile karsilastirir."""
+    import onnxruntime as ort
+
+    d = aday.DinoTanimlayici()
+    dm = DinoOnnx(d._model.cpu().float())
+    x = F.interpolate(kare, size=(224, 224), mode="area")
+    eksen = {a: {0: "n"} for a in ("goruntu", "tanim", "hucreler")}
+    aktar(cikti, dm, (x,), "dino", ["goruntu"], ["tanim", "hucreler"], eksen)
+    iki = torch.cat([x, x.flip(3)])
+    with torch.inference_mode():
+        t = [v.numpy() for v in dm(iki)]
+    o = ort.InferenceSession(str(cikti / "dino.onnx")).run(None, {"goruntu": iki.numpy()})
+    fark = [float(np.abs(a - b).max()) for a, b in zip(t, o, strict=True)]
+    print("dino en buyuk fark", fark, "norm", math.hypot(*o[0][0]))
+
+    rng = np.random.default_rng(1)
+    h = yerlesim.l2(rng.normal(size=(40, 50, 384))).astype(np.float32)
+    maske, sorgu_maske = np.ones((40, 50), bool), np.ones((16, 16), bool)
+    maske[:6, :9] = sorgu_maske[:5, :5] = False
+    sekiz, olcek = yerlesim.sekiz_bit(h * maske[..., None])
+    sorgu = h[12:28, 20:36]
+    girdi = {"harita": sekiz, "harita_maske": maske.astype(np.uint8), "olcek": np.array(olcek, np.float32),
+             "sorgu": sorgu, "sorgu_maske": sorgu_maske.astype(np.float32)}  # fmt: skip
+    eksen = {"harita": {0: "r", 1: "c"}, "harita_maske": {0: "r", 1: "c"}, "skor": {0: "p", 1: "q"}}
+    aktar(cikti, YerlesimOnnx(), tuple(map(torch.from_numpy, girdi.values())), "yerlesim", list(girdi), ["skor"], eksen)
+    girdi |= {"harita": sekiz[:33], "harita_maske": girdi["harita_maske"][:33]}  # baska boyda harita
+    v = ort.InferenceSession(str(cikti / "yerlesim.onnx")).run(None, girdi)[0]
+    asil = yerlesim.skor_haritasi(yerlesim.HucreHaritasi(h[:33], maske[:33], 0.0, 0.0, 8.0), sorgu, sorgu_maske)[0]
+    dolu = np.isfinite(asil)
+    skor_fark = float(np.abs(v[dolu] - asil[dolu]).max())
+    print("yerlesim en buyuk fark", skor_fark, "bos yer ayni", bool((dolu == (v > -1e8)).all()))
+    if max(fark) > 1e-2 or fark[0] > 1e-3 or skor_fark > 5e-3 or (dolu != (v > -1e8)).any():
+        raise SystemExit("Arama modellerinin ONNX ciktisi PyTorch ile uyusmuyor")
 
 
 def kisalt(girdi):
@@ -140,7 +190,9 @@ def main():
 
     a = argparse.ArgumentParser(description=__doc__)
     a.add_argument("cikti", nargs="?", type=Path, default=KOK / "veri/onnx")
-    cikti = a.parse_args().cikti
+    a.add_argument("--yalniz-arama", action="store_true", help="yalniz dino.onnx ve yerlesim.onnx")
+    a = a.parse_args()
+    cikti = a.cikti
     cikti.mkdir(parents=True, exist_ok=True)
     e = eslestir.AlikedLightGlue()
     al, lg = e._cikarici.cpu(), e._esleyici.cpu()
@@ -150,6 +202,9 @@ def main():
     g = F.interpolate(F.avg_pool2d(g, 5, 1, 2)[:, :, ::3, ::3], size=(HARITA_PX, HARITA_PX), mode="bicubic").clamp(0, 1)
     g = ((g - g.min()) / (g.max() - g.min())).contiguous()
     k = g[:, :, 90 : 90 + KARE_PX, 60 : 60 + KARE_PX].contiguous()
+    arama_modelleri(cikti, k)
+    if a.yalniz_arama:
+        return
 
     with torch.inference_mode():
         x = torch.randn(1, *[al.block3.conv1.regular_conv.in_channels, 40, 56])
@@ -214,16 +269,7 @@ def main():
     kisa = kisalt(girdi)
     print("kisa", sl.run(None, dict(zip(adlar, [t.numpy() for t in kisa], strict=True)))[0].shape)
 
-    d = aday.DinoTanimlayici()
-    dm = DinoOnnx(d._model.cpu().float())
-    x = F.interpolate(k, size=(224, 224), mode="area")
-    aktar(cikti, dm, (x,), "dino", ["goruntu"], ["tanim"], {"goruntu": {0: "n"}, "tanim": {0: "n"}})
-    with torch.inference_mode():
-        t = dm(torch.cat([x, x.flip(3)])).numpy()
-    o = ort.InferenceSession(str(cikti / "dino.onnx")).run(None, {"goruntu": torch.cat([x, x.flip(3)]).numpy()})[0]
-    dino_fark = float(np.abs(t - o).max())
-    print("dino en buyuk fark", dino_fark, "norm", math.hypot(*o[0]))
-    if bulunan < 0.99 or float(np.abs(og - ts.numpy()).max()) > 0.01 or dino_fark > 1e-3:
+    if bulunan < 0.99 or float(np.abs(og - ts.numpy()).max()) > 0.01:
         raise SystemExit("ONNX ciktisi PyTorch ciktisiyla uyusmuyor")
     if ayni < 0.99 or yarim_fark > 0.02:
         raise SystemExit("Yarim hassasiyetli LightGlue tam hassasiyetliden ayriliyor")

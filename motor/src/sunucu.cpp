@@ -25,6 +25,8 @@ using json = nlohmann::json;
 constexpr size_t kAzamiGovde = 8 * 1024 * 1024;
 constexpr int kAzamiKenar = 8192;
 constexpr double kAzamiStdM = 10000.0;
+constexpr double kAzamiArtimM = 10000.0;  // iki kare arasi
+constexpr double kAzamiKonumM = 1e8;      // UTM koordinatlari bunun cok altinda
 constexpr double kAzamiEgim = 1.0;  // radyan; ufka yakin bakista yer izdusumu bozulur
 constexpr const char* kJsonTipi = "application/json; charset=utf-8";
 
@@ -60,6 +62,11 @@ double sonlu_sayi(const json& j, const char* ad) {
   return v;
 }
 
+json filtre_json(const yitik::ParcacikFiltresi& filtre, double yaw) {
+  const auto d = filtre.kestirim();
+  return {{"e", d.e}, {"n", d.n}, {"std_m", d.std_m}, {"kalan_yol_m", filtre.kalan_yol(yaw)}};
+}
+
 // Harita adi yalniz --harita klasorunun yanindaki klasorleri secer; yol ayraci ve nokta kabul edilmez
 std::string kardes_harita(const std::string& harita_dir, const std::string& ad) {
   const bool uygun = !ad.empty() && ad.size() <= 40 && std::all_of(ad.begin(), ad.end(), [](unsigned char c) {
@@ -89,7 +96,9 @@ struct UcusDurumu {
       : harita_dir(harita_dir),
         harita(yitik::Harita::oku(harita_dir)),
         modeller(modeller_dir, ekran_karti, is_parcacigi),
-        guven(yitik::GuvenPaketi::oku(guven_dosya)) {}
+        guven(yitik::GuvenPaketi::oku(guven_dosya)) {
+    guven.denetle(harita.yerlesimli());
+  }
 };
 
 }  // namespace
@@ -170,6 +179,9 @@ int main(int argc, char** argv) {
         if (std_m <= 0.0 || std_m > kAzamiStdM) {
           throw std::invalid_argument("std_m 0 ile 10000 m arasinda olmalidir");
         }
+        if (std::abs(e) > kAzamiKonumM || std::abs(n) > kAzamiKonumM) {
+          throw std::invalid_argument("e ve n metre cinsinden UTM koordinati olmalidir");
+        }
         if (!j.contains("kamera") || !j.at("kamera").is_object()) {
           throw std::invalid_argument("kamera nesnesi eksik");
         }
@@ -188,11 +200,16 @@ int main(int argc, char** argv) {
         }
 
         std::lock_guard<std::mutex> lk(durum.kilit);
-        if (j.contains("harita")) {
-          durum.harita = yitik::Harita::oku(kardes_harita(durum.harita_dir, j.at("harita").get<std::string>()));
-        }
-        durum.filtre = std::make_unique<yitik::ParcacikFiltresi>(cv::Point2d(e, n), std_m);
-        durum.konumlayici = std::make_unique<yitik::KareKonumlayici>(kamera, durum.modeller, durum.harita);
+        // Once yenisi kurulur: bir adim hata verirse suren ucus oldugu gibi kalir
+        yitik::Harita harita =
+            j.contains("harita")
+                ? yitik::Harita::oku(kardes_harita(durum.harita_dir, j.at("harita").get<std::string>()))
+                : durum.harita;
+        durum.guven.denetle(harita.yerlesimli());
+        auto filtre = std::make_unique<yitik::ParcacikFiltresi>(cv::Point2d(e, n), std_m);
+        durum.konumlayici = std::make_unique<yitik::KareKonumlayici>(kamera, durum.modeller, harita);
+        durum.harita = std::move(harita);
+        durum.filtre = std::move(filtre);
         const auto k = durum.filtre->kestirim();
         json_yanit(res, 200,
                    {
@@ -216,7 +233,8 @@ int main(int argc, char** argv) {
       }
 
       double yaw = 0.0, pitch = 0.0, roll = 0.0, h = 0.0, artim_e = 0.0, artim_n = 0.0;
-      bool yalniz_odometri = false;
+      double artim_std = 0.0;
+      bool yalniz_odometri = false, artim_olculdu = true;
       cv::Mat rgb;
 
       try {
@@ -229,6 +247,22 @@ int main(int argc, char** argv) {
         artim_n = sonlu_sayi(oj, "artim_n");
         if (h < 1.0 || std::abs(pitch) > kAzamiEgim || std::abs(roll) > kAzamiEgim) {
           throw std::invalid_argument("h en az 1 m, pitch ve roll en cok 1 radyan olmalidir");
+        }
+        if (std::abs(artim_e) > kAzamiArtimM || std::abs(artim_n) > kAzamiArtimM) {
+          throw std::invalid_argument("artim_e ve artim_n en cok 10000 m olmalidir");
+        }
+        // Istege bagli: hareketin bildirilen belirsizligi ve goruntuden gercekten olculup olculmedigi (ADR 0023)
+        if (oj.contains("artim_std_m")) {
+          artim_std = sonlu_sayi(oj, "artim_std_m");
+          if (artim_std < 0.0 || artim_std > kAzamiStdM) {
+            throw std::invalid_argument("artim_std_m 0 ile 10000 m arasinda olmalidir");
+          }
+        }
+        if (oj.contains("artim_olculdu")) {
+          if (!oj.at("artim_olculdu").is_boolean()) {
+            throw std::invalid_argument("artim_olculdu mantiksal deger olmalidir");
+          }
+          artim_olculdu = oj.at("artim_olculdu").get<bool>();
         }
         if (oj.contains("yalniz_odometri")) {
           if (!oj.at("yalniz_odometri").is_boolean()) {
@@ -263,23 +297,26 @@ int main(int argc, char** argv) {
 
       try {
         // Artim, bir onceki kareden (ilk karede ucusun basindan) bu yana olan harekettir
-        durum.filtre->ilerle(cv::Point2d(artim_e, artim_n));
+        const cv::Point2d artim(artim_e, artim_n);
+        durum.filtre->ilerle(artim, artim_std);
 
         if (yalniz_odometri) {
-          const auto fd = durum.filtre->kestirim();
+          durum.konumlayici->kaydir(artim_olculdu ? std::optional<cv::Point2d>(artim) : std::nullopt);
           json_yanit(res, 200,
                      {
                          {"olcum", {{"konum", nullptr}, {"p", 0.0}, {"pl_m", nullptr}, {"sure_ms", 0.0}, {"adaylar", json::array()}}},
-                         {"filtre", {{"e", fd.e}, {"n", fd.n}, {"std_m", fd.std_m}}},
+                         {"filtre", filtre_json(*durum.filtre, yaw)},
                      });
           return;
         }
 
         const auto on = durum.filtre->kestirim();
         yitik::Olcum olcum{yaw, pitch, roll, h, cv::Point2d(on.e, on.n)};
-        const yitik::KonumlamaSonucu sonuc = durum.konumlayici->konumla(rgb, olcum);
+        const yitik::KonumlamaSonucu sonuc = durum.konumlayici->konumla(
+            rgb, olcum, artim_olculdu ? std::optional<cv::Point2d>(artim) : std::nullopt);
         const yitik::Karar karar = durum.guven.karar(sonuc.adaylar, olcum.yaw, olcum.h);
 
+        if (sonuc.skor) yitik::kanit_uygula(*durum.filtre, *sonuc.skor);
         if (!karar.konumlar.empty()) {
           double toplam = 0.0;
           for (double p_i : karar.olasiliklar) {
@@ -294,11 +331,10 @@ int main(int argc, char** argv) {
           durum.filtre->guncelle(karar.konumlar, olasiliklar, std_m);
         }
 
-        const auto fd = durum.filtre->kestirim();
         json_yanit(res, 200,
                    {
                        {"olcum", yitik::olcum_json(karar, sonuc.adaylar, sonuc.sure_ms)},
-                       {"filtre", {{"e", fd.e}, {"n", fd.n}, {"std_m", fd.std_m}}},
+                       {"filtre", filtre_json(*durum.filtre, yaw)},
                    });
       } catch (const std::exception& e) {
         hata_yanit(res, 500, e.what());

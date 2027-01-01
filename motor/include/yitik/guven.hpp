@@ -32,6 +32,8 @@ class GuvenPaketi {
   Karar karar(const std::vector<Aday>& adaylar, double olc_yaw, double olc_h) const;
   // konumu bulunan her aday icin ADAY_OZELLIKLERI sirasinda ozellik satiri
   std::vector<std::vector<double>> ozellikler(const std::vector<Aday>& adaylar, double olc_yaw, double olc_h) const;
+  // Aday skorunun olcegi aramaya bagli: paket baska arama icin kurulduysa hata verir
+  void denetle(bool yerlesimli_harita) const;
 
  private:
   struct Dogrusal {
@@ -43,6 +45,7 @@ class GuvenPaketi {
   std::string olcek_turu_;                // "sabit" | "ic" | "dogrusal"
   std::vector<double> sinirlar_, degerler_;  // "ic" turu: basamakli olcek
   double esik_ = 0;
+  bool yerlesimli_ = false;  // json'da "arama": "yerlesim"
 };
 
 }  // namespace yitik

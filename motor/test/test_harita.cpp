@@ -10,6 +10,7 @@
 
 #include <nlohmann/json.hpp>
 #include <opencv2/core.hpp>
+#include <opencv2/imgcodecs.hpp>
 
 #include "yitik/geometri.hpp"
 #include "yitik/konumla.hpp"
@@ -235,7 +236,7 @@ TEST_CASE("ozellik deposu ayni degerleri verir, harita degisince acilmaz") {
   std::filesystem::resize_file(yol, std::filesystem::file_size(yol) - 200);  // yarim kalmis kopya
   auto kesik = yitik::OzellikDeposu::ac(yol, h, 220.0, 0.25);
   REQUIRE(kesik.has_value());
-  CHECK_THROWS(kesik->oku_sira(1).oz.nokta.size() + kesik->oku_sira(2).oz.nokta.size());
+  CHECK_THROWS((void)(kesik->oku_sira(1).oz.nokta.size() + kesik->oku_sira(2).oz.nokta.size()));
   std::filesystem::remove(yol);
 }
 
@@ -296,4 +297,30 @@ TEST_CASE("goruntu hazirlama Python ile ayni pikselleri verir") {
     CHECK(k.y0 == doctest::Approx(p.at("y0").get<double>()));
     ayni_goruntu(k.rgb, p.at("rgb"));
   }
+}
+
+TEST_CASE("yerlesimli harita klasorden okunur, eksik dosya acik hata verir") {
+  namespace fs = std::filesystem;
+  const fs::path k = fs::temp_directory_path() / "yitik_yerlesimli";
+  fs::create_directories(k);
+  cv::imwrite((k / "harita.png").string(), cv::Mat(20, 20, CV_8UC3, cv::Scalar::all(90)));
+  cv::imwrite((k / "maske.png").string(), cv::Mat(20, 20, CV_8UC1, cv::Scalar(255)));
+  std::ofstream(k / "harita.json") << R"({"x0":10,"y0":50,"gsd":1,"parca_m":130,"dizin_gsd":0.6,)"
+                                      R"("hucre":{"x0":10,"y0":50,"hucre_m":10,"satir":2,"sutun":3,"olcek":0.01}})";
+  std::ofstream(k / "merkezler.bin", std::ios::binary);
+  CHECK_THROWS_WITH_AS(yitik::Harita::oku(k.string()), doctest::Contains("hucreler.bin"), std::runtime_error);
+
+  std::vector<signed char> veri(2 * 3 * 384);
+  for (size_t i = 0; i < veri.size(); ++i) veri[i] = static_cast<signed char>(static_cast<int>(i % 251) - 125);
+  std::ofstream(k / "hucreler.bin", std::ios::binary).write(reinterpret_cast<const char*>(veri.data()), 2 * 3 * 384);
+  const yitik::Harita h = yitik::Harita::oku(k.string());
+  CHECK(h.yerlesimli());
+  CHECK(h.hucre_satir == 2);
+  CHECK(h.hucre_sutun == 3);
+  REQUIRE(h.hucreler.total() == veri.size());
+  CHECK(std::equal(veri.begin(), veri.end(), h.hucreler.ptr<signed char>()));
+
+  fs::resize_file(k / "hucreler.bin", 100);
+  CHECK_THROWS_AS(yitik::Harita::oku(k.string()), std::runtime_error);
+  fs::remove_all(k);
 }

@@ -10,8 +10,9 @@ from typing import Any
 
 import numpy as np
 
-from yitik import aday, guven
+from yitik import aday, guven, kanit, yerlesim
 from yitik.filtre import FiltreAyari, Olcumler, ParcacikFiltresi
+from yitik.genis_gorus import GenisParca
 from yitik.izgara import Raster
 from yitik.kamera import Kamera, Poz, goruntuye_izdusur, yer_homografisi, yere_izdusur
 from yitik.konum import konum_coz
@@ -324,7 +325,7 @@ def _filtre_golden(rng: np.random.Generator) -> dict[str, Any]:
             f.guncelle(Olcumler(np.array(olcum["konumlar"]), np.array(olcum["olasiliklar"]), np.array(olcum["std_m"])))
     d = f.kestirim()
     veri["gercek"] = yuvarla(gercek)
-    veri["sonuc"] = yuvarla({"e": d.e, "n": d.n, "std_m": d.std_m, "ess": d.ess})
+    veri["sonuc"] = yuvarla({"e": d.e, "n": d.n, "std_m": d.std_m, "ess": d.ess, "kalan_yol_m": f.kalan_yol(0.7)})
     return veri
 
 
@@ -348,6 +349,41 @@ def _goruntu_golden() -> dict[str, Any]:
     return {"kuzey": poz | {"rgb": kuzey.ravel()}, "parcalar": parcalar}
 
 
+def _yerlesim_golden(rng: np.random.Generator) -> dict[str, Any]:
+    """Skor haritasindan tepeler ve filtre kaniti, dolu hucreler, dort karelik gorus (ADR 0023)."""
+    skor = rng.normal(0.3, 0.03, (60, 70)).astype(np.float32)
+    skor[20:23, 30:33] += 0.3
+    skor[:5, :8] = -np.inf
+    yer = {"x0": 1000.0, "y0": 5000.0, "hucre_m": 8.125}
+    dogu, kuzey = (yer["x0"] + np.arange(70) * 8.125, yer["y0"] - np.arange(60) * 8.125)
+    skor = np.array([float(f"{v:.9g}") if np.isfinite(v) else -np.inf for v in skor.ravel()], np.float32).reshape(
+        60, 70
+    )
+    merkez = (1200.0, 4850.0)
+    t = yerlesim.tepeler(skor, dogu, kuzey, merkez, 250.0, 5)
+    z, e0, n0 = kanit.cevre(skor, *yer.values(), merkez, 250.0)
+    ayar = kanit.KanitAyari(yaricap_m=250.0)
+    f = ParcacikFiltresi(np.array(merkez), 60.0, FiltreAyari(), 0)
+    for _ in range(6):
+        kanit.uygula(f, skor, *yer.values(), ayar)
+    d = f.kestirim()
+
+    gecerli = desen(100, 120)
+    gecerli[:33, :41] = 0
+    g, cikti = GenisParca(0.6, 3), None
+    artimlar = [None, [7.3, 12.1], [-3.1, 9.9], [20.2, -4.4]]
+    for i, a in enumerate(artimlar):
+        cikti = g.ekle(np.roll(gecerli, 5 * i, 0), None if a is None else np.array(a))
+    return {
+        "skor": yer | {"satir": 60, "sutun": 70, "deger": skor.ravel()}, "merkez": merkez, "yaricap_m": 250.0,
+        "tepeler": [{"yer": p, "skor": s} for p, s, _ in t],
+        "kanit": {"e0": e0, "n0": n0, "satir": z.shape[0], "sutun": z.shape[1], "deger": kanit.log_kanit(z, ayar)},
+        "filtre": {"e": d.e, "n": d.n, "std_m": d.std_m},
+        "genis": {"gsd": 0.6, "adet": 3, "artimlar": artimlar, "rgb": cikti.ravel(),
+                  "dolu": yerlesim.hucre_maskesi(cikti.any(-1)).astype(int).ravel()},
+    }  # fmt: skip
+
+
 def uret() -> dict[str, Any]:
     """Butun altin veriyi bellekte uretir (sabit tohumlu, deterministik)."""
     sys.path.insert(0, str(Path(__file__).resolve().parent))
@@ -360,6 +396,7 @@ def uret() -> dict[str, Any]:
             "c": _guven_golden(rng)[0],
             "d": _filtre_golden(rng),
             "e": _goruntu_golden(),
+            "f": _yerlesim_golden(rng),
         }
     )
 

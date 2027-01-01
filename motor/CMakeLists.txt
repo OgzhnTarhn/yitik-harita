@@ -26,7 +26,7 @@ endif()
 find_package(nlohmann_json REQUIRED)
 find_package(Threads REQUIRED)
 
-add_library(yitik_cekirdek STATIC src/geometri.cpp src/guven.cpp src/filtre.cpp)
+add_library(yitik_cekirdek STATIC src/geometri.cpp src/guven.cpp src/filtre.cpp src/yerlesim.cpp)
 target_include_directories(yitik_cekirdek PUBLIC include ${OpenCV_INCLUDE_DIRS})
 target_link_libraries(yitik_cekirdek PUBLIC ${OpenCV_LIBS} nlohmann_json::nlohmann_json)
 set_source_files_properties(src/geometri.cpp PROPERTIES COMPILE_OPTIONS "-O3;-march=x86-64-v3")
@@ -51,7 +51,8 @@ endif()
 
 enable_testing()
 find_package(doctest QUIET)
-set(YITIK_TEST_KAYNAKLARI test/ana.cpp test/test_geometri.cpp test/test_guven.cpp test/test_filtre.cpp)
+set(YITIK_TEST_KAYNAKLARI test/ana.cpp test/test_geometri.cpp test/test_guven.cpp test/test_filtre.cpp
+    test/test_yerlesim.cpp)
 if(YITIK_MODEL AND EXISTS ${CMAKE_CURRENT_SOURCE_DIR}/test/test_harita.cpp)
   list(APPEND YITIK_TEST_KAYNAKLARI test/test_harita.cpp)
 endif()
