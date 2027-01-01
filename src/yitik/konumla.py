@@ -12,6 +12,7 @@ import numpy as np
 
 from yitik.aday import HaritaDizini, kuzeye_cevir, parca_kes
 from yitik.eslestir import Eslestirici
+from yitik.genis_gorus import GenisParca
 from yitik.kamera import Kamera
 from yitik.konum import KonumSonucu, konum_coz
 
@@ -153,8 +154,13 @@ class KareKonumlayici:
         yaricap_m: float = 300.0,
         esik_m: float = 3.0,
         en_az_ic: int = 8,
+        genis: GenisParca | None = None,
     ) -> None:
-        """Konumlayici parametrelerini ve 256 kapasiteli LRU harita ozellik onbellegini kurar."""
+        """Konumlayici parametrelerini ve 256 kapasiteli LRU harita ozellik onbellegini kurar.
+
+        genis: aramada tek kare yerine son karelerin yan yana dizilmis hali kullanilir (ADR 0023).
+        """
+        self.genis = genis
         self.kamera = kamera
         self.eslestirici = eslestirici
         self.dizin = dizin
@@ -208,8 +214,11 @@ class KareKonumlayici:
         )
         return parca
 
-    def hazirla(self, kare: np.ndarray, olcum: Olcum) -> KareHazirligi:
-        """Karenin arama tanimini ve noktalarini cikarir; harita aramasindan bagimsizdir, yeniden kullanilabilir."""
+    def hazirla(self, kare: np.ndarray, olcum: Olcum, artim: np.ndarray | None = None) -> KareHazirligi:
+        """Karenin arama tanimini ve noktalarini cikarir; harita aramasindan bagimsizdir, yeniden kullanilabilir.
+
+        artim: onceki kareden bu yana olculen (dogu, kuzey) yol; yalniz genis goruste gerekir.
+        """
         kenar_m = 160.0
         kuzey_parca, h_mat = kuzeye_cevir(
             kare,
@@ -222,15 +231,17 @@ class KareKonumlayici:
             kenar_m=kenar_m,
         )
         tanim_parca = self._tanim_parcasi(kare, kuzey_parca, olcum, kenar_m)
+        if self.genis is not None:
+            tanim_parca = self.genis.ekle(tanim_parca, artim)
         return KareHazirligi(
             tanim=self.dizin.tanimlayici.tanimla([tanim_parca])[0],
             ozellik=self.eslestirici.ozellik(kuzey_parca),
             h_ters=np.linalg.inv(h_mat),
         )
 
-    def konumla(self, kare: np.ndarray, olcum: Olcum) -> KareSonucu:
+    def konumla(self, kare: np.ndarray, olcum: Olcum, artim: np.ndarray | None = None) -> KareSonucu:
         """Tek bir kamera karesini harita dizini uzerinde aday arayip konumlar."""
-        hazir = self.hazirla(kare, olcum)
+        hazir = self.hazirla(kare, olcum, artim)
         adaylar = self.dizin.ara(hazir.tanim, olcum.on_konum, self.yaricap_m, self.k)
         return KareSonucu(
             adaylar=tuple(self.adayi_coz(hazir, olcum, merkez, skor) for merkez, skor, _ in adaylar), olcum=olcum
