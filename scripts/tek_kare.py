@@ -15,6 +15,7 @@ import numpy as np
 
 import bolge_hazirla
 from yitik import aday, eslestir, izgara, referans, yerlesim, yorunge
+from yitik.genis_gorus import GenisParca
 from yitik.gorunum import gorunum
 from yitik.kamera import Kamera, Poz, boz, kare_uret
 from yitik.konumla import KareKonumlayici, Olcum
@@ -153,11 +154,49 @@ def dizin_al(klasor: Path, rol: str, harita, tanimlayici, arama: str = "ozet"):
     return dizin
 
 
-def bolge_kos(bolge, eslestirici, tanimlayici, ortam, roller, adet, tur, olculemeyen=False, ilk_ucus=0, arama="ozet"):
+def harita_kos(motor: KareKonumlayici, kareler, goruntuler, bilgi: dict, artimlar=None) -> list[dict]:
+    """Kareleri tek bir haritada konumlar; bilgi: haritanin olculmus kaymasi, artimlar: genis gorus icin olculen yol."""
+    dizin = motor.dizin
+    satirlar = []
+    for i, (t, (kare, _)) in enumerate(zip(kareler, goruntuler, strict=True)):
+        gercek = referans.haritaya_tasi(bilgi, [t["e"], t["n"]])  # referans kaymasi duzeltilmis
+        olcum = Olcum(
+            t["olc_yaw"], t["olc_pitch"], t["olc_roll"], t["olc_h"], gercek + np.array([t["on_de"], t["on_dn"]])
+        )
+        bas = time.perf_counter()
+        s = motor.konumla(kare, olcum, artimlar[i] if artimlar else None)
+        sure = time.perf_counter() - bas
+        en = s.en_iyi
+        hata = None if en is None else float(np.hypot(en.konum.e - gercek[0], en.konum.n - gercek[1]))
+        parca = None if en is None else aday.parca_kes(dizin.raster, [en.konum.e, en.konum.n], dizin.parca_m, dizin.gsd)
+        satirlar.append(
+            {
+                "no": t["no"],
+                "harita_gorunum": None if en is None else {k: round(v, 4) for k, v in gorunum(parca[0]).items()},
+                "gercek": gercek.tolist(),
+                "hata": hata,
+                "sure_s": round(sure, 4),
+                "ozellik": {k: float(v) for k, v in s.ozellikler().items()},
+                "adaylar": [
+                    {
+                        "merkez": [float(x) for x in a.merkez],
+                        "skor": float(a.aday_skoru),
+                        "eslesme": int(a.eslesme_sayisi),
+                        "konum": konum_sozluk(a.konum),
+                    }
+                    for a in s.adaylar
+                ],
+            }
+        )
+    return satirlar
+
+
+def bolge_kos(bolge, eslestirici, tanimlayici, ortam, roller, adet, tur, olculemeyen=False, ilk_ucus=0, arama="ozet",
+              ucus_adet=UCUS_SAYISI):  # fmt: skip
     klasor = VERI / bolge
     haz = json.loads((klasor / "hazirlik.json").read_text(encoding="utf8"))
     drone = izgara.oku(klasor / "drone.tif")
-    kareler = ucus_tanimlari(bolge, drone, ilk=ilk_ucus) if tur == "ucus" else kare_tanimlari(bolge, drone, adet)
+    kareler = ucus_tanimlari(bolge, drone, ucus_adet, ilk_ucus) if tur == "ucus" else kare_tanimlari(bolge, drone, adet)
     cikti = {
         "bolge": bolge,
         "grup": haz["grup"],
@@ -185,39 +224,14 @@ def bolge_kos(bolge, eslestirici, tanimlayici, ortam, roller, adet, tur, olculem
             bilgi = {"dx_m": 0.0, "dy_m": 0.0}
         harita = izgara.oku(klasor / f"harita_{rol}.tif")
         dizin = dizin_al(klasor, rol, harita, tanimlayici, arama)
-        motor = KareKonumlayici(KAMERA, eslestirici, dizin)
-        satirlar = []
-        for t, (kare, _) in zip(kareler, goruntuler, strict=True):
-            gercek = referans.haritaya_tasi(bilgi, [t["e"], t["n"]])  # referans kaymasi duzeltilmis
-            olcum = Olcum(
-                t["olc_yaw"], t["olc_pitch"], t["olc_roll"], t["olc_h"], gercek + np.array([t["on_de"], t["on_dn"]])
-            )
-            bas = time.perf_counter()
-            s = motor.konumla(kare, olcum)
-            sure = time.perf_counter() - bas
-            en = s.en_iyi
-            hata = None if en is None else float(np.hypot(en.konum.e - gercek[0], en.konum.n - gercek[1]))
-            parca = None if en is None else aday.parca_kes(harita, [en.konum.e, en.konum.n], dizin.parca_m, dizin.gsd)
-            satirlar.append(
-                {
-                    "no": t["no"],
-                    "harita_gorunum": None if en is None else {k: round(v, 4) for k, v in gorunum(parca[0]).items()},
-                    "gercek": gercek.tolist(),
-                    "hata": hata,
-                    "sure_s": round(sure, 4),
-                    "ozellik": {k: float(v) for k, v in s.ozellikler().items()},
-                    "adaylar": [
-                        {
-                            "merkez": [float(x) for x in a.merkez],
-                            "skor": float(a.aday_skoru),
-                            "eslesme": int(a.eslesme_sayisi),
-                            "konum": konum_sozluk(a.konum),
-                        }
-                        for a in s.adaylar
-                    ],
-                }
-            )
-        cikti["sonuclar"][rol] = satirlar
+        genis = artimlar = None
+        if tur == "ucus" and arama == "yerlesim":
+            from goruntu_hareket import olculen_artimlar
+
+            genis = GenisParca(dizin.gsd)
+            artimlar = olculen_artimlar(bolge, kareler, "" if klasor.parent.name == "gelistirme" else "_yenibolge")
+        motor = KareKonumlayici(KAMERA, eslestirici, dizin, genis=genis)
+        cikti["sonuclar"][rol] = harita_kos(motor, kareler, goruntuler, bilgi, artimlar)
     return cikti
 
 
@@ -232,6 +246,7 @@ def main():
     p.add_argument("--adet", type=int, default=KARE_SAYISI)
     p.add_argument("--ek", default="", help="cikti klasorune ek ad (deneme kosulari icin)")
     p.add_argument("--ilk-ucus", type=int, default=0, help="ilk ucus numarasi; yeni numara yeni yorunge demek")
+    p.add_argument("--ucus-adet", type=int, default=UCUS_SAYISI, help="bolge basina ucus")
     p.add_argument("--arama", default="ozet", choices=["ozet", "yerlesim"], help="yerlesim: ADR 0023")
     p.add_argument("--veri", default="gelistirme", help="veri/ altindaki bolge klasoru; yeni: ADR 0019 bolgeleri")
     p.add_argument("--olculemeyen", action="store_true", help="yalniz referansi olculemeyen haritalar")
@@ -251,7 +266,7 @@ def main():
     e, d = eslestir.eslestirici_yap(a.eslestirici), aday.DinoTanimlayici()
     for b in kalan:
         bas = time.time()
-        s = bolge_kos(b, e, d, a.ortam, a.roller, a.adet, a.tur, a.olculemeyen, a.ilk_ucus, a.arama)
+        s = bolge_kos(b, e, d, a.ortam, a.roller, a.adet, a.tur, a.olculemeyen, a.ilk_ucus, a.arama, a.ucus_adet)
         (klasor / f"{b}.json").write_text(json.dumps(s), encoding="utf8")
         ozet = {}
         for rol, L in s["sonuclar"].items():

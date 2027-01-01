@@ -107,10 +107,13 @@ def arama_ozet() -> dict:
     return sonuc
 
 
-def kararlar(ek: str = "") -> list[dict]:
-    """Ucus karelerinin guven kararlarini bir kez hesaplar; filtre secenekleri bunun ustunde kosar."""
-    t, paketler, ucuslar = tablo(oku("tek_kare", "temiz", "aliked-lightglue")), {}, []
-    for b in oku("ucus", "temiz", "aliked-lightglue" + ek):
+def kararlar(ek: str = "", arama: str = "") -> list[dict]:
+    """Ucus karelerinin guven kararlarini bir kez hesaplar; filtre secenekleri bunun ustunde kosar.
+
+    arama: "" ozet vektorle, "_yerlesim" hucre hucre arama (ADR 0023); guven modeli ayni aramayla egitilir.
+    """
+    t, paketler, ucuslar = tablo(oku("tek_kare", "temiz", "aliked-lightglue" + arama)), {}, []
+    for b in oku("ucus", "temiz", "aliked-lightglue" + arama + ek):
         if "eski" not in b["sonuclar"]:
             continue
         g = b["grup"]
@@ -127,7 +130,7 @@ def kararlar(ek: str = "") -> list[dict]:
                 "aday": [np.array(x["adaylar"]) for x in k], "p": [np.array(x["olasiliklar"]) for x in k],
             })  # fmt: skip
     ARA.mkdir(parents=True, exist_ok=True)
-    (ARA / f"kararlar{ek}.pkl").write_bytes(pickle.dumps(ucuslar))
+    (ARA / f"kararlar{arama}{ek}.pkl").write_bytes(pickle.dumps(ucuslar))
     return ucuslar
 
 

@@ -18,7 +18,7 @@ from guven_ortak import KOK, OLCEK_TURU, oku, paket_egit, tablo
 from tek_kare import KAMERA, VERI, kare_yap, tohum
 from yitik import aday, eslestir, izgara, yorunge
 from yitik.filtre import FiltreAyari
-from yitik.hareket import Adim, GoruntuHareketi
+from yitik.hareket import SAGLAM_IC, Adim, GoruntuHareketi
 from yitik.kamera import Kamera, Poz
 from yol_haritasi_teshis import DOGRU_M, ISINMA, ROLLER, TOHUM, kararlar, ucus_izi
 
@@ -98,7 +98,7 @@ def esle_ve_yaz(hedef, e, kamera: Kamera, kareler: list[dict], goruntu, cift) ->
     print(hedef.stem, len(kareler), "kare", len(cift), "cift", f"{ms:.0f} ms", flush=True)
 
 
-def esle(ek: str, dilim: str) -> None:
+def esle(ek: str, dilim: str, veri=VERI) -> None:
     i, n = map(int, dilim.split("/"))
     e = eslestir.AlikedLightGlue()
     kayitlar = [b for b in oku("ucus", "temiz", "aliked-lightglue" + ek) if b["kareler"] and "eski" in b["sonuclar"]]
@@ -106,7 +106,7 @@ def esle(ek: str, dilim: str) -> None:
         hedef = ARA / ("ucus" + ek) / f"{b['bolge']}.npz"
         if hedef.exists():
             continue
-        drone = izgara.oku(VERI / b["bolge"] / "drone.tif")
+        drone = izgara.oku(veri / b["bolge"] / "drone.tif")
         c = ciftler(b["kareler"], b["bolge"])
         esle_ve_yaz(hedef, e, KAMERA, b["kareler"], lambda t, d=drone: kare_yap(t, d, "temiz")[0], c)
 
@@ -149,20 +149,37 @@ def vpair() -> None:
     esle_ve_yaz(ARA / "vpair.npz", eslestir.AlikedLightGlue(), gercek_kare.KAMERA, kareler, gercek_kare.kare_oku, c)
 
 
-def hareketler(kamera: Kamera, kareler: list[dict], ilk: int, kayit, kat=1.0, kayip=None, ruzgar=None) -> list[Adim]:
-    """Kayitli eslesmelerle bir ucusun hareket adimlari; kayip: goruntusuz adimlar, ruzgar: o sirada gorulmeyen adim."""
+def hareketler(
+    kamera: Kamera, kareler: list[dict], ilk: int, kayit, kat=1.0, kayip=None, ruzgar=None, saglam=False
+) -> list[Adim]:
+    """Kayitli eslesmelerle bir ucusun hareket adimlari; kayip: goruntusuz adimlar, ruzgar: o sirada gorulmeyen adim.
+
+    saglam: az noktali hareketi kabul etmeyen, donuste belirsizligi buyuten hareket (ADR 0023).
+    """
 
     def eslesme(i, j):
         m = kayit[f"{ilk + i}_{ilk + j}"]
         return m[:, :2].astype(float), m[:, 2:].astype(float)
 
-    g, adimlar = GoruntuHareketi(kamera, eslesme), []
+    g, adimlar = GoruntuHareketi(kamera, eslesme, **({"en_az_ic": SAGLAM_IC} if saglam else {})), []
     kayip = kayip or range(0)
     for i, t in enumerate(kareler):
         if ruzgar is not None and len(kayip) and i == kayip[0]:
             g._hiz = g._hiz - ruzgar  # yol sabit: arac itildiyse kendi bildigi hiz gercekten bu kadar eksiktir
-        adimlar.append(g.ilerle(None if i in kayip else i, olculen(t, kat)))
+        adimlar.append(g.ilerle(None if i in kayip else i, olculen(t, kat), KARE_S if saglam else None))
     return adimlar
+
+
+def olculen_artimlar(bolge: str, kareler: list[dict], ek: str) -> list[np.ndarray | None]:
+    """Her karenin, onceki kareden goruntuyle olculen yolu; ucus basinda ve olculemeyen adimda None."""
+    cikti = []
+    with np.load(ARA / ("ucus" + ek) / f"{bolge}.npz") as z:
+        for u in dict.fromkeys(t["ucus"] for t in kareler):
+            sira = [j for j, t in enumerate(kareler) if t["ucus"] == u]
+            kayit = {a: z[a] for a in z.files if a != "ms" and sira[0] <= int(a.split("_")[0]) <= sira[-1]}
+            adim = hareketler(KAMERA, [kareler[j] for j in sira], sira[0], kayit, saglam=True)
+            cikti += [q.artim if i and q.kaynak == "goruntu" else None for i, q in enumerate(adim)]
+    return cikti
 
 
 def sapma(artim: np.ndarray, yol: np.ndarray) -> float:
