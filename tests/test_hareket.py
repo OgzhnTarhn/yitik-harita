@@ -5,7 +5,7 @@ import math
 import numpy as np
 import pytest
 
-from yitik.hareket import GoruntuHareketi, hareket_olc
+from yitik.hareket import SAGLAM_IC, GoruntuHareketi, hareket_olc
 from yitik.kamera import Kamera, Poz, goruntuye_izdusur
 
 KAMERA = Kamera(640, 480, 2 * math.atan(0.65))
@@ -93,3 +93,25 @@ def test_donuste_eslesme_tutmazsa_yeni_kareden_surer() -> None:
     g = GoruntuHareketi(KAMERA, lambda i, j: _esle(yol[i], yol[j]) if j - i == 1 else (bos, bos))
     kaynak = [g.ilerle(None if i in (3, 4) else i, p).kaynak for i, p in enumerate(yol)]
     assert kaynak == ["ilk", "goruntu", "goruntu", "tahmin", "tahmin", "tahmin", "goruntu", "goruntu"]
+
+
+def test_az_noktali_hareket_sayilmaz_ve_donuste_belirsizlik_sureyle_buyur() -> None:
+    yol = [Poz(20.0 * i, 0.0, 60.0, math.pi / 2) for i in range(4)] + [Poz(70.0, 50.0, 60.0, -math.pi / 2)]
+    sahte = _esle(yol[0], Poz(3.0, 0.0, 60.0, -math.pi / 2), adet=30)  # ortak yer yok; az sayida nokta uyusuyor
+
+    def esle(i, j):
+        return sahte if j == 4 else _esle(yol[i], yol[j])
+
+    eski, yeni = GoruntuHareketi(KAMERA, esle), GoruntuHareketi(KAMERA, esle, en_az_ic=SAGLAM_IC)
+    for g, kaynak in ((eski, "goruntu"), (yeni, "tahmin")):
+        son = [g.ilerle(i, p, 11.0 if i == 4 else 3.0) for i, p in enumerate(yol)][-1]
+        assert son.kaynak == kaynak
+    assert not son.artim.any() and son.std_m == pytest.approx(0.7 * 20 * 11 / 3, rel=0.05)
+
+
+def test_duz_ucusta_olculemeyen_adim_gecen_sureyle_uzar() -> None:
+    yol, bos = [Poz(0.0, 20.0 * i, 60.0, 0.0) for i in range(4)], np.empty((0, 2))
+    g = GoruntuHareketi(KAMERA, lambda i, j: (bos, bos) if j == 3 else _esle(yol[i], yol[j]))
+    son = [g.ilerle(i, p, 6.0 if i == 3 else 3.0) for i, p in enumerate(yol)][-1]
+    np.testing.assert_allclose(son.artim, [0, 40], atol=0.1)
+    assert son.std_m == pytest.approx(10, rel=0.05)
