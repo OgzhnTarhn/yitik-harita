@@ -45,6 +45,14 @@ Bu yüzden iki hata ayrılır:
 - **İze göre hata** küçük kalır, çünkü her tanıma onu sıfırlar.
 - **Gerçek yere göre hata** yolun ortasında onlarca metre olabilir, eve yaklaştıkça küçülür. İz evde başladığı için eve varan, izin başına varmış olur.
 
+## Ölçünce ne çıktı?
+
+Görülmemiş 21 yerde doğru yerin ilk 5 adaya girme oranı %71'den %94,5'e çıktı, ama bulunan kare yalnız 4,1 puan arttı. Hedef 5 puandı, bu yüzden sistem eski aramada kaldı (ADR 0023).
+Buradan iki ders çıkıyor:
+
+- **Ara ölçü sonuç değildir.** Aday listesi çok iyileşti; ama kolay yerlerde eski liste de yetiyordu, zor yerlerde ise bir sonraki adım (nokta eşleştirme) tutmuyor.
+- **Eşik önce yazılır.** 4,1'i görüp eşiği 4'e çekmek kolaydı. O zaman ölçüt, sonuca göre çizilmiş bir hedef olurdu.
+
 ## Kendini sına
 
 1. Skor her yerde 0,1 artsa kanıt değişir mi? (Hayır; ortalama çıkarılıyor.)

@@ -1,0 +1,299 @@
+{
+ "tek_kare": {
+  "bugunku": {
+   "basari": {
+    "deger": 0.8236,
+    "alt": 0.7067,
+    "ust": 0.9242
+   },
+   "kabul": {
+    "deger": 0.8177,
+    "alt": 0.697,
+    "ust": 0.92
+   },
+   "yanlis_guven": {
+    "deger": 0.0056,
+    "alt": 0.0024,
+    "ust": 0.0089
+   }
+  },
+  "yeni": {
+   "basari": {
+    "deger": 0.8647,
+    "alt": 0.7476,
+    "ust": 0.9629
+   },
+   "kabul": {
+    "deger": 0.8649,
+    "alt": 0.7466,
+    "ust": 0.9623
+   },
+   "yanlis_guven": {
+    "deger": 0.0056,
+    "alt": 0.0012,
+    "ust": 0.0107
+   }
+  },
+  "fark": {
+   "basari": {
+    "deger": 0.0411,
+    "alt": 0.025,
+    "ust": 0.0593
+   },
+   "yanlis_guven": {
+    "deger": -0.0,
+    "alt": -0.0042,
+    "ust": 0.005
+   }
+  },
+  "yer": 21,
+  "kare": 1580,
+  "yerler": {
+   "altadena-hasarli": {
+    "bugunku": 0.825,
+    "yeni": 0.95
+   },
+   "altadena-saglam": {
+    "bugunku": 0.9625,
+    "yeni": 1.0
+   },
+   "derna-hasarli": {
+    "bugunku": 0.5875,
+    "yeni": 0.7
+   },
+   "derna-saglam": {
+    "bugunku": 0.975,
+    "yeni": 1.0
+   },
+   "fort-myers-beach-hasarli": {
+    "bugunku": 0.575,
+    "yeni": 0.6
+   },
+   "fort-myers-beach-saglam": {
+    "bugunku": 0.925,
+    "yeni": 0.9875
+   },
+   "kingston": {
+    "bugunku": 0.9875,
+    "yeni": 1.0
+   },
+   "mandalay-hasarli": {
+    "bugunku": 0.9625,
+    "yeni": 1.0
+   },
+   "mandalay-saglam": {
+    "bugunku": 0.9625,
+    "yeni": 1.0
+   },
+   "marakes": {
+    "bugunku": 1.0,
+    "yeni": 1.0
+   },
+   "paiporta-hasarli": {
+    "bugunku": 0.95,
+    "yeni": 0.9875
+   },
+   "paiporta-saglam": {
+    "bugunku": 0.975,
+    "yeni": 1.0
+   },
+   "porto-alegre-hasarli": {
+    "bugunku": 0.8625,
+    "yeni": 1.0
+   },
+   "porto-alegre-saglam": {
+    "bugunku": 1.0,
+    "yeni": 1.0
+   },
+   "tampa": {
+    "bugunku": 0.975,
+    "yeni": 1.0
+   },
+   "taroudant": {
+    "bugunku": 0.9875,
+    "yeni": 1.0
+   },
+   "ht-canan": {
+    "bugunku": 0.1,
+    "yeni": 0.1
+   },
+   "jm-dream": {
+    "bugunku": 0.9833,
+    "yeni": 0.9667
+   },
+   "np-suryabinayak-1": {
+    "bugunku": 0.6833,
+    "yeni": 0.7667
+   },
+   "np-suryabinayak-10": {
+    "bugunku": 0.8667,
+    "yeni": 0.9167
+   },
+   "ph-marikina": {
+    "bugunku": 0.15,
+    "yeni": 0.1833
+   }
+  }
+ },
+ "ucus": {
+  "bugunku": {
+   "basari": {
+    "deger": 0.7876,
+    "alt": 0.3984,
+    "ust": 1.0
+   },
+   "emin": {
+    "deger": 0.7898,
+    "alt": 0.4505,
+    "ust": 1.0
+   },
+   "emin_ama_yanlis": {
+    "deger": 0.0347,
+    "alt": 0.0,
+    "ust": 0.0954
+   },
+   "ortanca_m": 3.7
+  },
+  "ucus": 15,
+  "yeni": {
+   "basari": {
+    "deger": 0.9382,
+    "alt": 0.8145,
+    "ust": 1.0
+   },
+   "emin": {
+    "deger": 0.928,
+    "alt": 0.7839,
+    "ust": 1.0
+   },
+   "emin_ama_yanlis": {
+    "deger": 0.0145,
+    "alt": 0.0,
+    "ust": 0.0435
+   },
+   "ortanca_m": 2.8
+  },
+  "fark": {
+   "deger": 0.1505,
+   "alt": 0.0,
+   "ust": 0.4161
+  },
+  "yerler": {
+   "ht-canan": {
+    "bugunku": {
+     "basari": 0.0269,
+     "emin_ama_yanlis": 0.1519
+    },
+    "yeni": {
+     "basari": 0.6909,
+     "emin_ama_yanlis": 0.0726
+    }
+   },
+   "jm-dream": {
+    "bugunku": {
+     "basari": 1.0,
+     "emin_ama_yanlis": 0.0
+    },
+    "yeni": {
+     "basari": 1.0,
+     "emin_ama_yanlis": 0.0
+    }
+   },
+   "np-suryabinayak-1": {
+    "bugunku": {
+     "basari": 1.0,
+     "emin_ama_yanlis": 0.0
+    },
+    "yeni": {
+     "basari": 1.0,
+     "emin_ama_yanlis": 0.0
+    }
+   },
+   "np-suryabinayak-10": {
+    "bugunku": {
+     "basari": 1.0,
+     "emin_ama_yanlis": 0.0
+    },
+    "yeni": {
+     "basari": 1.0,
+     "emin_ama_yanlis": 0.0
+    }
+   },
+   "ph-marikina": {
+    "bugunku": {
+     "basari": 0.9113,
+     "emin_ama_yanlis": 0.0215
+    },
+    "yeni": {
+     "basari": 1.0,
+     "emin_ama_yanlis": 0.0
+    }
+   }
+  }
+ },
+ "olcut": {
+  "tek_kare_basari": false,
+  "tek_kare_yanlis_guven": true,
+  "ucus_basari": true,
+  "ucus_emin_ama_yanlis": true
+ },
+ "benimsenir": false,
+ "neden": {
+  "adayda": {
+   "bugunku": 0.7085,
+   "yeni": 0.9452
+  },
+  "adayda_yerler": {
+   "bugunku": {
+    "altadena-hasarli": 0.6,
+    "altadena-saglam": 0.6375,
+    "derna-hasarli": 0.4125,
+    "derna-saglam": 0.9,
+    "fort-myers-beach-hasarli": 0.4625,
+    "fort-myers-beach-saglam": 0.8375,
+    "kingston": 0.875,
+    "mandalay-hasarli": 0.625,
+    "mandalay-saglam": 0.7625,
+    "marakes": 0.8375,
+    "paiporta-hasarli": 0.775,
+    "paiporta-saglam": 0.8375,
+    "porto-alegre-hasarli": 0.5625,
+    "porto-alegre-saglam": 0.8625,
+    "tampa": 0.8125,
+    "taroudant": 0.8125,
+    "ht-canan": 0.4667,
+    "jm-dream": 0.95,
+    "np-suryabinayak-1": 0.55,
+    "np-suryabinayak-10": 0.75,
+    "ph-marikina": 0.55
+   },
+   "yeni": {
+    "altadena-hasarli": 0.9625,
+    "altadena-saglam": 1.0,
+    "derna-hasarli": 0.7,
+    "derna-saglam": 1.0,
+    "fort-myers-beach-hasarli": 0.7375,
+    "fort-myers-beach-saglam": 1.0,
+    "kingston": 0.9875,
+    "mandalay-hasarli": 1.0,
+    "mandalay-saglam": 1.0,
+    "marakes": 1.0,
+    "paiporta-hasarli": 1.0,
+    "paiporta-saglam": 1.0,
+    "porto-alegre-hasarli": 0.9875,
+    "porto-alegre-saglam": 1.0,
+    "tampa": 0.975,
+    "taroudant": 1.0,
+    "ht-canan": 0.7833,
+    "jm-dream": 1.0,
+    "np-suryabinayak-1": 0.7667,
+    "np-suryabinayak-10": 1.0,
+    "ph-marikina": 0.95
+   }
+  },
+  "tavanda_yer": 12,
+  "oteki_yer": 9,
+  "tavanda_fark": 0.0195,
+  "oteki_fark": 0.0699
+ }
+}

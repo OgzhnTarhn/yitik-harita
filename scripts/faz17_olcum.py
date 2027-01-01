@@ -19,6 +19,7 @@ from guven_ortak import KOK, OLCEK_TURU, oku, paket_egit, tablo
 CIKTI = KOK / "results/faz17_yerlesim.json"
 YENI = KOK / "veri/yeni"
 EK, DOGRU_M, TOHUM = "_yenibolge", 25.0, 8
+ADAY_M, TAVAN = 60.0, 0.95  # yalniz sonucu aciklamak icin; olcute girmez
 ARAMALAR = {"bugunku": "", "yeni": "_yerlesim"}
 
 
@@ -78,6 +79,26 @@ def tek_kareler() -> dict:
     return sonuc | {"yer": len(yerler), "kare": len(a["yer"]), "yerler": yerler}
 
 
+def neden(yerler: dict) -> dict:
+    """Artis neden kucuk: dogru yer (60 m) ilk 5 adayda mi, bugunku sistem zaten tavanda mi."""
+    adayda = {ad: {} for ad in ARAMALAR}
+    for ad, arama in ARAMALAR.items():
+        for b in (b for ek in ("_afetyas", EK) for b in oku("tek_kare", "temiz", "aliked-lightglue" + arama + ek)):
+            m = [
+                min((np.hypot(a["merkez"][0] - k["e"], a["merkez"][1] - k["n"]) for a in s["adaylar"]), default=np.inf)
+                for k, s in zip(b["kareler"], b["sonuclar"]["eski"], strict=True)
+            ]
+            adayda[ad][b["bolge"]] = round(float(np.mean(np.array(m) <= ADAY_M)), 4)
+    fark = {y: v["yeni"] - v["bugunku"] for y, v in yerler.items()}
+    tavan = [y for y, v in yerler.items() if v["bugunku"] >= TAVAN]
+    return {
+        "adayda": {ad: round(float(np.mean(list(v.values()))), 4) for ad, v in adayda.items()}, "adayda_yerler": adayda,
+        "tavanda_yer": len(tavan), "oteki_yer": len(fark) - len(tavan),
+        "tavanda_fark": round(float(np.mean([fark[y] for y in tavan])), 4),
+        "oteki_fark": round(float(np.mean([f for y, f in fark.items() if y not in tavan])), 4),
+    }  # fmt: skip
+
+
 def ucus_verisi(ad: str, ek: str) -> list[dict]:
     """Yer basina ucuslar; hareket goruntuden olculur. yeni: yerlesimli aday, saglam hareket ve skor haritasi."""
     from goruntu_hareket import hareketler
@@ -134,6 +155,7 @@ def ozet() -> None:
         "ucus_emin_ama_yanlis": u["yeni"]["emin_ama_yanlis"]["deger"] <= 0.05,
     }
     c["benimsenir"] = all(c["olcut"].values())
+    c["neden"] = neden(c["tek_kare"]["yerler"])
     CIKTI.write_text(json.dumps(c, indent=1, ensure_ascii=False) + "\n", encoding="utf8")
     print(json.dumps({k: v for k, v in c["tek_kare"].items() if k != "yerler"}), json.dumps(u), c["olcut"], sep="\n")
 

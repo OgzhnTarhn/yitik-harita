@@ -66,3 +66,32 @@ Ayarlarda hiç kullanılmamış yerlerde, **bir kez**, bugünkü sistemle yan ya
 - 16 uydu penceresinde kare de uydudan; drone karesi değil.
 - Kanıt, aracın yön ve yüksekliğini aşağı yukarı bildiğini varsayar (pusula ±10°).
 - Aynı düzende tekrar eden sokaklarda skor da yanılır; ağırlık bu yüzden düşük.
+
+## Sonuç, 1 Ocak 2027
+
+**Dört ölçütün üçü tuttu, ilki tutmadı. Yeni arama varsayılan olmadı.** Sayılar: `results/faz17_yerlesim.json`.
+
+| 21 yer, tek kare | Bugünkü | Yeni | Ölçüt | |
+|---|---|---|---|---|
+| 25 m içinde bulunan | %82,4<!--=faz17_yerlesim.json#tek_kare/bugunku/basari/deger*100--> | %86,5<!--=faz17_yerlesim.json#tek_kare/yeni/basari/deger*100--> | artış 4,1<!--=faz17_yerlesim.json#tek_kare/fark/basari/deger*100--> puan [2,5<!--=faz17_yerlesim.json#tek_kare/fark/basari/alt*100-->; 5,9<!--=faz17_yerlesim.json#tek_kare/fark/basari/ust*100-->], en az 5 | **tutmadı** |
+| Güvenip yanıldığı | %0,6<!--=faz17_yerlesim.json#tek_kare/bugunku/yanlis_guven/deger*100--> | %0,6<!--=faz17_yerlesim.json#tek_kare/yeni/yanlis_guven/deger*100--> | en çok 1 puan artış | tuttu |
+
+| 5 yeni bölge, 15 benzetim uçuşu | Bugünkü | Yeni | Ölçüt | |
+|---|---|---|---|---|
+| 25 m içinde | %78,8<!--=faz17_yerlesim.json#ucus/bugunku/basari/deger*100--> | %93,8<!--=faz17_yerlesim.json#ucus/yeni/basari/deger*100--> | en çok 1 puan düşük | tuttu |
+| Emin olup yanıldığı | %3,5<!--=faz17_yerlesim.json#ucus/bugunku/emin_ama_yanlis/deger*100--> | %1,5<!--=faz17_yerlesim.json#ucus/yeni/emin_ama_yanlis/deger*100--> | en çok %5 | tuttu |
+
+Artış gerçek (aralığın altı sıfırın üstünde) ama ölçümden önce yazılan 5 puanın altında. Sınır sonradan değiştirilmedi.
+
+**Neden az arttı?** Arama işini yaptı: doğru yer ilk 5 adayda %70,9<!--=faz17_yerlesim.json#neden/adayda/bugunku*100--> yerine %94,5<!--=faz17_yerlesim.json#neden/adayda/yeni*100--> oranında. Başarı aynı ölçüde artmadı, çünkü:
+
+- 21 yerin 12<!--=faz17_yerlesim.json#neden/tavanda_yer-->'sinde bugünkü sistem zaten %95 ve üstündeydi; orada artış 1,9<!--=faz17_yerlesim.json#neden/tavanda_fark*100--> puan, kalan 9<!--=faz17_yerlesim.json#neden/oteki_yer--> yerde 7,0<!--=faz17_yerlesim.json#neden/oteki_fark*100--> puan. Kolay
+  yerlerde 60 m'den uzaktaki bir aday da yetiyordu: parçanın bir ucu doğru yeri görüyor ve eşleşme kuruluyordu.
+- En zor yerlerde darboğaz ikinci adıma kaydı. Marikina'da doğru yer karelerin %95<!--=faz17_yerlesim.json#neden/adayda_yerler/yeni/ph-marikina*100-->'inde adayda, konum yalnız %18<!--=faz17_yerlesim.json#tek_kare/yerler/ph-marikina/yeni*100-->'inde bulunuyor;
+  Haiti'de %78<!--=faz17_yerlesim.json#neden/adayda_yerler/yeni/ht-canan*100--> ve %10<!--=faz17_yerlesim.json#tek_kare/yerler/ht-canan/yeni*100-->. Orada nokta nokta eşleştirme tutmuyor.
+
+**Düzeltme turu yapılmadı.** Kalan kayıp aramada değil eşleştirmede; eşleştiriciyi değiştirmek ayrı ve büyük bir iş (RoMa kare başına yaklaşık 5 saniye, ADR 0007). Aynı 21 yerde ikinci
+kez ölçmek de artık görülmemiş veri olmazdı.
+
+**Ne kaldı.** C++ motorunda kod duruyor ve yalnız harita klasöründe hücre tanımları varsa açılıyor; yayındaki haritalarda yok. Motorun hız, bellek ve 60 uçuşluk ölçümü bu yüzden
+yapılmadı. Uçuştaki artış 15 uçuşta ölçüldü ve çoğu tek yerden (Haiti) geliyor; aralığın altı 0,0<!--=faz17_yerlesim.json#ucus/fark/alt*100-->. Gerçek drone kareleriyle sonucu ADR 0022'de.
