@@ -1,4 +1,5 @@
 # Tek komut: docker compose up --build, sonra http://127.0.0.1:8080
+# PAKET: acilacak bolge paketi (scripts/bolge_ekle.py ciktisi); verilmezse demo/paket
 services:
   # Motorun okuyacagi harita, model ve guven dosyalarini ortak alana koyar, sonra biter
   hazirla:
@@ -17,7 +18,7 @@ services:
         cp /paket/guven.json /ortak/guven.json
         chown -R yitik /ortak
         chmod -R a+rX /ortak
-    volumes: ["ortak:/ortak"]
+    volumes: ["ortak:/ortak", "${PAKET:-./demo/paket}:/paket:ro"]
 
   motor:
     build: { context: motor }
@@ -35,7 +36,7 @@ services:
   sunucu:
     image: yitik-demo
     ports: ["127.0.0.1:8080:8080"]
-    volumes: ["ortak:/ortak"]
+    volumes: ["ortak:/ortak", "${PAKET:-./demo/paket}:/paket:ro"]
     depends_on:
       motor: { condition: service_healthy }
 

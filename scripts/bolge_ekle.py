@@ -35,6 +35,7 @@ UYARI = (
     "Simülasyon: bütün kareler tek bir drone mozaiğinden üretildi. İkinci uçuş da aynı mozaiği gördüğü için "
     "onarımın yararı olduğundan iyi görünür."
 )
+AZ_BULUNAN = 0.5
 
 
 class Durdu(Exception):
@@ -145,6 +146,13 @@ def onar(drone, harita, kayma: dict, guven_yol: Path):
     return od.onar(harita, pozlar, u, goruntu), len(yol), sum(p is not None for p in pozlar)
 
 
+def paket_uyarisi(kare: int, guvenilir: int) -> str:
+    """Ekranda gorunen uyari; karelerin yarisindan azi bulunduysa bunu da soyler."""
+    if guvenilir >= AZ_BULUNAN * kare:
+        return UYARI
+    return f"Bu haritada {kare} karenin yalnız {guvenilir} tanesi güvenilir bulundu; konum sık sık kaybolur. {UYARI}"
+
+
 def gun(metin: str) -> str:
     return date.fromisoformat(metin).isoformat()
 
@@ -183,12 +191,15 @@ def main(argv: list[str] | None = None) -> int:
         arayuz_verisi.paket_yaz(
             a.cikti, a.cikti.name, katman, drone, drone.maske, [kayma],
             {"eski": a.harita_tarihi, "ucus1": a.mozaik_tarihi, "ucus2": a.mozaik_tarihi},
-            ad=a.ad, atif=a.atif, guven_yol=a.guven, neden_yol=a.neden, uyari=UYARI,
+            ad=a.ad, atif=a.atif, guven_yol=a.guven, neden_yol=a.neden,
+            uyari=paket_uyarisi(kare, guvenilir),
         )  # fmt: skip
     except Durdu as neden:
         print(f"Durdu: {neden}", file=sys.stderr)
         return 2
     onarimlar = json.loads((a.cikti / "paket.json").read_text(encoding="utf8"))["onarimlar"]
+    if guvenilir < AZ_BULUNAN * kare:
+        yaz("Uyarı: karelerin çoğu bulunamadı. Bu harita bu bölgede zayıf; daha yeni bir harita deneyin.")
     yaz(f"Hazır: {len(onarimlar)} değişen alan, paket: {a.cikti}. Açmak için README, Kendi bölgeniz bölümü.")
     return 0
 

@@ -1,0 +1,103 @@
+{
+  "bolge": 8,
+  "acilan": 5,
+  "anlasilir_durma": 3,
+  "python_hatasi": 0,
+  "en_uzun_dk": 9.0,
+  "bolgeler": [
+    {
+      "ad": "us-kentucky",
+      "harita_tarihi": "2022-06-23",
+      "drone_tarihi": "2022-08-24",
+      "sure_s": 17,
+      "acildi": false,
+      "durdu": true,
+      "neden": "Durdu: Harita, mozaiğin yalnız %0 kadarını kaplıyor; en az %90 gerekli."
+    },
+    {
+      "ad": "us-atlanta",
+      "harita_tarihi": "2024-10-02",
+      "drone_tarihi": "2025-05-28",
+      "sure_s": 17,
+      "acildi": false,
+      "durdu": true,
+      "neden": "Durdu: Mozaik çok küçük: uçuşa 3 kare sığıyor, en az 10 gerekli."
+    },
+    {
+      "ad": "jm-dream",
+      "harita_tarihi": "2025-11-02",
+      "drone_tarihi": "2025-11-19",
+      "sure_s": 82,
+      "acildi": true,
+      "durdu": false,
+      "neden": null,
+      "degisen_alan": 4,
+      "kare": 21,
+      "guvenilir": 21,
+      "sunucuda_acildi": true
+    },
+    {
+      "ad": "ht-canan",
+      "harita_tarihi": "2025-11-01",
+      "drone_tarihi": "2026-03-19",
+      "sure_s": 308,
+      "acildi": true,
+      "durdu": false,
+      "neden": null,
+      "degisen_alan": 1,
+      "kare": 338,
+      "guvenilir": 8,
+      "sunucuda_acildi": true
+    },
+    {
+      "ad": "ph-marikina",
+      "harita_tarihi": "2025-11-14",
+      "drone_tarihi": "2026-05-18",
+      "sure_s": 66,
+      "acildi": true,
+      "durdu": false,
+      "neden": null,
+      "degisen_alan": 1,
+      "kare": 25,
+      "guvenilir": 3,
+      "sunucuda_acildi": true
+    },
+    {
+      "ad": "jm-aa31",
+      "harita_tarihi": "2025-11-03",
+      "drone_tarihi": "2025-11-17",
+      "sure_s": 78,
+      "acildi": false,
+      "durdu": true,
+      "neden": "Durdu: Harita, mozaiğin yalnız %61 kadarını kaplıyor; en az %90 gerekli."
+    },
+    {
+      "ad": "np-suryabinayak-1",
+      "harita_tarihi": "2024-10-06",
+      "drone_tarihi": "2026-11-03",
+      "sure_s": 408,
+      "acildi": true,
+      "durdu": false,
+      "neden": null,
+      "degisen_alan": 12,
+      "kare": 205,
+      "guvenilir": 132,
+      "sunucuda_acildi": true
+    },
+    {
+      "ad": "np-suryabinayak-10",
+      "harita_tarihi": "2024-04-25",
+      "drone_tarihi": "2026-11-06",
+      "sure_s": 539,
+      "acildi": true,
+      "durdu": false,
+      "neden": null,
+      "degisen_alan": 12,
+      "kare": 332,
+      "guvenilir": 300,
+      "sunucuda_acildi": true
+    }
+  ],
+  "gecti": true,
+  "sunucuda_acilan": 5
+}

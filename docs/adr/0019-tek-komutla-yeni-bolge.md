@@ -40,3 +40,18 @@ Bir bölge Python hatası verirse o bölge "açılmadı" sayılır; hata sonra d
 
 Hizalanan bölgeler, sonraki fazlarda (arama, uzun uçuş, harita sağlığı) **görülmemiş yer** olarak kullanılır. Hiçbir ayar bu bölgelere bakılarak
 seçilmez.
+
+## Sonuç (1 Ocak 2027)
+
+| Ölçüt | Sonuç | |
+|---|---|---|
+| Açılan bölge, en az 4 | 5<!--=faz23_yeni_bolge.json#acilan--> | tuttu |
+| Açılmayanlar anlaşılır nedenle durur | 3<!--=faz23_yeni_bolge.json#anlasilir_durma--> / 3, Python hatası 0<!--=faz23_yeni_bolge.json#python_hatasi--> | tuttu |
+| Açılan paket demo sunucusunda açılır | 5<!--=faz23_yeni_bolge.json#sunucuda_acilan--> / 5; bütün onarımlar onaylanıp harita kuruldu | tuttu |
+| Bölge başına en çok 10 dakika | en uzunu 9<!--=faz23_yeni_bolge.json#en_uzun_dk--> | tuttu |
+
+- Duranlar: Atlanta (mozaiğe 3 kare sığıyor), Kentucky ve Jamaika'daki ikinci yer (harita mozaiğin %90'ını kaplamıyor).
+- **Açılması haritanın iyi olduğunu göstermiyor.** Haiti'de 338<!--=faz23_yeni_bolge.json#bolgeler/3/kare--> karenin 8<!--=faz23_yeni_bolge.json#bolgeler/3/guvenilir--> tanesi, Marikina'da 25<!--=faz23_yeni_bolge.json#bolgeler/4/kare--> karenin 3<!--=faz23_yeni_bolge.json#bolgeler/4/guvenilir--> tanesi güvenilir bulundu; komut bunu yalnız ara
+  satırda söylüyordu. Ölçümden **sonra** eklendi: karelerin yarısından azı bulunduysa komut ve ekran bunu açıkça yazar. Ölçütleri etkilemez.
+- Ölçümden sonra düzeltilen ikinci şey: demo sunucusunun ortak alanında başka bir bölgenin onarım onayı kalabiliyordu, çünkü kimlikler her pakette
+  `o1`'den başlıyor. Onay artık onarımın yeriyle birlikte eşleşiyor.

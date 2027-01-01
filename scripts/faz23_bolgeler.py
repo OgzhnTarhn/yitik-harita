@@ -1,14 +1,19 @@
 """Hic kullanilmamis bolgeleri tek komutla ekler ve sonucu yazar -> results/faz23_yeni_bolge.json (ADR 0019)
 
-Kullanim: sec | indir | kos [--yalniz AD ...] | ozet     Liste configs/yeni_bolgeler.json, goruntuler veri/yeni/<ad>
+Kullanim: sec | indir | kos [--yalniz AD ...] | veri | ac | ozet     Veri veri/yeni/<ad>
 """
 
 import argparse
 import json
 import math
+import re
+import shutil
 import subprocess
 import sys
+import tempfile
+import threading
 import time
+import urllib.request
 from collections import defaultdict
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
@@ -145,6 +150,70 @@ def kos(yalniz: list[str] | None) -> None:
         print(b["ad"], r.returncode, s["sure_s"], "sn", *(s["hata"] or s["cikti"][-2:]), sep=" | ", flush=True)
 
 
+def ac(yalniz: list[str] | None) -> None:
+    """Acilan her paketi demo sunucusunda acar: sayfa, harita, onarim listesi ve onaylanan onarimin haritasi."""
+    import demo_sunucu
+    import motor_harita
+    from yitik import izgara
+
+    for b in oku(AYAR):
+        k, paket, bas = VERI / b["ad"], VERI / b["ad"] / "paket", time.time()
+        if (yalniz and b["ad"] not in yalniz) or oku(k / "sonuc.json")["kod"]:
+            continue
+        with tempfile.TemporaryDirectory(ignore_cleanup_errors=True) as gecici:
+            ortak = Path(gecici)
+            shutil.copytree(paket / "motor/eski", ortak / "eski")
+            motor_harita.goruntu_yaz(izgara.oku(paket / "taban.tif"), ortak / "eski")
+            sunucu = demo_sunucu.sunucu_kur(
+                paket,
+                KOK / "arayuz/out",
+                "http://127.0.0.1:9",
+                ortak,
+                KOK / "veri/onnx",
+                port=0,
+                motor_saglik=lambda: False,
+            )
+            threading.Thread(target=sunucu.serve_forever, daemon=True).start()
+            kok = f"http://127.0.0.1:{sunucu.server_address[1]}"
+
+            def iste(yol: str, govde: dict | None = None, kok: str = kok) -> bytes:
+                veri = None if govde is None else json.dumps(govde).encode()
+                i = urllib.request.Request(kok + yol, veri, {"Content-Type": "application/json"})
+                with urllib.request.urlopen(i, timeout=120) as y:
+                    return y.read()
+
+            p = json.loads(iste("/veri/paket.json"))
+            for o in json.loads(iste("/api/onarimlar")):
+                iste(f"/api/onarimlar/{o['id']}", {"durum": "onaylandi"})
+            onayli = sum(o["durum"] == "onaylandi" for o in json.loads(iste("/api/onarimlar")))
+            harita = sunucu.onarimlar.hazirla()
+            boy = [len(iste(yol)) for yol in ["/", *(h["goruntu"] for h in p["haritalar"].values())]]
+            tamam = min(boy) > 1000 and onayli == len(p["onarimlar"]) and (harita / "harita.png").exists()
+            s = {"acildi": tamam, "onaylanan": onayli, "sure_s": round(time.time() - bas)}
+            (k / "ac.json").write_text(json.dumps(s), encoding="utf8")
+            print(b["ad"], s, flush=True)
+            sunucu.ucus.kapat()
+            sunucu.shutdown()
+            sunucu.server_close()
+
+
+def veri(yalniz: list[str] | None) -> None:
+    """Acilan bolgeleri oteki deneylerin bekledigi bicimde yazar; sonraki fazlarin gorulmemis yerleri."""
+    import bolge_ekle
+    from yitik import izgara
+
+    for b in oku(AYAR):
+        k, bas = VERI / b["ad"], time.time()
+        if (yalniz and b["ad"] not in yalniz) or (k / "hazirlik.json").exists() or oku(k / "sonuc.json")["kod"]:
+            continue
+        drone, harita, kayma = bolge_ekle.hazirla(k / "harita", k / "mozaik.tif")
+        izgara.yaz(k / "drone.tif", drone)
+        izgara.yaz(k / "harita_eski.tif", harita)
+        h = {"bolge": b["ad"], "grup": b["ad"], "rol": "yeni", "haritalar": {"eski": kayma}}
+        (k / "hazirlik.json").write_text(json.dumps(h, default=float), encoding="utf8")
+        print(b["ad"], drone.rgb.shape, round(time.time() - bas), "sn", flush=True)
+
+
 def ozet() -> None:
     liste = []
     for b in oku(AYAR):
@@ -159,6 +228,8 @@ def ozet() -> None:
         d |= {"acildi": s["kod"] == 0, "durdu": bool(durdu), "neden": s["hata"][0] if s["hata"] else None}
         if d["acildi"]:
             d["degisen_alan"] = len(oku(VERI / b["ad"] / "paket/paket.json")["onarimlar"])
+            d["kare"], d["guvenilir"] = map(int, re.findall(r"(\d+) karenin (\d+) tanesi", " ".join(s["cikti"]))[0])
+            d["sunucuda_acildi"] = oku(VERI / b["ad"] / "ac.json")["acildi"]
         liste.append(d)
     acilan, sure = sum(d["acildi"] for d in liste), max(d["sure_s"] for d in liste) / 60
     sonuc = {
@@ -167,13 +238,17 @@ def ozet() -> None:
         "bolgeler": liste,
     }  # fmt: skip
     sonuc["gecti"] = acilan >= KAPI_ACILAN and sonuc["python_hatasi"] == 0 and sure <= KAPI_DK
+    sonuc["sunucuda_acilan"] = sum(d.get("sunucuda_acildi", False) for d in liste)
     SONUC.write_text(json.dumps(sonuc, indent=2, ensure_ascii=False) + "\n", encoding="utf8")
     print(json.dumps(sonuc, indent=1, ensure_ascii=False))
 
 
 if __name__ == "__main__":
     a = argparse.ArgumentParser(description=__doc__)
-    a.add_argument("komut", choices=("sec", "indir", "kos", "ozet"))
+    a.add_argument("komut", choices=("sec", "indir", "kos", "veri", "ac", "ozet"))
     a.add_argument("--yalniz", nargs="*")
     a = a.parse_args()
-    kos(a.yalniz) if a.komut == "kos" else {"sec": sec, "indir": indir, "ozet": ozet}[a.komut]()
+    if a.komut in ("kos", "veri", "ac"):
+        {"kos": kos, "veri": veri, "ac": ac}[a.komut](a.yalniz)
+    else:
+        {"sec": sec, "indir": indir, "ozet": ozet}[a.komut]()

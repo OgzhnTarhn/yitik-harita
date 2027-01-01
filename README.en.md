@@ -290,6 +290,25 @@ docker compose -f docker-compose.yml -f docker-compose.gpu.yml up --build
 
 The first start computes the map features, which takes 1-2 minutes and about 500 MB. Later starts reuse the stored file.
 
+## Your own area
+
+Two GeoTIFF images of the same place are enough: an old satellite map (pixels up to 1 m) and a new drone mosaic (up to 0.3 m).
+
+```sh
+uv sync --group model
+uv run python scripts/bolge_ekle.py map.tif mosaic.tif my-package --ad "Area name" --harita-tarihi 2024-05-01 --mozaik-tarihi 2024-06-10
+PAKET=./my-package docker compose up --build
+```
+
+In PowerShell the last line is `$env:PAKET="./my-package"; docker compose up --build`.
+
+The command aligns the two images, looks for the drone frames in the map and finds the changed areas. If the alignment is not reliable, the images
+do not show the same place or the map is cloudy, it writes no package and says why. A new package has no recorded flight; watching a flight needs an NVIDIA GPU.
+
+It was tried on 8<!--=faz23_yeni_bolge.json#bolge--> areas that were never used before: 5<!--=faz23_yeni_bolge.json#acilan--> opened and in 3<!--=faz23_yeni_bolge.json#anlasilir_durma--> the command stopped and said why (one was too small, in two the map did not
+cover the mosaic). The longest took 9<!--=faz23_yeni_bolge.json#en_uzun_dk--> minutes. Opening does not mean the map is good: in the area in Haiti only 8<!--=faz23_yeni_bolge.json#bolgeler/3/guvenilir--> of 338<!--=faz23_yeni_bolge.json#bolgeler/3/kare--> frames
+were found reliably. Such a package shows a warning on the screen ([ADR 0019](docs/adr/0019-tek-komutla-yeni-bolge.md), in Turkish).
+
 ## How it works
 
 1. The frame is rotated to north using the compass and scaled to the map using the barometer.

@@ -281,6 +281,25 @@ docker compose -f docker-compose.yml -f docker-compose.gpu.yml up --build
 
 İlk açılışta harita özellikleri hesaplanır; bu 1-2 dakika sürer ve yaklaşık 500 MB yer tutar. Sonraki açılışlarda saklanan dosya kullanılır.
 
+## Kendi bölgeniz
+
+Aynı yerin iki GeoTIFF görüntüsü yeter: eski bir uydu haritası (piksel boyu en çok 1 m) ve yeni bir drone mozaiği (en çok 0,3 m).
+
+```sh
+uv sync --group model
+uv run python scripts/bolge_ekle.py harita.tif mozaik.tif benim-paketim --ad "Bölgenin adı" --harita-tarihi 2024-05-01 --mozaik-tarihi 2024-06-10
+PAKET=./benim-paketim docker compose up --build
+```
+
+PowerShell'de son satır: `$env:PAKET="./benim-paketim"; docker compose up --build`.
+
+Komut iki görüntüyü hizalar, drone karelerini haritada arar ve değişen alanları çıkarır. Hizalama güvenilir değilse, görüntüler aynı yeri göstermiyorsa
+ya da harita bulutluysa paket yazmaz, nedenini söyler. Yeni pakette kayıtlı uçuş yoktur; uçuşu izlemek için NVIDIA ekran kartı gerekir.
+
+Hiç kullanılmamış 8<!--=faz23_yeni_bolge.json#bolge--> bölgede denendi: 5<!--=faz23_yeni_bolge.json#acilan--> bölge açıldı, 3<!--=faz23_yeni_bolge.json#anlasilir_durma--> bölgede komut nedenini söyleyip durdu (biri çok küçüktü, ikisinde harita mozaiği
+kaplamıyordu). En uzunu 9<!--=faz23_yeni_bolge.json#en_uzun_dk--> dakika sürdü. Açılması haritanın iyi olduğunu göstermez: Haiti'deki bölgede 338<!--=faz23_yeni_bolge.json#bolgeler/3/kare--> karenin yalnız 8<!--=faz23_yeni_bolge.json#bolgeler/3/guvenilir--> tanesi
+güvenilir bulundu. Böyle bir pakette ekranda uyarı çıkar ([ADR 0019](docs/adr/0019-tek-komutla-yeni-bolge.md)).
+
 ## Nasıl çalışıyor
 
 1. Kare, pusula ve barometreyle kuzeye çevrilir ve harita ölçeğine getirilir.

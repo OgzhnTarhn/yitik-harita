@@ -133,7 +133,7 @@ def yeni() -> Iterator[tuple]:
             yol.parent.name,
             yol.parent.name,
             "yeni",
-            json.loads(yol.read_text(encoding="utf8")),
+            json.loads(yol.read_text(encoding="utf8"))["haritalar"]["eski"],
             yol.parent,
             lambda: paket,
         )

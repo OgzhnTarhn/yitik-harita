@@ -98,3 +98,8 @@ def test_guven_modeli_geri_okunur():
 
     d = json.loads((be.KOK / "demo/paket/guven.json").read_text(encoding="utf8"))
     assert GuvenPaketi.sozlukten(d).sozluk() == d
+
+
+def test_karelerin_cogu_bulunamadiysa_pakette_yazar():
+    assert be.paket_uyarisi(20, 10) == be.UYARI
+    assert "20 karenin yalnız 9 tanesi" in be.paket_uyarisi(20, 9)
