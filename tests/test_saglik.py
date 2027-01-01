@@ -1,12 +1,14 @@
 """Harita sagligi olculeri: kopyasi olan yer rakipli, tek olan yer rakipsiz gorunur."""
 
 import numpy as np
+import pytest
 
 from yitik import saglik
 from yitik.yerlesim import HucreHaritasi, SkorHesabi, l2
 
 
 def _harita(kopya: bool) -> HucreHaritasi:
+    pytest.importorskip("torch")
     t = l2(np.random.default_rng(0).normal(size=(80, 80, 16)))
     if kopya:
         t[32:48, 52:68] = t[32:48, 32:48]

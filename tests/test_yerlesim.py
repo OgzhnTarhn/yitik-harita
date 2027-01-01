@@ -17,6 +17,7 @@ def test_hucre_maskesi():
 
 @pytest.fixture
 def harita():
+    pytest.importorskip("torch")
     rng = np.random.default_rng(1)
     return HucreHaritasi(l2(rng.normal(size=(60, 80, 32))), np.ones((60, 80), bool), 1000.0, 5000.0, 8.0)
 
