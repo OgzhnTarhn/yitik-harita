@@ -27,6 +27,37 @@
    "kaynak": "results/faz3_ucus.json"
   },
   {
+   "soru": "Kayıp afetten mi, haritanın yaşından mı?",
+   "cevap": "Afetten. Afetin payı dört yerin üçünde görüldü; 2-4 yıllık haritanın kaybı dört şehrin hiçbirinde görülmedi. Bu deneyde kareler de uydudan kesildi ve ağır hasarlı yerler bilerek seçildi.",
+   "olcumler": [
+    {
+     "ad": "Altadena, yangın: afetin payı",
+     "kaynak": "faz14_afet_yas.json#afet/altadena/etki",
+     "aralik": true,
+     "birim": "oran"
+    },
+    {
+     "ad": "Fort Myers Beach, kasırga: afetin payı",
+     "kaynak": "faz14_afet_yas.json#afet/fort-myers-beach/etki",
+     "aralik": true,
+     "birim": "oran"
+    },
+    {
+     "ad": "Porto Alegre, su baskını: afetin payı",
+     "kaynak": "faz14_afet_yas.json#afet/porto-alegre/etki",
+     "aralik": true,
+     "birim": "oran"
+    },
+    {
+     "ad": "Paiporta, sel: afetin payı",
+     "kaynak": "faz14_afet_yas.json#afet/paiporta/etki",
+     "aralik": true,
+     "birim": "oran"
+    }
+   ],
+   "kaynak": "results/faz14_afet_yas.json"
+  },
+  {
    "soru": "Sistem yanıldığını biliyor mu?",
    "cevap": "Çoğunlukla evet. Harita değiştikçe daha az cevabı kabul ediyor ve yanlışına güvendiği kare bütün karelerin %1'inin altında kalıyor. Bedeli, değişmiş yerde sık sık susması. Yöntem aynı yerlerde seçildi, bu yüzden sonuç biraz iyimserdir.",
    "olcumler": [

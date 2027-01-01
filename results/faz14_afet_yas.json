@@ -1,0 +1,666 @@
+{
+ "kesif": {
+  "iliskiler": [
+   {
+    "kume": "butun haritalar",
+    "harita": 30,
+    "yer": 19,
+    "yas_yil": {
+     "rho": -0.551,
+     "p": 0.002
+    },
+    "degisen_alan": {
+     "rho": -0.532,
+     "p": 0.002
+    },
+    "mevsim_farki_gun": {
+     "rho": -0.379,
+     "p": 0.039
+    },
+    "keskinlik_farki": {
+     "rho": -0.085,
+     "p": 0.653
+    }
+   },
+   {
+    "kume": "yalniz onceki haritalar",
+    "harita": 22,
+    "yer": 16,
+    "yas_yil": {
+     "rho": -0.185,
+     "p": 0.411
+    },
+    "degisen_alan": {
+     "rho": -0.599,
+     "p": 0.003
+    },
+    "mevsim_farki_gun": {
+     "rho": -0.054,
+     "p": 0.811
+    },
+    "keskinlik_farki": {
+     "rho": -0.136,
+     "p": 0.546
+    }
+   }
+  ],
+  "jamaika_doz": {
+   "jm-bn40": {
+    "kare": 60,
+    "cok": {
+     "eski": 0.0333,
+     "guncel": 0.6333
+    },
+    "az": {
+     "eski": 0.1333,
+     "guncel": 0.9333
+    }
+   },
+   "jm-crawford": {
+    "kare": 60,
+    "cok": {
+     "eski": 0.5667,
+     "guncel": 0.9
+    },
+    "az": {
+     "eski": 0.6667,
+     "guncel": 1.0
+    }
+   },
+   "jm-mobay": {
+    "kare": 60,
+    "cok": {
+     "eski": 0.2,
+     "guncel": 0.8333
+    },
+    "az": {
+     "eski": 0.8667,
+     "guncel": 1.0
+    }
+   }
+  },
+  "canoas_su": {
+   "kare": 180,
+   "su_sinirlari": [
+    0.05,
+    0.25
+   ],
+   "kuru": {
+    "kare": 0,
+    "eski": null,
+    "guncel": null
+   },
+   "az_su": {
+    "kare": 43,
+    "eski": 0.907,
+    "guncel": 0.814
+   },
+   "cok_su": {
+    "kare": 137,
+    "eski": 0.8905,
+    "guncel": 0.7299
+   }
+  }
+ },
+ "kare": 80,
+ "afet": {
+  "altadena": {
+   "olay": "yangın, 7 Ocak 2025",
+   "karar": true,
+   "gun": 13,
+   "hasarli": {
+    "yakin": 0.9875,
+    "once": 0.825
+   },
+   "saglam": {
+    "yakin": 0.8875,
+    "once": 0.9625
+   },
+   "etki": {
+    "deger": 0.2375,
+    "alt": 0.1264,
+    "ust": 0.3567
+   },
+   "goruldu": true
+  },
+  "paiporta": {
+   "olay": "sel, 29 Ekim 2024",
+   "karar": true,
+   "gun": 14,
+   "hasarli": {
+    "yakin": 0.9875,
+    "once": 0.95
+   },
+   "saglam": {
+    "yakin": 0.9875,
+    "once": 0.975
+   },
+   "etki": {
+    "deger": 0.025,
+    "alt": -0.0384,
+    "ust": 0.0881
+   },
+   "goruldu": false
+  },
+  "porto-alegre": {
+   "olay": "su baskını, Mayıs 2024",
+   "karar": true,
+   "gun": 95,
+   "hasarli": {
+    "yakin": 0.925,
+    "once": 0.8625
+   },
+   "saglam": {
+    "yakin": 0.95,
+    "once": 1.0
+   },
+   "etki": {
+    "deger": 0.1125,
+    "alt": 0.0196,
+    "ust": 0.2128
+   },
+   "goruldu": true
+  },
+  "fort-myers-beach": {
+   "olay": "kasırga Ian, 28 Eylül 2022",
+   "karar": true,
+   "gun": 255,
+   "hasarli": {
+    "yakin": 0.7625,
+    "once": 0.575
+   },
+   "saglam": {
+    "yakin": 1.0,
+    "once": 0.925
+   },
+   "etki": {
+    "deger": 0.1125,
+    "alt": 0.0142,
+    "ust": 0.2115
+   },
+   "goruldu": true
+  },
+  "derna": {
+   "olay": "baraj seli, 10 Eylül 2023",
+   "karar": false,
+   "gun": 74,
+   "hasarli": {
+    "yakin": 0.975,
+    "once": 0.5875
+   },
+   "saglam": {
+    "yakin": 1.0,
+    "once": 0.975
+   },
+   "etki": {
+    "deger": 0.3625,
+    "alt": 0.1807,
+    "ust": 0.5653
+   },
+   "goruldu": true
+  },
+  "mandalay": {
+   "olay": "deprem, 28 Mart 2025",
+   "karar": false,
+   "gun": 11,
+   "hasarli": {
+    "yakin": 0.9375,
+    "once": 0.9625
+   },
+   "saglam": {
+    "yakin": 0.975,
+    "once": 0.9625
+   },
+   "etki": {
+    "deger": -0.0375,
+    "alt": -0.1057,
+    "ust": 0.0208
+   },
+   "goruldu": false
+  }
+ },
+ "yas": {
+  "marakes": {
+   "yakin": 1.0,
+   "haritalar": {
+    "2022-07-31": {
+     "yil": 1.08,
+     "mevsim_farki_gun": 28,
+     "basari": 1.0,
+     "etki": {
+      "deger": 0.0,
+      "alt": 0.0,
+      "ust": 0.0
+     }
+    },
+    "2021-05-02": {
+     "yil": 2.32,
+     "mevsim_farki_gun": 118,
+     "basari": 0.975,
+     "etki": {
+      "deger": 0.025,
+      "alt": 0.0,
+      "ust": 0.0588
+     }
+    },
+    "2019-07-21": {
+     "yil": 4.1,
+     "mevsim_farki_gun": 38,
+     "basari": 1.0,
+     "etki": {
+      "deger": 0.0,
+      "alt": 0.0,
+      "ust": 0.0
+     }
+    }
+   },
+   "asil": {
+    "yil": 4.1,
+    "mevsim_farki_gun": 38,
+    "basari": 1.0,
+    "etki": {
+     "deger": 0.0,
+     "alt": 0.0,
+     "ust": 0.0
+    }
+   },
+   "goruldu": false
+  },
+  "taroudant": {
+   "yakin": 0.925,
+   "haritalar": {
+    "2022-09-20": {
+     "yil": 4.18,
+     "mevsim_farki_gun": 65,
+     "basari": 0.9875,
+     "etki": {
+      "deger": -0.0625,
+      "alt": -0.1216,
+      "ust": -0.0137
+     }
+    }
+   },
+   "asil": {
+    "yil": 4.18,
+    "mevsim_farki_gun": 65,
+    "basari": 0.9875,
+    "etki": {
+     "deger": -0.0625,
+     "alt": -0.1216,
+     "ust": -0.0137
+    }
+   },
+   "goruldu": false
+  },
+  "kingston": {
+   "yakin": 0.975,
+   "haritalar": {
+    "2023-10-15": {
+     "yil": 2.02,
+     "mevsim_farki_gun": 5,
+     "basari": 0.9875,
+     "etki": {
+      "deger": -0.0125,
+      "alt": -0.0625,
+      "ust": 0.0274
+     }
+    }
+   },
+   "asil": {
+    "yil": 2.02,
+    "mevsim_farki_gun": 5,
+    "basari": 0.9875,
+    "etki": {
+     "deger": -0.0125,
+     "alt": -0.0625,
+     "ust": 0.0274
+    }
+   },
+   "goruldu": false
+  },
+  "tampa": {
+   "yakin": 1.0,
+   "haritalar": {
+    "2022-03-13": {
+     "yil": 1.9,
+     "mevsim_farki_gun": 35,
+     "basari": 0.975,
+     "etki": {
+      "deger": 0.025,
+      "alt": 0.0,
+      "ust": 0.0595
+     }
+    }
+   },
+   "asil": {
+    "yil": 1.9,
+    "mevsim_farki_gun": 35,
+    "basari": 0.975,
+    "etki": {
+     "deger": 0.025,
+     "alt": 0.0,
+     "ust": 0.0595
+    }
+   },
+   "goruldu": false
+  }
+ },
+ "afet_goruldu": {
+  "yer": 3,
+  "toplam": 4,
+  "iddia": true
+ },
+ "yas_goruldu": {
+  "yer": 0,
+  "toplam": 4,
+  "iddia": false
+ },
+ "afet_ortalama": 0.1219,
+ "yas_ortalama": -0.0125,
+ "kayma": {
+  "altadena-hasarli": {
+   "yakin": {
+    "olculdu": true,
+    "dx_m": 4.498,
+    "dy_m": -3.675,
+    "u_ref_m": 0.532,
+    "kullanilan": 324,
+    "blok": 324
+   },
+   "once": {
+    "olculdu": true,
+    "dx_m": -2.066,
+    "dy_m": 1.47,
+    "u_ref_m": 0.522,
+    "kullanilan": 324,
+    "blok": 324
+   }
+  },
+  "altadena-saglam": {
+   "yakin": {
+    "olculdu": true,
+    "dx_m": 5.338,
+    "dy_m": -3.822,
+    "u_ref_m": 0.794,
+    "kullanilan": 317,
+    "blok": 324
+   },
+   "once": {
+    "olculdu": true,
+    "dx_m": -1.996,
+    "dy_m": 1.939,
+    "u_ref_m": 0.641,
+    "kullanilan": 323,
+    "blok": 324
+   }
+  },
+  "paiporta-hasarli": {
+   "yakin": {
+    "olculdu": true,
+    "dx_m": 3.938,
+    "dy_m": 0.157,
+    "u_ref_m": 2.193,
+    "kullanilan": 319,
+    "blok": 324
+   },
+   "once": {
+    "olculdu": true,
+    "dx_m": -0.77,
+    "dy_m": 0.631,
+    "u_ref_m": 4.335,
+    "kullanilan": 219,
+    "blok": 324
+   }
+  },
+  "paiporta-saglam": {
+   "yakin": {
+    "olculdu": true,
+    "dx_m": 7.504,
+    "dy_m": -1.903,
+    "u_ref_m": 4.039,
+    "kullanilan": 273,
+    "blok": 324
+   },
+   "once": {
+    "olculdu": true,
+    "dx_m": -13.345,
+    "dy_m": -3.801,
+    "u_ref_m": 2.435,
+    "kullanilan": 154,
+    "blok": 324
+   }
+  },
+  "porto-alegre-hasarli": {
+   "yakin": {
+    "olculdu": true,
+    "dx_m": -3.082,
+    "dy_m": -1.528,
+    "u_ref_m": 1.736,
+    "kullanilan": 225,
+    "blok": 324
+   },
+   "once": {
+    "olculdu": true,
+    "dx_m": -4.729,
+    "dy_m": 0.665,
+    "u_ref_m": 1.589,
+    "kullanilan": 212,
+    "blok": 324
+   }
+  },
+  "porto-alegre-saglam": {
+   "yakin": {
+    "olculdu": true,
+    "dx_m": -3.56,
+    "dy_m": -1.416,
+    "u_ref_m": 2.654,
+    "kullanilan": 103,
+    "blok": 324
+   },
+   "once": {
+    "olculdu": true,
+    "dx_m": -5.444,
+    "dy_m": 0.766,
+    "u_ref_m": 2.521,
+    "kullanilan": 197,
+    "blok": 324
+   }
+  },
+  "fort-myers-beach-hasarli": {
+   "yakin": {
+    "olculdu": true,
+    "dx_m": -4.369,
+    "dy_m": -1.196,
+    "u_ref_m": 0.514,
+    "kullanilan": 214,
+    "blok": 324
+   },
+   "once": {
+    "olculdu": true,
+    "dx_m": -12.154,
+    "dy_m": 3.342,
+    "u_ref_m": 1.801,
+    "kullanilan": 146,
+    "blok": 324
+   }
+  },
+  "fort-myers-beach-saglam": {
+   "yakin": {
+    "olculdu": true,
+    "dx_m": -3.749,
+    "dy_m": -1.045,
+    "u_ref_m": 0.448,
+    "kullanilan": 324,
+    "blok": 324
+   },
+   "once": {
+    "olculdu": true,
+    "dx_m": -12.635,
+    "dy_m": 3.813,
+    "u_ref_m": 1.658,
+    "kullanilan": 261,
+    "blok": 324
+   }
+  },
+  "derna-hasarli": {
+   "yakin": {
+    "olculdu": true,
+    "dx_m": 0.0,
+    "dy_m": 0.0,
+    "u_ref_m": 0.0,
+    "kullanilan": 324,
+    "blok": 324
+   },
+   "once": {
+    "olculdu": true,
+    "dx_m": -1.681,
+    "dy_m": -1.479,
+    "u_ref_m": 2.103,
+    "kullanilan": 258,
+    "blok": 324
+   }
+  },
+  "derna-saglam": {
+   "yakin": {
+    "olculdu": true,
+    "dx_m": 0.0,
+    "dy_m": 0.0,
+    "u_ref_m": 0.0,
+    "kullanilan": 324,
+    "blok": 324
+   },
+   "once": {
+    "olculdu": true,
+    "dx_m": -0.625,
+    "dy_m": -1.57,
+    "u_ref_m": 1.86,
+    "kullanilan": 244,
+    "blok": 324
+   }
+  },
+  "mandalay-hasarli": {
+   "yakin": {
+    "olculdu": true,
+    "dx_m": 0.378,
+    "dy_m": 0.463,
+    "u_ref_m": 1.936,
+    "kullanilan": 314,
+    "blok": 324
+   },
+   "once": {
+    "olculdu": true,
+    "dx_m": 2.469,
+    "dy_m": 1.05,
+    "u_ref_m": 1.299,
+    "kullanilan": 319,
+    "blok": 324
+   }
+  },
+  "mandalay-saglam": {
+   "yakin": {
+    "olculdu": true,
+    "dx_m": -0.282,
+    "dy_m": 1.952,
+    "u_ref_m": 1.75,
+    "kullanilan": 316,
+    "blok": 324
+   },
+   "once": {
+    "olculdu": true,
+    "dx_m": 1.701,
+    "dy_m": 0.685,
+    "u_ref_m": 0.948,
+    "kullanilan": 324,
+    "blok": 324
+   }
+  },
+  "marakes": {
+   "yakin": {
+    "olculdu": true,
+    "dx_m": -0.166,
+    "dy_m": -3.023,
+    "u_ref_m": 0.893,
+    "kullanilan": 255,
+    "blok": 324
+   },
+   "2022-07-31": {
+    "olculdu": true,
+    "dx_m": -3.746,
+    "dy_m": 1.156,
+    "u_ref_m": 2.714,
+    "kullanilan": 299,
+    "blok": 324
+   },
+   "2021-05-02": {
+    "olculdu": true,
+    "dx_m": -2.632,
+    "dy_m": -3.142,
+    "u_ref_m": 1.851,
+    "kullanilan": 247,
+    "blok": 324
+   },
+   "2019-07-21": {
+    "olculdu": true,
+    "dx_m": -2.573,
+    "dy_m": -0.755,
+    "u_ref_m": 0.944,
+    "kullanilan": 246,
+    "blok": 324
+   }
+  },
+  "taroudant": {
+   "yakin": {
+    "olculdu": true,
+    "dx_m": -1.708,
+    "dy_m": 3.217,
+    "u_ref_m": 2.604,
+    "kullanilan": 190,
+    "blok": 324
+   },
+   "2022-09-20": {
+    "olculdu": true,
+    "dx_m": 1.27,
+    "dy_m": 0.388,
+    "u_ref_m": 0.85,
+    "kullanilan": 264,
+    "blok": 324
+   }
+  },
+  "kingston": {
+   "yakin": {
+    "olculdu": true,
+    "dx_m": -3.472,
+    "dy_m": 0.962,
+    "u_ref_m": 0.813,
+    "kullanilan": 320,
+    "blok": 324
+   },
+   "2023-10-15": {
+    "olculdu": true,
+    "dx_m": -2.905,
+    "dy_m": 2.369,
+    "u_ref_m": 1.77,
+    "kullanilan": 321,
+    "blok": 324
+   }
+  },
+  "tampa": {
+   "yakin": {
+    "olculdu": true,
+    "dx_m": -2.307,
+    "dy_m": 4.521,
+    "u_ref_m": 0.375,
+    "kullanilan": 297,
+    "blok": 324
+   },
+   "2022-03-13": {
+    "olculdu": true,
+    "dx_m": 2.371,
+    "dy_m": 1.056,
+    "u_ref_m": 0.364,
+    "kullanilan": 305,
+    "blok": 324
+   }
+  }
+ }
+}

@@ -25,6 +25,7 @@ In short:
 - The harm done by an old map varies a lot between sites. At one site in Jamaica, single frames located fell from 78.3%<!--=faz3_tek_kare.json#olgusal_karsit/temiz/aliked-lightglue/guncel/grup_basari_25/jm-bn40*100--> to 8.3%<!--=faz3_tek_kare.json#olgusal_karsit/temiz/aliked-lightglue/eski/grup_basari_25/jm-bn40*100-->;
   in Florida there was almost no difference, and in Brazil the old map did better. Averaged over five sites, frames within 25 m along a flight were 77.0%<!--=faz3_ucus.json#degismis_eslenik/filtre_guvenli/eski/deger*100--> with the old map and
   97.8%<!--=faz3_ucus.json#degismis_eslenik/filtre_guvenli/guncel/deger*100--> with the later one; with five sites this gap is not certain.
+- In a separate experiment at other places, with satellite images of chosen dates, the loss came from the disaster, not from the age of the map: the disaster's share was seen at three of four sites (12.2<!--=faz14_afet_yas.json#afet_ortalama*100--> points on average), a share of 2-4 years of ageing in none of four cities.
 - As the map changes the system goes quiet. On single frames, those it trusts but gets wrong are below 1% of all frames. In the flight
   filter it is 3.7%<!--=faz3_ucus.json#sonuclar/kontrol/eski/filtre_guvenli/emin_ama_yanlis/deger*100-->, even at sites without a disaster.
 - A repaired map helps on single frames of the second flight (62.6%<!--=faz5_onarim.json#onarim/eski/basari/deger*100--> → 83.0%<!--=faz5_onarim.json#onarim/politikalar/uc_kapi/basari/deger*100-->), but this could not be shown to come from repairing change.
@@ -58,9 +59,23 @@ The average hides five very different sites. Single frames, site by site:
 | Canoas, Brazil | February 2024 | May 2024 | 89.4%<!--=faz3_tek_kare.json#olgusal_karsit/temiz/aliked-lightglue/eski/grup_basari_25/br-canoas*100--> | 75.0%<!--=faz3_tek_kare.json#olgusal_karsit/temiz/aliked-lightglue/guncel/grup_basari_25/br-canoas*100--> |
 
 The single-frame gap averages 26<!--=faz3_tek_kare.json#olgusal_karsit/temiz/aliked-lightglue/basari_25_farki_guncel_eksi_eski/deger*100--> points, with a 95% interval of 1<!--=faz3_tek_kare.json#olgusal_karsit/temiz/aliked-lightglue/basari_25_farki_guncel_eksi_eski/alt*100--> to 50<!--=faz3_tek_kare.json#olgusal_karsit/temiz/aliked-lightglue/basari_25_farki_guncel_eksi_eski/ust*100--> points. Most of the harm is in Jamaica, where the old map was taken
-three years before the hurricane, so the age of the map and the effect of the disaster cannot be told apart there. In Canoas the "new" map was taken
+three years before the hurricane, so the age of the map and the effect of the disaster cannot be told apart there; a separate experiment below does it. In Canoas the "new" map was taken
 during the flood, on 7 May, and shows the streets under water, while the flights took place on 25-26 May, after most of the water had gone. That is a likely
 reason why the old map did better there.
+
+**Is the loss caused by the disaster or by the age of the map? By the disaster.** To be able to choose the dates, the frames in this experiment were also cut from satellite
+images, so the rates cannot be compared with those above. For each event, a visibly damaged neighbourhood was compared with an intact one a few kilometres away:
+
+| Event (earlier map taken 3 days to 8 months before) | Damaged area, later map | Damaged area, earlier map | Share of the disaster (points) |
+|---|---|---|---|
+| Altadena, USA: fire | 98.8%<!--=faz14_afet_yas.json#afet/altadena/hasarli/yakin*100--> | 82.5%<!--=faz14_afet_yas.json#afet/altadena/hasarli/once*100--> | 23.8<!--=faz14_afet_yas.json#afet/altadena/etki/deger*100--> [12.6<!--=faz14_afet_yas.json#afet/altadena/etki/alt*100-->, 35.7<!--=faz14_afet_yas.json#afet/altadena/etki/ust*100-->] |
+| Fort Myers Beach, USA: hurricane | 76.2%<!--=faz14_afet_yas.json#afet/fort-myers-beach/hasarli/yakin*100--> | 57.5%<!--=faz14_afet_yas.json#afet/fort-myers-beach/hasarli/once*100--> | 11.2<!--=faz14_afet_yas.json#afet/fort-myers-beach/etki/deger*100--> [1.4<!--=faz14_afet_yas.json#afet/fort-myers-beach/etki/alt*100-->, 21.1<!--=faz14_afet_yas.json#afet/fort-myers-beach/etki/ust*100-->] |
+| Porto Alegre, Brazil: flooding | 92.5%<!--=faz14_afet_yas.json#afet/porto-alegre/hasarli/yakin*100--> | 86.2%<!--=faz14_afet_yas.json#afet/porto-alegre/hasarli/once*100--> | 11.2<!--=faz14_afet_yas.json#afet/porto-alegre/etki/deger*100--> [2.0<!--=faz14_afet_yas.json#afet/porto-alegre/etki/alt*100-->, 21.3<!--=faz14_afet_yas.json#afet/porto-alegre/etki/ust*100-->] |
+| Paiporta, Spain: flood | 98.8%<!--=faz14_afet_yas.json#afet/paiporta/hasarli/yakin*100--> | 95.0%<!--=faz14_afet_yas.json#afet/paiporta/hasarli/once*100--> | 2.5<!--=faz14_afet_yas.json#afet/paiporta/etki/deger*100--> [-3.8<!--=faz14_afet_yas.json#afet/paiporta/etki/alt*100-->, 8.8<!--=faz14_afet_yas.json#afet/paiporta/etki/ust*100-->] |
+
+The disaster's share was seen at three of four sites (threshold 10 points); two of them pass only narrowly. In four cities without a disaster, a map 1.9 to 4.2 years away was as good
+as one a few weeks away: the difference averages -1.2<!--=faz14_afet_yas.json#yas_ortalama*100--> points and no city lost 10 points. What matters is change visible from above: in the Mandalay earthquake buildings collapsed, but
+the pattern of roofs and roads remained and no loss was seen. Heavily damaged areas were picked on purpose, so this does not describe an average disaster ([ADR 0017](docs/adr/0017-afet-mi-yas-mi.md)).
 
 The gap along a flight averages 21<!--=faz3_ucus.json#degismis_eslenik/filtre_guvenli/fark_guncel_eksi_eski/deger*100--> points, with an interval of -1<!--=faz3_ucus.json#degismis_eslenik/filtre_guvenli/fark_guncel_eksi_eski/alt*100--> to 44<!--=faz3_ucus.json#degismis_eslenik/filtre_guvenli/fark_guncel_eksi_eski/ust*100--> points: large, but not certain with five sites. These flights start with about
 110 m of position uncertainty; at disaster sites, the motion estimate alone kept 0.0%<!--=faz3_ucus.json#sonuclar/degismis/eski/yalniz_odometri/basari_25/deger*100--> of frames within 25 m.
@@ -339,6 +354,7 @@ Raw data is not in the repository.
 
 - [OpenAerialMap](https://openaerialmap.org): drone mosaics. Mostly CC BY 4.0; list of regions [here](docs/arastirma/05-veri-kontrolu.md).
 - [Maxar Open Data](https://registry.opendata.aws/maxar-open-data/): satellite images before and after disasters. CC BY-NC 4.0.
+- [Copernicus DEM GLO-30](https://registry.opendata.aws/copernicus-dem/): only for the question about terrain slope. © DLR e.V. 2010-2014 and © Airbus Defence and Space GmbH 2014-2018, provided under COPERNICUS by the European Union and ESA.
 - [VPAIR sample package](https://zenodo.org/records/6473989) (Schleiss, Rouatbi, Cremers): real aircraft frames and their positions. CC BY 4.0. The frames are not in this repository.
 
 Because of the Maxar images, the results are for non-commercial use. The demo package (`demo/paket`) contains Maxar imagery, so it is shared under CC BY-NC 4.0 as well.

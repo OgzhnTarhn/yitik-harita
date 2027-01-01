@@ -110,7 +110,7 @@ indirme, tarayıcı testleri ve demo imajının CI'da kurulması. Ölçüt: yeni
 
 1. **Faz 11, motor ölçümü.** Bitti: kapı ikinci ölçümde tuttu (ADR 0014).
 2. **Faz 12.** Gerçek kamera karesi bir kez ölçüldü (ADR 0015). Hareket görüntüden ölçüldü (ADR 0016): filtre ölçütü ikinci ölçümde tuttu, gerçek karelerde yalnız hareketle sapma hedefi tutmadı. Kapalı döngü ve motor hâlâ yapay harekete dayanıyor.
-3. **Afetin etkisini haritanın yaşından ayırmak.** Şu an kazancın çoğu, eski haritası kasırgadan üç yıl önce çekilmiş Jamaika'dan geliyor.
+3. **Afetin etkisini haritanın yaşından ayırmak.** Bitti (ADR 0017): kaybın nedeni afet çıktı, 2-4 yıllık yaşın payı görülmedi.
 4. **Faz 10, arama.** En büyük kayıp burada; alan daraltılmadan yapılır.
 5. **Uzun ve zor uçuşlar**, sonra Faz 14.
 

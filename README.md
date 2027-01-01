@@ -23,6 +23,7 @@ Kısaca:
 
 - Eski haritanın zararı yerden yere çok değişiyor. Jamaika'da bir yerde tek karede bulunan kare %78,3<!--=faz3_tek_kare.json#olgusal_karsit/temiz/aliked-lightglue/guncel/grup_basari_25/jm-bn40*100-->'ten %8,3<!--=faz3_tek_kare.json#olgusal_karsit/temiz/aliked-lightglue/eski/grup_basari_25/jm-bn40*100-->'e düştü; Florida'da neredeyse fark çıkmadı, Brezilya'da eski harita daha iyiydi.
   Beş yerin ortalamasında, uçuş boyunca 25 m içinde kalan kare eski haritayla %77,0<!--=faz3_ucus.json#degismis_eslenik/filtre_guvenli/eski/deger*100-->, sonraki haritayla %97,8<!--=faz3_ucus.json#degismis_eslenik/filtre_guvenli/guncel/deger*100-->; bu fark beş yerle kesin değil.
+- Başka yerlerde, tarihi seçilmiş uydu görüntüleriyle yapılan ayrı deneyde kayıp haritanın yaşından değil afetten geldi: afetin payı dört yerin üçünde görüldü (ortalama 12,2<!--=faz14_afet_yas.json#afet_ortalama*100--> puan), 2-4 yıllık yaşın payı dört şehrin hiçbirinde.
 - Harita değiştikçe sistem susuyor. Tek karede güvenip yanıldığı kare bütün karelerin %1'inden az. Uçuş filtresinde ise afet yaşamamış yerlerde bile %3,7<!--=faz3_ucus.json#sonuclar/kontrol/eski/filtre_guvenli/emin_ama_yanlis/deger*100-->.
 - Onarılan harita ikinci uçuşun tek tek karelerinde işe yarıyor (%62,6<!--=faz5_onarim.json#onarim/eski/basari/deger*100--> → %83,0<!--=faz5_onarim.json#onarim/politikalar/uc_kapi/basari/deger*100-->), ama bunun değişimi onarmaktan geldiği gösterilemedi.
 - Gerçek bir uçaktan çekilmiş 199<!--=faz12_vpair.json#kareler/kare--> karenin %95,5<!--=faz12_vpair.json#kareler/basari/deger*100-->'i, hiçbir ayar değiştirilmeden, güncel bir haritada 25 m içinde bulundu. Gerçek kare eski haritayla denenmedi.
@@ -53,8 +54,22 @@ Ortalama, birbirinden çok farklı beş yeri gizliyor. Tek karede, yer yer:
 | Brezilya, Canoas | Şubat 2024 | Mayıs 2024 | %89,4<!--=faz3_tek_kare.json#olgusal_karsit/temiz/aliked-lightglue/eski/grup_basari_25/br-canoas*100--> | %75,0<!--=faz3_tek_kare.json#olgusal_karsit/temiz/aliked-lightglue/guncel/grup_basari_25/br-canoas*100--> |
 
 Tek karedeki fark ortalama 26<!--=faz3_tek_kare.json#olgusal_karsit/temiz/aliked-lightglue/basari_25_farki_guncel_eksi_eski/deger*100--> puan, %95 aralığı 1<!--=faz3_tek_kare.json#olgusal_karsit/temiz/aliked-lightglue/basari_25_farki_guncel_eksi_eski/alt*100--> ile 50<!--=faz3_tek_kare.json#olgusal_karsit/temiz/aliked-lightglue/basari_25_farki_guncel_eksi_eski/ust*100--> puan arası. Zararın büyüğü Jamaika'da; oradaki eski harita kasırgadan
-üç yıl önce çekilmişti, yani haritanın yaşı ile afetin etkisi burada birbirinden ayrılamıyor. Canoas'ta "güncel" harita selin ortasında, 7 Mayıs'ta
+üç yıl önce çekilmişti, yani haritanın yaşı ile afetin etkisi burada birbirinden ayrılamıyor; aşağıda ayrı bir deneyle ayrıldı. Canoas'ta "güncel" harita selin ortasında, 7 Mayıs'ta
 çekildi ve sokakları su altında gösteriyor; uçuşlar ise su büyük ölçüde çekildikten sonra, 25-26 Mayıs'ta yapıldı. Eski haritanın orada daha iyi çıkmasının olası nedeni bu.
+
+**Kazanç afetten mi, haritanın yaşından mı? Afetten.** Tarihi seçebilmek için bu deneyde kareler de uydu görüntüsünden kesildi, o yüzden oranlar
+yukarıdakilerle karşılaştırılamaz. Her olayda hasarı görülen bir mahalle, birkaç kilometre ötedeki sağlam bir mahalleyle karşılaştırıldı:
+
+| Olay (önceki harita afetten 3 gün ile 8 ay arası önce) | Hasarlı mahalle, sonraki harita | Hasarlı mahalle, önceki harita | Afetin payı (puan) |
+|---|---|---|---|
+| Altadena, ABD: yangın | %98,8<!--=faz14_afet_yas.json#afet/altadena/hasarli/yakin*100--> | %82,5<!--=faz14_afet_yas.json#afet/altadena/hasarli/once*100--> | 23,8<!--=faz14_afet_yas.json#afet/altadena/etki/deger*100--> [12,6<!--=faz14_afet_yas.json#afet/altadena/etki/alt*100-->; 35,7<!--=faz14_afet_yas.json#afet/altadena/etki/ust*100-->] |
+| Fort Myers Beach, ABD: kasırga | %76,2<!--=faz14_afet_yas.json#afet/fort-myers-beach/hasarli/yakin*100--> | %57,5<!--=faz14_afet_yas.json#afet/fort-myers-beach/hasarli/once*100--> | 11,2<!--=faz14_afet_yas.json#afet/fort-myers-beach/etki/deger*100--> [1,4<!--=faz14_afet_yas.json#afet/fort-myers-beach/etki/alt*100-->; 21,1<!--=faz14_afet_yas.json#afet/fort-myers-beach/etki/ust*100-->] |
+| Porto Alegre, Brezilya: su baskını | %92,5<!--=faz14_afet_yas.json#afet/porto-alegre/hasarli/yakin*100--> | %86,2<!--=faz14_afet_yas.json#afet/porto-alegre/hasarli/once*100--> | 11,2<!--=faz14_afet_yas.json#afet/porto-alegre/etki/deger*100--> [2,0<!--=faz14_afet_yas.json#afet/porto-alegre/etki/alt*100-->; 21,3<!--=faz14_afet_yas.json#afet/porto-alegre/etki/ust*100-->] |
+| Paiporta, İspanya: sel | %98,8<!--=faz14_afet_yas.json#afet/paiporta/hasarli/yakin*100--> | %95,0<!--=faz14_afet_yas.json#afet/paiporta/hasarli/once*100--> | 2,5<!--=faz14_afet_yas.json#afet/paiporta/etki/deger*100--> [-3,8<!--=faz14_afet_yas.json#afet/paiporta/etki/alt*100-->; 8,8<!--=faz14_afet_yas.json#afet/paiporta/etki/ust*100-->] |
+
+Afetin payı dört yerin üçünde görüldü (sınır 10 puan); ikisi sınırı az farkla geçiyor. Afet yaşamamış dört şehirde 1,9-4,2 yıl uzaktaki harita, birkaç haftalık harita
+kadar iyiydi: fark ortalama -1,2<!--=faz14_afet_yas.json#yas_ortalama*100--> puan, hiçbirinde kayıp 10 puana varmadı. Belirleyici olan yukarıdan görünen değişim: Mandalay depreminde binalar çöktü ama çatı ve yol
+düzeni kaldığı için kayıp görülmedi. Ağır hasarlı yerler bilerek seçildi, ortalama bir afeti anlatmaz ([ADR 0017](docs/adr/0017-afet-mi-yas-mi.md)).
 
 Uçuştaki fark ortalama 21<!--=faz3_ucus.json#degismis_eslenik/filtre_guvenli/fark_guncel_eksi_eski/deger*100--> puan, aralığı -1<!--=faz3_ucus.json#degismis_eslenik/filtre_guvenli/fark_guncel_eksi_eski/alt*100--> ile 44<!--=faz3_ucus.json#degismis_eslenik/filtre_guvenli/fark_guncel_eksi_eski/ust*100--> puan arası: büyük ama beş yerle kesin değil. Bu uçuşlar
 yaklaşık 110 m'lik başlangıç belirsizliğiyle başlar; afet yerlerinde yalnız hareket tahminiyle karelerin %0,0<!--=faz3_ucus.json#sonuclar/degismis/eski/yalniz_odometri/basari_25/deger*100-->'ı 25 m içinde kaldı.
@@ -221,6 +236,8 @@ Algılayıcı hataları iki sütunda da yapay eklendi. Hedef en çok %3'tü. Ben
 - **Bedeli:** filtre daha sık "emin değilim" diyor. Kesintide emin olduğu kare değişmemiş yerlerde %91,4<!--=faz13_hareket_2.json#onceki_ayar/G3/roller/kontrol/emin/deger*100-->'ten %79,2<!--=faz13_hareket_2.json#filtre/G3/roller/kontrol/emin/deger*100-->'ye indi.
 - **Pay dar.** Hata iki katken %95 aralıkları iki sınırı da aşıyor: emin olup yanıldığı kare %8,3<!--=faz13_hareket_2.json#filtre/G2/roller/degismis/emin_ama_yanlis/ust*100-->'e, başarı farkı -12,1<!--=faz13_hareket_2.json#filtre/G2/roller/degismis/basari_farki/alt*100--> puana uzanıyor. Uçuşlar yeni, yerler aynı.
 - **Gerçekte daha zor olabilir.** Harita araması filtrenin bulduğu yerin değil, önceden kaydedilmiş bir tahminin çevresinde yapıldı. Filtre çok saparsa gerçekte arama da doğru yeri kaçırırdı.
+- **Pusula hatası büyük ölçüde düzeliyor.** Pusulada 5° sabit hata varken, harita kesildikten sonraki 500 metrede eklenen sapma, düzeltmesiz 44,8<!--=faz20_pusula.json#pusula/sabit/5.0/duzeltmesiz/ek_sapma--> m yerine 16,6<!--=faz20_pusula.json#pusula/sabit/5.0/bugunku/ek_sapma--> m
+  (152 uçuş, yapay hareket): filtre hatayı haritayla eşleştiği sırada öğreniyor. Yönü görüntüden ayrıca ölçmek yeterince kazandırmadı, eklenmedi ([ADR 0020](docs/adr/0020-pusula-ve-arazi.md)).
 - **Son satır çözülmedi.** Rüzgârın aracı sürüklediğini ölçemeyen bir hareket kaynağıyla filtre yanlış yerden emin oluyor.
 
 6. bölümdeki gerçek kareler bu ayarla tek uçuş gibi oynatılınca, ilk 10 kareden sonra hepsi 25 m içinde kaldı (yalnız haritayla %95,2<!--=faz13_hareket_2.json#gercek_ucus/yalniz_harita_basari*100-->). Harita günceldi, pusula ve yükseklik hatası yapaydı,
@@ -326,6 +343,7 @@ Ham veri depoda yok.
 
 - [OpenAerialMap](https://openaerialmap.org): drone mozaikleri. Çoğu CC BY 4.0; bölge listesi [burada](docs/arastirma/05-veri-kontrolu.md).
 - [Maxar Open Data](https://registry.opendata.aws/maxar-open-data/): afet öncesi ve sonrası uydu görüntüsü. CC BY-NC 4.0.
+- [Copernicus DEM GLO-30](https://registry.opendata.aws/copernicus-dem/): yalnız arazi eğimi sorusunda. © DLR e.V. 2010-2014 ve © Airbus Defence and Space GmbH 2014-2018; COPERNICUS kapsamında Avrupa Birliği ve ESA sağlar.
 - [VPAIR örnek paketi](https://zenodo.org/records/6473989) (Schleiss, Rouatbi, Cremers): gerçek uçak kareleri ve konumları. CC BY 4.0. Kareler depoda yok.
 
 Maxar görüntüsü yüzünden sonuçlar ticari olmayan kullanım içindir. Demo paketi (`demo/paket`) Maxar görüntüsü içerdiği için o da CC BY-NC 4.0 ile paylaşılır.

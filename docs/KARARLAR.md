@@ -101,3 +101,9 @@ Her satır: tarih, karar, bakılan seçenekler, neden.
 38. **Filtre, hareketin belirsizliğini öğrendi; ayar yalnız görüntüden hareket için (ADR 0016).** İlk ölçümde eski ayar bilinmeyen hareket hatasına dayanamadı.
     Düzeltme görülmüş uçuşlarda seçildi, kilitlendi ve yeni uçuşlarda bir kez sınandı. Yayımlanan uçuş sonuçları ve C++ motoru eski ayarda kaldı: orada hareket
     hâlâ yapay. Motora taşımak ayrı iştir ve önce bellek ölçülür (karar 36).
+39. **GPS uyarısı eklendi, ama motor kayıtlarındaki yanlış alarm gizlenmedi (ADR 0018).** Ayrılmış 152 uçuşta ölçütlerin hepsi tuttu. C++ motorunun 60 kaydında yanlış
+    alarm %6,3 ile %5 sınırının üstünde; eşik sonradan değiştirilmedi, sayı README'de duruyor.
+40. **Kaybın nedeni afet, haritanın yaşı değil (ADR 0017).** Afetin payı dört yerin üçünde görüldü, 2-4 yıllık yaşın payı dört şehrin hiçbirinde. Kareler uydudan kesildiği
+    için oranlar drone sonuçlarıyla yan yana konmaz. Ana sonuç tablosu değişmedi; yalnız "ayrılamıyor" cümlesinin yanına bu deney yazıldı.
+41. **Pusula düzeltmesi ve arazi yüksekliği eklenmedi (ADR 0020).** Filtre pusula hatasını konumlardan zaten öğreniyor; yönü ayrıca ölçmek %16,5 kazandırdı, şart %25'ti. Gerçek
+    karelerde hata %10 eğime kadar eğimle büyümedi. İkisi de motora yeni kod ve bellek getireceği için bırakıldı.

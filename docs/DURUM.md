@@ -25,16 +25,16 @@ Son güncelleme: 1 Ocak 2027.
 
 | Faz | İş | Durum |
 |---|---|---|
-| 14 | Afet mi, harita yaşı mı (ADR 0017) | Sürüyor |
-| 15 | Sahte GPS uyarısı, son güvenilir nokta ve kalan yol (ADR 0018) | Sürüyor |
-| 16 | Uçuş sonu raporu, onarımı dışa aktarma, üç yol aynı ekranda, sesli uyarı | Bekliyor |
+| 14 | Afet mi, harita yaşı mı (ADR 0017) | Bitti: afetin payı 4 yerin 3'ünde (ortalama 12 puan), yaşın payı 4 şehrin hiçbirinde |
+| 15 | Sahte GPS uyarısı, son güvenilir nokta ve kalan yol (ADR 0018) | Ölçüm ve ekran bitti; C++ motorundaki kalan yol derlenip yeni kayıtlar alınacak |
+| 16 | Uçuş sonu raporu, onarımı dışa aktarma, üç yol aynı ekranda, sesli uyarı | Bitti; yeni kayıtlarla son bakış kaldı |
 | 17 | Aramayı iyileştirme (20 aday, ucuz ön eleme) | Bekliyor |
 | 18 | Uzun ve zor uçuş (3 km), bozulduğu nokta; "bu bölgede harita işe yaramıyor" uyarısı | Bekliyor |
 | 19 | Alçak gerçek uçuş ve uydu haritası (UAV-VisLoc; önce lisans) | Bekliyor |
-| 20 | Pusula düzeltmesi; arazi eğimi hatayı artırıyor mu | Bekliyor |
+| 20 | Pusula düzeltmesi; arazi eğimi hatayı artırıyor mu (ADR 0020) | Bitti: filtre pusulayı zaten düzeltiyor (%63 az sapma), ek düzeltme ve yükseklik modeli gerekmedi |
 | 21 | Otopilot benzetimi (ArduPilot, MAVLink) | Bekliyor |
 | 22 | Uçuş öncesi harita sağlığı | Bekliyor |
-| 23 | Tek komutla yeni bölge | Bekliyor |
+| 23 | Tek komutla yeni bölge (ADR 0019) | Kod bitti (`scripts/bolge_ekle.py`); 8 yeni bölge indirildi, ölçülecek |
 | 24 | Görüntüyle geri dönüş (19. faza bağlı) | Bekliyor |
 | 25 | Yayın hazırlığı; lisans ve depoyu açma kararı kullanıcının | Bekliyor |
 
