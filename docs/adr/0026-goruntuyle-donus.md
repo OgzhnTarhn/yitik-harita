@@ -27,7 +27,7 @@ Bu, aynı yolun üstünden dönmekten zordur: araç ters yöne bakar ve kareleri
 | Koşul | |
 |---|---|
 | Temiz | Bütün kareler gelir |
-| Kesinti | Dönüş şeridinin 4. karesinden sonra 10 kare (yaklaşık 180 m) görüntü yok; araç son hızla gittiğini varsayar |
+| Kesinti | Dönüş şeridinin 4. karesinden başlayarak 10 kare (yaklaşık 180 m) görüntü yok; araç son hızla gittiğini varsayar |
 
 Her koşulda iki yol karşılaştırılır: **iz** ve **yalnız hareket**. Hata, başlangıca en yakın geçilen karede gerçek yerden uzaklıktır.
 
