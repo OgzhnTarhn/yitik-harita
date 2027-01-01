@@ -1,5 +1,5 @@
 {
- "giris": "Sayılar gerçek drone mozaiklerinden kesilmiş karelerle, benzetimle ölçüldü. Gerçek kareler yalnız iki yerde geçer: hareket sapması ölçütü ve sınırlar bölümündeki deneme. Gerçek uçuş yapılmadı. Oranlar önce her yerde, sonra yerlerin ortalaması alınarak hesaplandı.",
+ "giris": "Sayılar gerçek drone mozaiklerinden kesilmiş karelerle, benzetimle ölçüldü. Gerçek kamera kareleri ayrıca belirtilen yerlerde geçer; onlar da hazır veri setlerindendir. Gerçek uçuş yapılmadı. Oranlar önce her yerde, sonra yerlerin ortalaması alınarak hesaplandı.",
  "sorular": [
   {
    "soru": "Harita eskiyince konum bulma ne kadar bozuluyor?",
@@ -213,6 +213,31 @@
    "kaynak": "results/faz13_hareket_2.json"
   },
   {
+   "soru": "Ne harita ne GPS varken eve dönebiliyor mu?",
+   "cevap": "Kısa yolda evet. Giderken gördüğü kareleri dönüşte tanıyıp yolunu düzeltiyor. Gerçek drone kareleriyle, yedi tarama uçuşunun 45 gidiş-dönüşünde denendi; dönüş birkaç dakika sonra ve yaklaşık 30 m yandan. Saatler sonraki ışıkta denenmedi. Motorda yok.",
+   "olcumler": [
+    {
+     "ad": "Eve 25 m içinde varan dönüş, izi tanıyarak",
+     "kaynak": "faz24_donus.json#olcum/temiz/iz/evde",
+     "birim": "oran",
+     "not": "45 dönüş, 7 uçuş"
+    },
+    {
+     "ad": "Yolda 180 m görüntü kesilince, izi tanıyarak",
+     "kaynak": "faz24_donus.json#olcum/kesinti/iz/evde",
+     "birim": "oran",
+     "not": "45 dönüş, 7 uçuş"
+    },
+    {
+     "ad": "Yolda 180 m görüntü kesilince, yalnız hareketle",
+     "kaynak": "faz24_donus.json#olcum/kesinti/yalniz_hareket/evde",
+     "birim": "oran",
+     "not": "45 dönüş, 7 uçuş"
+    }
+   ],
+   "kaynak": "results/faz24_donus.json"
+  },
+  {
    "soru": "Hiç görmediği Türkiye verisinde ne oldu?",
    "cevap": "Depremden sonraki yedi drone mozaiği, dört yer, depremden önceki uydu haritası; bir kez ölçüldü. Sistem beklenenden sık cevap verdi ve yalnız bir karede yanlışına güvendi. Kahramanmaraş'ta ise karelerin çoğunu bulamadı. Dört yer genelleme için azdır.",
    "olcumler": [
@@ -292,6 +317,24 @@
    "gecti": true
   },
   {
+   "ad": "GPS uyarısı",
+   "olcut": "25 m kaymadan önce uyarı en az %90, temiz uçuşta yanlış alarm en çok %5",
+   "sonuc": "Uyarı %97,6<!--=faz15_uyari.json#gps/ortalama/etkinken*100-->, yanlış alarm %2,5<!--=faz15_uyari.json#gps/yanlis_alarm/deger*100-->. C++ motorunun kayıtlarında yanlış alarm %6,3<!--=faz15_uyari.json#gps_motor/yanlis_alarm/deger*100-->, sınırın üstünde",
+   "gecti": true
+  },
+  {
+   "ad": "Uzun uçuş, 1 km haritasız",
+   "olcut": "3 km'lik uçuşların en az %80'i sonunda 25 m içinde",
+   "sonuc": "Geliştirme yerlerinde 21<!--=faz18_uzun_ucus.json#gelistirme/kosullar/bos1000/basarili_ucus-->/21<!--=faz18_uzun_ucus.json#gelistirme/kosullar/bos1000/ucus-->, yeni bölgelerde 3<!--=faz18_uzun_ucus.json#yeni/kosullar/bos1000/basarili_ucus-->/3<!--=faz18_uzun_ucus.json#yeni/kosullar/bos1000/ucus--> uçuş",
+   "gecti": true
+  },
+  {
+   "ad": "Görüntüyle geri dönüş",
+   "olcut": "Dönüşlerin en az %90'ı, görüntü kesilince %80'i eve 25 m içinde varmalı",
+   "sonuc": "Gerçek drone karelerinde %94,6<!--=faz24_donus.json#olcum/temiz/iz/evde*100--> ve %94,6<!--=faz24_donus.json#olcum/kesinti/iz/evde*100-->",
+   "gecti": true
+  },
+  {
    "ad": "Yalnız görüntüden hareketle sapma",
    "olcut": "Yaklaşık 800 m sonunda ortanca sapma yolun en çok %3'ü",
    "sonuc": "Benzetimde %2,6<!--=faz13_hareket.json#benzetim/tam/ortanca*100-->, gerçek karelerde %4,7<!--=faz13_hareket.json#gercek_kare/tam/ortanca*100-->",
@@ -301,6 +344,12 @@
    "ad": "Filtrenin kendini kurtarması",
    "olcut": "30 uçuşun en az 29'u hedefe varmalı",
    "sonuc": "İki denemede de araç gereksiz yere durdu; özellik kapalı bırakıldı",
+   "gecti": false
+  },
+  {
+   "ad": "\"Bu bölgede harita tutmuyor\" uyarısı",
+   "olcut": "Haritasız yolların en az %80'i yakalanmalı",
+   "sonuc": "Yeni bölgelerde %45,0<!--=faz18_uzun_ucus.json#yeni/uyari/yakalama/oran/deger*100-->; uyarı eklenmedi",
    "gecti": false
   }
  ],
