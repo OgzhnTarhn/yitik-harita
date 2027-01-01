@@ -145,3 +145,22 @@ class ParcacikFiltresi:
         mk = float(w[ic].sum())
         mod = (w[ic] @ self.x[ic]) / mk if mk > 0 else merkez
         return FiltreDurumu(float(ort[0]), float(ort[1]), std, ess, float(mod[0]), float(mod[1]), mk)
+
+    def kalan_yol(
+        self, yon: float, std_siniri_m: float = 25.0, adim_m: float = 20.0, en_cok_m: float = 5000.0
+    ) -> float:
+        """Harita olmadan bu yonde duz gidilirse belirsizligin sinira varacagi yol (m); varmazsa en_cok_m.
+
+        Parcaciklarin kopyasi ayri bir uretecle ilerletilir; filtrenin kendisi ve rastgele dizisi degismez.
+        """
+        rng, w = np.random.default_rng(0), self._agirlik()
+        x, aci = self.x - w @ self.x, self.yon.copy()
+        for i in range(round(en_cok_m / adim_m) + 1):
+            x = x - w @ x
+            if np.sqrt(np.linalg.eigvalsh((x * w[:, None]).T @ x)[-1]) > std_siniri_m:
+                return max(0.0, (i - 1) * adim_m)
+            aci = aci + rng.normal(0.0, self.ayar.yon_yuruyus, len(aci))
+            boy = self.olcek * adim_m
+            x = x + np.stack([boy * np.sin(yon - aci), boy * np.cos(yon - aci)], axis=1)
+            x = x + rng.normal(0.0, self.ayar.adim_std_m, x.shape)
+        return en_cok_m
