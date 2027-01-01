@@ -24,23 +24,37 @@ BENZERSIZLIK = ("rakip", "rakip_z", "cevre", "cevre_std", "kendi_z", "keskinlik"
 ARA = tek_kare.KOK / "veri/sonuc/teshis"
 
 
+def sakla(ad, hesapla):
+    """Bir yerin olculeri hemen yazilir; olcum yarida kesilirse biten yerler yeniden hesaplanmaz."""
+    yol = ARA / f"saglik_yer/{ad}.json"
+    if not yol.exists():
+        yol.parent.mkdir(parents=True, exist_ok=True)
+        gecici = yol.with_suffix(".yarim")
+        gecici.write_text(json.dumps(hesapla(), default=float), encoding="utf8")
+        gecici.replace(yol)
+        print(ad, flush=True)
+    return json.loads(yol.read_text(encoding="utf8"))
+
+
+def yer_olculeri(b, d):
+    h = izgara.oku(tek_kare.VERI / b["bolge"] / "harita_eski.tif")
+    dizin = tek_kare.dizin_al(tek_kare.VERI / b["bolge"], "eski", h, d, "yerlesim").hucreler
+    hesap, cikti = SkorHesabi(dizin), []
+    for s in b["sonuclar"]["eski"]:
+        o = doku(parca_kes(h, s["gercek"], 130.0, 0.5)[0])
+        o |= benzersizlik(dizin, hesap, s["gercek"]) or dict.fromkeys(BENZERSIZLIK, np.nan)
+        iyi = s["hata"] is not None and s["hata"] <= 25
+        cikti.append({"grup": b["grup"], "bolge": b["bolge"], "rol": "eski", "tur": b["rol"], "iyi": iyi}
+                     | {k: float(v) for k, v in o.items()})  # fmt: skip
+    return cikti
+
+
 def ozellik(dilim):
     i, n = map(int, dilim.split("/"))
     d, cikti = DinoTanimlayici(), []
     for b in sorted(oku("tek_kare", "temiz", "aliked-lightglue"), key=lambda b: b["bolge"])[i::n]:
-        for rol, kareler in b["sonuclar"].items():
-            if rol != "eski":
-                continue
-            h = izgara.oku(tek_kare.VERI / b["bolge"] / f"harita_{rol}.tif")
-            dizin = tek_kare.dizin_al(tek_kare.VERI / b["bolge"], rol, h, d, "yerlesim").hucreler
-            hesap = SkorHesabi(dizin)
-            for s in kareler:
-                o = doku(parca_kes(h, s["gercek"], 130.0, 0.5)[0])
-                o |= benzersizlik(dizin, hesap, s["gercek"]) or dict.fromkeys(BENZERSIZLIK, np.nan)
-                iyi = s["hata"] is not None and s["hata"] <= 25
-                cikti.append({"grup": b["grup"], "bolge": b["bolge"], "rol": rol, "tur": b["rol"], "iyi": iyi}
-                             | {k: float(v) for k, v in o.items()})  # fmt: skip
-        print(b["bolge"], len(cikti), flush=True)
+        if "eski" in b["sonuclar"]:
+            cikti += sakla(f"gelistirme-{b['bolge']}", lambda b=b: yer_olculeri(b, d))
     (ARA / f"saglik_{i}.json").write_text(json.dumps(cikti), encoding="utf8")
 
 

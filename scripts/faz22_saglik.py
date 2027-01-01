@@ -15,7 +15,7 @@ from sklearn.pipeline import make_pipeline
 from sklearn.preprocessing import StandardScaler
 
 from faz3_ozet import aralik
-from faz22_kesif import ARA, BENZERSIZLIK
+from faz22_kesif import ARA, BENZERSIZLIK, sakla
 from guven_ortak import KOK, oku
 from yitik.aday import DinoTanimlayici, parca_kes
 from yitik.saglik import benzersizlik, doku
@@ -74,7 +74,7 @@ def sec() -> None:
 
 
 def haritalar():
-    """Olcum yerleri: (kayit, eski harita); ADR 0017 pencereleri ve ADR 0019 bolgeleri."""
+    """Olcum yerleri: (kayit, eski haritayi okuyan is); ADR 0017 pencereleri ve ADR 0019 bolgeleri."""
     import afet_yas
     from yitik import izgara
 
@@ -83,25 +83,30 @@ def haritalar():
     for b in oku("tek_kare", "temiz", "aliked-lightglue_afetyas"):
         p = pencere[b["bolge"]]
         epsg, _, dis = afet_yas.kutular(p, ayar["yarim_kenar_m"])
-        yield b, afet_yas.goruntu(p, p["haritalar"][asil.get(p["ad"], "once")], epsg, dis)
+        gun = p["haritalar"][asil.get(p["ad"], "once")]
+        yield b, lambda p=p, gun=gun, epsg=epsg, dis=dis: afet_yas.goruntu(p, gun, epsg, dis)
     for b in oku("tek_kare", "temiz", "aliked-lightglue_yenibolge"):
         if b["sonuclar"]:
-            yield b, izgara.oku(KOK / "veri/yeni" / b["bolge"] / "harita_eski.tif")
+            yield b, lambda b=b: izgara.oku(KOK / "veri/yeni" / b["bolge"] / "harita_eski.tif")
+
+
+def yer_olculeri(b: dict, h, d) -> list[dict]:
+    hucreler, cikti = YerlesimDizini(h, d).hucreler, []
+    hesap = SkorHesabi(hucreler)
+    for s in b["sonuclar"]["eski"]:
+        o = doku(parca_kes(h, s["gercek"], 130.0, 0.5)[0])
+        o |= benzersizlik(hucreler, hesap, s["gercek"]) or dict.fromkeys(BENZERSIZLIK, np.nan)
+        kume = "uydu" if b["rol"] == "uydu" else "yeni"
+        cikti.append({"grup": b["bolge"], "kume": kume, "iyi": s["hata"] is not None and s["hata"] <= 25} | o)
+    return cikti
 
 
 def ozellik() -> None:
     """Olcum yerlerinin olculeri; basari, bugun yayinda olan sistemin o karedeki sonucudur."""
     d, cikti = DinoTanimlayici(), []
-    for b, h in haritalar():
-        hucreler = YerlesimDizini(h, d).hucreler
-        hesap = SkorHesabi(hucreler)
-        for s in b["sonuclar"]["eski"]:
-            o = doku(parca_kes(h, s["gercek"], 130.0, 0.5)[0])
-            o |= benzersizlik(hucreler, hesap, s["gercek"]) or dict.fromkeys(BENZERSIZLIK, np.nan)
-            kume = "uydu" if b["rol"] == "uydu" else "yeni"
-            cikti.append({"grup": b["bolge"], "kume": kume, "iyi": s["hata"] is not None and s["hata"] <= 25} | o)
-        print(b["bolge"], len(cikti), flush=True)
-    OLCUM.write_text(json.dumps(cikti, default=float), encoding="utf8")
+    for b, harita in haritalar():
+        cikti += sakla(f"olcum-{b['bolge']}", lambda b=b, harita=harita: yer_olculeri(b, harita(), d))
+    OLCUM.write_text(json.dumps(cikti), encoding="utf8")
 
 
 def ozet() -> None:

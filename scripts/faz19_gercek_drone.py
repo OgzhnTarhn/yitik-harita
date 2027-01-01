@@ -10,6 +10,7 @@ import argparse
 import json
 import math
 import time
+from concurrent.futures import ProcessPoolExecutor
 from dataclasses import astuple
 from pathlib import Path
 
@@ -39,6 +40,7 @@ GENISLIK = 640  # benzetimdeki kameranin genisligi
 # Dosyadaki yon manyetik kuzeye gore: sapma yaklasik -3,8 derece, UTM izgarasi icin 0,8 derece daha.
 # Kesif ucuslarinda gorulen: 2,6 ve 6,5 derece (odak komutu); ortalamasi alindi.
 YON_DUZELTME = -4.5
+SUREC = 3  # degerlendirmede yan yana surec; bellek siniri
 DILIM = 25  # aralik icin: ardisik 25 kare, yaklasik 450 m
 
 
@@ -275,29 +277,33 @@ def dilimli(v: list[np.ndarray]) -> dict:
     return {"deger": float(np.mean([np.mean(u) for u in v])), "alt": float(alt), "ust": float(ust)}
 
 
+def kayit_olc(yol: Path, kume: str, paket) -> dict | None:
+    """Bir ucusun bir haritadaki tek kare ve ucus olculeri; harita ucusun yarisindan azini kapliyorsa bos."""
+    ad, tur, harita_adi = yol.stem.split("__")
+    kayit = json.loads(yol.read_text(encoding="utf8"))
+    t, var = tablo([kayit]), np.array([s["harita_var"] for s in kayit["sonuclar"]["eski"]])
+    if var.mean() < 0.5:
+        return None
+    kabul, dogru = kabul_et(t, {}, paket), np.nan_to_num(t.hata, nan=1e9) <= DOGRU_M
+    skor = KOK / f"veri/sonuc/skor/{kume}/{ad}__parca4__{harita_adi}.npz"
+    return {"basari": dogru[var], "kabul": kabul[var], "yanlis_guven": (kabul & ~dogru)[var], "kare": int(var.sum()),
+            "iyi_hata": t.hata[dogru & kabul],
+            "ucus": ucus_sonucu(kayit, paket, TURLAR[2][1], skor if tur == "yerlesim" else None)}  # fmt: skip
+
+
 def degerlendir(kume: str) -> dict:
-    """Her harita ve gorus bicimi icin tek kare ve ucus olculeri."""
-    ayar, paketler, cikti = TURLAR[2][1], {}, {}
-    for yol in sorted(ARA.glob("*__*__*.json")):
-        ad, tur, harita_adi = yol.stem.split("__")
-        if (ad in KESIF) != (kume == "kesif"):
-            continue
-        kayit, yerlesimli = json.loads(yol.read_text(encoding="utf8")), tur == "yerlesim"
-        if yerlesimli not in paketler:
-            ek = "_yerlesim" if yerlesimli else ""
-            paketler[yerlesimli] = paket_egit(
-                tablo(oku("tek_kare", "temiz", "aliked-lightglue" + ek)), None, OLCEK_TURU
-            )
-        paket = paketler[yerlesimli]
-        t, var = tablo([kayit]), np.array([s["harita_var"] for s in kayit["sonuclar"]["eski"]])
-        if var.mean() < 0.5:
-            continue  # haritanin kaplamadigi ucus
-        kabul, dogru = kabul_et(t, {}, paket), np.nan_to_num(t.hata, nan=1e9) <= DOGRU_M
-        skor = KOK / f"veri/sonuc/skor/{kume}/{ad}__parca4__{harita_adi}.npz"
-        u = ucus_sonucu(kayit, paket, ayar, skor if yerlesimli else None)
-        d = {"basari": dogru[var], "kabul": kabul[var], "yanlis_guven": (kabul & ~dogru)[var], "kare": int(var.sum()),
-             "iyi_hata": t.hata[dogru & kabul], "ucus": u}  # fmt: skip
-        cikti.setdefault(harita_adi, {}).setdefault(tur, {})[ad] = d
+    """Her harita ve gorus bicimi icin tek kare ve ucus olculeri; kayitlar bagimsizdir, yan yana hesaplanir."""
+    paketler, cikti = {}, {}
+    for yerlesimli in (False, True):
+        ek = "_yerlesim" if yerlesimli else ""
+        paketler[yerlesimli] = paket_egit(tablo(oku("tek_kare", "temiz", "aliked-lightglue" + ek)), None, OLCEK_TURU)
+    yollar = [y for y in sorted(ARA.glob("*__*__*.json")) if (y.stem.split("__")[0] in KESIF) == (kume == "kesif")]
+    with ProcessPoolExecutor(SUREC) as havuz:
+        isler = [havuz.submit(kayit_olc, y, kume, paketler[y.stem.split("__")[1] == "yerlesim"]) for y in yollar]
+        for yol, d in zip(yollar, (i.result() for i in isler), strict=True):
+            ad, tur, harita_adi = yol.stem.split("__")
+            if d is not None:
+                cikti.setdefault(harita_adi, {}).setdefault(tur, {})[ad] = d
     return {h: {tur: birlestir(w) for tur, w in turlar.items()} for h, turlar in cikti.items()}
 
 
