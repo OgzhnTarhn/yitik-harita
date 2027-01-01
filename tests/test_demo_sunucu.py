@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import http.client
+import io
 import json
 import math
 import os
@@ -15,6 +16,7 @@ from typing import Any
 import cv2
 import numpy as np
 import pytest
+import rasterio
 import requests
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "scripts"))
@@ -539,6 +541,30 @@ def test_ucus_basladigini_harita_yuklenmeden_duyurur(tmp_path: Path):
             assert sonraki["tur"] == "durum" and sonraki["kayit"]["adimlar"] == []
     finally:
         birak.set()
+        sunucu.ucus.kapat()
+        sunucu.shutdown()
+        sunucu.server_close()
+
+
+def test_disa_aktarma_onay_ister_ve_uydu_pikseli_icermez(tmp_path: Path):
+    paket, arayuz, motor_harita = _sentetik_paket_kur(tmp_path)
+    sunucu, adres = _sunucu_baslat(paket, arayuz, motor_harita)
+    try:
+        kok = f"{adres}/api/disa-aktar"
+        r = requests.get(f"{kok}/degisen-alanlar.geojson", timeout=10)
+        assert r.ok and "attachment" in r.headers["Content-Disposition"]
+        assert [f["properties"]["karar"] for f in r.json()["features"]] == ["bekliyor", "bekliyor"]
+        assert requests.get(f"{kok}/onarim.tif", timeout=10).status_code == 409
+        assert requests.get(f"{kok}/paket.json", timeout=10).status_code == 404
+
+        assert requests.post(f"{adres}/api/onarimlar/r1", json={"durum": "onaylandi"}, timeout=10).ok
+        with rasterio.open(io.BytesIO(requests.get(f"{kok}/onarim.tif", timeout=10).content)) as d:
+            rgb, maske = d.read(), d.dataset_mask() > 0
+            sol, alt, sag, ust = d.bounds
+        assert maske.any() and not rgb[:, ~maske].any()
+        assert sol >= 500039 and ust <= 4000361 and sag <= 500121 and alt >= 4000279  # yalniz onaylanan alan
+        assert requests.get(f"{kok}/onarim.json", timeout=10).json()["acquisition_start"] == "2026-01-01"
+    finally:
         sunucu.ucus.kapat()
         sunucu.shutdown()
         sunucu.server_close()

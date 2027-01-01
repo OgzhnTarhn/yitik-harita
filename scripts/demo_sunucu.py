@@ -33,7 +33,7 @@ if str(_BETIK_DIZINI) not in sys.path:
     sys.path.insert(0, str(_BETIK_DIZINI))
 
 import kapali_dongu  # noqa: E402
-from yitik import izgara, neden, resim  # noqa: E402
+from yitik import disa_aktar, izgara, neden, resim  # noqa: E402
 from yitik.aday import parca_kes  # noqa: E402
 from yitik.gorunum import gorunum  # noqa: E402
 from yitik.izgara import Raster  # noqa: E402
@@ -230,6 +230,8 @@ class Onarimlar:
         # PAKET salt okunur oldugu icin raster ve eski dizin ilk hazirla() cagrisinda onbellege alinir
         self._taban: Raster | None = None
         self._birlesik: Raster | None = None
+        self._drone_rgb: np.ndarray | None = None
+        self._drone_maske: np.ndarray | None = None
         self._etiket: np.ndarray | None = None
         self._eski_ustveri: dict[str, Any] | None = None
         self._merkezler: np.ndarray | None = None
@@ -297,6 +299,7 @@ class Onarimlar:
         self._taban = izgara.oku(self._paket / "taban.tif")
         katman = OnarimKatmani.yukle(self._paket / "katman", self._taban)
         self._birlesik = katman.birlesik()
+        self._drone_rgb, self._drone_maske = katman.drone_goruntusu()
         with np.load(self._paket / "bolgeler.npz") as veri:
             self._etiket = np.asarray(veri["etiket"], dtype=np.int16)
 
@@ -307,6 +310,32 @@ class Onarimlar:
 
         eski_jpg = resim.oku(self._paket / "harita" / "eski.jpg")
         self._eski_jpg_boyut = (eski_jpg.shape[1], eski_jpg.shape[0])
+
+    def alanlar(self) -> dict[str, Any]:
+        """Butun degisen alanlar ve kararlari (GeoJSON)."""
+        with self._hazirla_kilit:
+            self._kaynaklari_yukle()
+        assert self._etiket is not None and self._taban is not None
+        return disa_aktar.alanlar_geojson(self.listele(), self._etiket, self._taban)
+
+    def onayli_drone(self) -> Raster:
+        """Onaylanan alanlarin yalniz drone pikselleri; uydu goruntusu karismaz."""
+        kodlar = self.onayli_kodlar()
+        if not kodlar:
+            raise OnarimHatasi(409, "Önce en az bir onarımı onaylayın.")
+        with self._hazirla_kilit:
+            self._kaynaklari_yukle()
+        assert self._etiket is not None and self._taban is not None
+        assert self._drone_rgb is not None and self._drone_maske is not None
+        secili = np.isin(self._etiket, list(kodlar)) & self._drone_maske
+        return disa_aktar.drone_kirp(self._drone_rgb, secili, self._taban)
+
+    def onayli_drone_bilgisi(self) -> dict[str, Any]:
+        """onayli_drone goruntusunun yanindaki kunye."""
+        paket = json.loads((self._paket / "paket.json").read_text(encoding="utf-8"))
+        tarih = max((o["ucusTarihi"] for o in self.listele() if o["durum"] == "onaylandi"), default="")
+        drone_atif = next((a for a in paket.get("atif", []) if "drone" in a.lower()), "")
+        return disa_aktar.goruntu_bilgisi(self.onayli_drone(), paket["bolge"], tarih, drone_atif)
 
     def hazirla(self) -> Path:
         """Mevcut onayli bolgeler icin DIR/onarilmis/ klasorunu ve DIR/onarilmis.jpg dosyasini kurar."""
@@ -828,9 +857,12 @@ class DemoIsleyici(BaseHTTPRequestHandler):
         tip: str,
         onbellek: str | None = None,
         baslik_yalniz: bool = False,
+        ek_basliklar: dict[str, str] | None = None,
     ) -> None:
         self.send_response(kod)
         self.send_header("Content-Type", tip)
+        for ad, deger in (ek_basliklar or {}).items():
+            self.send_header(ad, deger)
         if onbellek:
             self.send_header("Cache-Control", onbellek)
         self.send_header("Content-Length", str(len(govde)))
@@ -947,6 +979,25 @@ class DemoIsleyici(BaseHTTPRequestHandler):
         finally:
             self.server.ucus.abonelikten_cik(kuyruk)
 
+    def _disa_aktar(self, ad: str, baslik_yalniz: bool) -> None:
+        o = self.server.onarimlar
+        ureticiler: dict[str, tuple[str, Callable[[], bytes]]] = {
+            "degisen-alanlar.geojson": ("application/geo+json", lambda: _json_metin(o.alanlar()).encode()),
+            "onarim.tif": ("image/tiff", lambda: disa_aktar.cog_bayt(o.onayli_drone())),
+            "onarim.json": ("application/json", lambda: _json_metin(o.onayli_drone_bilgisi()).encode()),
+        }
+        if ad not in ureticiler:
+            self._hata_gonder(404, "Dosya bulunamadı.", baslik_yalniz=baslik_yalniz)
+            return
+        tip, uret = ureticiler[ad]
+        try:
+            veri = uret()
+        except OnarimHatasi as exc:
+            self._hata_gonder(exc.kod, exc.mesaj, baslik_yalniz=baslik_yalniz)
+            return
+        ek = {"Content-Disposition": f'attachment; filename="{ad}"'}
+        self._bayt_gonder(200, veri, tip, onbellek="no-store", baslik_yalniz=baslik_yalniz, ek_basliklar=ek)
+
     def _get_veya_head(self, baslik_yalniz: bool) -> None:
         ham_yol = urllib.parse.urlsplit(self.path).path
         yol = urllib.parse.unquote(ham_yol)
@@ -956,6 +1007,9 @@ class DemoIsleyici(BaseHTTPRequestHandler):
             return
         if yol == "/api/onarimlar":
             self._json_gonder(200, self.server.onarimlar.listele(), baslik_yalniz)
+            return
+        if yol.startswith("/api/disa-aktar/"):
+            self._disa_aktar(yol.removeprefix("/api/disa-aktar/"), baslik_yalniz)
             return
         if yol == "/api/akis":
             if baslik_yalniz:

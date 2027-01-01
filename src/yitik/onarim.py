@@ -371,6 +371,10 @@ class OnarimKatmani:
             return 0.0
         return float(np.mean(self.onarilan_maske()))
 
+    def drone_goruntusu(self) -> tuple[np.ndarray, np.ndarray]:
+        """Etkin yamalarin yalniz drone pikselleri ve kapladigi alan; taban harita karismaz."""
+        return self._rgb, self.onarilan_maske()
+
     def birlesik(self) -> Raster:
         """Taban haritayi etkin yama pikselleriyle 1.5 m kenar gecisi kullanarak birlestirir."""
         aktif = self.onarilan_maske()
