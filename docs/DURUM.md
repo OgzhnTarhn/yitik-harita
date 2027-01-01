@@ -46,15 +46,16 @@ Son güncelleme: 1 Ocak 2027.
 - README ve ayrıntılı sonuçlar elle yazılmaz: `.konsey/taslak/` (git dışı) içindeki taslaklardan `veri/readme_kur.py` üretir.
 - Saklı veri `veri/sakli/`; yalnız kapsama/hizalama için açılır.
 
-## Kalınan yer (1 Ocak 2027, 17.00)
+## Kalınan yer (1 Ocak 2027, 21.00)
 
 **Ölçümler kullanıcının isteğiyle durduruldu; o istemeden ekran kartı işi başlatma.** Biten parçalar yazılı, aynı komut kaldığı yerden sürer.
 
 - **17:** yeni bölgelerdeki uçuşlar bitti (bugünkü %78,8, yeni %93,8; emin olup yanıldığı kare %3,5 ve %1,5). Uydu pencerelerinden eksik olanlar `faz17_olcum.py afet --arama ozet` (2) ve `--arama yerlesim` (7) ile biter; sonra `faz17_olcum.py ozet`, sonra sonuç ADR 0023'e yazılır.
 - **19:** `faz19_gercek_drone.py kos --kume olcum --tur tek,yerlesim`, sonra `--kume kesif --tur yerlesim` (yazılmış olanı atlar); bitince `faz17_skor.py gercek` ve `faz19_gercek_drone.py ozet`.
 - **Motor:** yerleşimli arama C++'a taşındı (`c03d7c5`); derleme uyarısız, 26 test geçiyor. Yeni arama yalnız harita klasöründe hücre tanımları varsa açılır, bugünkü haritalarda davranış aynıdır.
-  Ekran kartı isteyen kısım kaldı: `scripts/onnx_aktar.py --yalniz-arama`, Python ile eşlik (`scripts/motor_eslik.py`), süre ve bellek, 60 kapalı döngü uçuşu.
+  Kartlı imaj yeni kodla kuruldu (`yitik-motor-gpu:yerlesim`). Ekran kartı isteyen kısım kaldı: `scripts/onnx_aktar.py --yalniz-arama`, Python ile eşlik (`scripts/motor_eslik.py`), süre ve bellek, 60 kapalı döngü uçuşu.
 - **Demo ve paket tarafı:** yazıldı, 30 test geçiyor, incelemesi bitti. Farkı `.konsey/devam/yerlesim-python.patch` (git dışı). Yalnız 17'nin ölçütleri tutarsa alınır; o zaman
   `demo/paket/guven.json` da yeni aramanın kareleriyle yeniden kurulmalı (`"arama": "yerlesim"`).
+- **21:** motor 8090'da açıkken her çift için `otopilot.py kos CIFT`, sonra aynısı `--dis-konum-yok --ucus 1`, en son `otopilot.py ozet`. Uçuş başına yaklaşık 3 dakika.
 - **22:** `faz22_kesif.py ozellik` ekran kartı boşalınca, sonra `faz22_saglik.py sec` ve kilit commit'i, en son ölçüm.
 - **25:** 19. faz bitince README'nin ilk tablosuna gerçek uçuş satırı girer; benzetim satırı çıkar. Geçmiş taraması (183 commit): anahtar, kişisel yol, e-posta, model ağırlığı yok; depo 60 MB, en büyüğü demo paketi.
