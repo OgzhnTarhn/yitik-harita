@@ -1,8 +1,9 @@
-"""Operatore verilen uyarilar: GPS ile harita uyusuyor mu (ADR 0018)."""
+"""Operatore verilen uyarilar: GPS ile harita uyusuyor mu (ADR 0018), harita bu bolgede ise yariyor mu (ADR 0021)."""
 
 from __future__ import annotations
 
 import math
+from collections import deque
 from dataclasses import dataclass
 
 
@@ -43,3 +44,25 @@ class GpsDenetimi:
         uyari = asti and (self._onceki or fark > a.ani_kat * beklenen)
         self._onceki = asti
         return GpsDurumu(fark, a.kat * beklenen, uyari, a.kat * beklenen <= a.etkin_sinir_m)
+
+
+@dataclass(frozen=True)
+class BolgeAyari:
+    """Son `kare` karenin en az `en_az` tanesi haritada `esik` olasilikla bulunmali."""
+
+    kare: int
+    esik: float
+    en_az: int
+
+
+class BolgeDenetimi:
+    """Tek tuk kotu kareyi degil, haritanin bir bolgede hic tutmadigini yakalar."""
+
+    def __init__(self, ayar: BolgeAyari) -> None:
+        self.ayar = ayar
+        self._son: deque[bool] = deque(maxlen=ayar.kare)
+
+    def kare(self, olasilik: float) -> bool:
+        """Karenin en yuksek aday olasiligini alir; uyari surerken dogru doner."""
+        self._son.append(olasilik >= self.ayar.esik)
+        return len(self._son) == self.ayar.kare and sum(self._son) < self.ayar.en_az
