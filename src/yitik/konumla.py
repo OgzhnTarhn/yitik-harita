@@ -130,6 +130,15 @@ class KareSonucu:
         }
 
 
+@dataclass(frozen=True)
+class KareHazirligi:
+    """Karenin haritadan bagimsiz kismi: arama tanimi, noktalari ve kuzeye cevrilmis parcadan kareye donusum."""
+
+    tanim: np.ndarray
+    ozellik: Any
+    h_ters: np.ndarray
+
+
 class KareKonumlayici:
     """Kuzeye cevirme, aday arama, ozellik eslestirme ve 4-DOF konum cozumu boru hatti."""
 
@@ -199,8 +208,8 @@ class KareKonumlayici:
         )
         return parca
 
-    def konumla(self, kare: np.ndarray, olcum: Olcum) -> KareSonucu:
-        """Tek bir kamera karesini harita dizini uzerinde aday arayip konumlar."""
+    def hazirla(self, kare: np.ndarray, olcum: Olcum) -> KareHazirligi:
+        """Karenin arama tanimini ve noktalarini cikarir; harita aramasindan bagimsizdir, yeniden kullanilabilir."""
         kenar_m = 160.0
         kuzey_parca, h_mat = kuzeye_cevir(
             kare,
@@ -212,84 +221,59 @@ class KareKonumlayici:
             gsd=self.gsd,
             kenar_m=kenar_m,
         )
-        h_ters = np.linalg.inv(h_mat)
-
         tanim_parca = self._tanim_parcasi(kare, kuzey_parca, olcum, kenar_m)
-        sorgu_tanim = self.dizin.tanimlayici.tanimla([tanim_parca])[0]
-        aday_listesi = self.dizin.ara(sorgu_tanim, olcum.on_konum, self.yaricap_m, self.k)
+        return KareHazirligi(
+            tanim=self.dizin.tanimlayici.tanimla([tanim_parca])[0],
+            ozellik=self.eslestirici.ozellik(kuzey_parca),
+            h_ters=np.linalg.inv(h_mat),
+        )
 
-        oz_kare = self.eslestirici.ozellik(kuzey_parca)
-        sonuclar: list[AdaySonucu] = []
+    def konumla(self, kare: np.ndarray, olcum: Olcum) -> KareSonucu:
+        """Tek bir kamera karesini harita dizini uzerinde aday arayip konumlar."""
+        hazir = self.hazirla(kare, olcum)
+        adaylar = self.dizin.ara(hazir.tanim, olcum.on_konum, self.yaricap_m, self.k)
+        return KareSonucu(
+            adaylar=tuple(self.adayi_coz(hazir, olcum, merkez, skor) for merkez, skor, _ in adaylar), olcum=olcum
+        )
 
-        for merkez, aday_skoru, _sira in aday_listesi:
-            oz_harita, x0, y0 = self._harita_ozelligi(merkez)
-            eslesme = self.eslestirici.esle(oz_kare, oz_harita)
-            if len(eslesme.uv_a) == 0:
-                sonuclar.append(
-                    AdaySonucu(
-                        merkez=merkez,
-                        aday_skoru=float(aday_skoru),
-                        konum=None,
-                        eslesme_sayisi=0,
-                        guven_ort=0.0,
-                    )
-                )
-                continue
+    def adayi_coz(self, hazir: KareHazirligi, olcum: Olcum, merkez: np.ndarray, aday_skoru: float) -> AdaySonucu:
+        """Kareyi tek bir harita adayiyla eslestirip konumunu cozer."""
+        bos = AdaySonucu(merkez=merkez, aday_skoru=float(aday_skoru), konum=None, eslesme_sayisi=0, guven_ort=0.0)
+        oz_harita, x0, y0 = self._harita_ozelligi(merkez)
+        eslesme = self.eslestirici.esle(hazir.ozellik, oz_harita)
+        if len(eslesme.uv_a) == 0:
+            return bos
 
-            uv_p = eslesme.uv_a.astype(np.float64)
-            hom = np.column_stack([uv_p, np.ones(len(uv_p), dtype=np.float64)])
-            proj = hom @ h_ters.T
-            gecerli_w = np.abs(proj[:, 2]) > 1e-9
-            u_kare = np.divide(proj[:, 0], proj[:, 2], out=np.full(len(uv_p), -1.0), where=gecerli_w)
-            v_kare = np.divide(proj[:, 1], proj[:, 2], out=np.full(len(uv_p), -1.0), where=gecerli_w)
-            iceride = (
-                gecerli_w
-                & (u_kare >= 0.0)
-                & (u_kare < float(self.kamera.genislik))
-                & (v_kare >= 0.0)
-                & (v_kare < float(self.kamera.yukseklik))
-            )
-            if not np.any(iceride):
-                sonuclar.append(
-                    AdaySonucu(
-                        merkez=merkez,
-                        aday_skoru=float(aday_skoru),
-                        konum=None,
-                        eslesme_sayisi=0,
-                        guven_ort=0.0,
-                    )
-                )
-                continue
+        uv_p = eslesme.uv_a.astype(np.float64)
+        hom = np.column_stack([uv_p, np.ones(len(uv_p), dtype=np.float64)])
+        proj = hom @ hazir.h_ters.T
+        gecerli_w = np.abs(proj[:, 2]) > 1e-9
+        u_kare = np.divide(proj[:, 0], proj[:, 2], out=np.full(len(uv_p), -1.0), where=gecerli_w)
+        v_kare = np.divide(proj[:, 1], proj[:, 2], out=np.full(len(uv_p), -1.0), where=gecerli_w)
+        iceride = (
+            gecerli_w
+            & (u_kare >= 0.0)
+            & (u_kare < float(self.kamera.genislik))
+            & (v_kare >= 0.0)
+            & (v_kare < float(self.kamera.yukseklik))
+        )
+        if not np.any(iceride):
+            return bos
 
-            uv_kare = np.column_stack([u_kare[iceride], v_kare[iceride]])
-            uv_h = eslesme.uv_b[iceride].astype(np.float64)
-            en_harita = np.column_stack([x0 + (uv_h[:, 0] + 0.5) * self.gsd, y0 - (uv_h[:, 1] + 0.5) * self.gsd])
-            guven_gecerli = eslesme.guven[iceride]
-
-            konum = konum_coz(
-                self.kamera,
-                uv_kare,
-                en_harita,
-                pitch=olcum.pitch,
-                roll=olcum.roll,
-                h_olcum=olcum.h,
-                yaw_olcum=olcum.yaw,
-                esik_m=self.esik_m,
-                en_az_ic=self.en_az_ic,
-            )
-            if konum is not None and np.any(konum.ic_maske):
-                guven_ort = float(np.mean(guven_gecerli[konum.ic_maske]))
-            else:
-                guven_ort = 0.0
-
-            sonuclar.append(
-                AdaySonucu(
-                    merkez=merkez,
-                    aday_skoru=float(aday_skoru),
-                    konum=konum,
-                    eslesme_sayisi=int(len(uv_kare)),
-                    guven_ort=guven_ort,
-                )
-            )
-
-        return KareSonucu(adaylar=tuple(sonuclar), olcum=olcum)
+        uv_kare = np.column_stack([u_kare[iceride], v_kare[iceride]])
+        uv_h = eslesme.uv_b[iceride].astype(np.float64)
+        konum = konum_coz(
+            self.kamera,
+            uv_kare,
+            np.column_stack([x0 + (uv_h[:, 0] + 0.5) * self.gsd, y0 - (uv_h[:, 1] + 0.5) * self.gsd]),
+            pitch=olcum.pitch,
+            roll=olcum.roll,
+            h_olcum=olcum.h,
+            yaw_olcum=olcum.yaw,
+            esik_m=self.esik_m,
+            en_az_ic=self.en_az_ic,
+        )
+        guven_ort = 0.0
+        if konum is not None and np.any(konum.ic_maske):
+            guven_ort = float(np.mean(eslesme.guven[iceride][konum.ic_maske]))
+        return AdaySonucu(merkez, float(aday_skoru), konum, int(len(uv_kare)), guven_ort)

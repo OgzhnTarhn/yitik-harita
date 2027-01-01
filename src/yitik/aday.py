@@ -207,14 +207,16 @@ class HaritaDizini:
         tanim: np.ndarray,
         merkez_en: tuple[float, float] | np.ndarray,
         yaricap_m: float,
+        disla: np.ndarray | None = None,
     ) -> tuple[np.ndarray, np.ndarray]:
-        """Yaricap icindeki tum aday merkezleri ve azalan siradaki benzerlik skorlarini dondurur."""
+        """Yaricap icindeki aday merkezleri ve azalan siradaki benzerlik skorlari; disla: aranmayacak merkezler."""
         if len(self.merkezler) == 0:
             return np.empty((0, 2), dtype=np.float64), np.empty((0,), dtype=np.float32)
 
         m_sorgu = np.asarray(merkez_en, dtype=np.float64).reshape(2)
         uzakliklar = np.hypot(self.merkezler[:, 0] - m_sorgu[0], self.merkezler[:, 1] - m_sorgu[1])
-        ic_idx = np.flatnonzero(uzakliklar <= float(yaricap_m))
+        uygun = uzakliklar <= float(yaricap_m)
+        ic_idx = np.flatnonzero(uygun if disla is None else uygun & ~disla)
         if len(ic_idx) == 0:
             return np.empty((0, 2), dtype=np.float64), np.empty((0,), dtype=np.float32)
 
@@ -230,11 +232,12 @@ class HaritaDizini:
         yaricap_m: float,
         k: int,
         en_az_aralik_m: float = 60.0,
+        disla: np.ndarray | None = None,
     ) -> list[tuple[np.ndarray, float, int]]:
         """Yaricap icinde uzaklik tabanli acgozlu NMS ile en iyi k adayi (merkez, skor, sira) doner."""
         if k <= 0:
             return []
-        aday_merkezler, skorlar = self.en_iyi_skorlar(tanim, merkez_en, yaricap_m)
+        aday_merkezler, skorlar = self.en_iyi_skorlar(tanim, merkez_en, yaricap_m, disla)
         if len(aday_merkezler) == 0:
             return []
 
